@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { data } from '../src/data/episodes'
 import { posts, tokoh } from '../src/data/tokoh'
 import { streetBySlug, streets } from '../src/data/streets'
-import { checkUpload } from '../src/lib/upload'
+import { checkUpload, validKey } from '../src/lib/upload'
 import { moodAt } from '../src/lib/time'
 
 const allText = (id: string) => {
@@ -56,5 +56,15 @@ describe('upload checks', () => {
     expect(checkUpload(form({ file: img, street: 'nope', consent: 'yes' })).ok).toBe(false)
     const txt = new File(['x'], 'a.txt', { type: 'text/plain' })
     expect(checkUpload(form({ file: txt, street: 'jalan-yap-ah-loy', consent: 'yes' })).ok).toBe(false)
+  })
+})
+
+describe('photo keys', () => {
+  const id = '123e4567-e89b-12d3-a456-426614174000'
+  it('accepts only keys we create, under the right prefix', () => {
+    expect(validKey(`pending/jalan-yap-ah-loy/${id}.jpg`, 'pending/')).toBe(true)
+    expect(validKey(`pending/jalan-yap-ah-loy/${id}.jpg`, 'approved/')).toBe(false)
+    expect(validKey(`approved/../pending/x/${id}.jpg`, 'approved/')).toBe(false)
+    expect(validKey(`approved/jalan-yap-ah-loy/${id}.svg`, 'approved/')).toBe(false)
   })
 })
