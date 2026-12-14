@@ -1,8 +1,38 @@
-import { Link } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { hourInKL } from '../lib/time'
 
+const ZOOM_MS = 420
+
+// "Zoomies": tapping a plate zooms through it into the street page, like the original site.
+// A cobalt copy of the plate grows from where it sits to fill the screen, then fades into the page.
+export function zoomThrough(el: HTMLElement, go: () => Promise<void> | void) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return void go()
+  const r = el.getBoundingClientRect()
+  const ov = el.cloneNode(true) as HTMLElement
+  ov.classList.add('zoomies')
+  Object.assign(ov.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` })
+  document.body.appendChild(ov)
+  const sx = innerWidth / r.width
+  const sy = innerHeight / r.height
+  const dx = innerWidth / 2 - (r.left + r.width / 2)
+  const dy = innerHeight / 2 - (r.top + r.height / 2)
+  const a = ov.animate(
+    [
+      { transform: 'translate(0,0) scale(1)', borderRadius: '5px' },
+      { transform: `translate(${dx}px,${dy}px) scale(${sx * 1.1},${sy * 1.1})`, borderRadius: '0px' },
+    ],
+    { duration: ZOOM_MS, easing: 'cubic-bezier(0.7, 0, 0.25, 1)', fill: 'forwards' },
+  )
+  a.onfinish = async () => {
+    await go()
+    scrollTo(0, 0)
+    ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ZOOM_MS / 2, easing: 'ease-out', fill: 'forwards' }).onfinish = () => ov.remove()
+  }
+}
+
 export function Plate({ name, to }: { name: string; to?: string }) {
+  const navigate = useNavigate()
   const inner = (
     <>
       <i>JALAN</i>
@@ -10,7 +40,16 @@ export function Plate({ name, to }: { name: string; to?: string }) {
     </>
   )
   return to ? (
-    <Link to="/jalan/$slug" params={{ slug: to }} className="plate">
+    <Link
+      to="/jalan/$slug"
+      params={{ slug: to }}
+      className="plate"
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+        e.preventDefault()
+        zoomThrough(e.currentTarget, () => navigate({ to: '/jalan/$slug', params: { slug: to } }))
+      }}
+    >
       {inner}
     </Link>
   ) : (
