@@ -26,7 +26,7 @@ export const tokoh: Record<TokohId, Tokoh> = {
     avatarCredit: 'Pelukis tidak diketahui · Wikimedia Commons',
     bio: 'Masih sibuk di pekan',
     street: 'jalan-yap-ah-loy',
-    reel: { poster: '/img/reel-yap.jpg', seconds: 50 },
+    reel: { poster: '/img/reel-yap.jpg', youtube: 'https://www.youtube.com/shorts/nGfuc29DNhs', seconds: 50 },
     routine: [
       [0, '😴 Tidur', false],
       [7, '🔨 Di lombong', true],

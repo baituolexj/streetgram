@@ -91,7 +91,7 @@ export function PostCard({ p, showWhy }: { p: PhotoPost; showWhy: boolean }) {
 
 function share(p: PhotoPost) {
   const url = `${location.origin}/#${p.id}`
-  if (navigator.share) navigator.share({ title: 'Jalan Siapa?', text: p.caption, url }).catch(() => {})
+  if (navigator.share) navigator.share({ title: 'streetgram × Jalan Malaysia', text: p.caption, url }).catch(() => {})
   else navigator.clipboard?.writeText(url).catch(() => {})
 }
 

@@ -2,7 +2,7 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { tokohList, upcoming } from '../data/tokoh'
 
 export const Route = createFileRoute('/reels')({
-  head: () => ({ meta: [{ title: 'Reels · Jalan Siapa?' }] }),
+  head: () => ({ meta: [{ title: 'Reels · streetgram' }] }),
   component: Reels,
 })
 

@@ -20,7 +20,7 @@ export const Route = createFileRoute('/jalan/$slug')({
     const name = titleCase(s.plate)
     return {
       meta: [
-        { title: `${name} · Jalan Siapa?` },
+        { title: `${name} · streetgram` },
         { property: 'og:title', content: `${name}: siapa di sebalik nama jalan ini?` },
         ...(s.standIn ? [{ property: 'og:image', content: s.standIn }] : []),
       ],
