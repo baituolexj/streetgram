@@ -1,0 +1,237 @@
+// Episode data. Add a road by adding a street and an episode entry.
+// Copy must come only from approved, sourced facts.
+
+export type Lang = "ms" | "en";
+export type Text = Record<Lang, string>;
+
+export interface Street {
+	name: string;
+	plate: string;
+}
+
+export interface Source {
+	label: Text;
+	site: string;
+	href: string;
+}
+
+export interface Episode {
+	id: string;
+	hash: string;
+	answer: string;
+	person: string;
+	video: string;
+	poster: string;
+	clues: [Text, Text, Text];
+	contribution: { title: Text; body: Text; also: Text };
+	timeline: Array<Text & { year: string }>;
+	sources: Source[];
+}
+
+export interface GameData {
+	streets: Record<string, Street>;
+	distractors: string[];
+	episodes: Episode[];
+	deck: string;
+}
+
+const same = (s: string): Text => ({ ms: s, en: s });
+
+export const data: GameData = {
+	deck: "/assets/jalan-siapa.pdf",
+	streets: {
+		yap: { name: "Jalan Yap Ah Loy", plate: "YAP AH LOY" },
+		ramlee: { name: "Jalan P. Ramlee", plate: "P. RAMLEE" },
+		hslee: { name: "Jalan Tun H. S. Lee", plate: "TUN H. S. LEE" },
+		tcl: { name: "Jalan Tun Tan Cheng Lock", plate: "TUN TAN CHENG LOCK" },
+		chulan: { name: "Jalan Raja Chulan", plate: "RAJA CHULAN" },
+		tar: { name: "Jalan Tuanku Abdul Rahman", plate: "TUANKU ABDUL RAHMAN" },
+	},
+	distractors: ["hslee", "tcl", "chulan", "tar"],
+	episodes: [
+		{
+			id: "yap",
+			hash: "yap",
+			answer: "yap",
+			person: "Yap Ah Loy",
+			video: "/assets/yap.mp4",
+			poster: "/assets/yap.jpg",
+			clues: [
+				{
+					ms: "Pada Januari 1881, deretan kedai kayu di Kuala Lumpur terbakar. Banjir pula melanda pada bulan Disember. Kilang bata Yap turut membekalkan bahan untuk membina semula pekan.",
+					en: "In January 1881, fire swept through rows of wooden shops in Kuala Lumpur. Floods followed in December. Yap’s brickworks helped supply the rebuilding effort.",
+				},
+				{
+					ms: "Dia tiba di Melaka pada 1854, baru berusia 17 tahun, lalu bekerja dalam perlombongan bijih timah.",
+					en: "He reached Melaka in 1854, just 17, and went to work in tin mining.",
+				},
+				{
+					ms: "Pada 1868 dia menjadi Kapitan Cina ketiga Kuala Lumpur.",
+					en: "In 1868 he became the third Kapitan Cina of Kuala Lumpur.",
+				},
+			],
+			contribution: {
+				title: {
+					ms: "Bila lombong dibuka semula, pekerja pun kembali.",
+					en: "Reopening the mines brought workers back.",
+				},
+				body: {
+					ms: "Selepas Perang Saudara Selangor, Yap Ah Loy meminjam wang untuk membuka semula lombong. Pekerja dan peniaga kembali ke Kuala Lumpur. Selepas kebakaran dan banjir pada 1881, kilang batanya turut membekalkan bahan untuk membina semula pekan.",
+					en: "After the Selangor Civil War, Yap Ah Loy borrowed money to reopen the mines. Workers and traders returned to Kuala Lumpur. Following the fire and floods of 1881, his brickworks supplied materials to rebuild the town.",
+				},
+				also: {
+					ms: "Pada 1884, sebanyak 234 bangunan baharu daripada bata dan genting didirikan di seluruh Kuala Lumpur. Itu hasil usaha ramai.",
+					en: "In 1884, Kuala Lumpur gained 234 new brick-and-tile buildings. That citywide total reflects a collective effort.",
+				},
+			},
+			timeline: [
+				{
+					year: "1854",
+					ms: "Tiba di Melaka pada usia 17 tahun. Bekerja dalam perlombongan bijih timah.",
+					en: "Reaches Melaka aged 17. Works in tin mining.",
+				},
+				{
+					year: "1868",
+					ms: "Menjadi Kapitan Cina ketiga Kuala Lumpur.",
+					en: "Becomes the third Kapitan Cina of Kuala Lumpur.",
+				},
+				{
+					year: "1873+",
+					ms: "Selepas Perang Saudara Selangor, membantu membawa pekerja pulang dan membina semula pekan.",
+					en: "After the Selangor Civil War, helps bring workers back and rebuild the town.",
+				},
+				{
+					year: "1881",
+					ms: "Kebakaran pada Januari disusuli banjir pada Disember.",
+					en: "A fire in January is followed by floods in December.",
+				},
+				{
+					year: "1884",
+					ms: "Kuala Lumpur mendapat 234 bangunan baharu daripada bata dan genting.",
+					en: "The town gains 234 new buildings made of brick and tile.",
+				},
+				{ year: "1885", ms: "Meninggal dunia.", en: "Dies." },
+			],
+			sources: [
+				{
+					label: same("Kapitan Yap Ah Loy and the Early Years of Kuala Lumpur"),
+					site: "thessssytemplekl.com",
+					href: "https://thessssytemplekl.com/artifact/kapitan-yap-ah-loy-and-the-early-years-of-kuala-lumpur/",
+				},
+				{
+					label: {
+						ms: "Malaysiakini · Asal usul Kuala Lumpur",
+						en: "Malaysiakini · Kuala Lumpur’s origins",
+					},
+					site: "malaysiakini.com",
+					href: "https://www.malaysiakini.com/columns/783626",
+				},
+				{
+					label: { ms: "Bernama, tentang Jalan Yap Ah Loy", en: "Bernama, on Jalan Yap Ah Loy" },
+					site: "bernama.com",
+					href: "https://www.bernama.com/en/news.php?id=2333506",
+				},
+				{
+					label: same("Pertubuhan Akitek Malaysia · Brickfields (PDF, 45)"),
+					site: "pam.org.my",
+					href: "https://www.pam.org.my/images/publications/am2023/35-4/AM35.4.pdf#page=45",
+				},
+				{
+					label: same("Phin-Keong Voon · Malaysian Journal of Chinese Studies (2024, 47)"),
+					site: "newera.edu.my",
+					href: "https://www.newera.edu.my/files/publication/Journal/mjcs/MJCS.202406_13%281%29.0003%20Article%20by%20Phin-Keong%20Voon.pdf#page=11",
+				},
+				{
+					label: same("Yen Ching-hwang · Modern Asian Studies (439–440)"),
+					site: "doi.org",
+					href: "https://doi.org/10.1017/S0026749X0000915X",
+				},
+			],
+		},
+		{
+			id: "ramlee",
+			hash: "ramlee",
+			answer: "ramlee",
+			person: "P. Ramlee",
+			video: "/assets/ramlee.mp4",
+			poster: "/assets/ramlee.jpg",
+			clues: [
+				{
+					ms: "Dalam Chinta (1948), dia membawa watak kecil sebagai penjahat. Apabila hero lakonan S. Roomai Noor menyanyi, suara P. Ramlee yang kita dengar.",
+					en: "In Chinta (1948) he played a minor villain. Yet the hero’s songs were sung in his voice, as playback for S. Roomai Noor.",
+				},
+				{
+					ms: "Nama jalan ini ditukar pada 1982. Dahulu ia dikenali sebagai Jalan Parry.",
+					en: "This street was renamed in 1982. It used to be Jalan Parry.",
+				},
+				{
+					ms: "Lahir di Pulau Pinang pada 1929. Dalam Anakku Sazali dia membawa dua watak, bapa dan anak.",
+					en: "Born in Penang in 1929. In Anakku Sazali he played both father and son.",
+				},
+			],
+			contribution: {
+				title: {
+					ms: "Penarik beca pun boleh jadi hero.",
+					en: "A trishaw rider takes the lead.",
+				},
+				body: {
+					ms: "Dalam filem pertama arahannya, Penarek Becha (1955), P. Ramlee menjadikan seorang penarik beca sebagai hero. Kisah cintanya mengajak penonton memikirkan soal maruah dan darjat.",
+					en: "His first film as director, Penarek Becha (1955), put a working trishaw rider’s dignity and the question of social class at the centre of the story.",
+				},
+				also: {
+					ms: "Komedi Bujang Lapok bersama Aziz Sattar dan S. Shamsuddin pula menunjukkan orang biasa mengharungi perubahan sosial.",
+					en: "His Bujang Lapok comedy with Aziz Sattar and S. Shamsuddin showed ordinary people navigating social change.",
+				},
+			},
+			timeline: [
+				{ year: "1929", ms: "Lahir di Pulau Pinang.", en: "Born in Penang." },
+				{
+					year: "1948",
+					ms: "Dalam Chinta, dia melakonkan watak penjahat dan menyanyi untuk hero lakonan S. Roomai Noor.",
+					en: "Chinta. A minor villain on screen and the playback voice of the hero’s songs for S. Roomai Noor.",
+				},
+				{
+					year: "1950",
+					ms: "Bakti. Watak utama, menyanyi dengan suaranya sendiri.",
+					en: "Bakti. A lead role, singing for himself.",
+				},
+				{
+					year: "1955",
+					ms: "Penarek Becha, filem pertama arahannya.",
+					en: "Penarek Becha, his debut as director.",
+				},
+				{
+					year: "1957",
+					ms: "Memenangi anugerah Pelakon Lelaki Terbaik di Festival Filem Asia di Tokyo untuk dua wataknya sebagai bapa dan anak dalam Anakku Sazali.",
+					en: "Wins Best Actor at the Asian Film Festival in Tokyo for playing both father and son in Anakku Sazali.",
+				},
+				{
+					year: "1964",
+					ms: "Berpindah ke studio Merdeka di Kuala Lumpur.",
+					en: "Moves to the Merdeka studio in Kuala Lumpur.",
+				},
+				{ year: "1973", ms: "Meninggal dunia.", en: "Dies." },
+				{
+					year: "1982",
+					ms: "Jalan Parry dinamakan semula Jalan P. Ramlee.",
+					en: "Jalan Parry is renamed Jalan P. Ramlee.",
+				},
+			],
+			sources: [
+				{
+					label: same("BiblioAsia, P. Ramlee, The Singapore Years"),
+					site: "biblioasia.nlb.gov.sg",
+					href: "https://biblioasia.nlb.gov.sg/all-sections/vol-22-issue-1-apr-jun-2026-p-ramlee-the-singapore-years/",
+				},
+				{
+					label: {
+						ms: "Arkib Negara Malaysia, P. Ramlee Di Mana Kan Ku Cari Ganti (PDF, hlm. 9)",
+						en: "National Archives of Malaysia, P. Ramlee Di Mana Kan Ku Cari Ganti (PDF, p. 9)",
+					},
+					site: "arkib.gov.my",
+					href: "https://www.arkib.gov.my/images/pameran-maya/pramlee-dimana-kan-ku-cari-ganti.pdf#page=9",
+				},
+			],
+		},
+	],
+};
