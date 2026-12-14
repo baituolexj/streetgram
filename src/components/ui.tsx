@@ -1,5 +1,6 @@
 import { Link, useNavigate } from '@tanstack/react-router'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { dict, type Lang } from '../lib/i18n'
 import { hourInKL } from '../lib/time'
 
 const ZOOM_MS = 420
@@ -73,6 +74,9 @@ interface UI {
   follow: Set<string>
   toggleFollow: (k: string) => void
   toast: (msg: string) => void
+  lang: Lang
+  toggleLang: () => void
+  t: (typeof dict)[Lang]
 }
 const Ctx = createContext<UI | null>(null)
 export const useUI = () => useContext(Ctx)!
@@ -80,15 +84,28 @@ export const useUI = () => useContext(Ctx)!
 export function UIProvider({ children, shop }: { children: ReactNode; shop: (open: boolean, close: () => void) => ReactNode }) {
   const [shopOpen, setShop] = useState(false)
   const [follow, setFollow] = useState<Set<string>>(new Set())
+  const [lang, setLang] = useState<Lang>('ms')
   const [msg, setMsg] = useState<string | null>(null)
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem('sg-follow') || '[]')
       if (Array.isArray(saved)) setFollow(new Set(saved.map(String)))
+      const savedLang = localStorage.getItem('sg-lang')
+      if (savedLang === 'en' || savedLang === 'ms') setLang(savedLang)
     } catch {
       /* storage blocked */
     }
   }, [])
+  const toggleLang = () =>
+    setLang((prev) => {
+      const next: Lang = prev === 'ms' ? 'en' : 'ms'
+      try {
+        localStorage.setItem('sg-lang', next)
+      } catch {
+        /* storage blocked */
+      }
+      return next
+    })
   const toggleFollow = (k: string) =>
     setFollow((prev) => {
       const n = new Set(prev)
@@ -105,7 +122,7 @@ export function UIProvider({ children, shop }: { children: ReactNode; shop: (ope
     setTimeout(() => setMsg(null), 2400)
   }
   return (
-    <Ctx.Provider value={{ openShop: () => setShop(true), follow, toggleFollow, toast }}>
+    <Ctx.Provider value={{ openShop: () => setShop(true), follow, toggleFollow, toast, lang, toggleLang, t: dict[lang] }}>
       {children}
       {shop(shopOpen, () => setShop(false))}
       {msg && (

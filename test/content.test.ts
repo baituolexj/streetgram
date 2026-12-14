@@ -3,6 +3,7 @@ import { data } from '../src/data/episodes'
 import { posts, tokoh } from '../src/data/tokoh'
 import { streetBySlug, streets } from '../src/data/streets'
 import { checkUpload, validKey } from '../src/lib/upload'
+import { stripImageMetadata } from '../src/lib/exif'
 import { moodAt } from '../src/lib/time'
 
 const allText = (id: string) => {
@@ -66,5 +67,50 @@ describe('photo keys', () => {
     expect(validKey(`pending/jalan-yap-ah-loy/${id}.jpg`, 'approved/')).toBe(false)
     expect(validKey(`approved/../pending/x/${id}.jpg`, 'approved/')).toBe(false)
     expect(validKey(`approved/jalan-yap-ah-loy/${id}.svg`, 'approved/')).toBe(false)
+  })
+})
+
+describe('metadata stripping', () => {
+  it('strips APP1 (EXIF) and COM from JPEG while keeping APP0 and SOS', () => {
+    const app0 = [0xff, 0xe0, 0x00, 0x04, 0x4a, 0x46] // APP0
+    const app1 = [0xff, 0xe1, 0x00, 0x06, 0x45, 0x78, 0x69, 0x66] // APP1 Exif
+    const com = [0xff, 0xfe, 0x00, 0x04, 0x68, 0x69] // COM
+    const sos = [0xff, 0xda, 0x00, 0x03, 0x01, 0x11, 0x22, 0xff, 0xd9] // SOS + EOI
+    const input = new Uint8Array([0xff, 0xd8, ...app0, ...app1, ...com, ...sos])
+    const out = stripImageMetadata(input, 'image/jpeg')
+    expect([...out]).toEqual([0xff, 0xd8, ...app0, ...sos])
+  })
+
+  it('strips eXIf and tEXt chunks from PNG while keeping IHDR and IEND', () => {
+    const sig = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]
+    const chunk = (type: string, data: number[]) => {
+      const len = data.length
+      return [0, 0, 0, len, ...type.split('').map((c) => c.charCodeAt(0)), ...data, 0, 0, 0, 0]
+    }
+    const ihdr = chunk('IHDR', [1, 2])
+    const exif = chunk('eXIf', [9, 9])
+    const text = chunk('tEXt', [8, 8])
+    const iend = chunk('IEND', [])
+    const input = new Uint8Array([...sig, ...ihdr, ...exif, ...text, ...iend])
+    const out = stripImageMetadata(input, 'image/png')
+    expect([...out]).toEqual([...sig, ...ihdr, ...iend])
+  })
+
+  it('strips EXIF and XMP chunks from WebP and clears VP8X flags', () => {
+    const chunk = (fourcc: string, data: number[]) => {
+      const pad = data.length & 1 ? [0] : []
+      return [...fourcc.split('').map((c) => c.charCodeAt(0)), data.length, 0, 0, 0, ...data, ...pad]
+    }
+    const vp8x = chunk('VP8X', [0x0c, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+    const exif = chunk('EXIF', [1, 2, 3])
+    const vp8 = chunk('VP8 ', [4, 5])
+    const body = [...vp8x, ...exif, ...vp8]
+    const input = new Uint8Array([0x52, 0x49, 0x46, 0x46, 4 + body.length, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, ...body])
+    const out = stripImageMetadata(input, 'image/webp')
+    // VP8X flags byte (offset 12 + 8 = 20) should have 0x0c cleared
+    expect(out[20]).toBe(0x00)
+    // EXIF chunk should be gone
+    expect(String.fromCharCode(...out)).not.toContain('EXIF')
+    expect(String.fromCharCode(...out)).toContain('VP8 ')
   })
 })

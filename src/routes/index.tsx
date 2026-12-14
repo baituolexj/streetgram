@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { PostCard, ProductCard, ReelCard, StoryRow } from '../components/Feed'
 import { useUI } from '../components/ui'
@@ -12,33 +12,46 @@ export const Route = createFileRoute('/')({
 function Home() {
   const [tab, setTab] = useState<'untuk' | 'ikuti'>('untuk')
   const ui = useUI()
-  const list = tab === 'untuk' ? photoPosts : photoPosts.filter((p) => ui.follow.has(p.tokoh) || p.tokoh === 'yap')
+  const list = tab === 'untuk' ? photoPosts : photoPosts.filter((p) => ui.follow.has(p.tokoh))
   return (
     <>
       <div className="hero">
-        <h1>Kalau mereka hidup hari ini?</h1>
-        <p>Agak-agak, apa yang mereka kongsi bila habis kerja atau lepak di kedai kopi?</p>
+        <h1>{ui.t.heroTitle}</h1>
+        <p>{ui.t.heroSub}</p>
       </div>
       <StoryRow />
       <div className="ftabs" role="tablist">
         <button role="tab" aria-selected={tab === 'untuk'} onClick={() => setTab('untuk')}>
-          Untuk anda
+          {ui.t.tabForYou}
         </button>
         <button role="tab" aria-selected={tab === 'ikuti'} onClick={() => setTab('ikuti')}>
-          Ikuti
+          {ui.t.tabFollowing}
         </button>
       </div>
-      {list.slice(0, 1).map((p) => (
-        <PostCard key={p.id} p={p} showWhy={tab === 'untuk'} />
-      ))}
-      <ReelCard id="yap" />
-      {list.slice(1, 3).map((p) => (
-        <PostCard key={p.id} p={p} showWhy={tab === 'untuk'} />
-      ))}
-      <ProductCard />
-      {list.slice(3).map((p) => (
-        <PostCard key={p.id} p={p} showWhy={tab === 'untuk'} />
-      ))}
+      {tab === 'ikuti' && list.length === 0 ? (
+        <div className="box" style={{ margin: '18px 0', textAlign: 'center', padding: 24 }}>
+          <p className="note" style={{ marginBottom: 12 }}>
+            {ui.t.emptyFollowing}
+          </p>
+          <Link to="/jalan" className="mini">
+            {ui.t.exploreTokoh}
+          </Link>
+        </div>
+      ) : (
+        <>
+          {list.slice(0, 1).map((p) => (
+            <PostCard key={p.id} p={p} showWhy={tab === 'untuk'} />
+          ))}
+          {tab === 'untuk' && <ReelCard id="yap" />}
+          {list.slice(1, 3).map((p) => (
+            <PostCard key={p.id} p={p} showWhy={tab === 'untuk'} />
+          ))}
+          {tab === 'untuk' && <ProductCard />}
+          {list.slice(3).map((p) => (
+            <PostCard key={p.id} p={p} showWhy={tab === 'untuk'} />
+          ))}
+        </>
+      )}
     </>
   )
 }

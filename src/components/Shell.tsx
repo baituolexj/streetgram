@@ -4,9 +4,9 @@ import { upcoming } from '../data/tokoh'
 import { useUI } from './ui'
 
 const nav = [
-  { to: '/', label: 'Utama', ico: '⌂' },
-  { to: '/jalan', label: 'Jalan', ico: '⚑' },
-  { to: '/reels', label: 'Reels', ico: '▶' },
+  { to: '/', key: 'navHome', ico: '⌂' },
+  { to: '/jalan', key: 'navJalan', ico: '⚑' },
+  { to: '/reels', key: 'navReels', ico: '▶' },
 ] as const
 
 export function Shell({ children }: { children: ReactNode }) {
@@ -14,16 +14,21 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <>
       <a className="skip" href="#view">
-        Langkau ke kandungan
+        {ui.t.skip}
       </a>
       <header className="top">
         <Link className="brand" to="/">
           <img src="/img/mark.png" alt="Jalan Malaysia" />
           <b>Jalan Siapa?</b>
         </Link>
-        <button className="shopbtn" onClick={ui.openShop}>
-          🛍 Kedai
-        </button>
+        <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+          <button className="mini" onClick={ui.toggleLang} aria-label="Tukar bahasa / Switch language">
+            {ui.t.langLabel}
+          </button>
+          <button className="shopbtn" onClick={ui.openShop}>
+            🛍 {ui.t.navShop}
+          </button>
+        </div>
       </header>
       <div className="shell">
         <nav className="rail" aria-label="Utama">
@@ -34,14 +39,17 @@ export function Shell({ children }: { children: ReactNode }) {
           {nav.map((n) => (
             <Link key={n.to} className="nav" to={n.to} activeOptions={{ exact: n.to === '/' }} activeProps={{ 'aria-current': 'page' }}>
               <span className="ico">{n.ico}</span>
-              <span className="lbl">{n.label}</span>
+              <span className="lbl">{ui.t[n.key]}</span>
             </Link>
           ))}
           <button className="shopbtn" onClick={ui.openShop}>
-            🛍 <span>Kedai</span>
+            🛍 <span>{ui.t.navShop}</span>
+          </button>
+          <button className="mini lbl" onClick={ui.toggleLang} style={{ alignSelf: 'flex-start', marginTop: 6 }}>
+            🌐 {ui.t.langLabel}
           </button>
           <p className="note lbl" style={{ marginTop: 'auto' }}>
-            Kisah dan filem tidak ditaja. Semua profil ialah akaun fiksyen.
+            {ui.t.disclaimer}
           </p>
         </nav>
         <main id="view" tabIndex={-1}>
@@ -49,7 +57,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </main>
         <aside className="aside">
           <div className="box">
-            <h3>Cadangan untuk diikuti</h3>
+            <h3>{ui.t.suggestedTitle}</h3>
             {upcoming.map((n) => {
               const on = ui.follow.has(n)
               return (
@@ -57,24 +65,24 @@ export function Shell({ children }: { children: ReactNode }) {
                   <span className="ph0">?</span>
                   <div>
                     <b>{n}</b>
-                    <small>Episod menyusul</small>
+                    <small>{ui.t.episodeSoon}</small>
                   </div>
                   <button className="mini" aria-pressed={on} onClick={() => ui.toggleFollow(n)}>
-                    {on ? '✓ Diberitahu' : 'Beritahu saya'}
+                    {on ? ui.t.notified : ui.t.notifyMe}
                   </button>
                 </div>
               )
             })}
           </div>
           <div className="box">
-            <h3>Dari Kedai</h3>
+            <h3>{ui.t.fromShop}</h3>
             <div className="row">
               <div>
                 <b>Ada Kerja Tak?</b>
                 <small>Komik Yap Ah Loy · BM / 中文</small>
               </div>
               <button className="mini" onClick={ui.openShop}>
-                Lihat
+                {ui.t.view}
               </button>
             </div>
             <div className="row">
@@ -83,7 +91,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 <small>Kad kuiz cetak</small>
               </div>
               <button className="mini" onClick={ui.openShop}>
-                Lihat
+                {ui.t.view}
               </button>
             </div>
           </div>
@@ -93,7 +101,7 @@ export function Shell({ children }: { children: ReactNode }) {
         {nav.map((n) => (
           <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === '/' }} activeProps={{ 'aria-current': 'page' }}>
             <span className="ico">{n.ico}</span>
-            {n.label}
+            {ui.t[n.key]}
           </Link>
         ))}
         <a
@@ -103,7 +111,8 @@ export function Shell({ children }: { children: ReactNode }) {
             ui.openShop()
           }}
         >
-          <span className="ico">🛍</span>Kedai
+          <span className="ico">🛍</span>
+          {ui.t.navShop}
         </a>
       </nav>
     </>

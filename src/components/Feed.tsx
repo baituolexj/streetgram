@@ -19,6 +19,7 @@ function Place({ p }: { p: PhotoPost }) {
 
 export function PostCard({ p, showWhy }: { p: PhotoPost; showWhy: boolean }) {
   const t = tokoh[p.tokoh]
+  const ui = useUI()
   const [liked, setLiked] = useState(false)
   return (
     <article className="post" id={p.id}>
@@ -28,7 +29,7 @@ export function PostCard({ p, showWhy }: { p: PhotoPost; showWhy: boolean }) {
           <Link to="/tokoh/$handle" params={{ handle: t.handle }} style={{ color: 'inherit', fontSize: 14 }}>
             <b>{t.handle}</b>
           </Link>{' '}
-          <span className="fic">FIKSYEN</span>
+          <span className="fic">{ui.t.fictionBadge}</span>
           <br />
           <Place p={p} />
         </div>
@@ -40,7 +41,7 @@ export function PostCard({ p, showWhy }: { p: PhotoPost; showWhy: boolean }) {
       )}
       <div className="media">
         <img src={p.image} alt={p.alt} loading="lazy" />
-        <span className="ai">AI · Fiksyen</span>
+        <span className="ai">{ui.t.aiFiction}</span>
       </div>
       <div className="acts">
         <button aria-pressed={liked} aria-label="Suka" onClick={() => setLiked(!liked)}>
@@ -55,7 +56,8 @@ export function PostCard({ p, showWhy }: { p: PhotoPost; showWhy: boolean }) {
       </div>
       {p.likedBy && (
         <div className="likes">
-          Disukai oleh <b>{tokoh[p.likedBy].handle}</b>
+          {ui.t.likedBy}
+          <b>{tokoh[p.likedBy].handle}</b>
         </div>
       )}
       <div className="cap">
@@ -64,10 +66,10 @@ export function PostCard({ p, showWhy }: { p: PhotoPost; showWhy: boolean }) {
       </div>
       {p.fact && (
         <div className="fact">
-          <b>SEBENARNYA</b>
+          <b>{ui.t.factHeading}</b>
           {p.fact.text}
           <small className="src">
-            Sumber ·{' '}
+            {ui.t.sourcePrefix}
             {sourceHref(p.tokoh, p.fact) ? (
               <a href={sourceHref(p.tokoh, p.fact)} target="_blank" rel="noopener">
                 {sourceLabel(p.tokoh, p.fact)}

@@ -100,6 +100,19 @@ const ramlee = ep('ramlee')
 // Newest first.
 export const posts: Post[] = [
   {
+    id: 'ramlee-jalan',
+    tokoh: 'ramlee',
+    kind: 'photo',
+    image: '/img/ramlee-jalan.jpg',
+    alt: 'Papan tanda biru Jalan P. Ramlee di Kuala Lumpur pada waktu senja dengan lampu kedai kopi di belakang.',
+    caption: 'Dulu orang sebut Jalan Parry. Sekarang lalu sini, rasa macam nak pasang lagu latar sendiri.',
+    street: 'jalan-p-ramlee',
+    why: 'Episod baharu · Jalan P. Ramlee',
+    likedBy: 'yap',
+    comment: { by: 'yap', text: 'Batu-bata kami kekal lama, tapi lagu tuan lagi ramai orang hafal.' },
+    fact: { text: ramlee.timeline[7]!.ms, source: 1 },
+  },
+  {
     id: 'yap-jalan',
     tokoh: 'yap',
     kind: 'photo',
@@ -130,6 +143,18 @@ export const posts: Post[] = [
     fact: { text: ramlee.timeline[3]!.ms, source: 0 },
   },
   {
+    id: 'ramlee-studio',
+    tokoh: 'ramlee',
+    kind: 'photo',
+    image: '/img/ramlee-studio.jpg',
+    alt: 'Mikrofon vintaj, gitar akustik dan helaian nota muzik di dalam studio rakaman berlampu hangat.',
+    caption: 'Latihan vokal petang ni. Dulu nyanyi di belakang tabir untuk hero, hari ni mikrofon ni sendiri yang tunggu.',
+    place: 'Studio Rakaman, KL',
+    why: 'Di sebalik tabir · Chinta (1948)',
+    likedBy: 'yap',
+    fact: { text: ramlee.clues[0].ms, source: 0 },
+  },
+  {
     id: 'yap-kopi',
     tokoh: 'yap',
     kind: 'photo',
@@ -148,6 +173,17 @@ export const posts: Post[] = [
     mood: '☕ Sedang lepak',
     caption: 'Lepak di studio. Ada orang minta saya nyanyi untuk hero lagi.',
     fact: { text: ramlee.timeline[1]!.ms, source: 0 },
+  },
+  {
+    id: 'ramlee-beca',
+    tokoh: 'ramlee',
+    kind: 'photo',
+    image: '/img/ramlee-beca.jpg',
+    alt: 'Sebuah beca klasik diletakkan di tepi deretan rumah kedai dan kopitiam pada waktu petang.',
+    caption: 'Terserempak beca kat tepi kedai kopi tadi. Cerita orang bekerja keras memang tak pernah lapuk.',
+    street: 'jalan-p-ramlee',
+    why: 'Karya sulung · Penarek Becha',
+    fact: { text: ramlee.contribution.body.ms, source: 1 },
   },
   {
     id: 'yap-sesak',
