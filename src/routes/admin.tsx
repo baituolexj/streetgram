@@ -11,7 +11,7 @@ interface Pending {
 }
 
 export const Route = createFileRoute('/admin')({
-  head: () => ({ meta: [{ title: 'Semakan · Jalan Siapa?' }, { name: 'robots', content: 'noindex' }] }),
+  head: () => ({ meta: [{ title: 'Semakan · streetgram' }, { name: 'robots', content: 'noindex' }] }),
   component: Admin,
 })
 

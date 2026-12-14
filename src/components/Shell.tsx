@@ -19,7 +19,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <header className="top">
         <Link className="brand" to="/">
           <img src="/img/mark.png" alt="Jalan Malaysia" />
-          <b>Jalan Siapa?</b>
+          <b>streetgram<i> × Jalan Malaysia</i></b>
         </Link>
         <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
           <button className="mini" onClick={ui.toggleLang} aria-label="Tukar bahasa / Switch language">
@@ -34,7 +34,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <nav className="rail" aria-label="Utama">
           <Link className="brand" to="/">
             <img src="/img/mark.png" alt="Jalan Malaysia" />
-            <b>Jalan Siapa?</b>
+            <b>streetgram<i> × Jalan Malaysia</i></b>
           </Link>
           {nav.map((n) => (
             <Link key={n.to} className="nav" to={n.to} activeOptions={{ exact: n.to === '/' }} activeProps={{ 'aria-current': 'page' }}>

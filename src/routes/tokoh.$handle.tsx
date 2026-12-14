@@ -15,7 +15,7 @@ export const Route = createFileRoute('/tokoh/$handle')({
     return {
       meta: t
         ? [
-            { title: `${t.name} (@${t.handle}) · Jalan Siapa?` },
+            { title: `${t.name} (@${t.handle}) · streetgram` },
             { property: 'og:title', content: `${t.name} · akaun fiksyen` },
             { property: 'og:image', content: t.reel.poster },
           ]

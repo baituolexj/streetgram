@@ -1,6 +1,7 @@
-# streetgram · Jalan Siapa?
+# streetgram × Jalan Malaysia
 
-Companion site for the **Jalan Malaysia** Shorts: who are Kuala Lumpur's streets named after?
+The companion site for the **Jalan Malaysia** Shorts: who are Kuala Lumpur's streets named after?
+▶ Episode 01, Yap Ah Loy: https://www.youtube.com/shorts/nGfuc29DNhs
 BM-first, Instagram-style. The tokoh (Yap Ah Loy, P. Ramlee…) "live today" as clearly labelled
 fictional accounts, and every post pairs the fiction with a sourced fact.
 
@@ -48,12 +49,13 @@ Old photos go in `old` with credit and licence.
 ## Deploy
 ```sh
 npx wrangler r2 bucket create streetgram-uploads   # once
-npm run deploy
+npm run deploy                                     # cf deploy (cloudflare.config.ts)
 ```
 
 ## Not done yet
-See the handoff issue on GitHub. In short: EXIF/GPS stripping and a rate limit on uploads,
-- NPC agents (Cloudflare Agents SDK). Spec and personas are in `docs/npc-agents/`
-- Reel video playback (the posters link out for now), real YouTube links, Gumroad links
-- English toggle
-- P. Ramlee photo posts
+See the open issues. In short: NPC agents (Cloudflare Agents SDK, spec in `docs/npc-agents/`),
+in-page reel playback, YouTube links for later episodes, and the Gumroad links.
+
+## Contributing and licence
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+The code is [MIT](LICENSE). The content (writing, images, names and marks) is covered separately by [CONTENT-LICENSE.md](CONTENT-LICENSE.md).

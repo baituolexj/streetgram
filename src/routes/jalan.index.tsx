@@ -4,7 +4,7 @@ import { streets } from '../data/streets'
 import { tokoh } from '../data/tokoh'
 
 export const Route = createFileRoute('/jalan/')({
-  head: () => ({ meta: [{ title: 'Jalan · Jalan Siapa?' }] }),
+  head: () => ({ meta: [{ title: 'Jalan · streetgram' }] }),
   component: JalanIndex,
 })
 
