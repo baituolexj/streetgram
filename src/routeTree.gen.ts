@@ -10,20 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ReelsRouteImport } from './routes/reels'
+import { Route as ApiPhotosRouteImport } from './routes/api/photos'
 import { Route as ApiUploadsRouteImport } from './routes/api/uploads'
 import { Route as JalanIndexRouteImport } from './routes/jalan.index'
 import { Route as JalanSlugRouteImport } from './routes/jalan.$slug'
 import { Route as TokohHandleRouteImport } from './routes/tokoh.$handle'
+import { Route as ApiAdminUploadsRouteImport } from './routes/api/admin.uploads'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReelsRoute = ReelsRouteImport.update({
   id: '/reels',
   path: '/reels',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPhotosRoute = ApiPhotosRouteImport.update({
+  id: '/api/photos',
+  path: '/api/photos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiUploadsRoute = ApiUploadsRouteImport.update({
@@ -46,66 +59,92 @@ const TokohHandleRoute = TokohHandleRouteImport.update({
   path: '/tokoh/$handle',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminUploadsRoute = ApiAdminUploadsRouteImport.update({
+  id: '/api/admin/uploads',
+  path: '/api/admin/uploads',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/reels': typeof ReelsRoute
+  '/api/photos': typeof ApiPhotosRoute
   '/api/uploads': typeof ApiUploadsRoute
   '/jalan/$slug': typeof JalanSlugRoute
   '/tokoh/$handle': typeof TokohHandleRoute
   '/jalan/': typeof JalanIndexRoute
+  '/api/admin/uploads': typeof ApiAdminUploadsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/reels': typeof ReelsRoute
+  '/api/photos': typeof ApiPhotosRoute
   '/api/uploads': typeof ApiUploadsRoute
   '/jalan/$slug': typeof JalanSlugRoute
   '/tokoh/$handle': typeof TokohHandleRoute
   '/jalan': typeof JalanIndexRoute
+  '/api/admin/uploads': typeof ApiAdminUploadsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/reels': typeof ReelsRoute
+  '/api/photos': typeof ApiPhotosRoute
   '/api/uploads': typeof ApiUploadsRoute
   '/jalan/$slug': typeof JalanSlugRoute
   '/tokoh/$handle': typeof TokohHandleRoute
   '/jalan/': typeof JalanIndexRoute
+  '/api/admin/uploads': typeof ApiAdminUploadsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/reels'
+    | '/api/photos'
     | '/api/uploads'
     | '/jalan/$slug'
     | '/tokoh/$handle'
     | '/jalan/'
+    | '/api/admin/uploads'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin'
     | '/reels'
+    | '/api/photos'
     | '/api/uploads'
     | '/jalan/$slug'
     | '/tokoh/$handle'
     | '/jalan'
+    | '/api/admin/uploads'
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/reels'
+    | '/api/photos'
     | '/api/uploads'
     | '/jalan/$slug'
     | '/tokoh/$handle'
     | '/jalan/'
+    | '/api/admin/uploads'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
   ReelsRoute: typeof ReelsRoute
+  ApiPhotosRoute: typeof ApiPhotosRoute
   ApiUploadsRoute: typeof ApiUploadsRoute
   JalanSlugRoute: typeof JalanSlugRoute
   TokohHandleRoute: typeof TokohHandleRoute
   JalanIndexRoute: typeof JalanIndexRoute
+  ApiAdminUploadsRoute: typeof ApiAdminUploadsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -117,11 +156,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reels': {
       id: '/reels'
       path: '/reels'
       fullPath: '/reels'
       preLoaderRoute: typeof ReelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/photos': {
+      id: '/api/photos'
+      path: '/api/photos'
+      fullPath: '/api/photos'
+      preLoaderRoute: typeof ApiPhotosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/uploads': {
@@ -152,16 +205,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TokohHandleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/uploads': {
+      id: '/api/admin/uploads'
+      path: '/api/admin/uploads'
+      fullPath: '/api/admin/uploads'
+      preLoaderRoute: typeof ApiAdminUploadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
   ReelsRoute: ReelsRoute,
+  ApiPhotosRoute: ApiPhotosRoute,
   ApiUploadsRoute: ApiUploadsRoute,
   JalanSlugRoute: JalanSlugRoute,
   TokohHandleRoute: TokohHandleRoute,
   JalanIndexRoute: JalanIndexRoute,
+  ApiAdminUploadsRoute: ApiAdminUploadsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

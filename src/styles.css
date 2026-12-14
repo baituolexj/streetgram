@@ -265,3 +265,8 @@ body{font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-s
 .buy button:disabled{opacity:.5;box-shadow:none}
 .dropzone-err{color:var(--red)}
 .grid .gridlink{aspect-ratio:1;background:#ccc center/cover;outline:2px solid var(--ink);outline-offset:-2px;display:block}
+.rphotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.rphotos figure{margin:0;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--paper)}
+.rphotos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.rphotos figcaption{font-size:11px;line-height:1.35;padding:6px;color:var(--mute)}
+.rphotos figcaption b{color:var(--ink)}

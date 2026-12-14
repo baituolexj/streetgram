@@ -21,3 +21,7 @@ export function checkUpload(form: FormData): UploadCheck {
   if (!streetBySlug(street)) return { ok: false, error: 'Jalan tidak dikenali.' }
   return { ok: true, file, street, year: clean(form.get('year'), 20), credit: clean(form.get('credit'), 60), ext }
 }
+
+// R2 keys we create: <pending|approved>/<street-slug>/<uuid>.<ext>
+export const validKey = (k: string, prefix: 'pending/' | 'approved/') =>
+  k.startsWith(prefix) && /^[a-z]+\/[a-z0-9-]+\/[0-9a-f-]{36}\.(jpg|png|webp)$/.test(k)

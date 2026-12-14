@@ -1,6 +1,7 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Plate } from '../components/ui'
+import { RealPhotos } from '../components/RealPhotos'
 import { UploadBox } from '../components/UploadBox'
 import { mapsLink, streetBySlug, streetViewEmbed, titleCase, type Street } from '../data/streets'
 import { photoPosts, tokoh } from '../data/tokoh'
@@ -114,6 +115,7 @@ function StreetPage() {
             <small>{s.line}</small>
           </div>
         </Link>
+        <RealPhotos street={s.slug} />
         <UploadBox street={s.slug} />
         <div className="sec">
           Di jalan ini <span>Hantaran dan reel</span>

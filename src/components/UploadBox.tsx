@@ -1,4 +1,28 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+
+// Cloudflare Turnstile site key. When unset, no widget is shown (the server only checks when TURNSTILE_SECRET is set).
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined
+declare global {
+  interface Window {
+    turnstile?: { render: (el: HTMLElement, o: { sitekey: string }) => string; reset: (id?: string) => void }
+  }
+}
+
+function Turnstile() {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || !ref.current) return
+    const el = ref.current
+    const draw = () => window.turnstile && el.childElementCount === 0 && window.turnstile.render(el, { sitekey: TURNSTILE_SITE_KEY })
+    if (window.turnstile) return void draw()
+    const s = document.createElement('script')
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
+    s.async = true
+    s.onload = draw
+    document.head.appendChild(s)
+  }, [])
+  return TURNSTILE_SITE_KEY ? <div ref={ref} style={{ margin: '10px 0' }} /> : null
+}
 
 const MAX_MB = 8
 
@@ -37,6 +61,7 @@ export function UploadBox({ street }: { street: string }) {
       setPreview(null)
       setConsent(false)
       setMsg('Terima kasih! Gambar anda menunggu semakan sebelum disiarkan.')
+      window.turnstile?.reset()
     } catch (err) {
       setState('error')
       setMsg(`Gagal dihantar: ${(err as Error).message}`)
@@ -70,6 +95,7 @@ export function UploadBox({ street }: { street: string }) {
             <input type="checkbox" name="consent" value="yes" checked={consent} onChange={(e) => setConsent(e.target.checked)} /> Saya ambil gambar
             ini sendiri atau keluarga saya pemiliknya. Saya benarkan Jalan Malaysia menyiarkannya (CC BY-SA 4.0).
           </label>
+          <Turnstile />
           <button className="shopbtn" disabled={!consent || state === 'sending'}>
             {state === 'sending' ? 'Menghantar…' : 'Hantar untuk semakan'}
           </button>

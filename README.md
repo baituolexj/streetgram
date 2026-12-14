@@ -15,6 +15,8 @@ Built with **TanStack Start** (React, SSR) on **Cloudflare Workers**.
 | `/jalan/:slug` | Street page: Kini / Dulu cover, who it's named after, crowdsourced photo upload, posts on the street, nearby plates |
 | `/reels` | The 50-second films |
 | `POST /api/uploads` | Crowdsourced photos go to R2 under `pending/` and are never shown until approved |
+| `/admin` | Review queue for pending photos (approve or reject). Needs `ADMIN_TOKEN` |
+| `GET /api/photos` | `?street=` lists approved photos, `?key=` serves one. Pending photos need the admin token |
 
 Content lives in `src/data/`: `episodes.ts` (sourced history), `tokoh.ts` (profiles, routines, posts) and `streets.ts`.
 **Every "Sebenarnya" fact must be word for word from `episodes.ts`.** `npm test` checks this.
@@ -32,6 +34,12 @@ Copy `.env.example` to `.env` for build-time public values:
 - `VITE_GMAPS_EMBED_KEY`: a Google **Maps Embed API** key, restricted to your domains. Without it, the Kini half shows a stand-in image.
 - `VITE_GUMROAD_COMIC_URL`, `VITE_GUMROAD_CARDS_URL`: shop links. Without them, the shop shows prices only.
 
+- `VITE_TURNSTILE_SITE_KEY`: Cloudflare Turnstile widget on the upload form (optional).
+
+Worker secrets (`.dev.vars` locally, `npx wrangler secret put NAME` in production):
+- `ADMIN_TOKEN`: required for `/admin`. Also put **Cloudflare Access** in front of `/admin*` and `/api/admin*`.
+- `TURNSTILE_SECRET`: when set, uploads must pass Turnstile.
+
 ### Setting a street's Kini camera
 Open the street in Google Maps Street View and line it up with the old photo. Copy the numbers from the URL
 `…/@LAT,LNG,3a,75y,HEADINGh,PITCHt…` into that street's `view` in `src/data/streets.ts`.
@@ -44,8 +52,7 @@ npm run deploy
 ```
 
 ## Not done yet
-- Turnstile spam check, rate limit and EXIF/GPS stripping for uploads (see `docs/`)
-- An admin review page for pending uploads
+See the handoff issue on GitHub. In short: EXIF/GPS stripping and a rate limit on uploads,
 - NPC agents (Cloudflare Agents SDK). Spec and personas are in `docs/npc-agents/`
 - Reel video playback (the posters link out for now), real YouTube links, Gumroad links
 - English toggle
