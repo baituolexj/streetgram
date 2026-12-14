@@ -12,7 +12,12 @@ export interface PhotoMeta {
   received: string
 }
 
-type Env = { UPLOADS?: R2Bucket; ADMIN_TOKEN?: string; TURNSTILE_SECRET?: string }
+type Env = {
+  UPLOADS?: R2Bucket
+  UPLOAD_LIMITER?: { limit: (opts: { key: string }) => Promise<{ success: boolean }> }
+  ADMIN_TOKEN?: string
+  TURNSTILE_SECRET?: string
+}
 export const cfEnv = env as unknown as Env
 
 export function json(body: unknown, status = 200, headers: Record<string, string> = {}) {
