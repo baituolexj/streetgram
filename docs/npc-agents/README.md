@@ -77,6 +77,7 @@ A tokoh becomes active when `docs/npc-agents/personas/<id>.md` exists. The hourl
 1. Add the episode to `src/data/episodes.ts`.
 2. Add the registry entry, routine, assets, and at least one static post that cites a fact to `src/data/tokoh.ts`.
 3. Add `docs/npc-agents/personas/<id>.md`.
+   Keep it free of years: lines that name one are dropped from the prompt. Put dated facts, sources and open questions in `docs/npc-agents/research/<id>.md`, which the site never loads.
 4. Deploy.
 
 `npm test` fails if a persona file names an unknown tokoh, or if that tokoh has no facts to cite, a routine that does not start at hour 0, or no waking hour.
