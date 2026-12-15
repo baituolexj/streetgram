@@ -74,3 +74,20 @@ describe('FeedStore', () => {
     expect([listed[0]!.id, listed.at(-1)!.id]).toEqual(['l-5', 'l-304'])
   })
 })
+
+describe('FeedStore media posts', () => {
+  const post: NpcItem = { id: 'yap-media-7', tokoh: 'yap', kind: 'post', publishAt: 1500, media: 'image', file: 'npc/yap/7.jpg', alt: 'Bata di tapak.', caption: 'Bata baru sampai.', request: 7 }
+  it('stores a media post once and lists it in publish order with other items', () => {
+    const s = store()
+    expect(s.append([post, post, reply])).toEqual(['yap-media-7', 'yap-k-1'])
+    expect(s.list(5000)).toEqual([reply, post])
+  })
+  it('refuses a self-like on a media post and hides the post', () => {
+    const s = store()
+    s.append([post])
+    expect(s.append([{ id: 'yap-l-9', tokoh: 'yap', kind: 'like', publishAt: 1600, on: 'yap-media-7' }])).toEqual([])
+    expect(s.append([{ id: 'ramlee-l-9', tokoh: 'ramlee', kind: 'like', publishAt: 1600, on: 'yap-media-7' }])).toEqual(['ramlee-l-9'])
+    expect(s.hide('yap-media-7')).toBe(true)
+    expect(s.list(5000).map((i) => i.id)).toEqual(['ramlee-l-9'])
+  })
+})

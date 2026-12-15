@@ -1,11 +1,13 @@
 // Links KJ sets by hand in /admin → Terbit. Stored in R2 at config/links.json.
 import { ytId } from './yt'
+import { productIds, products } from '../data/products'
 
 export interface SiteLinks {
   updated?: string
   /** handle → YouTube Short URL. Wins over the hourly sync. */
   youtube: Record<string, string>
-  shop: { comic?: string; cards?: string }
+  /** product id (src/data/products.ts) → Gumroad URL */
+  shop: Record<string, string>
 }
 export const EMPTY_LINKS: SiteLinks = { youtube: {}, shop: {} }
 
@@ -26,7 +28,7 @@ export function applyLinks(
     else next.youtube[h] = u.trim()
   }
   for (const [k, u] of Object.entries(patch.shop ?? {})) {
-    if (k !== 'comic' && k !== 'cards') return `unknown product ${k}`
+    if (!productIds.includes(k)) return `unknown product ${k}`
     if (!u) delete next.shop[k]
     else if (!validGumroad(u.trim())) return `not a Gumroad product link: ${u}`
     else next.shop[k] = u.trim()
@@ -35,11 +37,14 @@ export function applyLinks(
   return next
 }
 
-// The original cards URL was configured before publication. Terbit can enable it once live.
-export function checkoutLinks(manual: SiteLinks['shop'], build: SiteLinks['shop']) {
+// Checkout link per product: Terbit override, then build-time env, then the catalogue.
+export function checkoutLinks(manual: SiteLinks['shop'], build: SiteLinks['shop'] = {}): Record<string, string | undefined> {
+  const out: Record<string, string | undefined> = {}
+  // The cards listing was configured at build time before it had its cards; only Terbit can enable it.
   const draftCards = 'https://baituolexj.gumroad.com/l/tkpuoz'
-  return {
-    comic: manual.comic || build.comic || 'https://baituolexj.gumroad.com/l/zgsgqn',
-    cards: manual.cards || (build.cards === draftCards ? undefined : build.cards),
+  for (const p of products) {
+    const b = build[p.id] === draftCards ? undefined : build[p.id]
+    out[p.id] = manual[p.id] || b || p.url
   }
+  return out
 }

@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as KedaiRouteImport } from './routes/kedai'
 import { Route as ReelsRouteImport } from './routes/reels'
+import { Route as ApiNpcMediaRouteImport } from './routes/api/npc-media'
 import { Route as ApiPhotosRouteImport } from './routes/api/photos'
 import { Route as ApiReelsRouteImport } from './routes/api/reels'
 import { Route as ApiUploadsRouteImport } from './routes/api/uploads'
@@ -21,6 +22,7 @@ import { Route as JalanIndexRouteImport } from './routes/jalan.index'
 import { Route as JalanSlugRouteImport } from './routes/jalan.$slug'
 import { Route as TokohHandleRouteImport } from './routes/tokoh.$handle'
 import { Route as ApiAdminLinksRouteImport } from './routes/api/admin.links'
+import { Route as ApiAdminNpcDeliverRouteImport } from './routes/api/admin.npc-deliver'
 import { Route as ApiAdminNpcHideRouteImport } from './routes/api/admin.npc-hide'
 import { Route as ApiAdminNpcPauseRouteImport } from './routes/api/admin.npc-pause'
 import { Route as ApiAdminNpcWakeRouteImport } from './routes/api/admin.npc-wake'
@@ -45,6 +47,11 @@ const KedaiRoute = KedaiRouteImport.update({
 const ReelsRoute = ReelsRouteImport.update({
   id: '/reels',
   path: '/reels',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiNpcMediaRoute = ApiNpcMediaRouteImport.update({
+  id: '/api/npc-media',
+  path: '/api/npc-media',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPhotosRoute = ApiPhotosRouteImport.update({
@@ -87,6 +94,11 @@ const ApiAdminLinksRoute = ApiAdminLinksRouteImport.update({
   path: '/api/admin/links',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminNpcDeliverRoute = ApiAdminNpcDeliverRouteImport.update({
+  id: '/api/admin/npc-deliver',
+  path: '/api/admin/npc-deliver',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminNpcHideRoute = ApiAdminNpcHideRouteImport.update({
   id: '/api/admin/npc-hide',
   path: '/api/admin/npc-hide',
@@ -118,6 +130,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/kedai': typeof KedaiRoute
   '/reels': typeof ReelsRoute
+  '/api/npc-media': typeof ApiNpcMediaRoute
   '/api/photos': typeof ApiPhotosRoute
   '/api/reels': typeof ApiReelsRoute
   '/api/uploads': typeof ApiUploadsRoute
@@ -126,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/tokoh/$handle': typeof TokohHandleRoute
   '/jalan/': typeof JalanIndexRoute
   '/api/admin/links': typeof ApiAdminLinksRoute
+  '/api/admin/npc-deliver': typeof ApiAdminNpcDeliverRoute
   '/api/admin/npc-hide': typeof ApiAdminNpcHideRoute
   '/api/admin/npc-pause': typeof ApiAdminNpcPauseRoute
   '/api/admin/npc-wake': typeof ApiAdminNpcWakeRoute
@@ -137,6 +151,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/kedai': typeof KedaiRoute
   '/reels': typeof ReelsRoute
+  '/api/npc-media': typeof ApiNpcMediaRoute
   '/api/photos': typeof ApiPhotosRoute
   '/api/reels': typeof ApiReelsRoute
   '/api/uploads': typeof ApiUploadsRoute
@@ -145,6 +160,7 @@ export interface FileRoutesByTo {
   '/tokoh/$handle': typeof TokohHandleRoute
   '/jalan': typeof JalanIndexRoute
   '/api/admin/links': typeof ApiAdminLinksRoute
+  '/api/admin/npc-deliver': typeof ApiAdminNpcDeliverRoute
   '/api/admin/npc-hide': typeof ApiAdminNpcHideRoute
   '/api/admin/npc-pause': typeof ApiAdminNpcPauseRoute
   '/api/admin/npc-wake': typeof ApiAdminNpcWakeRoute
@@ -157,6 +173,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/kedai': typeof KedaiRoute
   '/reels': typeof ReelsRoute
+  '/api/npc-media': typeof ApiNpcMediaRoute
   '/api/photos': typeof ApiPhotosRoute
   '/api/reels': typeof ApiReelsRoute
   '/api/uploads': typeof ApiUploadsRoute
@@ -165,6 +182,7 @@ export interface FileRoutesById {
   '/tokoh/$handle': typeof TokohHandleRoute
   '/jalan/': typeof JalanIndexRoute
   '/api/admin/links': typeof ApiAdminLinksRoute
+  '/api/admin/npc-deliver': typeof ApiAdminNpcDeliverRoute
   '/api/admin/npc-hide': typeof ApiAdminNpcHideRoute
   '/api/admin/npc-pause': typeof ApiAdminNpcPauseRoute
   '/api/admin/npc-wake': typeof ApiAdminNpcWakeRoute
@@ -178,6 +196,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/kedai'
     | '/reels'
+    | '/api/npc-media'
     | '/api/photos'
     | '/api/reels'
     | '/api/uploads'
@@ -186,6 +205,7 @@ export interface FileRouteTypes {
     | '/tokoh/$handle'
     | '/jalan/'
     | '/api/admin/links'
+    | '/api/admin/npc-deliver'
     | '/api/admin/npc-hide'
     | '/api/admin/npc-pause'
     | '/api/admin/npc-wake'
@@ -197,6 +217,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/kedai'
     | '/reels'
+    | '/api/npc-media'
     | '/api/photos'
     | '/api/reels'
     | '/api/uploads'
@@ -205,6 +226,7 @@ export interface FileRouteTypes {
     | '/tokoh/$handle'
     | '/jalan'
     | '/api/admin/links'
+    | '/api/admin/npc-deliver'
     | '/api/admin/npc-hide'
     | '/api/admin/npc-pause'
     | '/api/admin/npc-wake'
@@ -216,6 +238,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/kedai'
     | '/reels'
+    | '/api/npc-media'
     | '/api/photos'
     | '/api/reels'
     | '/api/uploads'
@@ -224,6 +247,7 @@ export interface FileRouteTypes {
     | '/tokoh/$handle'
     | '/jalan/'
     | '/api/admin/links'
+    | '/api/admin/npc-deliver'
     | '/api/admin/npc-hide'
     | '/api/admin/npc-pause'
     | '/api/admin/npc-wake'
@@ -236,6 +260,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   KedaiRoute: typeof KedaiRoute
   ReelsRoute: typeof ReelsRoute
+  ApiNpcMediaRoute: typeof ApiNpcMediaRoute
   ApiPhotosRoute: typeof ApiPhotosRoute
   ApiReelsRoute: typeof ApiReelsRoute
   ApiUploadsRoute: typeof ApiUploadsRoute
@@ -244,6 +269,7 @@ export interface RootRouteChildren {
   TokohHandleRoute: typeof TokohHandleRoute
   JalanIndexRoute: typeof JalanIndexRoute
   ApiAdminLinksRoute: typeof ApiAdminLinksRoute
+  ApiAdminNpcDeliverRoute: typeof ApiAdminNpcDeliverRoute
   ApiAdminNpcHideRoute: typeof ApiAdminNpcHideRoute
   ApiAdminNpcPauseRoute: typeof ApiAdminNpcPauseRoute
   ApiAdminNpcWakeRoute: typeof ApiAdminNpcWakeRoute
@@ -279,6 +305,13 @@ declare module '@tanstack/react-router' {
       path: '/reels'
       fullPath: '/reels'
       preLoaderRoute: typeof ReelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/npc-media': {
+      id: '/api/npc-media'
+      path: '/api/npc-media'
+      fullPath: '/api/npc-media'
+      preLoaderRoute: typeof ApiNpcMediaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/photos': {
@@ -337,6 +370,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminLinksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/npc-deliver': {
+      id: '/api/admin/npc-deliver'
+      path: '/api/admin/npc-deliver'
+      fullPath: '/api/admin/npc-deliver'
+      preLoaderRoute: typeof ApiAdminNpcDeliverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/npc-hide': {
       id: '/api/admin/npc-hide'
       path: '/api/admin/npc-hide'
@@ -380,6 +420,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   KedaiRoute: KedaiRoute,
   ReelsRoute: ReelsRoute,
+  ApiNpcMediaRoute: ApiNpcMediaRoute,
   ApiPhotosRoute: ApiPhotosRoute,
   ApiReelsRoute: ApiReelsRoute,
   ApiUploadsRoute: ApiUploadsRoute,
@@ -388,6 +429,7 @@ const rootRouteChildren: RootRouteChildren = {
   TokohHandleRoute: TokohHandleRoute,
   JalanIndexRoute: JalanIndexRoute,
   ApiAdminLinksRoute: ApiAdminLinksRoute,
+  ApiAdminNpcDeliverRoute: ApiAdminNpcDeliverRoute,
   ApiAdminNpcHideRoute: ApiAdminNpcHideRoute,
   ApiAdminNpcPauseRoute: ApiAdminNpcPauseRoute,
   ApiAdminNpcWakeRoute: ApiAdminNpcWakeRoute,
