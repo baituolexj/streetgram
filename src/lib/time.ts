@@ -1,5 +1,9 @@
 import type { Tokoh } from '../data/tokoh'
 
+export const HOUR = 3_600_000
+
+export const startOfKLHour = (d: Date): number => Math.floor(d.getTime() / HOUR) * HOUR
+
 export function hourInKL(d = new Date()): number {
   return Number(
     new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Kuala_Lumpur' }).format(d),

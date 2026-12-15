@@ -1,9 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { feedAt } from '../src/data/feed'
 import type { NpcItem } from '../src/data/npc'
+import { activeTokoh, personaFileIds } from '../src/data/personas'
+import { tokoh } from '../src/data/tokoh'
+import { factsFor, itemsFromReply, nextAwake, nextWake, statusPublishAt, type Context } from '../src/lib/npc'
+import { hourInKL, moodAt } from '../src/lib/time'
 
 const kl = (local: string) => new Date(`${local.replace(' ', 'T')}:00+08:00`)
 const at = (local: string) => kl(local).getTime()
+const HOUR = 3_600_000
 
 describe('feedAt', () => {
   const items: NpcItem[] = [
@@ -46,5 +51,138 @@ describe('feedAt', () => {
       'Batu-bata kami kekal lama, tapi lagu tuan lagi ramai orang hafal.',
       'Belum masa.',
     ])
+  })
+})
+
+describe('itemsFromReply', () => {
+  const now = kl('2026-12-15 10:00')
+  const ctx: Context = { self: 'yap', feed: feedAt(now, []), facts: factsFor('yap'), now, rand: () => 0 }
+  const id = (i: number) => `yap-${now.getTime().toString(36)}-${i}`
+  const run = (reply: unknown) => itemsFromReply(reply, ctx)
+
+  it('turns a like and a reply into items published now', () => {
+    expect(
+      run({
+        actions: [
+          { type: 'like', post: 'ramlee-beca' },
+          { type: 'comment', post: 'ramlee-jalan', replyTo: 'ramlee-jalan-k1', text: '  Lagu tuan memang sedap.  ' },
+        ],
+      }),
+    ).toEqual([
+      { id: id(0), tokoh: 'yap', publishAt: now.getTime(), kind: 'like', on: 'ramlee-beca' },
+      { id: id(1), tokoh: 'yap', publishAt: now.getTime(), kind: 'comment', on: 'ramlee-jalan', replyTo: 'ramlee-jalan-k1', text: 'Lagu tuan memang sedap.' },
+    ])
+  })
+  it('copies a cited fact word for word from the whitelist and schedules the status ahead', () => {
+    expect(run({ actions: [{ type: 'status', caption: 'Bata untuk pekan baru.', fact: 1 }] })).toEqual([
+      {
+        id: id(0),
+        tokoh: 'yap',
+        publishAt: at('2026-12-15 11:00'),
+        kind: 'status',
+        caption: 'Bata untuk pekan baru.',
+        fact: { text: 'Selepas kebakaran dan banjir pada 1881, kilang batanya turut membekalkan bahan untuk membina semula pekan.', source: 3 },
+      },
+    ])
+  })
+  it('drops a status whose fact is not a whitelist number', () => {
+    for (const fact of [0, 99, 1.5, 'Yap Ah Loy membina menara berkembar.']) {
+      expect(run({ actions: [{ type: 'status', caption: 'Hari ini sibuk.', fact }] }), String(fact)).toEqual([])
+    }
+  })
+  it('drops self-likes, repeat likes, unknown posts and unknown reply targets', () => {
+    expect(
+      run({
+        actions: [
+          { type: 'like', post: 'yap-jalan' },
+          { type: 'like', post: 'ramlee-jalan' },
+        ],
+      }),
+    ).toEqual([])
+    expect(
+      run({
+        actions: [
+          { type: 'comment', post: 'menara-klcc', text: 'Tinggi.' },
+          { type: 'comment', post: 'ramlee-jalan', replyTo: 'yap-jalan-k1', text: 'Salah tempat.' },
+        ],
+      }),
+    ).toEqual([])
+  })
+  it('likes a post once even when the model asks twice', () => {
+    expect(
+      run({
+        actions: [
+          { type: 'like', post: 'razak-jalan' },
+          { type: 'like', post: 'razak-jalan' },
+        ],
+      }),
+    ).toEqual([{ id: id(0), tokoh: 'yap', publishAt: now.getTime(), kind: 'like', on: 'razak-jalan' }])
+  })
+  it('drops empty and overlong text and keeps only the first two actions', () => {
+    expect(run({ actions: [{ type: 'status', caption: '   ' }, { type: 'comment', post: 'ramlee-jalan', text: 'x'.repeat(281) }] })).toEqual([])
+    expect(
+      run({
+        actions: [
+          { type: 'like', post: 'razak-jalan' },
+          { type: 'like', post: 'ramlee-beca' },
+          { type: 'comment', post: 'ramlee-jalan', text: 'Yang ketiga.' },
+        ],
+      }).map((i) => i.kind),
+    ).toEqual(['like', 'like'])
+  })
+  it('returns nothing for malformed replies', () => {
+    for (const reply of [null, 'like ramlee-jalan', [], {}, { actions: 'like' }, { actions: [null, 7, { type: 'poke', post: 'ramlee-jalan' }] }]) {
+      expect(run(reply), JSON.stringify(reply)).toEqual([])
+    }
+  })
+})
+
+describe('wake schedule', () => {
+  const awake = (d: Date) => moodAt(tokoh.yap, hourInKL(d)).active
+
+  it('returns the same moment when the tokoh is already awake', () => {
+    const d = kl('2026-12-15 10:30')
+    expect(nextAwake('yap', d)).toEqual(d)
+  })
+  it('skips sleep hours to the start of the next active slot', () => {
+    expect(nextAwake('yap', kl('2026-12-16 00:30'))).toEqual(kl('2026-12-16 07:00'))
+    expect(nextWake('yap', kl('2026-12-15 20:00'), 0.5)).toEqual(kl('2026-12-16 07:00'))
+  })
+  it('wakes 2 to 6 hours later when that time is awake', () => {
+    const now = kl('2026-12-15 10:00')
+    expect(nextWake('yap', now, 0)).toEqual(kl('2026-12-15 12:00'))
+    expect(nextWake('yap', now, 0.999).getTime()).toBeLessThan(at('2026-12-15 16:00'))
+  })
+  it('always lands on an awake moment at least the minimum delay ahead', () => {
+    for (let h = 0; h < 24; h++) {
+      for (const r of [0, 0.3, 0.7, 0.999]) {
+        const now = new Date(at('2026-12-15 08:00') + h * HOUR + 7 * 60_000)
+        const wake = nextWake('yap', now, r)
+        expect(awake(wake), wake.toISOString()).toBe(true)
+        expect(wake.getTime() - now.getTime()).toBeGreaterThanOrEqual(2 * HOUR)
+        expect(wake.getTime() - now.getTime()).toBeLessThanOrEqual(14 * HOUR)
+        const status = statusPublishAt('yap', now, r)
+        expect(awake(status), status.toISOString()).toBe(true)
+        expect(status.getTime() - now.getTime()).toBeGreaterThanOrEqual(HOUR)
+      }
+    }
+  })
+})
+
+describe('persona files', () => {
+  it('each names a known tokoh with facts to cite and an awake hour', () => {
+    for (const id of personaFileIds) {
+      expect(Object.keys(tokoh), `docs/npc-agents/personas/${id}.md`).toContain(id)
+      const t = tokoh[id as keyof typeof tokoh]
+      expect(factsFor(t.id).length, id).toBeGreaterThan(0)
+      expect(t.routine[0]![0], `${id} routine starts at 00:00`).toBe(0)
+      expect(t.routine.map((r) => r[0]), id).toEqual([...new Set(t.routine.map((r) => r[0]))].sort((a, b) => a - b))
+      expect(t.routine.every((r) => r[0] < 24), id).toBe(true)
+      expect(() => nextAwake(t.id, new Date()), id).not.toThrow()
+    }
+  })
+  it('only tokoh with a persona file are active', () => {
+    expect(activeTokoh).toEqual(personaFileIds)
+    expect(activeTokoh).not.toContain('razak')
   })
 })
