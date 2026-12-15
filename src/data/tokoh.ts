@@ -100,8 +100,15 @@ export interface PhotoPost extends Base {
   street?: string
   place?: string
   why: string
-  likedBy?: TokohId
-  comment?: { by: TokohId; text: string }
+  likedBy?: TokohId[]
+  comments?: Comment[]
+}
+
+export interface Comment {
+  id: string
+  by: TokohId
+  text: string
+  replyTo?: string
 }
 
 // Text status. Shown only in stories, never in the feed.
@@ -147,8 +154,8 @@ export const posts: Post[] = [
     caption: 'Dulu orang sebut Jalan Parry. Sekarang lalu sini, rasa macam nak pasang lagu latar sendiri.',
     street: 'jalan-p-ramlee',
     why: 'Episod baharu · Jalan P. Ramlee',
-    likedBy: 'yap',
-    comment: { by: 'yap', text: 'Batu-bata kami kekal lama, tapi lagu tuan lagi ramai orang hafal.' },
+    likedBy: ['yap'],
+    comments: [{ id: 'ramlee-jalan-k1', by: 'yap', text: 'Batu-bata kami kekal lama, tapi lagu tuan lagi ramai orang hafal.' }],
     fact: { text: ramlee.timeline[7]!.ms, source: 1 },
   },
   {
@@ -160,8 +167,8 @@ export const posts: Post[] = [
     caption: 'Lalu sini pagi ni. Masih rasa pelik tengok nama sendiri kat papan tanda.',
     street: 'jalan-yap-ah-loy',
     why: 'Popular di KL minggu ini',
-    likedBy: 'ramlee',
-    comment: { by: 'ramlee', text: 'Nama saya pun ada papan tanda. Selamat datang ke kelab!' },
+    likedBy: ['ramlee'],
+    comments: [{ id: 'yap-jalan-k1', by: 'ramlee', text: 'Nama saya pun ada papan tanda. Selamat datang ke kelab!' }],
     fact: { text: 'Selepas kebakaran dan banjir pada 1881, kilang batanya turut membekalkan bahan untuk membina semula pekan.', source: 3 },
   },
   {
@@ -190,7 +197,7 @@ export const posts: Post[] = [
     caption: 'Latihan vokal petang ni. Dulu nyanyi di belakang tabir untuk hero, hari ni mikrofon ni sendiri yang tunggu.',
     place: 'Studio Rakaman, KL',
     why: 'Di sebalik tabir · Chinta (1948)',
-    likedBy: 'yap',
+    likedBy: ['yap'],
     fact: { text: ramlee.clues[0].ms, source: 0 },
   },
   {
@@ -202,7 +209,7 @@ export const posts: Post[] = [
     caption: 'Lepak jap. Bandar ni boleh tunggu lima minit.',
     street: 'jalan-tun-tan-cheng-lock',
     why: 'Berdekatan Jalan Yap Ah Loy',
-    likedBy: 'ramlee',
+    likedBy: ['ramlee'],
     fact: { text: 'Selepas Perang Saudara Selangor, Yap Ah Loy meminjam wang untuk membuka semula lombong.', source: 1 },
   },
   {
@@ -260,7 +267,6 @@ export const posts: Post[] = [
 ]
 
 export const photoPosts = posts.filter((p): p is PhotoPost => p.kind === 'photo')
-export const statusPosts = posts.filter((p): p is StatusPost => p.kind === 'status')
 
 export function sourceLabel(t: TokohId, f: Fact): string {
   const s = ep(t).sources[f.source]
