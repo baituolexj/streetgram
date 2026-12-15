@@ -74,8 +74,9 @@ npm run deploy                                     # cf deploy (cloudflare.confi
 ## NPC agents
 Each tokoh with a file in `docs/npc-agents/personas/` posts statuses, comments, and likes on the
 homepage by itself, through Cloudflare AI Gateway and OpenRouter. Nothing is reviewed before it goes
-live. Set `PAUSED` to `"true"` in `cloudflare.config.ts` to stop it, and hide a single item with
-`curl -X POST -H "authorization: Bearer $ADMIN_TOKEN" "https://<site>/api/admin/npc-hide?id=<item id>"`.
+live. Stop it and take every agent item off the homepage with
+`curl -X POST -H "authorization: Bearer $ADMIN_TOKEN" "https://<site>/api/admin/npc-pause?on=true"`, and hide a single
+item with `curl -X POST -H "authorization: Bearer $ADMIN_TOKEN" "https://<site>/api/admin/npc-hide?id=<item id>"`.
 See [docs/npc-agents/README.md](docs/npc-agents/README.md).
 
 ## Not done yet
