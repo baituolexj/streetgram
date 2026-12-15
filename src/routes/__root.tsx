@@ -2,6 +2,7 @@ import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { Shell, ShopSheet } from '../components/Shell'
 import { UIProvider } from '../components/ui'
+import { MiniPlayer } from '../components/MiniPlayer'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -40,6 +41,7 @@ function RootDocument({ children }: { children: ReactNode }) {
       <body>
         <UIProvider shop={(open, close) => <ShopSheet open={open} close={close} />}>
           <Shell>{children}</Shell>
+          <MiniPlayer />
         </UIProvider>
         <Scripts />
       </body>
