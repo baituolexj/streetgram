@@ -14,6 +14,7 @@ export interface PhotoMeta {
 
 type Env = {
   UPLOADS?: R2Bucket
+  IMAGES?: ImagesBinding
   UPLOAD_LIMITER?: { limit: (opts: { key: string }) => Promise<{ success: boolean }> }
   ADMIN_TOKEN?: string
   TURNSTILE_SECRET?: string

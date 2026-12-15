@@ -3,6 +3,7 @@
 // Runtime types generated with workerd@1.20261208.1 2026-12-14 nodejs_compat
 interface __BaseEnv_Env {
 	UPLOADS: R2Bucket;
+	IMAGES: ImagesBinding;
 }
 declare namespace Cloudflare {
 	interface Env extends __BaseEnv_Env {}

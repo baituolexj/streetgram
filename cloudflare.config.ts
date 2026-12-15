@@ -22,6 +22,8 @@ export default defineConfig({
 			UPLOADS: bindings.r2({
 				name: "streetgram-uploads",
 			}),
+			// Cloudflare Images: resizes approved photos from R2 on the fly (/api/photos?key=…&w=…).
+			IMAGES: bindings.images(),
 			UPLOAD_LIMITER: bindings.rateLimit({
 				namespace: "1001",
 				simple: { limit: 10, period: 60 },
