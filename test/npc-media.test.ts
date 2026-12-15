@@ -8,12 +8,13 @@ const now = new Date('2026-12-15T10:00:00+08:00')
 
 describe('media keys', () => {
   it('reads tokoh, request and media from the R2 key', () => {
-    expect(parseMediaKey('npc/yap/12.jpg')).toEqual({ tokoh: 'yap', request: 12, media: 'image' })
-    expect(parseMediaKey('npc/ramlee/3.mp4')).toEqual({ tokoh: 'ramlee', request: 3, media: 'reel' })
-    expect(npcMediaType('npc/yap/12.webp')).toBe('image/webp')
+    expect(parseMediaKey('npc/b9120274-a3c9-4210-8781-989fc7761407/12.jpg')).toEqual({ tokoh: 'yap', request: 12, media: 'image' })
+    expect(parseMediaKey('npc/3a545d2e-f3e6-4e6e-89cb-0cfe03ad7081/3.mp4')).toEqual({ tokoh: 'ramlee', request: 3, media: 'reel' })
+    expect(npcMediaType('npc/b9120274-a3c9-4210-8781-989fc7761407/12.webp')).toBe('image/webp')
   })
-  it('refuses other prefixes, unknown tokoh and other file types', () => {
-    for (const k of ['approved/yap/1.jpg', 'npc/nobody/1.jpg', 'npc/yap/1.gif', 'npc/yap/../x.jpg', 'npc/yap/abc.jpg']) {
+  it('refuses slug keys, other prefixes, unknown tokoh and other file types', () => {
+    const y = 'npc/b9120274-a3c9-4210-8781-989fc7761407'
+    for (const k of ['npc/yap/12.jpg', 'approved/b9120274-a3c9-4210-8781-989fc7761407/1.jpg', 'npc/00000000-0000-4000-8000-000000000000/1.jpg', `${y}/1.gif`, `${y}/../x.jpg`, `${y}/abc.jpg`]) {
       expect(parseMediaKey(k), k).toBeNull()
       expect(npcMediaType(k), k).toBeNull()
     }
@@ -27,6 +28,11 @@ describe('request issue', () => {
     expect(body).not.toMatch(/(^|[^`​])@[a-z]/m)
     expect(body).toContain('\\|')
     expect(issueTitle('yap', req)).not.toMatch(/@[a-z]/)
+  })
+  it('labels the issue reader with the handle and points the delivery at the UUID key', () => {
+    const body = issueBody('yap', req, 'https://example.test')
+    expect(body).toContain('(Yap Ah Loy) asked for a picture')
+    expect(body).toContain('curl -X POST "https://example.test/api/admin/npc-deliver?key=npc/b9120274-a3c9-4210-8781-989fc7761407/<this issue number>.jpg"')
   })
   it('adds the no-likeness rule for P. Ramlee only', () => {
     expect(issueBody('ramlee', req, 'https://example.test')).toContain('no realistic face')
