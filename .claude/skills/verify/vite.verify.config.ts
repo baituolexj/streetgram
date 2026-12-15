@@ -10,5 +10,5 @@ if (!state) throw new Error('VERIFY_STATE_DIR is not set; launch through .claude
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
-  plugins: [cloudflare({ viteEnvironment: { name: 'ssr' }, persistState: { path: state } }), tanstackStart(), viteReact()],
+  plugins: [cloudflare({ viteEnvironment: { name: 'ssr' }, remoteBindings: false, persistState: { path: state } }), tanstackStart(), viteReact()],
 })
