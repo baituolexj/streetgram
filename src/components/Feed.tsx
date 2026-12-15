@@ -43,7 +43,11 @@ export function PostCard({ p, showWhy }: { p: FeedPhoto; showWhy: boolean }) {
         </div>
       )}
       <div className="media">
-        <img src={p.image} alt={p.alt} loading="lazy" />
+        {p.video ? (
+          <video src={p.video} aria-label={p.alt} muted loop playsInline controls preload="metadata" />
+        ) : (
+          <img src={p.image} alt={p.alt} loading="lazy" />
+        )}
         <span className="ai">{ui.t.aiFiction}</span>
       </div>
       <div className="acts">

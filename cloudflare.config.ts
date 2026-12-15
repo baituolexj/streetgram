@@ -31,6 +31,13 @@ export default defineConfig({
 			AI_GATEWAY_ID: bindings.text("streetgram-npc"),
 			NPC_MODEL: bindings.text("google/gemma-4-31b-it:free"),
 			NPC_DAILY_LLM_CAP: bindings.text("30"),
+			// Where tokoh media requests open as GitHub issues. A private repo, so the briefs stay out of the public code repo.
+			// Opened by the streetgram-npc GitHub App, installed on this repo only with Issues: read and write.
+			NPC_REQUEST_REPO: bindings.text("baituolexj/streetgram-requests"),
+			GITHUB_APP_ID: bindings.secret(),
+			GITHUB_APP_INSTALLATION_ID: bindings.secret(),
+			// PKCS#8 PEM (openssl pkcs8 -topk8 -nocrypt).
+			GITHUB_APP_PRIVATE_KEY: bindings.secret(),
 			UPLOAD_LIMITER: bindings.rateLimit({
 				namespace: "1001",
 				simple: { limit: 10, period: 60 },

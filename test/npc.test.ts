@@ -3,7 +3,7 @@ import { feedAt } from '../src/data/feed'
 import type { NpcItem } from '../src/data/npc'
 import { activeTokoh, personaFileIds } from '../src/data/personas'
 import { tokoh } from '../src/data/tokoh'
-import { buildPrompt, factsFor, itemsFromReply, nextAwake, nextWake, statusPublishAt, type Context } from '../src/lib/npc'
+import { factsFor, factsText, itemsFromReply, nextAwake, nextWake, nowText, soulText, statusPublishAt, systemRules, WakeTurn, type Context } from '../src/lib/npc'
 import { ageLabel, hourInKL, moodAt } from '../src/lib/time'
 
 const kl = (local: string) => new Date(`${local.replace(' ', 'T')}:00+08:00`)
@@ -221,13 +221,11 @@ describe('itemsFromReply', () => {
   })
 })
 
-describe('buildPrompt', () => {
+describe('Think prompt parts', () => {
   const now = kl('2026-12-15 10:00')
-  const { system } = buildPrompt('ramlee', feedAt(now, []), factsFor('ramlee'), now)
 
-  it('gives the current time in KL local time', () => {
-    const { user } = buildPrompt('ramlee', feedAt(now, []), factsFor('ramlee'), kl('2026-12-15 23:45'))
-    expect(user.split('\n')[0]).toBe('Masa KL sekarang: 2026-12-15 23:45 (🎤 Persembahan).')
+  it('gives the current time in KL local time in the now block', () => {
+    expect(nowText('ramlee', feedAt(now, []), kl('2026-12-15 23:45')).split('\n')[0]).toBe('Masa KL sekarang: 2026-12-15 23:45 (🎤 Persembahan).')
   })
   it('sends at most the last three comments on each photo', () => {
     const many: NpcItem[] = Array.from({ length: 5 }, (_, n) => ({
@@ -238,22 +236,55 @@ describe('buildPrompt', () => {
       on: 'ramlee-beca',
       text: `Komen ${n}.`,
     }))
-    const { user } = buildPrompt('ramlee', feedAt(now, many), factsFor('ramlee'), now)
-    expect(user.split('\n').filter((l) => l.includes('[komen yap-k-'))).toEqual([
+    const text = nowText('ramlee', feedAt(now, many), now)
+    expect(text.split('\n').filter((l: string) => l.includes('[komen yap-k-'))).toEqual([
       '  [komen yap-k-2] @yapahloy: Komen 2.',
       '  [komen yap-k-3] @yapahloy: Komen 3.',
       '  [komen yap-k-4] @yapahloy: Komen 4.',
     ])
   })
   it('lists only posts by active tokoh', () => {
-    const { user } = buildPrompt('ramlee', feedAt(now, []), factsFor('ramlee'), now)
-    expect(user).toContain('[post yap-jalan]')
-    expect(user).not.toContain('razak-jalan')
+    const text = nowText('ramlee', feedAt(now, []), now)
+    expect(text).toContain('[post yap-jalan]')
+    expect(text).not.toContain('razak-jalan')
   })
-  it('leaves dated persona lines out of the system prompt', () => {
-    expect(system).not.toContain('Born in Penang in 1929.')
-    expect(system).not.toContain('In 1982, Jalan Parry is renamed Jalan P. Ramlee.')
-    expect(system).toContain('He never quotes or paraphrases real song lyrics or film dialogue, because of copyright.')
+  it('numbers the facts from 1', () => {
+    expect(factsText(factsFor('yap')).split('\n')[0]).toMatch(/^1\. /)
+  })
+  it('keeps the persona as the soul block, with no dated lines', () => {
+    const soul = soulText('ramlee')
+    expect(soul).toContain('He never quotes or paraphrases real song lyrics or film dialogue, because of copyright.')
+    expect(soul).not.toMatch(/\b\d{4}\b/)
+  })
+  it('names the tools and the action cap in the system rules', () => {
+    const rules = systemRules('yap')
+    expect(rules).toContain('@yapahloy')
+    expect(rules).toContain('post_status, comment, like, request_media and post_media: at most 2')
+  })
+})
+
+describe('WakeTurn', () => {
+  const now = kl('2026-12-15 10:00')
+  const turn = () => new WakeTurn({ self: 'yap', feed: feedAt(now, []), facts: factsFor('yap'), now, rand: () => 0 })
+
+  it('gives each kept action its own id and stops after two', () => {
+    const t = turn()
+    t.apply({ type: 'like', post: 'ramlee-beca' })
+    t.apply({ type: 'comment', post: 'ramlee-jalan', text: 'Yang kedua.' })
+    expect(typeof t.apply({ type: 'comment', post: 'ramlee-jalan', text: 'Yang ketiga.' })).toBe('string')
+    const base = `yap-${now.getTime().toString(36)}`
+    expect(t.added.map((i) => [i.id, i.kind])).toEqual([[`${base}-0`, 'like'], [`${base}-1`, 'comment']])
+  })
+  it('rejects a second like on the same post in one wake', () => {
+    const t = turn()
+    t.apply({ type: 'like', post: 'ramlee-beca' })
+    expect(typeof t.apply({ type: 'like', post: 'ramlee-beca' })).toBe('string')
+    expect(t.added).toHaveLength(1)
+  })
+  it('returns a reason and keeps nothing for an action that fails validation', () => {
+    const t = turn()
+    expect(t.apply({ type: 'comment', post: 'ramlee-jalan', text: 'Dibina pada 1881.' })).toMatch(/^Ditolak/)
+    expect(t.added).toEqual([])
   })
 })
 
