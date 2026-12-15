@@ -61,7 +61,9 @@ export function systemRules(self: TokohId): string {
     'Everything you write is published immediately with no human review, so follow the SOUL block and its "Never" list exactly.',
     'Write in Bahasa Melayu. Keep each text under 280 characters. Never invent dates, numbers or historical claims.',
     'Text with a number of three or more digits, a link, or an @mention of anyone but the tokoh is rejected.',
-    `Act only through the tools post_status, comment and like: at most ${MAX_ACTIONS} of them each time you wake, or none. Doing nothing is often the right choice.`,
+    `Act only through the tools post_status, comment, like, request_media and post_media: at most ${MAX_ACTIONS} of them each time you wake, or none. Doing nothing is often the right choice.`,
+    'request_media asks a person to make a picture or a 10-second reel for you. Ask rarely, only for an everyday scene that fits your persona, never for a real photo, a face likeness, a brand or a historical claim. You can have one request open at a time.',
+    'When the NOW block says a request is ready, post it with post_media and your own caption.',
     'post_status may cite one fact by its number from the FACTS block. The site prints the fact text itself, so do not restate it in your caption.',
     'Do not like your own posts or a post you already like.',
     'The MEMORY block is private and never published. Keep it short: running jokes, what you posted lately, who you talked to. Never store facts, dates or numbers there.',
@@ -96,8 +98,25 @@ export class WakeTurn {
   private liked = new Set<string>()
   constructor(private ctx: Context) {}
 
+  // Spend one of the wake's actions on something that is not a feed item, such as a media request.
+  take(): string | null {
+    if (this.added.length + this.other >= MAX_ACTIONS) return `Ditolak: had ${MAX_ACTIONS} tindakan sudah dicapai.`
+    this.other++
+    return null
+  }
+  private other = 0
+
+  addPost(d: { request: number; media: 'image' | 'reel'; file: string; alt: string }, caption: unknown): NpcItem | string {
+    const text = cleanText(caption)
+    if (!text) return 'Ditolak: kapsyen tidak lulus peraturan.'
+    if (this.added.length + this.other >= MAX_ACTIONS) return `Ditolak: had ${MAX_ACTIONS} tindakan sudah dicapai.`
+    const out: NpcItem = { id: `${this.ctx.self}-media-${d.request}`, tokoh: this.ctx.self, publishAt: this.ctx.now.getTime(), kind: 'post', ...d, caption: text }
+    this.added.push(out)
+    return out
+  }
+
   apply(action: ToolAction): NpcItem | string {
-    if (this.added.length >= MAX_ACTIONS) return `Ditolak: had ${MAX_ACTIONS} tindakan sudah dicapai.`
+    if (this.added.length + this.other >= MAX_ACTIONS) return `Ditolak: had ${MAX_ACTIONS} tindakan sudah dicapai.`
     if (action.type === 'like' && typeof action.post === 'string' && this.liked.has(action.post)) return 'Ditolak: sudah disukai.'
     const [item] = itemsFromReply({ actions: [action] }, this.ctx)
     if (!item) return 'Ditolak: tidak lulus peraturan (panjang, digit, pautan, siaran atau komen tidak wujud, atau sudah disukai).'
@@ -115,7 +134,7 @@ const URL_LIKE = /https?:\/\/|www\.|[\p{L}\p{N}-]\.(?:com|net|org|my|io|co|gov|e
 const mentionsUnknownHandle = (s: string) =>
   [...s.matchAll(/@([\p{L}\p{N}._]+)/gu)].some((m) => !byHandle(m[1]!.replace(/\.+$/, '')))
 
-function cleanText(v: unknown): string | null {
+export function cleanText(v: unknown): string | null {
   if (typeof v !== 'string') return null
   const s = v.replace(/[\p{Cc}\s]+/gu, ' ').trim()
   if (!s || s.length > MAX_TEXT) return null

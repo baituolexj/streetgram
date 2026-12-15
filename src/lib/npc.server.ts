@@ -9,9 +9,11 @@ import { z } from 'zod'
 import { feedAt, type Feed as FeedView } from '../data/feed'
 import type { NpcItem } from '../data/npc'
 import { activeTokoh, isActiveTokoh } from '../data/personas'
+import { streetBySlug } from '../data/streets'
 import { tokoh, type TokohId } from '../data/tokoh'
 import { FeedStore, type Row } from './feed-store'
-import { WAKE_MESSAGE, WakeTurn, factsFor, factsText, nextAwake, nextWake, nowText, openPhotos, soulText, systemRules, type ToolAction } from './npc'
+import { deliveryNote, issueBody, issueTitle, type Delivery, type MediaRequest } from './npc-media'
+import { WAKE_MESSAGE, WakeTurn, cleanText, factsFor, factsText, nextAwake, nextWake, nowText, openPhotos, soulText, systemRules, type ToolAction } from './npc'
 import { hourInKL, moodAt } from './time'
 
 interface NpcEnv {
@@ -19,6 +21,10 @@ interface NpcEnv {
   AI_GATEWAY_ID?: string
   NPC_MODEL?: string
   NPC_DAILY_LLM_CAP?: string
+  // Fine-grained token with Issues read and write on NPC_REQUEST_REPO. Without it, request_media is off.
+  GITHUB_TOKEN?: string
+  NPC_REQUEST_REPO?: string
+  SITE_URL?: string
 }
 
 export class Feed extends DurableObject {
@@ -59,6 +65,19 @@ const klDate = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/K
 function dailyCap(v: string | undefined): number {
   const n = Number(v)
   return v !== undefined && v.trim() !== '' && Number.isInteger(n) && n >= 0 ? n : 30
+}
+
+function github(token: string, path: string, method: string, body: unknown): Promise<Response> {
+  return fetch(`https://api.github.com/${path}`, {
+    method,
+    headers: {
+      authorization: `Bearer ${token}`,
+      accept: 'application/vnd.github+json',
+      'user-agent': 'streetgram-npc',
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  })
 }
 
 const DEFAULT_MODEL = 'google/gemma-4-31b-it:free'
@@ -114,7 +133,13 @@ export class Tokoh extends Think<Cloudflare.Env> {
       {
         label: 'now',
         description: 'KL time, your status and the public feed',
-        provider: { get: async () => (this.view ? nowText(this.tokohId, this.view, this.now) : '') },
+        provider: {
+          get: async () => {
+            if (!this.view) return ''
+            const d = this.delivery()
+            return [nowText(this.tokohId, this.view, this.now), ...(d ? ['', deliveryNote(d)] : [])].join('\n')
+          },
+        },
         whenChanged: 'remind',
       },
     ]
@@ -142,12 +167,79 @@ export class Tokoh extends Think<Cloudflare.Env> {
         inputSchema: z.object({ post: z.string() }),
         execute: async (input) => run({ type: 'like', ...input }),
       }),
+      request_media: tool({
+        description: 'Ask a person to make a picture or a 10-second reel for you to post later. Describe an everyday scene in BM.',
+        inputSchema: z.object({
+          media: z.enum(['image', 'reel']),
+          idea: z.string().describe('What the picture or reel shows, in BM'),
+          caption: z.string().describe('Your draft caption, in BM'),
+          street: z.string().optional().describe('Street slug, for example jalan-yap-ah-loy'),
+        }),
+        execute: async (input) => this.requestMedia(input),
+      }),
+      post_media: tool({
+        description: 'Post a picture or reel that the NOW block says is ready, with your own caption.',
+        inputSchema: z.object({ request: z.number().int(), caption: z.string() }),
+        execute: async ({ request, caption }) => {
+          const d = this.delivery()
+          if (!this.turn || !d || d.request !== request) return 'Ditolak: tiada media siap untuk permintaan itu.'
+          const r = this.turn.addPost(d, caption)
+          return typeof r === 'string' ? r : 'Diterbitkan.'
+        },
+      }),
     }
   }
 
-  // Hide Think's built-in workspace tools: a tokoh gets only its three actions and set_context.
+  private delivery(): Delivery | null {
+    return this.ctx.storage.kv.get<Delivery>('media:delivery') ?? null
+  }
+
+  private async requestMedia(input: MediaRequest): Promise<string> {
+    const { GITHUB_TOKEN, NPC_REQUEST_REPO } = this.cfg
+    if (!this.turn) return 'Ditolak: tiada giliran aktif.'
+    if (!GITHUB_TOKEN || !NPC_REQUEST_REPO) return 'Ditolak: permintaan media belum dibuka.'
+    const open = this.ctx.storage.kv.get<number>('media:open')
+    if (open) return `Ditolak: permintaan #${open} masih dibuka.`
+    const idea = cleanText(input.idea)
+    const caption = cleanText(input.caption)
+    if (!idea || !caption) return 'Ditolak: idea atau kapsyen tidak lulus peraturan.'
+    const street = input.street && streetBySlug(input.street) ? input.street : undefined
+    const spent = this.turn.take()
+    if (spent) return spent
+    const req: MediaRequest = { media: input.media, idea, caption, ...(street ? { street } : {}) }
+    const id = this.tokohId
+    const res = await github(GITHUB_TOKEN, `repos/${NPC_REQUEST_REPO}/issues`, 'POST', {
+      title: issueTitle(id, req),
+      body: issueBody(id, req, this.cfg.SITE_URL || 'https://streetgram.liongkj.com'),
+      labels: ['npc-request', `npc:${id}`, req.media],
+    })
+    if (!res.ok) return 'Ditolak: permintaan gagal dihantar. Cuba lain kali.'
+    const { number } = (await res.json()) as { number: number }
+    this.ctx.storage.kv.put('media:open', number)
+    return `Permintaan #${number} dihantar. Anda akan diberitahu bila siap.`
+  }
+
+  // Called by /api/admin/npc-deliver once a person has made the file for an open request.
+  async deliver(d: Delivery): Promise<{ ok: boolean; error?: string; next?: string }> {
+    const open = this.ctx.storage.kv.get<number>('media:open')
+    if (open !== d.request) return { ok: false, error: `open request is ${open ?? 'none'}, not ${d.request}` }
+    this.ctx.storage.kv.put('media:delivery', d)
+    return { ok: true, next: await this.scheduleWake(nextAwake(this.tokohId, new Date(Date.now() + 60_000))) }
+  }
+
+  private async closeRequest(d: Delivery, postId: string): Promise<void> {
+    this.ctx.storage.kv.delete('media:delivery')
+    this.ctx.storage.kv.delete('media:open')
+    const { GITHUB_TOKEN, NPC_REQUEST_REPO, SITE_URL } = this.cfg
+    if (!GITHUB_TOKEN || !NPC_REQUEST_REPO) return
+    const url = `${SITE_URL || 'https://streetgram.liongkj.com'}/#${postId}`
+    await github(GITHUB_TOKEN, `repos/${NPC_REQUEST_REPO}/issues/${d.request}/comments`, 'POST', { body: `Posted by the tokoh agent: ${url}` }).catch(() => null)
+    await github(GITHUB_TOKEN, `repos/${NPC_REQUEST_REPO}/issues/${d.request}`, 'PATCH', { state: 'closed', state_reason: 'completed' }).catch(() => null)
+  }
+
+  // Hide Think's built-in workspace tools: a tokoh gets only its own actions and set_context.
   override beforeTurn(): TurnConfig {
-    return { activeTools: ['post_status', 'comment', 'like', 'set_context'], temperature: 0.9, maxOutputTokens: 2000 }
+    return { activeTools: ['post_status', 'comment', 'like', 'request_media', 'post_media', 'set_context'], temperature: 0.9, maxOutputTokens: 2000 }
   }
 
   async ensureScheduled(): Promise<string> {
@@ -194,7 +286,10 @@ export class Tokoh extends Think<Cloudflare.Env> {
       model = this.cfg.NPC_MODEL || DEFAULT_MODEL
     }
     const proposed = turn.added.map((i) => i.kind)
-    const added = turn.added.length ? await feed.append(turn.added) : []
+    const added: string[] = turn.added.length ? await feed.append(turn.added) : []
+    const posted = turn.added.find((i) => i.kind === 'post')
+    const d = this.delivery()
+    if (posted && d && added.includes(posted.id)) await this.closeRequest(d, posted.id)
     return { outcome: 'acted', model, proposed, added }
   }
 

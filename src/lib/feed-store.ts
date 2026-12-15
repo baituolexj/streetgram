@@ -25,6 +25,18 @@ const SCHEMA = [
   `CREATE UNIQUE INDEX IF NOT EXISTS one_like_per_post ON items (tokoh, on_post) WHERE kind = 'like'`,
   `CREATE INDEX IF NOT EXISTS by_publish_at ON items (publish_at)`,
   `CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS media_posts (
+    id TEXT PRIMARY KEY,
+    tokoh TEXT NOT NULL,
+    publish_at INTEGER NOT NULL,
+    media TEXT NOT NULL CHECK (media IN ('image', 'reel')),
+    file TEXT NOT NULL,
+    alt TEXT NOT NULL,
+    caption TEXT NOT NULL,
+    request INTEGER NOT NULL,
+    hidden INTEGER NOT NULL DEFAULT 0,
+    created_at INTEGER NOT NULL
+  )`,
 ]
 
 const LIST_WINDOW = 14 * 24 * HOUR
@@ -32,7 +44,7 @@ const LIST_MAX = 300
 
 const owner = new Map(posts.map((p) => [p.id, p.tokoh]))
 
-function toRow(i: NpcItem): SqlValue[] {
+function toRow(i: Exclude<NpcItem, { kind: 'post' }>): SqlValue[] {
   switch (i.kind) {
     case 'status':
       return [i.id, i.tokoh, i.kind, i.publishAt, null, null, i.caption, i.fact?.text ?? null, i.fact?.source ?? null]
@@ -72,6 +84,18 @@ function fromRow(r: Row): NpcItem | null {
   }
 }
 
+function postFromRow(r: Row): NpcItem | null {
+  const id = str(r.id)
+  const who = str(r.tokoh)
+  const file = str(r.file)
+  const alt = str(r.alt)
+  const caption = str(r.caption)
+  const media = r.media === 'image' || r.media === 'reel' ? r.media : null
+  if (!id || !who || !Object.hasOwn(tokoh, who) || !file || alt === null || !caption || !media) return null
+  if (typeof r.publish_at !== 'number' || typeof r.request !== 'number') return null
+  return { id, tokoh: who as TokohId, publishAt: r.publish_at, kind: 'post', media, file, alt, caption, request: r.request }
+}
+
 export class FeedStore {
   constructor(private sql: Sql) {
     for (const s of SCHEMA) sql.exec(s)
@@ -80,7 +104,16 @@ export class FeedStore {
   append(items: NpcItem[], now = Date.now()): string[] {
     const added: string[] = []
     for (const i of items) {
-      if (i.kind === 'like' && owner.get(i.on) === i.tokoh) continue
+      if (i.kind === 'post') {
+        const inserted = this.sql.exec(
+          `INSERT OR IGNORE INTO media_posts (id, tokoh, publish_at, media, file, alt, caption, request, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
+          i.id, i.tokoh, i.publishAt, i.media, i.file, i.alt, i.caption, i.request, now,
+        )
+        if (inserted.length) added.push(i.id)
+        continue
+      }
+      if (i.kind === 'like' && this.ownerOf(i.on) === i.tokoh) continue
       const inserted = this.sql.exec(
         `INSERT OR IGNORE INTO items (id, tokoh, kind, publish_at, on_post, reply_to, text, fact_text, fact_source, created_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
@@ -90,6 +123,10 @@ export class FeedStore {
       if (inserted.length) added.push(i.id)
     }
     return added
+  }
+
+  private ownerOf(post: string): string | undefined {
+    return owner.get(post) ?? str(this.sql.exec('SELECT tokoh FROM media_posts WHERE id = ?', post)[0]?.tokoh ?? null) ?? undefined
   }
 
   isPaused(): boolean {
@@ -102,16 +139,16 @@ export class FeedStore {
 
   list(now: number): NpcItem[] {
     if (this.isPaused()) return []
-    return this.sql
-      .exec(
-        'SELECT * FROM items WHERE hidden = 0 AND publish_at <= ? AND publish_at > ? ORDER BY publish_at DESC, id DESC LIMIT ?',
-        now,
-        now - LIST_WINDOW,
-        LIST_MAX,
-      )
-      .reverse()
+    const window = [now, now - LIST_WINDOW, LIST_MAX] as const
+    const items = this.sql
+      .exec('SELECT * FROM items WHERE hidden = 0 AND publish_at <= ? AND publish_at > ? ORDER BY publish_at DESC, id DESC LIMIT ?', ...window)
       .map(fromRow)
+    const media = this.sql
+      .exec('SELECT * FROM media_posts WHERE hidden = 0 AND publish_at <= ? AND publish_at > ? ORDER BY publish_at DESC, id DESC LIMIT ?', ...window)
+      .map(postFromRow)
+    return [...items, ...media]
       .filter((i): i is NpcItem => i !== null)
+      .sort((a, b) => a.publishAt - b.publishAt || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
   }
 
   hide(id: string): boolean {
@@ -123,6 +160,7 @@ export class FeedStore {
        UPDATE items SET hidden = 1 WHERE id IN (SELECT id FROM thread) RETURNING id`,
       id,
     )
-    return hidden.length > 0
+    const post = this.sql.exec('UPDATE media_posts SET hidden = 1 WHERE id = ? RETURNING id', id)
+    return hidden.length + post.length > 0
   }
 }

@@ -31,6 +31,9 @@ export default defineConfig({
 			AI_GATEWAY_ID: bindings.text("streetgram-npc"),
 			NPC_MODEL: bindings.text("google/gemma-4-31b-it:free"),
 			NPC_DAILY_LLM_CAP: bindings.text("30"),
+			// Where tokoh media requests open as GitHub issues. Needs GITHUB_TOKEN (Issues: read and write on this repo).
+			NPC_REQUEST_REPO: bindings.text("baituolexj/streetgram"),
+			GITHUB_TOKEN: bindings.secret(),
 			UPLOAD_LIMITER: bindings.rateLimit({
 				namespace: "1001",
 				simple: { limit: 10, period: 60 },

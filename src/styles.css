@@ -59,6 +59,7 @@ main{padding:18px 0 90px;max-width:560px;width:100%;justify-self:center}
 .why b{color:var(--red);font-weight:600}
 .media{position:relative;background:#ccc}
 .media img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+.post .media video{width:100%;display:block;aspect-ratio:9/16;max-height:80vh;object-fit:cover;background:#000}
 .media .ai{position:absolute;left:8px;top:8px;font:600 10px system-ui;background:#000b;color:#fff;padding:3px 7px;border-radius:4px}
 .status{aspect-ratio:1.4;background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:28px;gap:10px}
 .status .m{font:600 13px system-ui;opacity:.85}
