@@ -5,15 +5,15 @@ J="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 S="$J/../bin/sgv"
 REPO="$(cd "$J/../../../.." && pwd)"
 SGV_HOME="${SGV_HOME:-$HOME/.cache/streetgram-verify}"
-old_rev="$(git -C "$REPO" rev-parse --short "${1:-origin/main}")"
-old="$SGV_HOME/old-$old_rev"
+# Last main revision with slug-named agents, even after the migration lands.
+old_rev="$(git -C "$REPO" rev-parse --verify "${1:-0cb92ca8c8b33147d2b63bd0090880beb14758eb}^{commit}")"
+mkdir -p "$SGV_HOME"
 state="$(mktemp -d "$SGV_HOME/state-tokoh-uuid-XXXX")"
 
-if [[ ! -d $old ]]; then
-  mkdir -p "$old"
-  git -C "$REPO" archive "$old_rev" | tar -x -C "$old"
-  ln -s "$REPO/node_modules" "$old/node_modules"
-fi
+old="$state/old"
+mkdir "$old"
+git -C "$REPO" archive "$old_rev" | tar -x -C "$old"
+ln -s "$REPO/node_modules" "$old/node_modules"
 
 up() { SGV_STATE="$state" "$@" "$S" up | sed -n 's/^RUN_ID=//p'; }
 

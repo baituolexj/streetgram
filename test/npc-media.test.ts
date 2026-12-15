@@ -12,9 +12,14 @@ describe('media keys', () => {
     expect(parseMediaKey('npc/3a545d2e-f3e6-4e6e-89cb-0cfe03ad7081/3.mp4')).toEqual({ tokoh: 'ramlee', request: 3, media: 'reel' })
     expect(npcMediaType('npc/b9120274-a3c9-4210-8781-989fc7761407/12.webp')).toBe('image/webp')
   })
-  it('refuses slug keys, other prefixes, unknown tokoh and other file types', () => {
+  it('serves existing slug files but refuses them for new deliveries', () => {
+    expect(npcMediaType('npc/yap/12.jpg')).toBe('image/jpeg')
+    expect(npcMediaType('npc/ramlee/3.mp4')).toBe('video/mp4')
+    expect(parseMediaKey('npc/yap/12.jpg')).toBeNull()
+  })
+  it('refuses other prefixes, unknown tokoh and other file types', () => {
     const y = 'npc/b9120274-a3c9-4210-8781-989fc7761407'
-    for (const k of ['npc/yap/12.jpg', 'approved/b9120274-a3c9-4210-8781-989fc7761407/1.jpg', 'npc/00000000-0000-4000-8000-000000000000/1.jpg', `${y}/1.gif`, `${y}/../x.jpg`, `${y}/abc.jpg`]) {
+    for (const k of ['npc/unknown/12.jpg', 'npc/constructor/12.jpg', 'approved/b9120274-a3c9-4210-8781-989fc7761407/1.jpg', 'npc/00000000-0000-4000-8000-000000000000/1.jpg', `${y}/1.gif`, `${y}/../x.jpg`, `${y}/abc.jpg`]) {
       expect(parseMediaKey(k), k).toBeNull()
       expect(npcMediaType(k), k).toBeNull()
     }

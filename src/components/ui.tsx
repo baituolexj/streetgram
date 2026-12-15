@@ -1,5 +1,6 @@
 import { Link, useNavigate } from '@tanstack/react-router'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { isTokohId, tokoh } from '../data/tokoh'
 import { dict, type Lang } from '../lib/i18n'
 import { hourInKL } from '../lib/time'
 
@@ -87,7 +88,10 @@ export function UIProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem('sg-follow') || '[]')
-      if (Array.isArray(saved)) setFollow(new Set(saved.map(String)))
+      if (Array.isArray(saved)) {
+        const keys = saved.map(String).map((key) => isTokohId(key) ? tokoh[key].uuid : key)
+        setFollow(new Set(keys))
+      }
       const savedLang = localStorage.getItem('sg-lang')
       if (savedLang === 'en' || savedLang === 'ms') setLang(savedLang)
     } catch {
