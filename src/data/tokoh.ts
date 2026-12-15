@@ -79,6 +79,17 @@ export const byHandle = (h: string) => tokohList.find((t) => t.handle === h)
 
 const ep = (id: TokohId): Episode => data.episodes.find((e) => e.id === id)!
 
+export function episodeText(id: TokohId): string {
+  const e = ep(id)
+  return [
+    ...e.clues.map((c) => c.ms),
+    e.contribution.title.ms,
+    e.contribution.body.ms,
+    e.contribution.also.ms,
+    ...e.timeline.map((t) => t.ms),
+  ].join('\n')
+}
+
 export interface Fact {
   text: string
   // Index into the episode's sources.
