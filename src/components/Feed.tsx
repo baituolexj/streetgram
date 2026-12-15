@@ -128,35 +128,23 @@ export function ProductCard() {
   const ui = useUI()
   return (
     <article className="post prod">
-      <div className="pin">📌 Disematkan · Produk Jalan Malaysia</div>
+      <div className="pin">{ui.t.pinnedProd}</div>
       <div className="ph">
         <img src="/img/mark.png" alt="" style={{ borderColor: 'var(--navy)', objectFit: 'contain', background: '#fff' }} />
         <div className="who">
           <b>jalanmalaysia</b>
           <br />
-          <a>Kedai</a>
+          <Link to="/kedai">{ui.t.navShop}</Link>
         </div>
       </div>
-      <div className="media">
-        <div className="book">
-          <small>KOMIK · BM</small>
-          <b>ADA KERJA TAK?</b>
-          <small>Kisah Yap Ah Loy</small>
-        </div>
-        <div className="book zh">
-          <small>漫画 · 中文</small>
-          <b>有工作吗？</b>
-          <small>叶亚来的故事</small>
-        </div>
-      </div>
+      <Link to="/kedai" className="comic-cover">
+        <img src="/img/ada-kerja-tak.png" alt="Ada Kerja Tak? · 有工作吗？" loading="lazy" width="1005" height="565" />
+      </Link>
       <div className="cap">
-        <b>jalanmalaysia</b>Komik pertama kami. 10 muka surat untuk anak-anak, ibu bapa dan guru.
+        <b>jalanmalaysia</b>{ui.lang === 'ms' ? 'Komik pertama kami. 10 muka surat untuk anak-anak, ibu bapa dan guru.' : 'Our first comic. 10 pages for children, parents and teachers.'}
       </div>
       <div className="buy">
-        <button onClick={ui.openShop}>Beli komik</button>
-        <button className="alt" onClick={ui.openShop}>
-          Lihat Kedai
-        </button>
+        <Link to="/kedai">{ui.lang === 'ms' ? 'Lihat komik' : 'Preview comic'} · RM 7.99</Link>
       </div>
     </article>
   )

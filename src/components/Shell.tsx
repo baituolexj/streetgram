@@ -2,7 +2,6 @@ import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { upcoming } from '../data/tokoh'
 import { useUI } from './ui'
-import { useShopLinks } from '../lib/useReels'
 
 const nav = [
   { to: '/', key: 'navHome', ico: '⌂' },
@@ -26,9 +25,9 @@ export function Shell({ children }: { children: ReactNode }) {
           <button className="mini" onClick={ui.toggleLang} aria-label="Tukar bahasa / Switch language">
             {ui.t.langLabel}
           </button>
-          <button className="shopbtn" onClick={ui.openShop}>
+          <Link className="shopbtn" to="/kedai">
             🛍 {ui.t.navShop}
-          </button>
+          </Link>
         </div>
       </header>
       <div className="shell">
@@ -43,9 +42,9 @@ export function Shell({ children }: { children: ReactNode }) {
               <span className="lbl">{ui.t[n.key]}</span>
             </Link>
           ))}
-          <button className="shopbtn" onClick={ui.openShop}>
+          <Link className="shopbtn" to="/kedai">
             🛍 <span>{ui.t.navShop}</span>
-          </button>
+          </Link>
           <button className="mini lbl" onClick={ui.toggleLang} style={{ alignSelf: 'flex-start', marginTop: 6 }}>
             🌐 {ui.t.langLabel}
           </button>
@@ -80,20 +79,20 @@ export function Shell({ children }: { children: ReactNode }) {
             <div className="row">
               <div>
                 <b>Ada Kerja Tak?</b>
-                <small>Komik Yap Ah Loy · BM / 中文</small>
+                <small>{ui.lang === 'ms' ? 'Komik Yap Ah Loy' : 'Yap Ah Loy comic'} · BM / 中文</small>
               </div>
-              <button className="mini" onClick={ui.openShop}>
+              <Link className="mini" to="/kedai" search={{}}>
                 {ui.t.view}
-              </button>
+              </Link>
             </div>
             <div className="row">
               <div>
-                <b>Jalan Siapa? · 12 kad KL</b>
-                <small>Kad kuiz cetak</small>
+                <b>Jalan Siapa?</b>
+                <small>{ui.lang === 'ms' ? '12 kad kuiz KL' : '12 KL quiz cards'}</small>
               </div>
-              <button className="mini" onClick={ui.openShop}>
+              <Link className="mini" to="/kedai" search={{ product: 'cards' }}>
                 {ui.t.view}
-              </button>
+              </Link>
             </div>
           </div>
         </aside>
@@ -105,67 +104,11 @@ export function Shell({ children }: { children: ReactNode }) {
             {ui.t[n.key]}
           </Link>
         ))}
-        <a
-          href="#kedai"
-          onClick={(e) => {
-            e.preventDefault()
-            ui.openShop()
-          }}
-        >
+        <Link to="/kedai">
           <span className="ico">🛍</span>
           {ui.t.navShop}
-        </a>
+        </Link>
       </nav>
     </>
-  )
-}
-
-// Gumroad links: /admin → Terbit first, then build-time env, then the published comic.
-const GUMROAD_COMIC = (import.meta.env.VITE_GUMROAD_COMIC_URL as string | undefined) || 'https://baituolexj.gumroad.com/l/zgsgqn'
-const GUMROAD_CARDS = import.meta.env.VITE_GUMROAD_CARDS_URL as string | undefined
-
-export function ShopSheet({ open, close }: { open: boolean; close: () => void }) {
-  const shop = useShopLinks()
-  if (!open) return null
-  const items = [
-    { t: 'ADA KERJA TAK?', name: 'Ada Kerja Tak?', d: 'Komik 10 muka surat tentang Yap Ah Loy. Edisi BM dan 中文.', price: 'RM 7.99', href: shop.comic || GUMROAD_COMIC },
-    { t: 'JALAN SIAPA?', name: 'Jalan Siapa? · Set 12 kad KL', d: 'Kad kuiz cetak untuk keluarga dan kelas.', price: 'RM 15', href: shop.cards || GUMROAD_CARDS, cards: true },
-  ]
-  return (
-    <div className="ov" onClick={(e) => e.target === e.currentTarget && close()}>
-      <div className="sheet" role="dialog" aria-modal="true" aria-label="Kedai">
-        <button className="closeb" onClick={close} aria-label="Tutup">
-          ×
-        </button>
-        <h2>Kedai Jalan Malaysia</h2>
-        <p className="note">Dibeli melalui Gumroad.</p>
-        {items.map((i) => (
-          <div className="item" key={i.name}>
-            <span className={'th' + (i.cards ? ' cards' : '')}>{i.t}</span>
-            <div>
-              <b>{i.name}</b>
-              <small>{i.d}</small>
-            </div>
-            {i.href ? (
-              <a className="mini" href={i.href} target="_blank" rel="noopener">
-                {i.price} · Beli
-              </a>
-            ) : (
-              <span className="price">{i.price}</span>
-            )}
-          </div>
-        ))}
-        <div className="item">
-          <span className="th" style={{ background: 'var(--line)', color: 'var(--mute)' }}>
-            MENYUSUL
-          </span>
-          <div>
-            <b>Lawatan jalan kaki KL</b>
-            <small>Peta dan laluan. Akan datang.</small>
-          </div>
-          <span className="price">—</span>
-        </div>
-      </div>
-    </div>
   )
 }

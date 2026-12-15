@@ -1,6 +1,6 @@
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
-import { Shell, ShopSheet } from '../components/Shell'
+import { Shell } from '../components/Shell'
 import { UIProvider } from '../components/ui'
 import appCss from '../styles.css?url'
 
@@ -38,7 +38,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <UIProvider shop={(open, close) => <ShopSheet open={open} close={close} />}>
+        <UIProvider>
           <Shell>{children}</Shell>
         </UIProvider>
         <Scripts />
