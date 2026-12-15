@@ -66,8 +66,8 @@ function Admin() {
     <section className="sinfo">
       <h1>Admin</h1>
       <p className="note">
-        Sebelum lulus, semak: tiada wajah orang awam yang jelas, tiada nombor plat kenderaan, dan gambar memang jalan ini. Data lokasi (EXIF) belum
-        dibuang secara automatik.
+        Sebelum lulus, semak: tiada wajah orang awam yang jelas, tiada nombor plat kenderaan, dan gambar memang jalan ini. Data lokasi dan kamera (EXIF)
+        sudah dibuang secara automatik semasa muat naik.
       </p>
       <form
         onSubmit={(e) => {
