@@ -68,6 +68,17 @@ export interface Life {
   lastDecision?: 'react' | 'act' | 'wait'
 }
 
+// A committed reply proves its parent was read, including when an older
+// snapshot lost the marker during a change to the phone schedule.
+export function restoreReadState(previous?: Life): Life | undefined {
+  if (!previous) return
+  const seen = new Set(previous.seen)
+  for (const item of previous.history) {
+    if (item.kind === 'comment' && item.replyTo) seen.add(item.replyTo)
+  }
+  return { ...previous, seen: [...seen] }
+}
+
 export interface Decision {
   life: Life
   goal?: Goal

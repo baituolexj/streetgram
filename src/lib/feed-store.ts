@@ -176,12 +176,16 @@ export class FeedStore {
     this.sql.exec(`INSERT INTO settings (name, value) VALUES ('paused', ?) ON CONFLICT (name) DO UPDATE SET value = excluded.value`, on ? 1 : 0)
   }
 
-  list(now: number, phone?: { self: TokohId; through: number }): NpcItem[] {
+  list(now: number, phone?: { self: TokohId; through: number; seen?: string[] }): NpcItem[] {
     if (this.isPaused()) return []
     const window = [now, now - LIST_WINDOW, LIST_MAX] as const
     // A long model turn can commit well after its nominal publish time.
     // Apply the same cutoff to the public prompt, inbox and tool targets.
-    const readable = (r: Row) => !phone || r.tokoh === tokoh[phone.self].uuid ||
+    // A new schedule can move the cutoff behind a read already made.
+    // Only keep those rows if the normal visibility query still returns them.
+    const seen = new Set(phone?.seen)
+    const readable = (r: Row) =>
+      !phone || r.tokoh === tokoh[phone.self].uuid || seen.has(String(r.id)) ||
       Math.max(Number(r.publish_at), Number(r.created_at)) <= phone.through
     const items = this.sql
       .exec('SELECT * FROM items WHERE hidden = 0 AND publish_at <= ? AND publish_at > ? ORDER BY publish_at DESC, id DESC LIMIT ?', ...window)
