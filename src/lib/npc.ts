@@ -51,32 +51,33 @@ const undatedPersona = (id: TokohId) =>
     .filter((line) => !/\b\d{4}\b/.test(line))
     .join('\n')
 
-export function buildPrompt(self: TokohId, feed: Feed, facts: Fact[], now: Date): { system: string; user: string } {
+// The prompt is split the way Cloudflare Think assembles it: fixed rules from getSystemPrompt(),
+// then context blocks (soul = persona, facts, memory, now). See docs/npc-agents/README.md.
+
+export function systemRules(self: TokohId): string {
   const t = tokoh[self]
-  const system = [
+  return [
     `You play @${t.handle}, a fictional "Kalau hari ini" account on streetgram, a site about the people behind Kuala Lumpur street names.`,
-    'Everything you write is published immediately with no human review, so follow the persona and its "Never" list exactly.',
+    'Everything you write is published immediately with no human review, so follow the SOUL block and its "Never" list exactly.',
     'Write in Bahasa Melayu. Keep each text under 280 characters. Never invent dates, numbers or historical claims.',
     'Text with a number of three or more digits, a link, or an @mention of anyone but the tokoh is rejected.',
-    'A status may cite one fact by its number from the whitelist. The site prints the fact text itself, so do not restate it in your caption.',
-    '',
-    undatedPersona(self),
+    `Act only through the tools post_status, comment and like: at most ${MAX_ACTIONS} of them each time you wake, or none. Doing nothing is often the right choice.`,
+    'post_status may cite one fact by its number from the FACTS block. The site prints the fact text itself, so do not restate it in your caption.',
+    'Do not like your own posts or a post you already like.',
+    'The MEMORY block is private and never published. Keep it short: running jokes, what you posted lately, who you talked to. Never store facts, dates or numbers there.',
+    'Your reply text is never shown to anyone. Answer with a few words after acting.',
   ].join('\n')
-  const user = [
-    `Masa KL sekarang: ${klDateTime(now)} (${moodAt(t, hourInKL(now)).label}).`,
-    '',
-    'Suapan semasa:',
-    feedText(self, feed),
-    '',
-    'Fakta yang boleh dipetik (nombor sahaja):',
-    ...facts.map((f, i) => `${i + 1}. ${f.text}`),
-    '',
-    'Choose at most 2 actions, or none. Doing nothing is often the right choice. Reply with JSON only, in this shape:',
-    '{"actions":[{"type":"status","caption":"...","fact":1} | {"type":"comment","post":"<post id>","text":"..."} | {"type":"comment","post":"<post id>","replyTo":"<komen id>","text":"..."} | {"type":"like","post":"<post id>"}]}',
-    `Do not like your own posts or a post you already like.`,
-  ].join('\n')
-  return { system, user }
 }
+
+export const soulText = (self: TokohId) => undatedPersona(self)
+
+export const factsText = (facts: Fact[]) => facts.map((f, i) => `${i + 1}. ${f.text}`).join('\n')
+
+export function nowText(self: TokohId, feed: Feed, now: Date): string {
+  return [`Masa KL sekarang: ${klDateTime(now)} (${moodAt(tokoh[self], hourInKL(now)).label}).`, '', 'Suapan semasa:', feedText(self, feed)].join('\n')
+}
+
+export const WAKE_MESSAGE = 'Anda baru bangun. Lihat blok NOW, kemudian pilih paling banyak dua tindakan, atau tiada.'
 
 export interface Context {
   self: TokohId
@@ -84,6 +85,27 @@ export interface Context {
   facts: Fact[]
   now: Date
   rand: () => number
+}
+
+export type ToolAction = { type: 'status' | 'comment' | 'like' } & Record<string, unknown>
+
+// One wake's tool calls. Each call goes through itemsFromReply on its own, with the action cap,
+// repeat likes and item ids counted across the whole wake.
+export class WakeTurn {
+  readonly added: NpcItem[] = []
+  private liked = new Set<string>()
+  constructor(private ctx: Context) {}
+
+  apply(action: ToolAction): NpcItem | string {
+    if (this.added.length >= MAX_ACTIONS) return `Ditolak: had ${MAX_ACTIONS} tindakan sudah dicapai.`
+    if (action.type === 'like' && typeof action.post === 'string' && this.liked.has(action.post)) return 'Ditolak: sudah disukai.'
+    const [item] = itemsFromReply({ actions: [action] }, this.ctx)
+    if (!item) return 'Ditolak: tidak lulus peraturan (panjang, digit, pautan, siaran atau komen tidak wujud, atau sudah disukai).'
+    const out = { ...item, id: `${this.ctx.self}-${this.ctx.now.getTime().toString(36)}-${this.added.length}` }
+    if (out.kind === 'like') this.liked.add(out.on)
+    this.added.push(out)
+    return out
+  }
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
