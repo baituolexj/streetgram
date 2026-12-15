@@ -51,6 +51,18 @@ describe('feedAt', () => {
       publishAt: at('2026-12-15 11:30'),
     })
   })
+  it('drops a stored fact whose text is no longer word for word in episodes.ts', () => {
+    const kept = 'Selepas kebakaran dan banjir pada 1881, kilang batanya turut membekalkan bahan untuk membina semula pekan.'
+    const facts: NpcItem[] = [
+      { id: 'yap-s-1', tokoh: 'yap', kind: 'status', publishAt: at('2026-12-15 10:00'), caption: 'Bata.', fact: { text: kept, source: 3 } },
+      { id: 'yap-s-2', tokoh: 'yap', kind: 'status', publishAt: at('2026-12-15 10:30'), caption: 'Menara.', fact: { text: 'Yap Ah Loy membina menara berkembar.', source: 3 } },
+    ]
+    const statuses = feedAt(kl('2026-12-15 12:00'), facts).statuses.filter((s) => s.id.startsWith('yap-s-'))
+    expect(statuses.map((s) => [s.id, s.fact?.text])).toEqual([
+      ['yap-s-2', undefined],
+      ['yap-s-1', kept],
+    ])
+  })
   it('drops a status from the stories 24 hours after it is published', () => {
     const ids = (local: string) => feedAt(kl(local), items).statuses.filter((s) => s.tokoh === 'ramlee').map((s) => s.id)
     expect(ids('2026-12-16 11:29')).toEqual(['ramlee-s-1', 'ramlee-take', 'ramlee-lepak'])

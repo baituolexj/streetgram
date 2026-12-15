@@ -1,21 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { data } from '../src/data/episodes'
-import { posts, tokoh, upcoming, byHandle } from '../src/data/tokoh'
+import { episodeText, posts, tokoh, upcoming, byHandle } from '../src/data/tokoh'
 import { streetBySlug, streets } from '../src/data/streets'
 import { checkUpload, validKey } from '../src/lib/upload'
 import { stripImageMetadata } from '../src/lib/exif'
 import { moodAt } from '../src/lib/time'
-
-const allText = (id: string) => {
-  const e = data.episodes.find((x) => x.id === id)!
-  return [
-    ...e.clues.map((c) => c.ms),
-    e.contribution.title.ms,
-    e.contribution.body.ms,
-    e.contribution.also.ms,
-    ...e.timeline.map((t) => t.ms),
-  ].join('\n')
-}
 
 describe('content', () => {
   it('releases Tun Razak on his street and removes him from upcoming suggestions', () => {
@@ -26,7 +15,7 @@ describe('content', () => {
     expect(streetBySlug(person!.street)?.soon).toBeFalsy()
   })
   it('every Sebenarnya fact is word for word from episodes.ts', () => {
-    for (const p of posts) if (p.fact) expect(allText(p.tokoh), p.id).toContain(p.fact.text)
+    for (const p of posts) if (p.fact) expect(episodeText(p.tokoh), p.id).toContain(p.fact.text)
   })
   it('every fact points at a real source', () => {
     for (const p of posts) {

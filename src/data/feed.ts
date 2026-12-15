@@ -1,5 +1,5 @@
 import type { NpcItem } from './npc'
-import { posts, tokoh, type Comment, type PhotoPost, type StatusPost, type TokohId } from './tokoh'
+import { episodeText, posts, tokoh, type Comment, type PhotoPost, type StatusPost, type TokohId } from './tokoh'
 import { HOUR, hourInKL, moodAt } from '../lib/time'
 
 export interface FeedComment extends Comment {
@@ -61,7 +61,7 @@ export function feedAt(now: Date, items: NpcItem[]): Feed {
       mood: moodAt(tokoh[i.tokoh], hourInKL(new Date(i.publishAt))).label,
       caption: i.caption,
       publishAt: i.publishAt,
-      ...(i.fact ? { fact: i.fact } : {}),
+      ...(i.fact && episodeText(i.tokoh).includes(i.fact.text) ? { fact: i.fact } : {}),
     }))
   const staticStatuses = posts.filter((p): p is StatusPost => p.kind === 'status')
   return { photos, statuses: [...npcStatuses, ...staticStatuses] }
