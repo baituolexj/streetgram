@@ -29,13 +29,20 @@ export async function chatJson(cfg: LlmConfig, system: string, user: string): Pr
       ],
       response_format: { type: 'json_object' },
       temperature: 0.9,
-      max_tokens: 600,
+      max_tokens: 2000,
+      reasoning: { effort: 'low', exclude: true },
+      provider: { require_parameters: true },
     },
   })
   if (res.status === 429) return { ok: false, error: 'rate-limited', detail: await res.text() }
   if (!res.ok) return { ok: false, error: 'http', detail: `${res.status} ${(await res.text()).slice(0, 300)}` }
-  const body = (await res.json()) as { model?: string; choices?: Array<{ message?: { content?: string } }> }
-  const content = body.choices?.[0]?.message?.content ?? ''
+  const body = (await res.json()) as {
+    model?: string
+    choices?: Array<{ finish_reason?: string; message?: { content?: string | null } }>
+  }
+  const choice = body.choices?.[0]
+  const content = choice?.message?.content ?? ''
+  if (!content.trim()) return { ok: false, error: 'bad-json', detail: `empty reply from ${body.model} (finish: ${choice?.finish_reason})` }
   try {
     return { ok: true, reply: parseJson(content), model: body.model ?? cfg.model }
   } catch {
