@@ -12,7 +12,7 @@ export interface Tokoh {
   avatarCredit: string
   bio: string
   street: string
-  reel: { poster: string; youtube?: string }
+  reel: { poster: string; file: string; youtube?: string }
   // Fixed daily routine on KL time. [startHour, label, active]
   routine: Array<[number, string, boolean]>
 }
@@ -26,7 +26,7 @@ export const tokoh: Record<TokohId, Tokoh> = {
     avatarCredit: 'Pelukis tidak diketahui · Wikimedia Commons',
     bio: 'Masih sibuk di pekan',
     street: 'jalan-yap-ah-loy',
-    reel: { poster: '/img/reel-yap.jpg', youtube: 'https://www.youtube.com/shorts/SsnvpohAlbI' },
+    reel: { poster: '/img/reel-yap.jpg', file: 'yap-59efc649.mp4', youtube: 'https://www.youtube.com/shorts/SsnvpohAlbI' },
     routine: [
       [0, '😴 Tidur', false],
       [7, '🔨 Di lombong', true],
@@ -44,7 +44,7 @@ export const tokoh: Record<TokohId, Tokoh> = {
     avatarCredit: 'The Straits Times, 26 Mei 1950 · Wikimedia Commons',
     bio: 'Masih di set penggambaran',
     street: 'jalan-p-ramlee',
-    reel: { poster: '/img/reel-ramlee.jpg', youtube: 'https://www.youtube.com/shorts/nGfuc29DNhs' },
+    reel: { poster: '/img/reel-ramlee.jpg', file: 'ramlee-fa274e26.mp4', youtube: 'https://www.youtube.com/shorts/nGfuc29DNhs' },
     routine: [
       [0, '😴 Tidur', false],
       [9, '🎬 Di set', true],
