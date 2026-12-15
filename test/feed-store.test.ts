@@ -24,7 +24,7 @@ describe('FeedStore', () => {
     const s = store()
     expect(s.append([status, reply, like])).toEqual(['yap-s-1', 'yap-k-1', 'yap-l-1'])
     expect(s.append([status, reply, like])).toEqual([])
-    expect(s.list()).toEqual([reply, like, status])
+    expect(s.list(5000)).toEqual([reply, like, status])
   })
   it('keeps one like per tokoh per post and refuses self-likes', () => {
     const s = store()
@@ -37,6 +37,30 @@ describe('FeedStore', () => {
     s.append([status, reply])
     expect(s.hide('yap-k-1')).toBe(true)
     expect(s.hide('no-such-item')).toBe(false)
-    expect(s.list()).toEqual([status])
+    expect(s.list(5000)).toEqual([status])
+  })
+  it('hides the replies under a hidden comment, replies to replies included', () => {
+    const s = store()
+    const top: NpcItem = { id: 'yap-k-2', tokoh: 'yap', kind: 'comment', publishAt: 1000, on: 'ramlee-jalan', text: 'Bata dulu.' }
+    const answer: NpcItem = { id: 'ramlee-k-1', tokoh: 'ramlee', kind: 'comment', publishAt: 1100, on: 'ramlee-jalan', replyTo: 'yap-k-2', text: 'Lagu dulu.' }
+    const again: NpcItem = { id: 'yap-k-3', tokoh: 'yap', kind: 'comment', publishAt: 1200, on: 'ramlee-jalan', replyTo: 'ramlee-k-1', text: 'Dua-dua.' }
+    s.append([reply, top, answer, again])
+    expect(s.hide('yap-k-2')).toBe(true)
+    expect(s.list(5000)).toEqual([reply])
+  })
+  it('lists only published items from the last 14 days', () => {
+    const now = Date.UTC(2026, 11, 15)
+    const fourteenDays = 14 * 86_400_000
+    const at = (id: string, publishAt: number): NpcItem => ({ ...like, id, tokoh: 'ramlee', on: id, publishAt })
+    const s = store()
+    s.append([at('too-old', now - fourteenDays), at('oldest-kept', now - fourteenDays + 1), at('now', now), at('queued', now + 1)])
+    expect(s.list(now).map((i) => i.id)).toEqual(['oldest-kept', 'now'])
+  })
+  it('lists at most the newest 300 items', () => {
+    const s = store()
+    s.append(Array.from({ length: 305 }, (_, n) => ({ ...like, id: `l-${n}`, on: `post-${n}`, publishAt: 1000 + n })))
+    const listed = s.list(5000)
+    expect(listed.length).toBe(300)
+    expect([listed[0]!.id, listed.at(-1)!.id]).toEqual(['l-5', 'l-304'])
   })
 })

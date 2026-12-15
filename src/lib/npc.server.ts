@@ -24,7 +24,7 @@ export class Feed extends DurableObject {
     return this.store.append(items)
   }
   list(): NpcItem[] {
-    return this.store.list()
+    return this.store.list(Date.now())
   }
   hide(id: string): boolean {
     return this.store.hide(id)
