@@ -17,6 +17,7 @@ type Env = {
   UPLOAD_LIMITER?: { limit: (opts: { key: string }) => Promise<{ success: boolean }> }
   ADMIN_TOKEN?: string
   TURNSTILE_SECRET?: string
+  YT_CHANNEL_ID?: string
 }
 export const cfEnv = env as unknown as Env
 

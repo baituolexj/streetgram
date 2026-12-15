@@ -1,3 +1,4 @@
+import { useReelLink } from '../lib/useReels'
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { Plate, useKLHour, useUI } from '../components/ui'
 import { streetBySlug } from '../data/streets'
@@ -33,6 +34,7 @@ function Profile() {
   const mine = photoPosts.filter((p) => p.tokoh === t.id)
   const s = streetBySlug(t.street)
   const f = ui.follow.has(t.id)
+  const yt = useReelLink(t)
   return (
     <section className="prof">
       <div className="hd">
@@ -57,8 +59,8 @@ function Profile() {
         <button className="shopbtn" aria-pressed={f} onClick={() => ui.toggleFollow(t.id)}>
           {f ? 'Diikuti ✓' : 'Ikuti'}
         </button>
-        {t.reel.youtube && (
-          <a className="shopbtn" style={{ background: 'var(--ink)', textDecoration: 'none' }} href={t.reel.youtube} target="_blank" rel="noopener">
+        {yt && (
+          <a className="shopbtn" style={{ background: 'var(--ink)', textDecoration: 'none' }} href={yt} target="_blank" rel="noopener">
             YouTube
           </a>
         )}

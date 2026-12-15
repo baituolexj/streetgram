@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import { tokohList } from '../data/tokoh'
 import { useUI } from './ui'
+import { useSyncedReels } from '../lib/useReels'
 
 const KEY = 'sg-mini-closed'
 
@@ -11,8 +12,6 @@ export function ytId(url: string): string | null {
   return m ? m[1] : null
 }
 
-/** Newest episode that has a YouTube link. */
-const latest = [...tokohList].reverse().find((t) => t.reel.youtube && ytId(t.reel.youtube))
 
 /**
  * Floating 9:16 player, bottom right.
@@ -24,9 +23,15 @@ export function MiniPlayer() {
   const ui = useUI()
   const path = useRouterState({ select: (s) => s.location.pathname })
   const [state, setState] = useState<'hidden' | 'poster' | 'playing'>('hidden')
+  const synced = useSyncedReels()
+  // Newest synced Short; before the sync answers (or without one), the last tokoh with a link in tokoh.ts.
+  const newest = synced && Object.entries(synced).sort((a, b) => b[1].published.localeCompare(a[1].published))[0]
+  const fromSync = newest && tokohList.find((t) => t.handle === newest[0])
+  const fallback = [...tokohList].reverse().find((t) => t.reel.youtube && ytId(t.reel.youtube))
+  const latest = fromSync ? { ...fromSync, reel: { ...fromSync.reel, youtube: newest![1].url } } : fallback
 
   useEffect(() => {
-    if (!latest || sessionStorage.getItem(KEY)) return
+    if (sessionStorage.getItem(KEY)) return
     const wide = matchMedia('(min-width: 701px)').matches
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     if (!wide || still) return setState('poster')

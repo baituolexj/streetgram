@@ -1,3 +1,4 @@
+import { useReelLink } from '../lib/useReels'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { streetBySlug, titleCase } from '../data/streets'
@@ -98,6 +99,7 @@ function share(p: PhotoPost) {
 export function ReelCard({ id }: { id: TokohId }) {
   const t = tokoh[id]
   const s = streetBySlug(t.street)
+  const yt = useReelLink(t)
   return (
     <article className="post reel">
       <div className="pin">📌 Disematkan · Reel baharu</div>
@@ -125,8 +127,8 @@ export function ReelCard({ id }: { id: TokohId }) {
         <b>{t.handle}</b>Kisah saya dalam {t.reel.seconds} saat.
       </div>
       <div className="buy">
-        {t.reel.youtube ? (
-          <a href={t.reel.youtube} target="_blank" rel="noopener">
+        {yt ? (
+          <a href={yt} target="_blank" rel="noopener">
             Tonton di YouTube
           </a>
         ) : (

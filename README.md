@@ -46,6 +46,15 @@ Open the street in Google Maps Street View and line it up with the old photo. Co
 `…/@LAT,LNG,3a,75y,HEADINGh,PITCHt…` into that street's `view` in `src/data/streets.ts`.
 Old photos go in `old` with credit and licence.
 
+### YouTube Shorts sync
+An hourly cron (`src/server.ts` → `src/lib/reels.server.ts`) reads the channel's public feed
+(`youtube.com/feeds/videos.xml?channel_id=…`, no API key) and links each Short to a tokoh when its
+title or hashtags name them, e.g. "Jalan Yap Ah Loy" or `#JalanYapAhLoy`. Results are saved to
+R2 at `sync/reels.json` and served at `GET /api/reels`. Profiles, reel cards and the mini player use
+them, falling back to `reel.youtube` in `tokoh.ts`.
+- Set `YT_CHANNEL_ID` in `cloudflare.config.ts` to the channel's `UC…` id.
+- Run it now: `curl -X POST -H "authorization: Bearer $ADMIN_TOKEN" https://<site>/api/admin/sync-reels`.
+
 ## Deploy
 ```sh
 npx wrangler r2 bucket create streetgram-uploads   # once

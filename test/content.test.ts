@@ -123,3 +123,30 @@ describe('mini player', () => {
     expect(ytId('https://example.com')).toBeNull()
   })
 })
+
+import { matchTokoh, parseFeed, reelsFromFeed, validChannelId } from '../src/lib/youtube'
+import { tokohList } from '../src/data/tokoh'
+const FEED = `<?xml version="1.0"?><feed xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+<entry><yt:videoId>nGfuc29DNhs</yt:videoId><title>Jalan Yap Ah Loy | Siapa dia? #JalanMalaysia</title><published>2026-12-13T10:00:00+00:00</published></entry>
+<entry><yt:videoId>AAAAAAAAAAA</yt:videoId><title>#JalanPRamlee &amp; lagu</title><published>2026-12-14T10:00:00+00:00</published></entry>
+<entry><yt:videoId>BBBBBBBBBBB</yt:videoId><title>Behind the scenes</title><published>2026-12-15T10:00:00+00:00</published></entry>
+</feed>`
+describe('youtube sync', () => {
+  it('parses the channel feed', () => {
+    const v = parseFeed(FEED)
+    expect(v).toHaveLength(3)
+    expect(v[1].title).toBe('#JalanPRamlee & lagu')
+  })
+  it('matches titles and hashtags to tokoh, ignores others', () => {
+    expect(matchTokoh('Jalan Yap Ah Loy | Siapa dia?', tokohList)).toBe('yapahloy')
+    expect(matchTokoh('#JalanPRamlee', tokohList)).toBe('p.ramlee')
+    expect(matchTokoh('Behind the scenes', tokohList)).toBeNull()
+    const r = reelsFromFeed(parseFeed(FEED), tokohList)
+    expect(Object.keys(r).sort()).toEqual(['p.ramlee', 'yapahloy'])
+    expect(r.yapahloy.url).toBe('https://www.youtube.com/shorts/nGfuc29DNhs')
+  })
+  it('only accepts real channel ids', () => {
+    expect(validChannelId('')).toBe(false)
+    expect(validChannelId('UC' + 'a'.repeat(22))).toBe(true)
+  })
+})
