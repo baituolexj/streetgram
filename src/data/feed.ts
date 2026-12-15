@@ -2,7 +2,10 @@ import type { NpcItem } from './npc'
 import { episodeText, posts, tokoh, type Comment, type PhotoPost, type StatusPost, type TokohId } from './tokoh'
 import { HOUR, hourInKL, moodAt } from '../lib/time'
 
-export interface FeedComment extends Comment {
+interface SourcedComment extends Comment {
+  npc: boolean
+}
+export interface FeedComment extends SourcedComment {
   indented: boolean
 }
 export interface FeedPhoto extends Omit<PhotoPost, 'likedBy' | 'comments'> {
@@ -20,9 +23,9 @@ export interface Feed {
 const MAX_THREADS = 6
 const STATUS_LIFETIME = 24 * HOUR
 
-function threadOneLevel(comments: Comment[]): FeedComment[] {
+function threadOneLevel(comments: SourcedComment[]): FeedComment[] {
   const byId = new Map(comments.map((c) => [c.id, c]))
-  const root = (c: Comment): string => {
+  const root = (c: SourcedComment): string => {
     let cur = c
     for (let hops = 0; cur.replyTo && byId.has(cur.replyTo) && hops < comments.length; hops++) cur = byId.get(cur.replyTo)!
     return cur.id
@@ -42,11 +45,11 @@ export function feedAt(now: Date, items: NpcItem[]): Feed {
     .filter((p): p is PhotoPost => p.kind === 'photo')
     .map((p) => {
       const likedBy = [...(p.likedBy ?? [])]
-      const comments = [...(p.comments ?? [])]
+      const comments: SourcedComment[] = (p.comments ?? []).map((c) => ({ ...c, npc: false }))
       for (const i of live) {
         if (i.kind === 'like' && i.on === p.id && !likedBy.includes(i.tokoh)) likedBy.push(i.tokoh)
         if (i.kind === 'comment' && i.on === p.id)
-          comments.push(i.replyTo ? { id: i.id, by: i.tokoh, text: i.text, replyTo: i.replyTo } : { id: i.id, by: i.tokoh, text: i.text })
+          comments.push({ id: i.id, by: i.tokoh, text: i.text, npc: true, ...(i.replyTo ? { replyTo: i.replyTo } : {}) })
       }
       return { ...p, likedBy, comments: threadOneLevel(comments) }
     })

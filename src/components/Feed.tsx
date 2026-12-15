@@ -91,6 +91,7 @@ export function PostCard({ p, showWhy }: { p: FeedPhoto; showWhy: boolean }) {
       {p.comments.map((c) => (
         <div key={c.id} id={c.id} className={c.indented ? 'cmt indented' : 'cmt'}>
           <b>{tokoh[c.by].handle}</b> {c.text}
+          {c.npc && <small className="npc">· {ui.t.aiFiction}</small>}
         </div>
       ))}
     </article>

@@ -37,6 +37,13 @@ describe('feedAt', () => {
       ['razak-k-1', 'razak', true],
     ])
   })
+  it('marks tokoh agent comments and leaves static comments unmarked', () => {
+    expect(yapJalan.comments.map((c) => [c.id, c.npc])).toEqual([
+      ['yap-jalan-k1', false],
+      ['yap-k-1', true],
+      ['razak-k-1', true],
+    ])
+  })
   it('leaves out items whose publishAt is still in the future', () => {
     expect(feed.photos.find((p) => p.id === 'ramlee-jalan')!.comments.map((c) => c.id)).toEqual(['ramlee-jalan-k1'])
     expect(feed.statuses.map((s) => s.id)).toEqual(['ramlee-s-1', 'razak-kebun', 'yap-kerja', 'ramlee-take', 'ramlee-lepak'])
