@@ -6,7 +6,7 @@ import { activeTokoh, isActiveTokoh } from '../data/personas'
 import { tokoh, type Fact, type TokohId } from '../data/tokoh'
 import { FeedStore, type Row } from './feed-store'
 import { chatJson, type LlmResult } from './llm.server'
-import { buildPrompt, factsFor, itemsFromReply, nextAwake, nextWake } from './npc'
+import { buildPrompt, factsFor, itemsFromReply, nextAwake, nextWake, openPhotos } from './npc'
 import { hourInKL, moodAt } from './time'
 
 interface NpcEnv {
@@ -51,7 +51,7 @@ function dailyCap(v: string | undefined): number {
 }
 
 function fakeReply(self: TokohId, feed: FeedView): LlmResult {
-  const others = feed.photos.filter((p) => p.tokoh !== self)
+  const others = openPhotos(feed).filter((p) => p.tokoh !== self)
   const unliked = others.find((p) => !p.likedBy.includes(self))
   const actions = [
     ...(unliked ? [{ type: 'like', post: unliked.id }] : []),

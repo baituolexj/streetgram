@@ -1,6 +1,6 @@
 import type { Feed } from '../data/feed'
 import type { NpcItem } from '../data/npc'
-import { persona } from '../data/personas'
+import { isActiveTokoh, persona } from '../data/personas'
 import { byHandle, posts, tokoh, type Fact, type TokohId } from '../data/tokoh'
 import { HOUR, hourInKL, moodAt, startOfKLHour } from './time'
 
@@ -30,9 +30,11 @@ export const nextWake = (id: TokohId, now: Date, rand: number): Date => nextAwak
 export const statusPublishAt = (id: TokohId, now: Date, rand: number): Date =>
   nextAwake(id, new Date(now.getTime() + (1 + 23 * rand) * HOUR))
 
+export const openPhotos = (feed: Feed) => feed.photos.filter((p) => isActiveTokoh(p.tokoh))
+
 function feedText(self: TokohId, feed: Feed): string {
   const handle = (id: TokohId) => `@${tokoh[id].handle}`
-  const photos = feed.photos.slice(0, 8).map((p) => {
+  const photos = openPhotos(feed).slice(0, 8).map((p) => {
     const lines = [`[post ${p.id}] ${handle(p.tokoh)}: ${p.caption}`]
     if (p.likedBy.length) lines.push(`  disukai: ${p.likedBy.map(handle).join(', ')}`)
     for (const c of p.comments) lines.push(`  ${c.indented ? '  ↳ ' : ''}[komen ${c.id}] ${handle(c.by)}: ${c.text}`)
@@ -100,7 +102,7 @@ function cleanText(v: unknown): string | null {
 
 export function itemsFromReply(reply: unknown, { self, feed, facts, now, rand }: Context): NpcItem[] {
   if (!isRecord(reply) || !Array.isArray(reply.actions)) return []
-  const photos = new Map(feed.photos.map((p) => [p.id, p]))
+  const photos = new Map(openPhotos(feed).map((p) => [p.id, p]))
   const liked = new Set(feed.photos.filter((p) => p.likedBy.includes(self)).map((p) => p.id))
   const out: NpcItem[] = []
   reply.actions.slice(0, MAX_ACTIONS).forEach((a, i) => {
