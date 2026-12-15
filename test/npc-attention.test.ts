@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite'
 import { feedAt } from '../src/data/feed'
 import type { NpcComment } from '../src/data/npc'
-import { decide, finish, type Life } from '../src/lib/npc-life'
+import { decide, finish, restoreReadState, type Life } from '../src/lib/npc-life'
 import { factsFor, nowText, WakeTurn } from '../src/lib/npc'
 import { FeedStore, type Row } from '../src/lib/feed-store'
 import { describe, it, expect } from 'vitest'
@@ -146,6 +146,33 @@ describe('phone checks in the live decision path', () => {
       expect(check(before + 2, finish(due.decision, due.turn.added, false)).decision.events).toEqual([])
       store.hide(incoming.id)
       expect(check(before + 2).decision.events).toEqual([])
+    } finally {
+      db.close()
+    }
+  })
+
+  it('keeps old reads when the phone cutoff moves backward and restores an answered parent without counting it twice', () => {
+    const db = new DatabaseSync(':memory:')
+    try {
+      const store = new FeedStore({ exec: (q, ...b) => db.prepare(q).all(...b) as Row[] })
+      const now = new Date(kl('16:55'))
+      const comment: NpcComment = { kind: 'comment', id: 'yap', on: 'ramlee-beca', tokoh: 'yap', text: 'Salam.', publishAt: kl('16:02') }
+      const answer: NpcComment = { ...comment, id: 'ramlee', replyTo: 'yap', tokoh: 'ramlee', text: 'Benar!', publishAt: kl('16:31') }
+      const fresh = { ...comment, id: 'fresh', text: 'Kopi?', publishAt: kl('16:54') }
+      store.append([comment, answer, fresh], kl('16:54'))
+      const old = [comment, answer]
+      const life = finish(decide('ramlee', now, feedAt(now, old, 'agent'), old), [], false)
+      for (const original of [life, { ...life, seen: ['ramlee'] }]) {
+        const previous = restoreReadState(original)!
+        const rows = store.list(+now, { self: 'ramlee', through: kl('14:00'), seen: previous.seen })
+        expect(rows.map((i) => i.id)).toEqual(['yap', 'ramlee'])
+        const d = decide('ramlee', now, feedAt(now, rows, 'agent'), rows, previous)
+        expect(d.life.seen).toContain('yap')
+        expect(d.life.relationships).toEqual(life.relationships)
+        expect(d.events).toEqual([])
+      }
+      store.hide('yap')
+      expect(store.list(+now, { self: 'ramlee', through: kl('14:00'), seen: life.seen })).toEqual([])
     } finally {
       db.close()
     }
