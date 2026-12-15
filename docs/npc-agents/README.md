@@ -76,9 +76,34 @@ These are set in `cloudflare.config.ts`.
 | `GITHUB_APP_INSTALLATION_ID` | secret | Installation ID for the App installed on the request repo. |
 | `GITHUB_APP_PRIVATE_KEY` | secret | App private key in PKCS#8 PEM format. |
 
-Create a GitHub App with Issues read and write, install it only on the request repository, and set the three secrets with `npx cf secret put`. Convert the downloaded key with `openssl pkcs8 -topk8 -nocrypt -in streetgram-npc.*.private-key.pem -out npc-key.pk8.pem`; provide that file as the private key secret. Delete local key files after storing the secret. The agent caches short-lived installation tokens in its Durable Object storage.
-
 There is no pause variable. Pausing is a runtime switch, described below.
+
+### Set up media requests
+
+1. In [baituolexj’s GitHub Apps](https://github.com/organizations/baituolexj/settings/apps), choose **New GitHub App**. Use `streetgram-npc` and `https://streetgram.liongkj.com`. Disable **Active** under Webhook. Grant **Issues → Read and write** only (Metadata stays read-only). Select **Only on this account**, create the App and copy the numeric **App ID**.
+2. Generate a private key. Save it in a private directory outside the checkout, with only this key in it. Convert it there using the downloaded filename if the App name differs.
+
+   ```sh
+   umask 077
+   openssl pkcs8 -topk8 -nocrypt -in streetgram-npc.*.private-key.pem -out npc-key.pk8.pem
+   ```
+
+3. Choose **Install App → baituolexj → Only select repositories**, select only `streetgram-requests`, and install. Copy the installation ID from the end of the installation settings URL (`/settings/installations/<id>`).
+4. From the streetgram checkout, use the project’s cf CLI. Enter the two numeric IDs at the prompts. Replace the path below with the converted file’s absolute path.
+
+   ```sh
+   bash -c 'npx cf workers secrets update GITHUB_APP_ID --worker streetgram --type secret_text'
+   bash -c 'npx cf workers secrets update GITHUB_APP_INSTALLATION_ID --worker streetgram --type secret_text'
+   bash -c 'npx cf workers secrets update GITHUB_APP_PRIVATE_KEY --worker streetgram --type secret_text' < /path/to/npc-key.pk8.pem
+   ```
+
+5. After successful upload, delete both local PEM files. After deploying the App-only code, remove any obsolete personal token binding. Wake Yap with the authenticated command below. A wake can choose another action. When Yap requests media, confirm the issue in the private repo is authored by `streetgram-npc[bot]` (or the chosen App’s bot).
+
+   ```sh
+   curl -fsS -X POST -H "Authorization: Bearer $ADMIN_TOKEN" 'https://streetgram.liongkj.com/api/admin/npc-wake?tokoh=yap'
+   ```
+
+The agent signs an RS256 JWT and exchanges it for an installation token. Each tokoh caches its token in Durable Object storage and refreshes it on the first GitHub call with five minutes or less remaining.
 
 ## Admin endpoints
 

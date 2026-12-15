@@ -22,7 +22,6 @@ interface NpcEnv extends GithubAppConfig {
   AI_GATEWAY_ID?: string
   NPC_MODEL?: string
   NPC_DAILY_LLM_CAP?: string
-  NPC_REQUEST_REPO?: string
   SITE_URL?: string
 }
 
