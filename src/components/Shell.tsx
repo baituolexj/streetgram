@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { upcoming } from '../data/tokoh'
 import { useUI } from './ui'
+import { useShopLinks } from '../lib/useReels'
 
 const nav = [
   { to: '/', key: 'navHome', ico: '⌂' },
@@ -119,15 +120,16 @@ export function Shell({ children }: { children: ReactNode }) {
   )
 }
 
-// Gumroad links come from env so they can change without a code edit.
-const GUMROAD_COMIC = import.meta.env.VITE_GUMROAD_COMIC_URL as string | undefined
+// Gumroad links: /admin → Terbit first, then build-time env, then the published comic.
+const GUMROAD_COMIC = (import.meta.env.VITE_GUMROAD_COMIC_URL as string | undefined) || 'https://baituolexj.gumroad.com/l/zgsgqn'
 const GUMROAD_CARDS = import.meta.env.VITE_GUMROAD_CARDS_URL as string | undefined
 
 export function ShopSheet({ open, close }: { open: boolean; close: () => void }) {
+  const shop = useShopLinks()
   if (!open) return null
   const items = [
-    { t: 'ADA KERJA TAK?', name: 'Ada Kerja Tak?', d: 'Komik 10 muka surat tentang Yap Ah Loy. Edisi BM dan 中文.', price: 'RM 7.99', href: GUMROAD_COMIC },
-    { t: 'JALAN SIAPA?', name: 'Jalan Siapa? · Set 12 kad KL', d: 'Kad kuiz cetak untuk keluarga dan kelas.', price: 'RM 15', href: GUMROAD_CARDS, cards: true },
+    { t: 'ADA KERJA TAK?', name: 'Ada Kerja Tak?', d: 'Komik 10 muka surat tentang Yap Ah Loy. Edisi BM dan 中文.', price: 'RM 7.99', href: shop.comic || GUMROAD_COMIC },
+    { t: 'JALAN SIAPA?', name: 'Jalan Siapa? · Set 12 kad KL', d: 'Kad kuiz cetak untuk keluarga dan kelas.', price: 'RM 15', href: shop.cards || GUMROAD_CARDS, cards: true },
   ]
   return (
     <div className="ov" onClick={(e) => e.target === e.currentTarget && close()}>

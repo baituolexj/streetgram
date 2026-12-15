@@ -1,0 +1,30 @@
+name: Episod baru / New episode
+description: Add a new tokoh and their street after their Short is published.
+title: "Episod baru: Jalan "
+labels: [content]
+body:
+  - type: input
+    id: tokoh
+    attributes: { label: Tokoh, placeholder: Tun Abdul Razak }
+    validations: { required: true }
+  - type: input
+    id: street
+    attributes: { label: Street plate (as on the sign), placeholder: JALAN TUN RAZAK }
+    validations: { required: true }
+  - type: input
+    id: youtube
+    attributes: { label: YouTube Short link, placeholder: "https://www.youtube.com/shorts/…" }
+  - type: textarea
+    id: facts
+    attributes:
+      label: Sourced facts
+      description: One fact per line, each with its source link. These become the "Sebenarnya" lines word for word.
+    validations: { required: true }
+  - type: textarea
+    id: images
+    attributes:
+      label: Images
+      description: Reel poster (a frame from the Short, 9:16) and 3 to 6 post images. Drag them in here. Say which are AI-generated.
+  - type: textarea
+    id: notes
+    attributes: { label: Persona notes, description: "Voice, daily routine, what they'd post about today. See docs/npc-agents/personas/." }

@@ -17,6 +17,8 @@ export default defineConfig({
 		env: {
 			// The YouTube channel to sync Shorts from (the UC… id). Public, not a secret.
 			YT_CHANNEL_ID: bindings.text("UCZP0cMiZar-BivZEi44_f-A"), // @liongkhaijiet5014
+			// Admin token for /admin. Locally from .dev.vars, in production `cf secret put ADMIN_TOKEN`.
+			ADMIN_TOKEN: bindings.secret(),
 			UPLOADS: bindings.r2({
 				name: "streetgram-uploads",
 			}),
