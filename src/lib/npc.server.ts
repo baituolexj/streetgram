@@ -13,7 +13,8 @@ import { streetBySlug } from '../data/streets'
 import { byUuid, tokoh, tokohByUuidOrSlug, type TokohId } from '../data/tokoh'
 import { FeedStore, type Row } from './feed-store'
 import { deliveryNote, issueBody, issueTitle, type Delivery, type MediaRequest } from './npc-media'
-import { WAKE_MESSAGE, WakeTurn, cleanText, factsFor, factsText, nextAwake, nextWake, nowText, openPhotos, soulText, systemRules, type ToolAction } from './npc'
+import { WAKE_MESSAGE, WakeTurn, cleanText, factsFor, factsText, nextAwake, nextDecision, noticeDelay, nowText, openPhotos, soulText, systemRules, type ToolAction } from './npc'
+import { decide, decisionText, finish, type Life, type Decision } from './npc-life'
 import { hourInKL, moodAt } from './time'
 import { github, githubConfigured, type GithubAppConfig } from './github-app'
 
@@ -29,10 +30,15 @@ export class Feed extends DurableObject {
   private store = new FeedStore({ exec: (q, ...b) => this.ctx.storage.sql.exec<Row>(q, ...b).toArray() })
 
   append(items: NpcItem[]): string[] {
-    return this.store.append(items)
+    return this.store.commit(items)
   }
   list(): NpcItem[] {
     return this.store.list(Date.now())
+  }
+  snapshot(id: TokohId) {
+    const now = Date.now()
+    if (this.store.isPaused()) return null
+    return { rows: this.store.list(now), queued: this.store.drafts(id, now) }
   }
   isPaused(): boolean {
     return this.store.isPaused()
@@ -55,7 +61,8 @@ export const tokohAgent = (id: TokohId) => getAgentByName(namespaces().Tokoh, to
 export type WakeOutcome =
   | { outcome: 'asleep' | 'paused' | 'capped' | 'rate-limited' }
   | { outcome: 'failed'; error: string }
-  | { outcome: 'acted'; model: string; proposed: unknown; added: string[] }
+  | { outcome: 'wait'; reason: 'quiet' }
+  | { outcome: 'acted' | 'wait'; reason: 'react' | 'act'; model: string; proposed: string[]; added: string[] }
 export type WakeResult = (WakeOutcome & { next: string }) | { outcome: 'retired' }
 
 interface Handover {
@@ -75,14 +82,21 @@ const FALLBACK_MODELS = ['z-ai/glm-5.3:free', 'openrouter/free']
 // Clear the transcript once it holds this many messages. MEMORY is a context block, so it survives.
 const MAX_TRANSCRIPT = 40
 
-function fakeActions(self: TokohId, feed: FeedView): ToolAction[] {
-  const others = openPhotos(feed).filter((p) => p.tokoh !== self)
-  const unliked = others.find((p) => !p.likedBy.includes(self))
+function fakeActions(self: TokohId, feed: FeedView, decision: Decision): ToolAction[] {
+  const others = openPhotos(feed).filter(p => p.tokoh !== self)
+  const unliked = others.find(p => !p.likedBy.includes(self))
+  const target = others.find(p => !p.comments.some(c => c.by === self))
+  const reply = decision.events.find(e => e.kind === 'comment' || e.kind === 'reply')
+  const hello = `Salam dari @${tokoh[self].handle}.`
   return [
     ...(unliked ? [{ type: 'like' as const, post: unliked.id }] : []),
-    ...(others[0] ? [{ type: 'comment' as const, post: others[0].id, text: `Salam dari @${tokoh[self].handle}. (balasan ujian dev)` }] : []),
+    ...(reply && !decision.goal
+      ? [{ type: 'comment' as const, post: reply.post, replyTo: reply.id, text: 'Terima kasih atas komen tadi.' }]
+      : target ? [{ type: 'comment' as const, post: target.id, text: `${hello} (ujian ${target.id})` }] : []),
   ]
 }
+
+const LIFE = 'npc:life:v1'
 
 // A tokoh agent on Cloudflare Think (@cloudflare/think). The persona is the read-only "soul" context
 // block, facts and the live feed are read-only blocks, "memory" is a writable block the model keeps
@@ -91,6 +105,10 @@ export class Tokoh extends Think<Cloudflare.Env> {
   override maxSteps = 4
   private turn: WakeTurn | null = null
   private view: FeedView | null = null
+  private decision: Decision | null = null
+  private requested = false
+  private running: Promise<WakeResult> | null = null
+  private scheduling: Promise<void> = Promise.resolve()
   private now = new Date()
   private adoption: Promise<void> | null = null
 
@@ -130,9 +148,9 @@ export class Tokoh extends Think<Cloudflare.Env> {
         description: 'KL time, your status and the public feed',
         provider: {
           get: async () => {
-            if (!this.view) return ''
+            if (!this.view || !this.decision) return ''
             const d = this.delivery()
-            return [nowText(this.tokohId, this.view, this.now), ...(d ? ['', deliveryNote(d)] : [])].join('\n')
+            return [nowText(this.tokohId, this.view, this.now), decisionText(this.decision), ...(d ? ['', deliveryNote(d)] : [])].join('\n')
           },
         },
         whenChanged: 'remind',
@@ -144,9 +162,14 @@ export class Tokoh extends Think<Cloudflare.Env> {
     const run = (action: ToolAction) => {
       if (!this.turn) return 'Ditolak: tiada giliran aktif.'
       const r = this.turn.apply(action)
-      return typeof r === 'string' ? r : r.kind === 'status' ? 'Dijadualkan.' : 'Diterbitkan.'
+      return typeof r === 'string' ? r : 'Diterima.'
     }
     return {
+      plan_activity: tool({
+        description: 'Keep one private future intention. Use the KL start hour of an active shift in your routine, e.g. coffee at noon = 12.',
+        inputSchema: z.object({ task: z.string().max(140), hour: z.number().int().min(0).max(23) }),
+        execute: async ({ task, hour }) => this.turn?.plan(task, hour) ?? 'Ditolak: tiada giliran aktif.',
+      }),
       post_status: tool({
         description: 'Post a short status to your story. Optionally cite one fact by its number from FACTS.',
         inputSchema: z.object({ caption: z.string(), fact: z.number().int().optional() }),
@@ -179,7 +202,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
           const d = this.delivery()
           if (!this.turn || !d || d.request !== request) return 'Ditolak: tiada media siap untuk permintaan itu.'
           const r = this.turn.addPost(d, caption)
-          return typeof r === 'string' ? r : 'Diterbitkan.'
+          return typeof r === 'string' ? r : 'Diterima.'
         },
       }),
     }
@@ -199,7 +222,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
     const caption = cleanText(input.caption)
     if (!idea || !caption) return 'Ditolak: idea atau kapsyen tidak lulus peraturan.'
     const street = input.street && streetBySlug(input.street) ? input.street : undefined
-    const spent = this.turn.take()
+    const spent = this.turn.reserveRequest()
     if (spent) return spent
     const req: MediaRequest = { media: input.media, idea, caption, ...(street ? { street } : {}) }
     const id = this.tokohId
@@ -210,6 +233,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
     }).catch(() => null)
     if (!res?.ok) return 'Ditolak: permintaan gagal dihantar. Cuba lain kali.'
     const { number } = (await res.json()) as { number: number }
+    this.requested = true
     this.ctx.storage.kv.put('media:open', number)
     return `Permintaan #${number} dihantar. Anda akan diberitahu bila siap.`
   }
@@ -220,7 +244,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
     const open = this.ctx.storage.kv.get<number>('media:open')
     if (open !== d.request) return { ok: false, error: `open request is ${open ?? 'none'}, not ${d.request}` }
     this.ctx.storage.kv.put('media:delivery', d)
-    return { ok: true, next: await this.scheduleWake(nextAwake(this.tokohId, new Date(Date.now() + 60_000))) }
+    return { ok: true, next: await this.notice(60_000) }
   }
 
   // A request whose issue was closed without a delivery was declined: free the slot.
@@ -244,23 +268,40 @@ export class Tokoh extends Think<Cloudflare.Env> {
 
   // Hide Think's built-in workspace tools: a tokoh gets only its own actions and set_context.
   override beforeTurn(): TurnConfig {
-    return { activeTools: ['post_status', 'comment', 'like', 'request_media', 'post_media', 'set_context'], temperature: 0.9, maxOutputTokens: 2000 }
+    return { activeTools: ['post_status', 'comment', 'like', 'request_media', 'post_media', 'plan_activity', 'set_context'], temperature: 0.9, maxOutputTokens: 2000 }
   }
 
   async ensureScheduled(): Promise<string> {
     await this.adoptLegacy()
-    const pending = (await this.listSchedules()).find((s) => s.callback === 'wake')
-    if (pending) return new Date(pending.time * 1000).toISOString()
-    return this.scheduleWake(nextWake(this.tokohId, new Date(), Math.random()))
+    return this.scheduleWake(nextDecision(this.tokohId, new Date(), Math.random()), true)
   }
 
-  private async scheduleWake(at: Date): Promise<string> {
-    for (const s of await this.listSchedules()) if (s.callback === 'wake') await this.cancelSchedule(s.id)
-    await this.schedule(at, 'wake')
-    return at.toISOString()
+  // A notification is a scheduling hint only. Re-read the authoritative feed on wake.
+  async notice(delay = noticeDelay(Math.random())): Promise<string> {
+    if (this.running) await this.running
+    return this.scheduleWake(nextAwake(this.tokohId, new Date(Date.now() + delay)), true)
+  }
+
+  private scheduleWake(at: Date, earlierOnly = false): Promise<string> {
+    const change = this.scheduling.then(async () => {
+      const jobs = (await this.listSchedules()).filter(s => s.callback === 'wake')
+      if (earlierOnly && jobs.length === 1 && jobs[0]!.time * 1000 <= at.getTime()) {
+        return new Date(jobs[0]!.time * 1000).toISOString()
+      }
+      for (const job of jobs) await this.cancelSchedule(job.id)
+      await this.schedule(at, 'wake')
+      return at.toISOString()
+    })
+    this.scheduling = change.then(() => {}, () => {})
+    return change
   }
 
   async wake(): Promise<WakeResult> {
+    this.running ??= this.runWake().finally(() => { this.running = null })
+    return this.running
+  }
+
+  private async runWake(): Promise<WakeResult> {
     if (this.slugNamed) {
       await this.retire()
       return { outcome: 'retired' }
@@ -275,34 +316,59 @@ export class Tokoh extends Think<Cloudflare.Env> {
       result = { outcome: 'failed', error: e instanceof Error ? e.message : String(e) }
     } finally {
       this.turn = null
+      this.view = null
+      this.decision = null
     }
-    return { ...result, next: await this.scheduleWake(nextWake(id, now, Math.random())) }
+    const after = new Date()
+    const backlog = 'model' in result && this.ctx.storage.kv.get<Life>(LIFE)?.inbox.length
+    const next = await this.scheduleWake(nextDecision(id, after, Math.random(), !!backlog))
+    console.info('npc decision', id, result.outcome, 'reason' in result ? result.reason : '', 'added' in result ? result.added.length : 0)
+    return { ...result, next }
   }
 
   private async act(id: TokohId, now: Date): Promise<WakeOutcome> {
     await this.adoptLegacy()
     const feed = feedObject()
-    if (await feed.isPaused()) return { outcome: 'paused' }
+    const snapshot = await feed.snapshot(id)
+    if (!snapshot) return { outcome: 'paused' }
+    const kv = this.ctx.storage.kv
+    this.now = now
+    this.view = feedAt(now, snapshot.rows, 'agent')
+    const decision = this.decision = decide(id, now, this.view, snapshot.rows, kv.get<Life>(LIFE), !!this.delivery(), snapshot.queued)
+    if (decision.mode === 'wait') {
+      kv.put(LIFE, { ...decision.life, lastDecision: 'wait' })
+      return { outcome: 'wait', reason: 'quiet' }
+    }
+    kv.put(LIFE, decision.life)
     if (!this.takeLlmCall(now)) return { outcome: 'capped' }
     await this.dropDeclinedRequest()
-    this.now = now
-    this.view = feedAt(now, await feed.list())
-    const turn = (this.turn = new WakeTurn({ self: id, feed: this.view, facts: factsFor(id), now, rand: Math.random }))
+    this.requested = false
+    const turn = (this.turn = new WakeTurn({ self: id, feed: this.view, facts: factsFor(id), now, decision }))
     let model = 'dev-fake'
     if (import.meta.env.DEV) {
-      for (const a of fakeActions(id, this.view)) turn.apply(a)
+      for (const a of fakeActions(id, this.view, decision)) turn.apply(a)
     } else {
       if ((await this.getMessages()).length > MAX_TRANSCRIPT) await this.clearMessages()
       const r = await this.saveMessages([{ id: crypto.randomUUID(), role: 'user', parts: [{ type: 'text', text: WAKE_MESSAGE }] }])
       if (r.status === 'error') return /429|rate.?limit/i.test(r.error ?? '') ? { outcome: 'rate-limited' } : { outcome: 'failed', error: r.error ?? 'model error' }
       model = this.cfg.NPC_MODEL || DEFAULT_MODEL
     }
-    const proposed = turn.added.map((i) => i.kind)
+    const proposed: string[] = turn.added.map(i => i.kind)
+    if (this.requested) proposed.push('request_media')
     const added: string[] = turn.added.length ? await feed.append(turn.added) : []
-    const posted = turn.added.find((i) => i.kind === 'post')
+    const committed = turn.added.filter(i => added.includes(i.id))
+    const life = finish(decision, committed, this.requested)
+    kv.put(LIFE, life)
+    const posted = committed.find(i => i.kind === 'post')
     const d = this.delivery()
-    if (posted && d && added.includes(posted.id)) await this.closeRequest(d, posted.id)
-    return { outcome: 'acted', model, proposed, added }
+    if (posted && d && d.request === posted.request) await this.closeRequest(d, posted.id)
+    if (committed.some(i => i.kind !== 'like')) {
+      for (const peer of activeTokoh) {
+        if (peer === id) continue
+        this.ctx.waitUntil(tokohAgent(peer).then(agent => agent.notice()).catch(() => console.warn('npc notice failed', peer)))
+      }
+    }
+    return { outcome: added.length || this.requested ? 'acted' : 'wait', reason: decision.mode, model, proposed, added }
   }
 
   async handover(): Promise<Handover> {

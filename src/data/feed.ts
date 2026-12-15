@@ -28,7 +28,7 @@ export interface Feed {
 const MAX_THREADS = 6
 const STATUS_LIFETIME = 24 * HOUR
 
-function threadOneLevel(comments: SourcedComment[]): FeedComment[] {
+function threadOneLevel(comments: SourcedComment[], limit: number): FeedComment[] {
   const byId = new Map(comments.map((c) => [c.id, c]))
   const root = (c: SourcedComment): string => {
     let cur = c
@@ -37,14 +37,14 @@ function threadOneLevel(comments: SourcedComment[]): FeedComment[] {
   }
   return comments
     .filter((c) => !c.replyTo || !byId.has(c.replyTo))
-    .slice(-MAX_THREADS)
+    .slice(-limit)
     .flatMap((top) => [
       { ...top, indented: false },
       ...comments.filter((c) => c !== top && c.replyTo && root(c) === top.id).map((c) => ({ ...c, indented: true })),
     ])
 }
 
-export function feedAt(now: Date, items: NpcItem[]): Feed {
+export function feedAt(now: Date, items: NpcItem[], audience: 'visitor' | 'agent' = 'visitor'): Feed {
   const live = items.filter((i) => i.publishAt <= now.getTime()).sort((a, b) => a.publishAt - b.publishAt)
   const npcPosts: Array<PhotoPost & { video?: string; publishAt: number }> = live
     .filter((i) => i.kind === 'post')
@@ -69,7 +69,7 @@ export function feedAt(now: Date, items: NpcItem[]): Feed {
       if (i.kind === 'comment' && i.on === p.id)
         comments.push({ id: i.id, by: i.tokoh, text: i.text, npc: true, ...(i.replyTo ? { replyTo: i.replyTo } : {}) })
     }
-    return { ...p, likedBy, comments: threadOneLevel(comments) }
+    return { ...p, likedBy, comments: threadOneLevel(comments, audience === 'agent' ? Infinity : MAX_THREADS) }
   })
   const npcStatuses: FeedStatus[] = live
     .filter((i) => i.kind === 'status')
