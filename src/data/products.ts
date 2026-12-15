@@ -80,6 +80,23 @@ export const products: Product[] = [
     alt: { ms: 'Kulit komik Tanah Ni Untuk Siapa? dalam BM dan bahasa Cina', en: 'Tanah Ni Untuk Siapa? comic covers in Malay and Chinese' },
   },
   {
+    id: 'kita-buat-sendiri',
+    kind: 'comic',
+    title: 'Kita Buat Sendiri!',
+    price: 'RM 7.99',
+    url: 'https://baituolexj.gumroad.com/l/fqkwfc',
+    image: '/img/kita-buat-sendiri.png',
+    width: 1005,
+    height: 565,
+    short: { ms: 'Komik Chan Sow Lin', en: 'Chan Sow Lin comic' },
+    meta: comicMeta,
+    blurb: {
+      ms: 'Mesin lombong rosak lagi, dan alat ganti datang dari jauh. Bagaimana kilang besi Chan Sow Lin mengajar Kuala Lumpur membuat alat sendiri?',
+      en: 'The mine machines broke again, and spare parts came from far away. How did Chan Sow Lin\u2019s ironworks teach Kuala Lumpur to make its own?',
+    },
+    alt: { ms: 'Kulit komik Kita Buat Sendiri! dalam BM dan bahasa Cina', en: 'Kita Buat Sendiri! comic covers in Malay and Chinese' },
+  },
+  {
     id: 'cards',
     kind: 'cards',
     title: 'Jalan Siapa?',
