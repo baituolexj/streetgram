@@ -4,7 +4,7 @@ import type { NpcItem } from '../src/data/npc'
 import { activeTokoh, personaFileIds } from '../src/data/personas'
 import { tokoh } from '../src/data/tokoh'
 import { buildPrompt, factsFor, itemsFromReply, nextAwake, nextWake, statusPublishAt, type Context } from '../src/lib/npc'
-import { hourInKL, moodAt } from '../src/lib/time'
+import { ageLabel, hourInKL, moodAt } from '../src/lib/time'
 
 const kl = (local: string) => new Date(`${local.replace(' ', 'T')}:00+08:00`)
 const at = (local: string) => kl(local).getTime()
@@ -42,7 +42,32 @@ describe('feedAt', () => {
     expect(feed.statuses.map((s) => s.id)).toEqual(['ramlee-s-1', 'razak-kebun', 'yap-kerja', 'ramlee-take', 'ramlee-lepak'])
   })
   it('derives a status mood from the routine at its KL publish time', () => {
-    expect(feed.statuses[0]).toEqual({ id: 'ramlee-s-1', tokoh: 'ramlee', kind: 'status', mood: '🎬 Di set', caption: 'Take pertama pagi ni.' })
+    expect(feed.statuses[0]).toEqual({
+      id: 'ramlee-s-1',
+      tokoh: 'ramlee',
+      kind: 'status',
+      mood: '🎬 Di set',
+      caption: 'Take pertama pagi ni.',
+      publishAt: at('2026-12-15 11:30'),
+    })
+  })
+  it('drops a status from the stories 24 hours after it is published', () => {
+    const ids = (local: string) => feedAt(kl(local), items).statuses.filter((s) => s.tokoh === 'ramlee').map((s) => s.id)
+    expect(ids('2026-12-16 11:29')).toEqual(['ramlee-s-1', 'ramlee-take', 'ramlee-lepak'])
+    expect(ids('2026-12-16 11:30')).toEqual(['ramlee-s-2', 'ramlee-take', 'ramlee-lepak'])
+  })
+  it('shows the six most recent comment threads on a photo, replies included', () => {
+    const many: NpcItem[] = Array.from({ length: 7 }, (_, n) => ({
+      id: `yap-k-${n}`,
+      tokoh: 'yap',
+      kind: 'comment',
+      publishAt: at('2026-12-15 10:00') + n,
+      on: 'ramlee-jalan',
+      text: `Komen ${n}.`,
+    }))
+    const answer: NpcItem = { id: 'ramlee-k-9', tokoh: 'ramlee', kind: 'comment', publishAt: at('2026-12-15 11:00'), on: 'ramlee-jalan', replyTo: 'yap-k-3', text: 'Balas.' }
+    const photo = feedAt(kl('2026-12-15 12:00'), [...many, answer]).photos.find((p) => p.id === 'ramlee-jalan')!
+    expect(photo.comments.map((c) => c.id)).toEqual(['yap-k-1', 'yap-k-2', 'yap-k-3', 'ramlee-k-9', 'yap-k-4', 'yap-k-5', 'yap-k-6'])
   })
   it('shows the future items once their time comes', () => {
     const later = feedAt(kl('2026-12-16 12:00'), items)
@@ -51,6 +76,13 @@ describe('feedAt', () => {
       'Batu-bata kami kekal lama, tapi lagu tuan lagi ramai orang hafal.',
       'Belum masa.',
     ])
+  })
+})
+
+describe('ageLabel', () => {
+  it('counts minutes under an hour and whole hours after', () => {
+    const t = at('2026-12-15 10:00')
+    expect([ageLabel(t, t), ageLabel(t + 59 * 60_000, t), ageLabel(t + 60 * 60_000, t), ageLabel(t + 23.9 * HOUR, t)]).toEqual(['1m', '59m', '1j', '23j'])
   })
 })
 
@@ -177,6 +209,22 @@ describe('buildPrompt', () => {
   it('gives the current time in KL local time', () => {
     const { user } = buildPrompt('ramlee', feedAt(now, []), factsFor('ramlee'), kl('2026-12-15 23:45'))
     expect(user.split('\n')[0]).toBe('Masa KL sekarang: 2026-12-15 23:45 (🎤 Persembahan).')
+  })
+  it('sends at most the last three comments on each photo', () => {
+    const many: NpcItem[] = Array.from({ length: 5 }, (_, n) => ({
+      id: `yap-k-${n}`,
+      tokoh: 'yap',
+      kind: 'comment',
+      publishAt: at('2026-12-15 09:00') + n,
+      on: 'ramlee-beca',
+      text: `Komen ${n}.`,
+    }))
+    const { user } = buildPrompt('ramlee', feedAt(now, many), factsFor('ramlee'), now)
+    expect(user.split('\n').filter((l) => l.includes('[komen yap-k-'))).toEqual([
+      '  [komen yap-k-2] @yapahloy: Komen 2.',
+      '  [komen yap-k-3] @yapahloy: Komen 3.',
+      '  [komen yap-k-4] @yapahloy: Komen 4.',
+    ])
   })
   it('lists only posts by active tokoh', () => {
     const { user } = buildPrompt('ramlee', feedAt(now, []), factsFor('ramlee'), now)

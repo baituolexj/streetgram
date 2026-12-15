@@ -23,7 +23,7 @@ function Home() {
         <h1>{ui.t.heroTitle}</h1>
         <p>{ui.t.heroSub}</p>
       </div>
-      <StoryRow statuses={feed.statuses} />
+      <StoryRow statuses={feed.statuses} now={serverNow} />
       <div className="ftabs" role="tablist">
         <button role="tab" aria-selected={tab === 'untuk'} onClick={() => setTab('untuk')}>
           {ui.t.tabForYou}
