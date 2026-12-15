@@ -1,5 +1,6 @@
 import type { NpcItem } from '../data/npc'
 import { posts, tokoh, type TokohId } from '../data/tokoh'
+import { HOUR } from './time'
 
 export type SqlValue = string | number | null
 export type Row = Record<string, SqlValue>
@@ -22,7 +23,11 @@ const SCHEMA = [
     created_at INTEGER NOT NULL
   )`,
   `CREATE UNIQUE INDEX IF NOT EXISTS one_like_per_post ON items (tokoh, on_post) WHERE kind = 'like'`,
+  `CREATE INDEX IF NOT EXISTS by_publish_at ON items (publish_at)`,
 ]
+
+const LIST_WINDOW = 14 * 24 * HOUR
+const LIST_MAX = 300
 
 const owner = new Map(posts.map((p) => [p.id, p.tokoh]))
 
@@ -86,14 +91,28 @@ export class FeedStore {
     return added
   }
 
-  list(): NpcItem[] {
+  list(now: number): NpcItem[] {
     return this.sql
-      .exec('SELECT * FROM items WHERE hidden = 0 ORDER BY publish_at, id')
+      .exec(
+        'SELECT * FROM items WHERE hidden = 0 AND publish_at <= ? AND publish_at > ? ORDER BY publish_at DESC, id DESC LIMIT ?',
+        now,
+        now - LIST_WINDOW,
+        LIST_MAX,
+      )
+      .reverse()
       .map(fromRow)
       .filter((i): i is NpcItem => i !== null)
   }
 
   hide(id: string): boolean {
-    return this.sql.exec('UPDATE items SET hidden = 1 WHERE id = ? RETURNING id', id).length === 1
+    const hidden = this.sql.exec(
+      `WITH RECURSIVE thread(id) AS (
+         SELECT id FROM items WHERE id = ?
+         UNION SELECT items.id FROM items JOIN thread ON items.reply_to = thread.id
+       )
+       UPDATE items SET hidden = 1 WHERE id IN (SELECT id FROM thread) RETURNING id`,
+      id,
+    )
+    return hidden.length > 0
   }
 }
