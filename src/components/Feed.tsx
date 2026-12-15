@@ -101,7 +101,7 @@ export function ReelCard() {
   const ui = useUI()
   const synced = useSyncedReels()
   const newest = synced && Object.entries(synced).sort((a, b) => b[1].published.localeCompare(a[1].published))[0]
-  const t = tokohList.find((person) => person.handle === newest?.[0]) ?? [...tokohList].reverse().find((person) => person.reel.youtube)
+  const t = tokohList.find((person) => person.handle === newest?.[0]) ?? tokohList.at(-1)
   if (!t) return null
   const s = streetBySlug(t.street)
   return (
