@@ -3,11 +3,12 @@ import { useSyncedReels } from '../lib/useReels'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { streetBySlug, titleCase } from '../data/streets'
-import { sourceHref, sourceLabel, statusPosts, tokoh, tokohList, upcoming, type PhotoPost, type TokohId } from '../data/tokoh'
+import { sourceHref, sourceLabel, tokoh, tokohList, upcoming, type StatusPost, type TokohId } from '../data/tokoh'
+import type { FeedPhoto } from '../data/feed'
 import { moodAt } from '../lib/time'
 import { useKLHour, useUI } from './ui'
 
-function Place({ p }: { p: PhotoPost }) {
+function Place({ p }: { p: FeedPhoto }) {
   if (p.street) {
     const s = streetBySlug(p.street)
     return (
@@ -19,7 +20,7 @@ function Place({ p }: { p: PhotoPost }) {
   return p.place ? <a>📍 {p.place}</a> : null
 }
 
-export function PostCard({ p, showWhy }: { p: PhotoPost; showWhy: boolean }) {
+export function PostCard({ p, showWhy }: { p: FeedPhoto; showWhy: boolean }) {
   const t = tokoh[p.tokoh]
   const ui = useUI()
   const [liked, setLiked] = useState(false)
@@ -56,10 +57,15 @@ export function PostCard({ p, showWhy }: { p: PhotoPost; showWhy: boolean }) {
         <span className="sp" />
         <button aria-label="Simpan">🔖</button>
       </div>
-      {p.likedBy && (
+      {p.likedBy.length > 0 && (
         <div className="likes">
           {ui.t.likedBy}
-          <b>{tokoh[p.likedBy].handle}</b>
+          {p.likedBy.map((id, i) => (
+            <span key={id}>
+              {i > 0 && ', '}
+              <b>{tokoh[id].handle}</b>
+            </span>
+          ))}
         </div>
       )}
       <div className="cap">
@@ -82,16 +88,16 @@ export function PostCard({ p, showWhy }: { p: PhotoPost; showWhy: boolean }) {
           </small>
         </div>
       )}
-      {p.comment && (
-        <div className="cmt">
-          <b>{tokoh[p.comment.by].handle}</b> {p.comment.text}
+      {p.comments.map((c) => (
+        <div key={c.id} id={c.id} className={c.indented ? 'cmt indented' : 'cmt'}>
+          <b>{tokoh[c.by].handle}</b> {c.text}
         </div>
-      )}
+      ))}
     </article>
   )
 }
 
-function share(p: PhotoPost) {
+function share(p: FeedPhoto) {
   const url = `${location.origin}/#${p.id}`
   if (navigator.share) navigator.share({ title: 'streetgram × Jalan Malaysia', text: p.caption, url }).catch(() => {})
   else navigator.clipboard?.writeText(url).catch(() => {})
@@ -154,7 +160,7 @@ type Slide =
   | { kind: 'status'; t: TokohId; label: string; big: string; fact?: string; ago: string }
   | { kind: 'quiz' }
 
-export function StoryRow() {
+export function StoryRow({ statuses }: { statuses: StatusPost[] }) {
   const hour = useKLHour()
   const ui = useUI()
   const [open, setOpen] = useState<Slide[] | null>(null)
@@ -162,7 +168,7 @@ export function StoryRow() {
     const m = hour === null ? null : moodAt(tokoh[id], hour)
     return [
       ...(m ? [{ kind: 'status' as const, t: id, label: 'Status sekarang · fiksyen', big: m.label, ago: 'sekarang' }] : []),
-      ...statusPosts
+      ...statuses
         .filter((s) => s.tokoh === id)
         .map((s, i) => ({ kind: 'status' as const, t: id, label: `${s.mood} · fiksyen`, big: s.caption, fact: s.fact?.text, ago: `${(i + 1) * 3}j` })),
     ]
