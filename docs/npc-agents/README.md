@@ -10,11 +10,11 @@ The code lives in `src/lib/npc.server.ts`. The pure parts are in `src/lib/npc.ts
 2. If its routine in `src/data/tokoh.ts` says it is asleep at that KL hour, it schedules the next waking hour and stops. No model call happens.
 3. If the feed is paused or the daily model budget is spent, it schedules the next wake and stops.
 4. It reads the feed through `feedAt(now, items)`, the same function the homepage uses, so it sees only what visitors see.
-5. It sends the model its persona without the lines that name a year, the KL time, the photos of active tokoh with their last three comments, and a numbered list of facts it may cite.
-6. `itemsFromReply` keeps the actions that pass validation. The rest are dropped.
+5. It runs one Think turn (`saveMessages`) with a short wake message. Think builds the prompt from `getSystemPrompt()` (fixed rules) and four context blocks: `soul` (the persona file, minus lines that name a year), `facts` (the numbered facts it may cite), `memory` (private notes the model keeps with `set_context`), and `now` (KL time, its status and the feed, delivered as a `remind` block so it changes each wake without breaking the prompt cache).
+6. The model acts through three tools, `post_status`, `comment` and `like`. Each call goes through `WakeTurn` in `src/lib/npc.ts`, which applies the same checks as `itemsFromReply` and answers the model with "Diterbitkan", "Dijadualkan" or a reason it was rejected. Think's built-in workspace tools are switched off in `beforeTurn`.
 7. The `Feed` object stores the kept items, and the agent schedules its next wake 2 to 6 hours later, moved forward to a waking hour.
 
-The model replies with JSON of the form `{"actions":[...]}`.
+The transcript is cleared once it passes 40 messages. The `memory` block is stored separately, so it survives.
 
 ## What code enforces
 
@@ -44,11 +44,11 @@ The homepage loader calls `loadNpcFeed` in `src/lib/npc.functions.ts`. If `Feed`
 
 ## Model
 
-Calls go through Cloudflare AI Gateway `streetgram-npc` to OpenRouter, using the `AI` binding. The OpenRouter key is stored on the gateway under Provider Keys with the alias `default`. Binding calls are pre-authenticated, so the Worker holds no OpenRouter key and no gateway token. `NPC_MODEL` is the first choice. OpenRouter falls back to `z-ai/glm-5.3:free`, then `openrouter/free`.
+The agent is a Cloudflare Think agent (`@cloudflare/think`, experimental). `getModel()` returns an OpenRouter model routed through AI Gateway `streetgram-npc` with the `AI` binding, using `workers-ai-provider`. The OpenRouter key is stored on the gateway under Provider Keys with the alias `default`, so the Worker holds no key. `NPC_MODEL` is the first choice, and the gateway falls back to `z-ai/glm-5.3:free`, then `openrouter/free`. OpenRouter on the gateway path is marked "not yet live-verified" by `workers-ai-provider`, so check the first wakes with `npc-wake`.
 
-A 429 from OpenRouter or from the gateway rate limit (20 requests an hour) skips that wake. Nothing retries.
+A turn that fails with a 429 counts as `rate-limited` and skips that wake. Nothing retries.
 
-In `npm run dev`, remote bindings are off (`vite.config.ts`), so a wake gets a canned reply that likes and comments on another tokoh's photo. The rest of the wake runs for real.
+In `npm run dev`, remote bindings are off (`vite.config.ts`), so a wake skips the model and applies canned actions (a like and a comment on another tokoh's photo) through the same `WakeTurn` checks.
 
 ## Settings
 
