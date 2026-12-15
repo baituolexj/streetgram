@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { streetBySlug } from '../../data/streets'
 import { cfEnv, isAdmin, json, list, validKey } from '../../lib/photos.server'
+import { waitUntil } from 'cloudflare:workers'
 import { pickFormat, snapWidth } from '../../lib/images'
 
 // GET /api/photos?street=<slug>   approved photos for a street (public)
@@ -18,22 +19,35 @@ export const Route = createFileRoute('/api/photos')({
         if (key) {
           const ok = validKey(key, 'approved/') || (validKey(key, 'pending/') && isAdmin(request))
           if (!ok) return json({ error: 'not found' }, 404)
-          const obj = await bucket.get(key)
-          if (!obj) return json({ error: 'not found' }, 404)
           const w = key.startsWith('approved/') ? snapWidth(url.searchParams.get('w')) : null
           const images = cfEnv.IMAGES
-          if (w && images) {
-            const format = pickFormat(request.headers.get('accept'))
+          const format = pickFormat(request.headers.get('accept'))
+          // Images binding output is not cached by Cloudflare, so without this every request
+          // re-transforms. Approved keys are never overwritten or removed, so a copy never goes stale.
+          // The key names the format, which is why the stored copy needs no Vary: Accept.
+          const cacheKey = w && images ? new Request(`${url.origin}/api/photos?key=${encodeURIComponent(key)}&w=${w}&f=${format}`) : null
+          const resized = cacheKey ? await caches.open('resized-photos') : null
+          if (cacheKey && resized) {
+            const hit = await resized.match(cacheKey)
+            if (hit) {
+              const res = new Response(hit.body, hit)
+              res.headers.set('vary', 'Accept')
+              return res
+            }
+          }
+          const obj = await bucket.get(key)
+          if (!obj) return json({ error: 'not found' }, 404)
+          if (cacheKey && resized && w && images) {
             try {
               const out = await images.input(obj.body).transform({ width: w, fit: 'scale-down' }).output({ format, quality: 80 })
-              return new Response(out.image(), {
-                headers: {
-                  'content-type': out.contentType(),
-                  'cache-control': 'public, max-age=604800',
-                  vary: 'Accept',
-                  'x-content-type-options': 'nosniff',
-                },
-              })
+              const [body, copy] = out.image().tee()
+              const headers = {
+                'content-type': out.contentType(),
+                'cache-control': 'public, max-age=604800',
+                'x-content-type-options': 'nosniff',
+              }
+              waitUntil(resized.put(cacheKey, new Response(copy, { headers })))
+              return new Response(body, { headers: { ...headers, vary: 'Accept' } })
             } catch {
               // The body stream was used up by the failed transform: read the original again.
               const again = await bucket.get(key)
@@ -58,7 +72,8 @@ export const Route = createFileRoute('/api/photos')({
         const street = url.searchParams.get('street') || ''
         if (!streetBySlug(street)) return json({ error: 'unknown street' }, 400)
         const photos = await list(bucket, `approved/${street}/`)
-        return json({ photos }, 200, { 'cache-control': 'public, max-age=300' })
+        // no-cache: a photo approved a minute ago must show on the next load, not after a stale copy expires.
+        return json({ photos }, 200, { 'cache-control': 'no-cache' })
       },
     },
   },
