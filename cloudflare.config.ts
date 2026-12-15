@@ -31,7 +31,6 @@ export default defineConfig({
 			AI_GATEWAY_ID: bindings.text("streetgram-npc"),
 			NPC_MODEL: bindings.text("google/gemma-4-31b-it:free"),
 			NPC_DAILY_LLM_CAP: bindings.text("30"),
-			PAUSED: bindings.text("false"),
 			UPLOAD_LIMITER: bindings.rateLimit({
 				namespace: "1001",
 				simple: { limit: 10, period: 60 },

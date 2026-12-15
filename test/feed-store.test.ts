@@ -48,6 +48,16 @@ describe('FeedStore', () => {
     expect(s.hide('yap-k-2')).toBe(true)
     expect(s.list(5000)).toEqual([reply])
   })
+  it('lists nothing while paused and everything again once resumed', () => {
+    const s = store()
+    s.append([status, reply])
+    expect(s.isPaused()).toBe(false)
+    s.setPaused(true)
+    expect(s.isPaused()).toBe(true)
+    expect(s.list(5000)).toEqual([])
+    s.setPaused(false)
+    expect(s.list(5000)).toEqual([reply, status])
+  })
   it('lists only published items from the last 14 days', () => {
     const now = Date.UTC(2026, 11, 15)
     const fourteenDays = 14 * 86_400_000
