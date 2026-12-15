@@ -178,7 +178,7 @@ function Terbit({ auth }: { auth: Record<string, string> }) {
     <div className="terbit">
       <h2>Terbit</h2>
       <p className="note">
-        Pautan di sini terus muncul di laman tanpa deploy. Kosongkan untuk guna segerak YouTube.
+        Pautan YouTube menentukan reel yang disematkan. Video dimainkan daripada R2. Kosongkan untuk guna segerak YouTube.
         {sync ? ` Segerak terakhir: ${new Date(sync.synced).toLocaleString('ms-MY')}.` : ' Belum pernah segerak.'}
       </p>
       <div className="f2" style={{ gridTemplateColumns: '1fr' }}>

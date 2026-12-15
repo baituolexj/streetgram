@@ -115,8 +115,12 @@ describe('metadata stripping', () => {
   })
 })
 
-import { ytId } from '../src/components/MiniPlayer'
-describe('mini player', () => {
+import { ytId } from '../src/lib/yt'
+describe('reel links', () => {
+  it('keeps the published films on the right profiles when sync is unavailable', () => {
+    expect(tokoh.yap.reel.youtube).toBe('https://www.youtube.com/shorts/SsnvpohAlbI')
+    expect(tokoh.ramlee.reel.youtube).toBe('https://www.youtube.com/shorts/nGfuc29DNhs')
+  })
   it('reads the video id from Shorts and youtu.be links', () => {
     expect(ytId('https://www.youtube.com/shorts/nGfuc29DNhs')).toBe('nGfuc29DNhs')
     expect(ytId('https://youtu.be/nGfuc29DNhs?si=x')).toBe('nGfuc29DNhs')
@@ -127,8 +131,8 @@ describe('mini player', () => {
 import { matchTokoh, parseFeed, reelsFromFeed, validChannelId } from '../src/lib/youtube'
 import { tokohList } from '../src/data/tokoh'
 const FEED = `<?xml version="1.0"?><feed xmlns:yt="http://www.youtube.com/xml/schemas/2015">
-<entry><yt:videoId>nGfuc29DNhs</yt:videoId><title>Jalan Yap Ah Loy | Siapa dia? #JalanMalaysia</title><published>2026-12-13T10:00:00+00:00</published></entry>
-<entry><yt:videoId>AAAAAAAAAAA</yt:videoId><title>#JalanPRamlee &amp; lagu</title><published>2026-12-14T10:00:00+00:00</published></entry>
+<entry><yt:videoId>SsnvpohAlbI</yt:videoId><title>Jalan Yap Ah Loy | Siapa dia? #JalanMalaysia</title><published>2026-12-13T10:00:00+00:00</published></entry>
+<entry><yt:videoId>nGfuc29DNhs</yt:videoId><title>#JalanPRamlee &amp; lagu</title><published>2026-12-14T10:00:00+00:00</published></entry>
 <entry><yt:videoId>BBBBBBBBBBB</yt:videoId><title>Behind the scenes</title><published>2026-12-15T10:00:00+00:00</published></entry>
 </feed>`
 describe('youtube sync', () => {
@@ -143,7 +147,7 @@ describe('youtube sync', () => {
     expect(matchTokoh('Behind the scenes', tokohList)).toBeNull()
     const r = reelsFromFeed(parseFeed(FEED), tokohList)
     expect(Object.keys(r).sort()).toEqual(['p.ramlee', 'yapahloy'])
-    expect(r.yapahloy.url).toBe('https://www.youtube.com/shorts/nGfuc29DNhs')
+    expect(r.yapahloy.url).toBe('https://www.youtube.com/shorts/SsnvpohAlbI')
   })
   it('only accepts real channel ids', () => {
     expect(validChannelId('')).toBe(false)
@@ -161,7 +165,7 @@ describe('manual publish links', () => {
     expect(validGumroad('https://gumroad.com.evil.io/l/x')).toBe(false)
   })
   it('sets, clears and validates', () => {
-    const a = applyLinks({ youtube: {}, shop: {} }, { youtube: { yapahloy: 'https://youtu.be/nGfuc29DNhs' }, shop: { comic: 'https://baituolexj.gumroad.com/l/zgsgqn' } }, handles)
+    const a = applyLinks({ youtube: {}, shop: {} }, { youtube: { yapahloy: 'https://youtu.be/SsnvpohAlbI' }, shop: { comic: 'https://baituolexj.gumroad.com/l/zgsgqn' } }, handles)
     expect(typeof a).toBe('object')
     const b = applyLinks(a as never, { youtube: { yapahloy: null } }, handles)
     expect((b as { youtube: object }).youtube).toEqual({})

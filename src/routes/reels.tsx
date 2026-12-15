@@ -1,4 +1,6 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { ReelPoster } from '../components/ReelPoster'
+import { useUI } from '../components/ui'
+import { createFileRoute } from '@tanstack/react-router'
 import { tokohList, upcoming } from '../data/tokoh'
 
 export const Route = createFileRoute('/reels')({
@@ -7,24 +9,16 @@ export const Route = createFileRoute('/reels')({
 })
 
 function Reels() {
+  const { t, lang } = useUI()
   return (
     <section className="sinfo">
       <h1>Reels</h1>
-      <p className="note">Filem pendek 50 saat. Dramatisasi dengan visual dan suara AI.</p>
+      <p className="note">{lang === 'ms' ? 'Filem pendek dengan visual dan suara AI.' : 'Short films with AI visuals and voices.'}</p>
       <div className="rgrid">
-        {tokohList.map((t) => (
-          <Link key={t.id} to="/tokoh/$handle" params={{ handle: t.handle }} className="rc">
-            <img src={t.reel.poster} alt={`Poster filem ${t.name}`} />
-            <span className="play">
-              <span>▶</span>
-            </span>
-            <span className="dur">0:{t.reel.seconds}</span>
-            <b>{t.name}</b>
-          </Link>
-        ))}
+        {tokohList.map((person) => <ReelPoster key={person.id} person={person} layout="gallery" />)}
         <div className="rc soon">
           <b>{upcoming[0]}</b>
-          <span className="note">Menyusul</span>
+          <span className="note">{t.episodeSoon}</span>
         </div>
       </div>
     </section>
