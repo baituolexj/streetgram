@@ -13,7 +13,7 @@ export const Route = createFileRoute('/api/admin/npc-wake')({
         const param = new URL(request.url).searchParams.get('tokoh') ?? ''
         const id = tokohByUuidOrSlug(param)
         if (!id || !isActiveTokoh(id)) return json({ error: `no active tokoh "${param}"` }, 404)
-        const r = await (await tokohAgent(id)).wake()
+        const r = await (await tokohAgent(id)).wake('manual')
         return json(r, r.outcome === 'failed' ? 502 : 200, { 'cache-control': 'no-store' })
       },
     },

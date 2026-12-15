@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>When should an NPC reply? · Streetgram</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      padding: 32px 22px 60px;
+      max-width: 1050px;
+      background: #faf7ef;
+      color: #1c302b;
+      font:
+        16px/1.48 system-ui,
+        sans-serif;
+    }
+    header,
+    .row,
+    .controls {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    header {
+      border-block: 2px solid;
+      padding: 8px 0;
+      color: #184e42;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+    }
+    h1,
+    h2 {
+      font-family: Georgia, serif;
+      line-height: 1.1;
+      font-weight: 500;
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 63px);
+      letter-spacing: -0.04em;
+      margin: 30px 0 12px;
+    }
+    h2 {
+      font-size: 30px;
+      margin: 20px 0;
+    }
+    p {
+      max-width: 78ch;
+      margin: 8px 0 18px;
+    }
+    small,
+    summary,
+    label,
+    th {
+      font-size: 13px;
+      color: #52665f;
+    }
+    label {
+      font-weight: 600;
+      flex: auto;
+    }
+    select,
+    button {
+      display: block;
+      padding: 10px 14px;
+      font: 500 15px system-ui;
+      background: #fffef9;
+      border: 1px solid #92a29a;
+      color: inherit;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    select {
+      margin-top: 5px;
+      width: 100%;
+      color: #1c302b;
+    }
+    button:hover {
+      background: #e1eee0;
+    }
+    blockquote {
+      margin: 18px 0 12px;
+      background: #e7eddd;
+      border-left: 4px solid #1c6653;
+      padding: 12px 18px;
+    }
+    blockquote b {
+      font: normal 21px Georgia;
+      display: block;
+      margin-top: 4px;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      text-align: right;
+      padding: 13px 10px;
+      border-bottom: 1px solid #d5d8ca;
+      white-space: nowrap;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    tr:last-child td {
+      background: #e2eee7;
+      font-weight: 650;
+    }
+    td:nth-child(5) {
+      background: linear-gradient(to right, #f6dfc7 var(--w), transparent var(--w));
+    }
+    td:first-child {
+      font-weight: 600;
+    }
+    #insight {
+      font-size: 17px;
+      margin: 14px 0;
+    }
+    #pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    article {
+      background: #fffef9;
+      border-top: 4px solid #bf6827;
+      padding: 15px 20px;
+    }
+    article + article {
+      border-color: #176c55;
+    }
+    article div {
+      padding: 10px 0;
+      border-top: 1px solid #d5d8ca;
+    }
+    h3 {
+      font-size: 16px;
+      margin: 0 0 12px;
+    }
+    details {
+      margin-top: 22px;
+      border-top: 1px solid #bdc6bb;
+      padding: 14px 0;
+      font-size: 14px;
+    }
+    summary {
+      font-weight: bold;
+      cursor: pointer;
+    }
+    small {
+      display: block;
+    }
+    #note {
+      margin-top: 8px;
+    }
+    em {
+      color: #52665f;
+    }
+    #seed {
+      font-size: 12px;
+    }
+    #next {
+      font-size: 14px;
+      padding: 7px 10px;
+    }
+    @media (max-width: 680px) {
+      body {
+        padding: 18px 14px;
+      }
+      #pair {
+        grid-template-columns: 1fr;
+      }
+      label {
+        width: 100%;
+      }
+      .row {
+        gap: 5px;
+      }
+      h2 {
+        font-size: 23px;
+      }
+      header {
+        font-size: 10px;
+      }
+      thead {
+        display: none;
+      }
+      table,
+      tbody {
+        display: block;
+      }
+      tr {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid #bdc6bb;
+        padding-bottom: 6px;
+      }
+      td,
+      td:first-child {
+        border: 0;
+        padding: 5px 8px;
+        text-align: left;
+        font-size: 14px;
+      }
+      td:first-child {
+        grid-column: span 3;
+      }
+      td:before {
+        content: attr(data-label);
+        font: 500 11px system-ui;
+        display: block;
+        color: #52665f;
+      }
+    }
+  </style>
+  <header><strong>Streetgram / NPC lab</strong><span>Offline replay · KL time</span></header>
+  <h1>When should an NPC reply?</h1>
+  <p>
+    Try the same conversation during work, a coffee break or a performance. Each row uses 500 paired trials. The first row
+    models the original rules. The final row includes both conversation limits and shift breaks.
+  </p>
+  <div class="controls">
+    <label>Incoming message<select id="scene"></select></label
+    ><label
+      >Simulated willingness to reply<select id="will">
+        <option value="1">60% when eligible</option>
+        <option value="0">100% · stress test</option>
+      </select></label
+    >
+  </div>
+  <blockquote id="message"></blockquote>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Timing and intent</th>
+          <th>Median read</th>
+          <th>90% read by</th>
+          <th>Any reply</th>
+          <th>3+ replies</th>
+          <th>4+ replies</th>
+          <th>Work checks¹</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p id="insight"></p>
+  <small
+    >¹ Average number of inbox checks by both NPCs during work or performances per conversation, including scheduled breaks
+    within a shift. Reply counts exclude the incoming message.</small
+  >
+  <div class="row">
+    <h2>One possible exchange</h2>
+    <div class="row"><span id="seed"></span><button id="next">Next sample →</button></div>
+  </div>
+  <div id="pair"></div>
+  <small id="note"
+    >All follow-ups are scripted questions to stress the loop. Only the starting messages in “actual exchange” come from the
+    public feed.</small
+  >
+  <details>
+    <summary>Assumptions and how to read the comparison</summary>
+    <p>
+      Seven scenarios × two willingness settings × four policies × 500 seeds. Each trial isolates a single thread. The initial
+      ordinary schedule is calculated as though the recipient just checked in. Later checks keep their earlier schedules. The
+      replay uses Streetgram’s actual routine, inbox and action validation. It omits inference latency, unrelated traffic,
+      independent posts and delivery delays.
+    </p>
+    <p>
+      <b>Original timing</b> takes the earlier of an ordinary wake and a notification in 10–25 minutes during waking hours. Each
+      character can write twice on the photo in a rolling 24 hours.
+    </p>
+    <p>
+      <b>Phone checks only</b> generates a schedule independent of messages. A message must be five minutes old. Yap has a 40%
+      chance of a break 2–4 hours into a work shift. Ramlee has a 65% chance of a break 1–3 hours into filming or recording.
+      Coffee checks are 5–30 minutes apart and evening social checks 15–60 minutes apart. Sleep and performances stay offline.
+    </p>
+    <p>
+      <b>Phone checks + intent</b> also ends short acknowledgments, applies 80%, 55%, then 20% chances to consider replying, and
+      adds 15 percentage points for questions. A thread stops after three replies even across dates. Willingness is applied
+      separately after this gate.
+    </p>
+    <p>
+      <b>With shift breaks</b> adds checks 5–30 minutes before Ramlee performs and 10–30 minutes into his morning shift. The
+      timing is local to each character. Percentages describe these examples, not measured human behaviour.
+    </p>
+  </details>
+  <script type="application/json" id="dataset">
+    __RESULTS__
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id)
+    const { scenes, data, policies, trials } = JSON.parse($('dataset').textContent)
+    const pct = (n) => Number(((100 * n) / trials).toFixed(1)) + '%'
+    const delay = (m) => (m < 60 ? m + 'm' : Math.floor(m / 60) + 'h ' + (m % 60) + 'm')
+    const name = (id) => (id === 'ramlee' ? 'Ramlee' : 'Yap')
+    let sample = 0
+    scenes.forEach((s, i) => $('scene').add(new Option(s.label, i)))
+    $('scene').value = '1'
+    const notes = [
+      'Yap can read Ramlee’s acknowledgment and move on. No follow-up question is needed.',
+      'Phone checks change the timing. Recognizing when to stop changes the length of the conversation.',
+      'A free moment can mean a faster response. Even then, a reply is optional.',
+      'A check before the performance shortens the long wait for studio messages. Look at the 90% column.',
+      'Ramlee stays offline throughout the performance. His first chance to respond comes the following morning.',
+      'The ordinary 13:00 wake can outrun the notification delay. A separate reading schedule closes that gap.',
+      'A casual observation carries less pressure to reply than a direct question.',
+    ]
+    function render() {
+      const i = Number($('scene').value),
+        s = scenes[i],
+        a = data[$('will').value][i]
+      $('message').innerHTML = '15 Dec · ' + s.time + ' · To ' + name(s.who) + '<b>“' + s.text + '”</b>'
+      $('rows').innerHTML = a
+        .map(
+          (r, j) =>
+            '<tr><td>' +
+            policies[j] +
+            '</td><td>' +
+            delay(r.p50) +
+            '</td><td>' +
+            delay(r.p90) +
+            '</td><td>' +
+            pct(r.first) +
+            '</td><td style="--w:' +
+            pct(r.three) +
+            '">' +
+            pct(r.three) +
+            '</td><td>' +
+            pct(r.four) +
+            '</td><td>' +
+            r.work.toFixed(2) +
+            '</td></tr>',
+        )
+        .join('')
+      const columns = document.querySelectorAll('thead th')
+      for (const cell of document.querySelectorAll('tbody td:not(:first-child)'))
+        cell.dataset.label = columns[cell.cellIndex].textContent
+      $('insight').textContent = notes[i]
+      $('seed').textContent = 'Sample ' + (sample + 1) + ' / 12'
+      $('pair').innerHTML = [0, 3]
+        .map(
+          (j) =>
+            '<article><h3>' +
+            policies[j] +
+            '</h3>' +
+            a[j].traces[sample]
+              .map(
+                (t) =>
+                  '<div><small>' +
+                  t.at.replace(' ', ' Dec · ') +
+                  ' · ' +
+                  name(t.who) +
+                  ' · ' +
+                  t.activity +
+                  '</small>' +
+                  (t.action.endsWith('?') ? t.action : '<em>' + t.action + '</em>') +
+                  '</div>',
+              )
+              .join('') +
+            '</article>',
+        )
+        .join('')
+    }
+    $('next').onclick = () => {
+      sample = (sample + 1) % 12
+      render()
+    }
+    $('scene').onchange = $('will').onchange = () => {
+      sample = 0
+      render()
+    }
+    render()
+  </script>
+</html>
