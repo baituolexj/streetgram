@@ -1,28 +1,40 @@
 import { useEffect, useState } from 'react'
 import type { ReelLink } from './youtube'
 
-// Links synced from the channel feed by the hourly cron, fetched once per page load.
-let cache: Promise<Record<string, ReelLink>> | null = null
+interface SiteData {
+  reels: Record<string, ReelLink>
+  shop: { comic?: string; cards?: string }
+}
+// Synced + manual links (/api/reels), fetched once per page load.
+let cache: Promise<SiteData> | null = null
 const load = () =>
   (cache ??= fetch('/api/reels')
-    .then((r) => (r.ok ? r.json() : { reels: {} }))
-    .then((d) => (d as { reels?: Record<string, ReelLink> }).reels ?? {})
-    .catch(() => ({})))
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((d: Partial<SiteData>) => ({ reels: d.reels ?? {}, shop: d.shop ?? {} }))
+    .catch(() => ({ reels: {}, shop: {} })))
 
-/** YouTube link for a tokoh: the synced one when there is one, else the one in tokoh.ts. */
-export function useReelLink(t: { handle: string; reel: { youtube?: string } }): string | undefined {
-  const all = useSyncedReels()
-  return all?.[t.handle]?.url ?? t.reel.youtube
-}
-
-export function useSyncedReels(): Record<string, ReelLink> | null {
-  const [reels, setReels] = useState<Record<string, ReelLink> | null>(null)
+function useSiteData(): SiteData | null {
+  const [data, setData] = useState<SiteData | null>(null)
   useEffect(() => {
     let on = true
-    load().then((r) => on && setReels(r))
+    load().then((d) => on && setData(d))
     return () => {
       on = false
     }
   }, [])
-  return reels
+  return data
+}
+
+/** YouTube link for a tokoh: manual or synced when there is one, else the one in tokoh.ts. */
+export function useReelLink(t: { handle: string; reel: { youtube?: string } }): string | undefined {
+  return useSiteData()?.reels[t.handle]?.url ?? t.reel.youtube
+}
+
+export function useSyncedReels(): Record<string, ReelLink> | null {
+  return useSiteData()?.reels ?? null
+}
+
+/** Gumroad links set in /admin → Terbit. */
+export function useShopLinks(): SiteData['shop'] {
+  return useSiteData()?.shop ?? {}
 }

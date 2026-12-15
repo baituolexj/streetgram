@@ -150,3 +150,22 @@ describe('youtube sync', () => {
     expect(validChannelId('UC' + 'a'.repeat(22))).toBe(true)
   })
 })
+
+import { applyLinks, validGumroad, validYoutube } from '../src/lib/links'
+describe('manual publish links', () => {
+  const handles = tokohList.map((t) => t.handle)
+  it('accepts YouTube and Gumroad links and rejects others', () => {
+    expect(validYoutube('https://www.youtube.com/shorts/nGfuc29DNhs')).toBe(true)
+    expect(validYoutube('https://evil.example/shorts/nGfuc29DNhs')).toBe(false)
+    expect(validGumroad('https://baituolexj.gumroad.com/l/zgsgqn')).toBe(true)
+    expect(validGumroad('https://gumroad.com.evil.io/l/x')).toBe(false)
+  })
+  it('sets, clears and validates', () => {
+    const a = applyLinks({ youtube: {}, shop: {} }, { youtube: { yapahloy: 'https://youtu.be/nGfuc29DNhs' }, shop: { comic: 'https://baituolexj.gumroad.com/l/zgsgqn' } }, handles)
+    expect(typeof a).toBe('object')
+    const b = applyLinks(a as never, { youtube: { yapahloy: null } }, handles)
+    expect((b as { youtube: object }).youtube).toEqual({})
+    expect(typeof applyLinks(a as never, { youtube: { nobody: 'https://youtu.be/nGfuc29DNhs' } }, handles)).toBe('string')
+    expect(typeof applyLinks(a as never, { shop: { comic: 'https://example.com' } }, handles)).toBe('string')
+  })
+})

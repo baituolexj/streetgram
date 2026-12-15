@@ -6,11 +6,8 @@ import { useSyncedReels } from '../lib/useReels'
 
 const KEY = 'sg-mini-closed'
 
-/** The YouTube video id from a youtube.com/shorts/ID or youtu.be/ID link. */
-export function ytId(url: string): string | null {
-  const m = url.match(/(?:shorts\/|youtu\.be\/|[?&]v=)([A-Za-z0-9_-]{11})/)
-  return m ? m[1] : null
-}
+import { ytId } from '../lib/yt'
+export { ytId }
 
 
 /**

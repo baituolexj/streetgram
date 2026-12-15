@@ -55,6 +55,9 @@ them, falling back to `reel.youtube` in `tokoh.ts`.
 - Set `YT_CHANNEL_ID` in `cloudflare.config.ts` to the channel's `UC…` id.
 - Run it now: `curl -X POST -H "authorization: Bearer $ADMIN_TOKEN" https://<site>/api/admin/sync-reels`.
 
+## Publishing
+See [docs/PUBLISHING.md](docs/PUBLISHING.md): quick links in `/admin` → Terbit, new episodes by PR.
+
 ## Deploy
 ```sh
 npx wrangler r2 bucket create streetgram-uploads   # once
