@@ -12,7 +12,12 @@ function Reels() {
   const { t, lang } = useUI()
   return (
     <section className="sinfo">
-      <h1>Reels</h1>
+      <div className="reels-heading">
+        <h1>Reels</h1>
+        <a className="shorts-link" href="https://www.youtube.com/@liongkhaijiet5014/shorts" target="_blank" rel="noopener">
+          <span aria-hidden="true">▶</span>{lang === 'ms' ? 'Ikuti di YouTube' : 'Follow on YouTube'} ↗
+        </a>
+      </div>
       <p className="note">{lang === 'ms' ? 'Filem pendek dengan visual dan suara AI.' : 'Short films with AI visuals and voices.'}</p>
       <div className="rgrid">
         {tokohList.map((person) => <ReelPoster key={person.id} person={person} layout="gallery" />)}

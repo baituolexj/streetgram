@@ -34,3 +34,12 @@ export function applyLinks(
   next.updated = new Date().toISOString()
   return next
 }
+
+// The original cards URL was configured before publication. Terbit can enable it once live.
+export function checkoutLinks(manual: SiteLinks['shop'], build: SiteLinks['shop']) {
+  const draftCards = 'https://baituolexj.gumroad.com/l/tkpuoz'
+  return {
+    comic: manual.comic || build.comic || 'https://baituolexj.gumroad.com/l/zgsgqn',
+    cards: manual.cards || (build.cards === draftCards ? undefined : build.cards),
+  }
+}

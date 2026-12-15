@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as KedaiRouteImport } from './routes/kedai'
 import { Route as ReelsRouteImport } from './routes/reels'
 import { Route as ApiPhotosRouteImport } from './routes/api/photos'
 import { Route as ApiReelsRouteImport } from './routes/api/reels'
@@ -31,6 +32,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KedaiRoute = KedaiRouteImport.update({
+  id: '/kedai',
+  path: '/kedai',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReelsRoute = ReelsRouteImport.update({
@@ -92,6 +98,7 @@ const ApiAdminUploadsRoute = ApiAdminUploadsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/kedai': typeof KedaiRoute
   '/reels': typeof ReelsRoute
   '/api/photos': typeof ApiPhotosRoute
   '/api/reels': typeof ApiReelsRoute
@@ -107,6 +114,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/kedai': typeof KedaiRoute
   '/reels': typeof ReelsRoute
   '/api/photos': typeof ApiPhotosRoute
   '/api/reels': typeof ApiReelsRoute
@@ -123,6 +131,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/kedai': typeof KedaiRoute
   '/reels': typeof ReelsRoute
   '/api/photos': typeof ApiPhotosRoute
   '/api/reels': typeof ApiReelsRoute
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/kedai'
     | '/reels'
     | '/api/photos'
     | '/api/reels'
@@ -155,6 +165,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/admin'
+    | '/kedai'
     | '/reels'
     | '/api/photos'
     | '/api/reels'
@@ -170,6 +181,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/kedai'
     | '/reels'
     | '/api/photos'
     | '/api/reels'
@@ -186,6 +198,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  KedaiRoute: typeof KedaiRoute
   ReelsRoute: typeof ReelsRoute
   ApiPhotosRoute: typeof ApiPhotosRoute
   ApiReelsRoute: typeof ApiReelsRoute
@@ -213,6 +226,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kedai': {
+      id: '/kedai'
+      path: '/kedai'
+      fullPath: '/kedai'
+      preLoaderRoute: typeof KedaiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reels': {
@@ -298,6 +318,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  KedaiRoute: KedaiRoute,
   ReelsRoute: ReelsRoute,
   ApiPhotosRoute: ApiPhotosRoute,
   ApiReelsRoute: ApiReelsRoute,
