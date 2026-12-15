@@ -76,6 +76,8 @@ main{padding:18px 0 90px;max-width:560px;width:100%;justify-self:center}
 .fact small{display:block;color:var(--mute);margin-top:3px}
 .cmt{padding:0 12px 12px;font-size:13px;color:var(--mute)}
 .cmt b{color:var(--ink)}
+.cmt.indented{margin-top:-6px;padding-left:24px}
+.cmt .npc{font:600 11px system-ui;opacity:.8;margin-left:6px;white-space:nowrap}
 .pin{font-size:12px;color:var(--mute);padding:10px 12px 0;display:flex;gap:6px}
 .reel .media img{aspect-ratio:4/5}
 .play{position:absolute;inset:0;display:grid;place-items:center}

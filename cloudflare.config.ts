@@ -1,4 +1,4 @@
-import { bindings, defineConfig, triggers } from "cf/config";
+import { bindings, defineConfig, exports, triggers } from "cf/config";
 
 export default defineConfig({
 	worker: {
@@ -9,10 +9,13 @@ export default defineConfig({
 		],
 		entrypoint: "./src/server.ts",
 		domains: ["streetgram.liongkj.com"],
-		// Hourly: sync the channel's Shorts to tokoh (src/lib/reels.server.ts).
 		triggers: [triggers.scheduled({ schedule: "17 * * * *" })],
 		observability: {
 			enabled: true,
+		},
+		exports: {
+			Feed: exports.durableObject({ storage: "sqlite" }),
+			Tokoh: exports.durableObject({ storage: "sqlite" }),
 		},
 		env: {
 			// The YouTube channel to sync Shorts from (the UC… id). Public, not a secret.
@@ -24,6 +27,10 @@ export default defineConfig({
 			}),
 			// Cloudflare Images: resizes approved photos from R2 on the fly (/api/photos?key=…&w=…).
 			IMAGES: bindings.images(),
+			AI: bindings.ai(),
+			AI_GATEWAY_ID: bindings.text("streetgram-npc"),
+			NPC_MODEL: bindings.text("google/gemma-4-31b-it:free"),
+			NPC_DAILY_LLM_CAP: bindings.text("30"),
 			UPLOAD_LIMITER: bindings.rateLimit({
 				namespace: "1001",
 				simple: { limit: 10, period: 60 },

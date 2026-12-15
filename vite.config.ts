@@ -5,5 +5,5 @@ import { cloudflare } from '@cloudflare/vite-plugin'
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
-  plugins: [cloudflare({ viteEnvironment: { name: 'ssr' } }), tanstackStart(), viteReact()],
+  plugins: [cloudflare({ viteEnvironment: { name: 'ssr' }, remoteBindings: false }), tanstackStart(), viteReact()],
 })

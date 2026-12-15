@@ -2,24 +2,28 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { PostCard, ProductCard, ReelCard, StoryRow } from '../components/Feed'
 import { useUI } from '../components/ui'
-import { photoPosts } from '../data/tokoh'
+import { feedAt } from '../data/feed'
+import { loadNpcFeed } from '../lib/npc.functions'
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [{ property: 'og:image', content: '/img/yap-jalan.jpg' }] }),
+  loader: () => loadNpcFeed(),
   component: Home,
 })
 
 function Home() {
   const [tab, setTab] = useState<'untuk' | 'ikuti'>('untuk')
   const ui = useUI()
-  const list = tab === 'untuk' ? photoPosts : photoPosts.filter((p) => ui.follow.has(p.tokoh))
+  const { serverNow, items } = Route.useLoaderData()
+  const feed = feedAt(new Date(serverNow), items)
+  const list = tab === 'untuk' ? feed.photos : feed.photos.filter((p) => ui.follow.has(p.tokoh))
   return (
     <>
       <div className="hero">
         <h1>{ui.t.heroTitle}</h1>
         <p>{ui.t.heroSub}</p>
       </div>
-      <StoryRow />
+      <StoryRow statuses={feed.statuses} now={serverNow} />
       <div className="ftabs" role="tablist">
         <button role="tab" aria-selected={tab === 'untuk'} onClick={() => setTab('untuk')}>
           {ui.t.tabForYou}
