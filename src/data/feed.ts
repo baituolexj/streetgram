@@ -11,7 +11,12 @@ export interface FeedComment extends SourcedComment {
 export interface FeedPhoto extends Omit<PhotoPost, 'likedBy' | 'comments'> {
   likedBy: TokohId[]
   comments: FeedComment[]
+  // Set on a 10-second reel an agent posted. `image` then holds the same URL.
+  video?: string
+  publishAt?: number
 }
+
+export const npcMediaUrl = (file: string) => `/api/npc-media?key=${encodeURIComponent(file)}`
 export interface FeedStatus extends StatusPost {
   publishAt?: number
 }
@@ -41,18 +46,31 @@ function threadOneLevel(comments: SourcedComment[]): FeedComment[] {
 
 export function feedAt(now: Date, items: NpcItem[]): Feed {
   const live = items.filter((i) => i.publishAt <= now.getTime()).sort((a, b) => a.publishAt - b.publishAt)
-  const photos: FeedPhoto[] = posts
-    .filter((p): p is PhotoPost => p.kind === 'photo')
-    .map((p) => {
-      const likedBy = [...(p.likedBy ?? [])]
-      const comments: SourcedComment[] = (p.comments ?? []).map((c) => ({ ...c, npc: false }))
-      for (const i of live) {
-        if (i.kind === 'like' && i.on === p.id && !likedBy.includes(i.tokoh)) likedBy.push(i.tokoh)
-        if (i.kind === 'comment' && i.on === p.id)
-          comments.push({ id: i.id, by: i.tokoh, text: i.text, npc: true, ...(i.replyTo ? { replyTo: i.replyTo } : {}) })
-      }
-      return { ...p, likedBy, comments: threadOneLevel(comments) }
-    })
+  const npcPosts: Array<PhotoPost & { video?: string; publishAt: number }> = live
+    .filter((i) => i.kind === 'post')
+    .reverse()
+    .map((i) => ({
+      id: i.id,
+      tokoh: i.tokoh,
+      kind: 'photo',
+      image: npcMediaUrl(i.file),
+      ...(i.media === 'reel' ? { video: npcMediaUrl(i.file) } : {}),
+      alt: i.alt,
+      caption: i.caption,
+      why: 'Hantaran baharu',
+      publishAt: i.publishAt,
+    }))
+  const staticPhotos = posts.filter((p): p is PhotoPost => p.kind === 'photo')
+  const photos: FeedPhoto[] = [...npcPosts, ...staticPhotos].map((p) => {
+    const likedBy = [...(p.likedBy ?? [])]
+    const comments: SourcedComment[] = (p.comments ?? []).map((c) => ({ ...c, npc: false }))
+    for (const i of live) {
+      if (i.kind === 'like' && i.on === p.id && !likedBy.includes(i.tokoh) && i.tokoh !== p.tokoh) likedBy.push(i.tokoh)
+      if (i.kind === 'comment' && i.on === p.id)
+        comments.push({ id: i.id, by: i.tokoh, text: i.text, npc: true, ...(i.replyTo ? { replyTo: i.replyTo } : {}) })
+    }
+    return { ...p, likedBy, comments: threadOneLevel(comments) }
+  })
   const npcStatuses: FeedStatus[] = live
     .filter((i) => i.kind === 'status')
     .filter((i) => now.getTime() - i.publishAt < STATUS_LIFETIME)
