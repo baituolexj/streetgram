@@ -24,6 +24,7 @@ const SCHEMA = [
   )`,
   `CREATE UNIQUE INDEX IF NOT EXISTS one_like_per_post ON items (tokoh, on_post) WHERE kind = 'like'`,
   `CREATE INDEX IF NOT EXISTS by_publish_at ON items (publish_at)`,
+  `CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value INTEGER NOT NULL)`,
 ]
 
 const LIST_WINDOW = 14 * 24 * HOUR
@@ -91,7 +92,16 @@ export class FeedStore {
     return added
   }
 
+  isPaused(): boolean {
+    return this.sql.exec(`SELECT value FROM settings WHERE name = 'paused'`)[0]?.value === 1
+  }
+
+  setPaused(on: boolean): void {
+    this.sql.exec(`INSERT INTO settings (name, value) VALUES ('paused', ?) ON CONFLICT (name) DO UPDATE SET value = excluded.value`, on ? 1 : 0)
+  }
+
   list(now: number): NpcItem[] {
+    if (this.isPaused()) return []
     return this.sql
       .exec(
         'SELECT * FROM items WHERE hidden = 0 AND publish_at <= ? AND publish_at > ? ORDER BY publish_at DESC, id DESC LIMIT ?',

@@ -14,7 +14,6 @@ interface NpcEnv {
   AI_GATEWAY_ID?: string
   NPC_MODEL?: string
   NPC_DAILY_LLM_CAP?: string
-  PAUSED?: string
 }
 
 export class Feed extends DurableObject {
@@ -25,6 +24,13 @@ export class Feed extends DurableObject {
   }
   list(): NpcItem[] {
     return this.store.list(Date.now())
+  }
+  isPaused(): boolean {
+    return this.store.isPaused()
+  }
+  setPaused(on: boolean): boolean {
+    this.store.setPaused(on)
+    return this.store.isPaused()
   }
   hide(id: string): boolean {
     return this.store.hide(id)
@@ -95,9 +101,9 @@ export class Tokoh extends Agent<Cloudflare.Env> {
   }
 
   private async act(id: TokohId, now: Date): Promise<WakeOutcome> {
-    if (this.cfg.PAUSED === 'true') return { outcome: 'paused' }
-    if (!this.takeLlmCall(now)) return { outcome: 'capped' }
     const feed = feedObject()
+    if (await feed.isPaused()) return { outcome: 'paused' }
+    if (!this.takeLlmCall(now)) return { outcome: 'capped' }
     const view = feedAt(now, await feed.list())
     const facts = factsFor(id)
     const llm = await this.ask(id, view, facts, now)
