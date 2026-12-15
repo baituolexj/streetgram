@@ -1,4 +1,5 @@
-import { useReelLink } from '../lib/useReels'
+import { ReelPoster } from './ReelPoster'
+import { useSyncedReels } from '../lib/useReels'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { streetBySlug, titleCase } from '../data/streets'
@@ -96,17 +97,20 @@ function share(p: PhotoPost) {
   else navigator.clipboard?.writeText(url).catch(() => {})
 }
 
-export function ReelCard({ id }: { id: TokohId }) {
-  const t = tokoh[id]
+export function ReelCard() {
+  const ui = useUI()
+  const synced = useSyncedReels()
+  const newest = synced && Object.entries(synced).sort((a, b) => b[1].published.localeCompare(a[1].published))[0]
+  const t = tokohList.find((person) => person.handle === newest?.[0]) ?? [...tokohList].reverse().find((person) => person.reel.youtube)
+  if (!t) return null
   const s = streetBySlug(t.street)
-  const yt = useReelLink(t)
   return (
     <article className="post reel">
-      <div className="pin">📌 Disematkan · Reel baharu</div>
+      <div className="pin">{ui.t.pinnedReel}</div>
       <div className="ph">
         <img src={t.avatar} alt="" />
         <div className="who">
-          <b>{t.handle}</b> <span className="fic">FIKSYEN</span>
+          <Link to="/tokoh/$handle" params={{ handle: t.handle }}><b>{t.handle}</b></Link> <span className="fic">{ui.t.fictionBadge}</span>
           <br />
           {s && (
             <Link to="/jalan/$slug" params={{ slug: s.slug }}>
@@ -115,26 +119,7 @@ export function ReelCard({ id }: { id: TokohId }) {
           )}
         </div>
       </div>
-      <div className="media">
-        <img src={t.reel.poster} alt={`Poster filem ${t.name}`} />
-        <span className="ai">Dramatisasi · AI</span>
-        <div className="play">
-          <span>▶</span>
-        </div>
-        <span className="dur">0:{t.reel.seconds}</span>
-      </div>
-      <div className="cap">
-        <b>{t.handle}</b>Kisah saya dalam {t.reel.seconds} saat.
-      </div>
-      <div className="buy">
-        {yt ? (
-          <a href={yt} target="_blank" rel="noopener">
-            Tonton di YouTube
-          </a>
-        ) : (
-          <button disabled>Pautan YouTube menyusul</button>
-        )}
-      </div>
+      <ReelPoster person={t} layout="feed" />
     </article>
   )
 }

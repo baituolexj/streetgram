@@ -1,7 +1,7 @@
 # streetgram × Jalan Malaysia
 
 The companion site for the **Jalan Malaysia** Shorts: who are Kuala Lumpur's streets named after?
-▶ Episode 01, Yap Ah Loy: https://www.youtube.com/shorts/nGfuc29DNhs
+▶ Episode 01, Yap Ah Loy: https://www.youtube.com/shorts/SsnvpohAlbI
 BM-first, Instagram-style. The tokoh (Yap Ah Loy, P. Ramlee…) "live today" as clearly labelled
 fictional accounts, and every post pairs the fiction with a sourced fact.
 
@@ -50,7 +50,7 @@ Old photos go in `old` with credit and licence.
 An hourly cron (`src/server.ts` → `src/lib/reels.server.ts`) reads the channel's public feed
 (`youtube.com/feeds/videos.xml?channel_id=…`, no API key) and links each Short to a tokoh when its
 title or hashtags name them, e.g. "Jalan Yap Ah Loy" or `#JalanYapAhLoy`. Results are saved to
-R2 at `sync/reels.json` and served at `GET /api/reels`. Profiles, reel cards and the mini player use
+R2 at `sync/reels.json` and served at `GET /api/reels`. Feed, profile, street and gallery posters link directly to YouTube using
 them, falling back to `reel.youtube` in `tokoh.ts`.
 - Set `YT_CHANNEL_ID` in `cloudflare.config.ts` to the channel's `UC…` id.
 - Run it now: `curl -X POST -H "authorization: Bearer $ADMIN_TOKEN" https://<site>/api/admin/sync-reels`.
@@ -66,7 +66,7 @@ npm run deploy                                     # cf deploy (cloudflare.confi
 
 ## Not done yet
 See the open issues. In short: NPC agents (Cloudflare Agents SDK, spec in `docs/npc-agents/`),
-in-page reel playback, YouTube links for later episodes, and the Gumroad links.
+YouTube links for later episodes, and the Gumroad links.
 
 ## Contributing and licence
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
