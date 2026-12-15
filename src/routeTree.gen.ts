@@ -21,6 +21,8 @@ import { Route as JalanIndexRouteImport } from './routes/jalan.index'
 import { Route as JalanSlugRouteImport } from './routes/jalan.$slug'
 import { Route as TokohHandleRouteImport } from './routes/tokoh.$handle'
 import { Route as ApiAdminLinksRouteImport } from './routes/api/admin.links'
+import { Route as ApiAdminNpcHideRouteImport } from './routes/api/admin.npc-hide'
+import { Route as ApiAdminNpcWakeRouteImport } from './routes/api/admin.npc-wake'
 import { Route as ApiAdminSyncReelsRouteImport } from './routes/api/admin.sync-reels'
 import { Route as ApiAdminUploadsRouteImport } from './routes/api/admin.uploads'
 
@@ -84,6 +86,16 @@ const ApiAdminLinksRoute = ApiAdminLinksRouteImport.update({
   path: '/api/admin/links',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminNpcHideRoute = ApiAdminNpcHideRouteImport.update({
+  id: '/api/admin/npc-hide',
+  path: '/api/admin/npc-hide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminNpcWakeRoute = ApiAdminNpcWakeRouteImport.update({
+  id: '/api/admin/npc-wake',
+  path: '/api/admin/npc-wake',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminSyncReelsRoute = ApiAdminSyncReelsRouteImport.update({
   id: '/api/admin/sync-reels',
   path: '/api/admin/sync-reels',
@@ -108,6 +120,8 @@ export interface FileRoutesByFullPath {
   '/tokoh/$handle': typeof TokohHandleRoute
   '/jalan/': typeof JalanIndexRoute
   '/api/admin/links': typeof ApiAdminLinksRoute
+  '/api/admin/npc-hide': typeof ApiAdminNpcHideRoute
+  '/api/admin/npc-wake': typeof ApiAdminNpcWakeRoute
   '/api/admin/sync-reels': typeof ApiAdminSyncReelsRoute
   '/api/admin/uploads': typeof ApiAdminUploadsRoute
 }
@@ -124,6 +138,8 @@ export interface FileRoutesByTo {
   '/tokoh/$handle': typeof TokohHandleRoute
   '/jalan': typeof JalanIndexRoute
   '/api/admin/links': typeof ApiAdminLinksRoute
+  '/api/admin/npc-hide': typeof ApiAdminNpcHideRoute
+  '/api/admin/npc-wake': typeof ApiAdminNpcWakeRoute
   '/api/admin/sync-reels': typeof ApiAdminSyncReelsRoute
   '/api/admin/uploads': typeof ApiAdminUploadsRoute
 }
@@ -141,6 +157,8 @@ export interface FileRoutesById {
   '/tokoh/$handle': typeof TokohHandleRoute
   '/jalan/': typeof JalanIndexRoute
   '/api/admin/links': typeof ApiAdminLinksRoute
+  '/api/admin/npc-hide': typeof ApiAdminNpcHideRoute
+  '/api/admin/npc-wake': typeof ApiAdminNpcWakeRoute
   '/api/admin/sync-reels': typeof ApiAdminSyncReelsRoute
   '/api/admin/uploads': typeof ApiAdminUploadsRoute
 }
@@ -159,6 +177,8 @@ export interface FileRouteTypes {
     | '/tokoh/$handle'
     | '/jalan/'
     | '/api/admin/links'
+    | '/api/admin/npc-hide'
+    | '/api/admin/npc-wake'
     | '/api/admin/sync-reels'
     | '/api/admin/uploads'
   fileRoutesByTo: FileRoutesByTo
@@ -175,6 +195,8 @@ export interface FileRouteTypes {
     | '/tokoh/$handle'
     | '/jalan'
     | '/api/admin/links'
+    | '/api/admin/npc-hide'
+    | '/api/admin/npc-wake'
     | '/api/admin/sync-reels'
     | '/api/admin/uploads'
   id:
@@ -191,6 +213,8 @@ export interface FileRouteTypes {
     | '/tokoh/$handle'
     | '/jalan/'
     | '/api/admin/links'
+    | '/api/admin/npc-hide'
+    | '/api/admin/npc-wake'
     | '/api/admin/sync-reels'
     | '/api/admin/uploads'
   fileRoutesById: FileRoutesById
@@ -208,6 +232,8 @@ export interface RootRouteChildren {
   TokohHandleRoute: typeof TokohHandleRoute
   JalanIndexRoute: typeof JalanIndexRoute
   ApiAdminLinksRoute: typeof ApiAdminLinksRoute
+  ApiAdminNpcHideRoute: typeof ApiAdminNpcHideRoute
+  ApiAdminNpcWakeRoute: typeof ApiAdminNpcWakeRoute
   ApiAdminSyncReelsRoute: typeof ApiAdminSyncReelsRoute
   ApiAdminUploadsRoute: typeof ApiAdminUploadsRoute
 }
@@ -298,6 +324,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminLinksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/npc-hide': {
+      id: '/api/admin/npc-hide'
+      path: '/api/admin/npc-hide'
+      fullPath: '/api/admin/npc-hide'
+      preLoaderRoute: typeof ApiAdminNpcHideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/npc-wake': {
+      id: '/api/admin/npc-wake'
+      path: '/api/admin/npc-wake'
+      fullPath: '/api/admin/npc-wake'
+      preLoaderRoute: typeof ApiAdminNpcWakeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/sync-reels': {
       id: '/api/admin/sync-reels'
       path: '/api/admin/sync-reels'
@@ -328,6 +368,8 @@ const rootRouteChildren: RootRouteChildren = {
   TokohHandleRoute: TokohHandleRoute,
   JalanIndexRoute: JalanIndexRoute,
   ApiAdminLinksRoute: ApiAdminLinksRoute,
+  ApiAdminNpcHideRoute: ApiAdminNpcHideRoute,
+  ApiAdminNpcWakeRoute: ApiAdminNpcWakeRoute,
   ApiAdminSyncReelsRoute: ApiAdminSyncReelsRoute,
   ApiAdminUploadsRoute: ApiAdminUploadsRoute,
 }

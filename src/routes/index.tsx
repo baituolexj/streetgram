@@ -3,18 +3,19 @@ import { useState } from 'react'
 import { PostCard, ProductCard, ReelCard, StoryRow } from '../components/Feed'
 import { useUI } from '../components/ui'
 import { feedAt } from '../data/feed'
+import { loadNpcFeed } from '../lib/npc.functions'
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [{ property: 'og:image', content: '/img/yap-jalan.jpg' }] }),
-  loader: () => ({ serverNow: Date.now() }),
+  loader: () => loadNpcFeed(),
   component: Home,
 })
 
 function Home() {
   const [tab, setTab] = useState<'untuk' | 'ikuti'>('untuk')
   const ui = useUI()
-  const { serverNow } = Route.useLoaderData()
-  const feed = feedAt(new Date(serverNow), [])
+  const { serverNow, items } = Route.useLoaderData()
+  const feed = feedAt(new Date(serverNow), items)
   const list = tab === 'untuk' ? feed.photos : feed.photos.filter((p) => ui.follow.has(p.tokoh))
   return (
     <>
