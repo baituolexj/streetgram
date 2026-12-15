@@ -110,7 +110,7 @@ To delete old evidence, remove `~/.cache/streetgram-verify/evidence/<RUN_ID>` by
 - `bin/sgv`: `setup | up | doctor RUN | ls | env RUN | url RUN | drive RUN SCRIPT.mjs | r2 RUN ls|get|put … | sql RUN CLASS NAME QUERY | seed-reel RUN HANDLE | fixture-jpeg OUT.jpg | down RUN`. Running it with no arguments prints usage.
 - `bin/drive.mjs`: `session(feature)` → `{ page, newVisitor(), go(path), capture(name, locator?), note(name, data), close() }`, plus `check(name, ok, detail)`, `finish()`, `r2.ls(prefix)`, `r2.get(key)`, `URL_`, `TOKEN` and `RUN_ID`. `durable(cls, name)` opens one Durable Object's SQLite file read-only and returns `{ sql(query, ...params), kv(key), close() }`, or null when that object was never created.
 - `journeys/photo-upload.mjs`: a complete, proven journey to copy from.
-- `journeys/npc-life.mjs` checks concurrent wakes, notifications, quiet turns and a threaded reply on fresh state. Run while both agents are awake, 09:00–23:00 KL.
+- `journeys/npc-life.mjs` checks concurrent wakes, independent phone checks, quiet turns and unread comments on fresh state. Run while both agents are available, 09:00–20:00 KL.
 - `journeys/npc-feed.mjs`: tokoh agent wakes with the canned dev reply, the AI label, Tun Razak left alone, pause, and hide.
 - `journeys/tokoh-profiles.mjs` checks UUID links from the feed and street page, handle bookmarks, saved follows and the Following tab.
 - `journeys/tokoh-uuid-migration.sh`: the slug-to-UUID tokoh upgrade from old code to this checkout. Run it directly. It takes about three minutes, because it waits for a legacy agent's alarm.

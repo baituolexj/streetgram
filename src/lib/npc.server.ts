@@ -13,9 +13,9 @@ import { streetBySlug } from '../data/streets'
 import { byUuid, tokoh, tokohByUuidOrSlug, type TokohId } from '../data/tokoh'
 import { FeedStore, type Row } from './feed-store'
 import { deliveryNote, issueBody, issueTitle, type Delivery, type MediaRequest } from './npc-media'
-import { WAKE_MESSAGE, WakeTurn, cleanText, factsFor, factsText, nextAwake, nextDecision, noticeDelay, nowText, openPhotos, soulText, systemRules, type ToolAction } from './npc'
+import { WAKE_MESSAGE, WakeTurn, cleanText, factsFor, factsText, nowText, openPhotos, soulText, systemRules, type ToolAction } from './npc'
 import { decide, decisionText, finish, type Life, type Decision } from './npc-life'
-import { hourInKL, moodAt } from './time'
+import { attention, consider, nextCheck, readThrough } from './npc-attention'
 import { github, githubConfigured, type GithubAppConfig } from './github-app'
 
 interface NpcEnv extends GithubAppConfig {
@@ -35,10 +35,10 @@ export class Feed extends DurableObject {
   list(): NpcItem[] {
     return this.store.list(Date.now())
   }
-  snapshot(id: TokohId) {
+  snapshot(id: TokohId, through: number) {
     const now = Date.now()
     if (this.store.isPaused()) return null
-    return { rows: this.store.list(now), queued: this.store.drafts(id, now) }
+    return { rows: this.store.list(now, { self: id, through }), queued: this.store.drafts(id, now) }
   }
   isPaused(): boolean {
     return this.store.isPaused()
@@ -61,7 +61,7 @@ export const tokohAgent = (id: TokohId) => getAgentByName(namespaces().Tokoh, to
 export type WakeOutcome =
   | { outcome: 'asleep' | 'paused' | 'capped' | 'rate-limited' }
   | { outcome: 'failed'; error: string }
-  | { outcome: 'wait'; reason: 'quiet' }
+  | { outcome: 'wait'; reason: 'quiet' | 'performing' | 'rescheduled' }
   | { outcome: 'acted' | 'wait'; reason: 'react' | 'act'; model: string; proposed: string[]; added: string[] }
 export type WakeResult = (WakeOutcome & { next: string }) | { outcome: 'retired' }
 
@@ -244,7 +244,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
     const open = this.ctx.storage.kv.get<number>('media:open')
     if (open !== d.request) return { ok: false, error: `open request is ${open ?? 'none'}, not ${d.request}` }
     this.ctx.storage.kv.put('media:delivery', d)
-    return { ok: true, next: await this.notice(60_000) }
+    return { ok: true, next: await this.ensureScheduled() }
   }
 
   // A request whose issue was closed without a delivery was declined: free the slot.
@@ -273,42 +273,45 @@ export class Tokoh extends Think<Cloudflare.Env> {
 
   async ensureScheduled(): Promise<string> {
     await this.adoptLegacy()
-    return this.scheduleWake(nextDecision(this.tokohId, new Date(), Math.random()), true)
+    return this.scheduleWake()
   }
 
-  // A notification is a scheduling hint only. Re-read the authoritative feed on wake.
-  async notice(delay = noticeDelay(Math.random())): Promise<string> {
-    if (this.running) await this.running
-    return this.scheduleWake(nextAwake(this.tokohId, new Date(Date.now() + delay)), true)
-  }
-
-  private scheduleWake(at: Date, earlierOnly = false): Promise<string> {
+  // Each agent keeps its own calendar. No social action can move a peer's alarm.
+  private scheduleWake(): Promise<string> {
     const change = this.scheduling.then(async () => {
       const jobs = (await this.listSchedules()).filter(s => s.callback === 'wake')
-      if (earlierOnly && jobs.length === 1 && jobs[0]!.time * 1000 <= at.getTime()) {
+      const at = new Date(nextCheck(this.tokohId, Date.now() + 1))
+      if (jobs.length === 1 && jobs[0]!.time * 1000 === at.getTime()) {
         return new Date(jobs[0]!.time * 1000).toISOString()
       }
       for (const job of jobs) await this.cancelSchedule(job.id)
-      await this.schedule(at, 'wake')
+      await this.schedule(at, 'wake', 'phone')
       return at.toISOString()
     })
     this.scheduling = change.then(() => {}, () => {})
     return change
   }
 
-  async wake(): Promise<WakeResult> {
-    this.running ??= this.runWake().finally(() => { this.running = null })
+  async wake(source?: unknown): Promise<WakeResult> {
+    this.running ??= this.runWake(source).finally(() => { this.running = null })
     return this.running
   }
 
-  private async runWake(): Promise<WakeResult> {
+  private async runWake(source: unknown): Promise<WakeResult> {
     if (this.slugNamed) {
       await this.retire()
       return { outcome: 'retired' }
     }
+    // Old one-shot notification alarms had no payload. Replace them without
+    // spending a personal goal during work or asking the model to reply.
+    if (source !== 'phone' && source !== 'manual') {
+      return { outcome: 'wait', reason: 'rescheduled', next: await this.scheduleWake() }
+    }
     const id = this.tokohId
     const now = new Date()
-    if (!moodAt(tokoh[id], hourInKL(now)).active) return { outcome: 'asleep', next: await this.scheduleWake(nextAwake(id, now)) }
+    const activity = attention(id, now.getTime())
+    if (!activity.active) return { outcome: 'asleep', next: await this.scheduleWake() }
+    if (activity.state === 'offline') return { outcome: 'wait', reason: 'performing', next: await this.scheduleWake() }
     let result: WakeOutcome
     try {
       result = await this.act(id, now)
@@ -319,9 +322,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
       this.view = null
       this.decision = null
     }
-    const after = new Date()
-    const backlog = 'model' in result && this.ctx.storage.kv.get<Life>(LIFE)?.inbox.length
-    const next = await this.scheduleWake(nextDecision(id, after, Math.random(), !!backlog))
+    const next = await this.scheduleWake()
     console.info('npc decision', id, result.outcome, 'reason' in result ? result.reason : '', 'added' in result ? result.added.length : 0)
     return { ...result, next }
   }
@@ -329,12 +330,13 @@ export class Tokoh extends Think<Cloudflare.Env> {
   private async act(id: TokohId, now: Date): Promise<WakeOutcome> {
     await this.adoptLegacy()
     const feed = feedObject()
-    const snapshot = await feed.snapshot(id)
+    const snapshot = await feed.snapshot(id, readThrough(id, now.getTime()))
     if (!snapshot) return { outcome: 'paused' }
     const kv = this.ctx.storage.kv
     this.now = now
     this.view = feedAt(now, snapshot.rows, 'agent')
-    const decision = this.decision = decide(id, now, this.view, snapshot.rows, kv.get<Life>(LIFE), !!this.delivery(), snapshot.queued)
+    const opportunities = decide(id, now, this.view, snapshot.rows, kv.get<Life>(LIFE), !!this.delivery(), snapshot.queued)
+    const decision = this.decision = consider(opportunities, snapshot.rows)
     if (decision.mode === 'wait') {
       kv.put(LIFE, { ...decision.life, lastDecision: 'wait' })
       return { outcome: 'wait', reason: 'quiet' }
@@ -362,12 +364,6 @@ export class Tokoh extends Think<Cloudflare.Env> {
     const posted = committed.find(i => i.kind === 'post')
     const d = this.delivery()
     if (posted && d && d.request === posted.request) await this.closeRequest(d, posted.id)
-    if (committed.some(i => i.kind !== 'like')) {
-      for (const peer of activeTokoh) {
-        if (peer === id) continue
-        this.ctx.waitUntil(tokohAgent(peer).then(agent => agent.notice()).catch(() => console.warn('npc notice failed', peer)))
-      }
-    }
     return { outcome: added.length || this.requested ? 'acted' : 'wait', reason: decision.mode, model, proposed, added }
   }
 
