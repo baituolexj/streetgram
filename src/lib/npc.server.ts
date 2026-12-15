@@ -14,7 +14,7 @@ import { byUuid, tokoh, tokohByUuidOrSlug, type TokohId } from '../data/tokoh'
 import { FeedStore, type Row } from './feed-store'
 import { deliveryNote, issueBody, issueTitle, type Delivery, type MediaRequest } from './npc-media'
 import { WAKE_MESSAGE, WakeTurn, cleanText, factsFor, factsText, nowText, openPhotos, soulText, systemRules, type ToolAction } from './npc'
-import { decide, decisionText, finish, type Life, type Decision } from './npc-life'
+import { decide, decisionText, finish, restoreReadState, type Life, type Decision } from './npc-life'
 import { attention, consider, nextCheck, readThrough } from './npc-attention'
 import { github, githubConfigured, type GithubAppConfig } from './github-app'
 
@@ -35,10 +35,10 @@ export class Feed extends DurableObject {
   list(): NpcItem[] {
     return this.store.list(Date.now())
   }
-  snapshot(id: TokohId, through: number) {
+  snapshot(id: TokohId, through: number, seen: string[] = []) {
     const now = Date.now()
     if (this.store.isPaused()) return null
-    return { rows: this.store.list(now, { self: id, through }), queued: this.store.drafts(id, now) }
+    return { rows: this.store.list(now, { self: id, through, seen }), queued: this.store.drafts(id, now) }
   }
   isPaused(): boolean {
     return this.store.isPaused()
@@ -330,12 +330,13 @@ export class Tokoh extends Think<Cloudflare.Env> {
   private async act(id: TokohId, now: Date): Promise<WakeOutcome> {
     await this.adoptLegacy()
     const feed = feedObject()
-    const snapshot = await feed.snapshot(id, readThrough(id, now.getTime()))
-    if (!snapshot) return { outcome: 'paused' }
     const kv = this.ctx.storage.kv
+    const previous = restoreReadState(kv.get<Life>(LIFE))
+    const snapshot = await feed.snapshot(id, readThrough(id, now.getTime()), previous?.seen ?? [])
+    if (!snapshot) return { outcome: 'paused' }
     this.now = now
     this.view = feedAt(now, snapshot.rows, 'agent')
-    const opportunities = decide(id, now, this.view, snapshot.rows, kv.get<Life>(LIFE), !!this.delivery(), snapshot.queued)
+    const opportunities = decide(id, now, this.view, snapshot.rows, previous, !!this.delivery(), snapshot.queued)
     const decision = this.decision = consider(opportunities, snapshot.rows)
     if (decision.mode === 'wait') {
       kv.put(LIFE, { ...decision.life, lastDecision: 'wait' })
