@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { streetBySlug, titleCase } from '../data/streets'
 import { tokohList } from '../data/tokoh'
+import { products } from '../data/products'
 
 interface Pending {
   key: string
@@ -116,7 +117,7 @@ function Admin() {
 
 interface Links {
   youtube: Record<string, string>
-  shop: { comic?: string; cards?: string }
+  shop: Record<string, string>
   updated?: string
 }
 interface Sync {
@@ -137,7 +138,8 @@ function Terbit({ auth }: { auth: Record<string, string> }) {
     if (!r.ok || !j.links) return setMsg(j.error || `HTTP ${r.status}`)
     setLinks(j.links)
     setSync(j.sync ?? null)
-    const f: Record<string, string> = { comic: j.links.shop.comic ?? '', cards: j.links.shop.cards ?? '' }
+    const f: Record<string, string> = {}
+    for (const p of products) f[p.id] = j.links.shop[p.id] ?? ''
     for (const t of tokohList) f[t.handle] = j.links.youtube[t.handle] ?? ''
     setForm(f)
   }
@@ -152,7 +154,7 @@ function Terbit({ auth }: { auth: Record<string, string> }) {
     const r = await fetch('/api/admin/links', {
       method: 'POST',
       headers: { ...auth, 'content-type': 'application/json' },
-      body: JSON.stringify({ youtube, shop: { comic: form.comic || null, cards: form.cards || null } }),
+      body: JSON.stringify({ youtube, shop: Object.fromEntries(products.map((p) => [p.id, form[p.id] || null])) }),
     })
     const j = (await r.json().catch(() => ({}))) as { error?: string }
     setMsg(r.ok ? 'Disimpan. Laman dikemas kini dalam 1 minit.' : `Gagal: ${j.error || r.status}`)
@@ -185,8 +187,7 @@ function Terbit({ auth }: { auth: Record<string, string> }) {
         {tokohList.map((t) =>
           field(t.handle, `YouTube · ${t.name}`, sync?.reels[t.handle]?.url ? `Dari segerak: ${sync.reels[t.handle].url}` : 'https://www.youtube.com/shorts/…'),
         )}
-        {field('comic', 'Gumroad · Ada Kerja Tak?', 'https://….gumroad.com/l/…')}
-        {field('cards', 'Gumroad · Jalan Siapa? kad', 'https://….gumroad.com/l/…')}
+        {products.map((p) => field(p.id, `Gumroad · ${p.title}`, p.url ? `Lalai: ${p.url}` : 'https://….gumroad.com/l/…'))}
       </div>
       <div className="buy" style={{ marginTop: 10 }}>
         <button onClick={save}>Simpan</button>
