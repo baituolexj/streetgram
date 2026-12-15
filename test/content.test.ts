@@ -169,3 +169,17 @@ describe('manual publish links', () => {
     expect(typeof applyLinks(a as never, { shop: { comic: 'https://example.com' } }, handles)).toBe('string')
   })
 })
+
+describe('Dulu photos', () => {
+  it('each old photo exists and is credited in CREDITS.txt', async () => {
+    const { existsSync, readFileSync } = await import('node:fs')
+    const credits = readFileSync('public/img/CREDITS.txt', 'utf8')
+    for (const s of streets.filter((x) => x.old)) {
+      const o = s.old!
+      expect(existsSync('public' + o.src), o.src).toBe(true)
+      expect(credits).toContain(o.src.split('/').pop()!)
+      expect(o.licence.length).toBeGreaterThan(0)
+      if (o.href) expect(credits).toContain(o.href)
+    }
+  })
+})
