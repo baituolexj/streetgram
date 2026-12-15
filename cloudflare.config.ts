@@ -16,7 +16,7 @@ export default defineConfig({
 		},
 		env: {
 			// The YouTube channel to sync Shorts from (the UC… id). Public, not a secret.
-			YT_CHANNEL_ID: bindings.text(""), // set to your UC… channel id
+			YT_CHANNEL_ID: bindings.text("UCZP0cMiZar-BivZEi44_f-A"), // @liongkhaijiet5014
 			UPLOADS: bindings.r2({
 				name: "streetgram-uploads",
 			}),
