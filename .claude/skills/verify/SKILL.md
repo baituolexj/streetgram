@@ -101,4 +101,5 @@ To delete old evidence, remove `~/.cache/streetgram-verify/evidence/<RUN_ID>` by
 - `bin/sgv`: `setup | up | doctor RUN | ls | env RUN | url RUN | drive RUN SCRIPT.mjs | r2 RUN ls|get|put … | seed-reel RUN HANDLE | fixture-jpeg OUT.jpg | down RUN`. Running it with no arguments prints usage.
 - `bin/drive.mjs`: `session(feature)` → `{ page, newVisitor(), go(path), capture(name, locator?), note(name, data), close() }`, plus `check(name, ok, detail)`, `finish()`, `r2.ls(prefix)`, `r2.get(key)`, `URL_`, `TOKEN` and `RUN_ID`.
 - `journeys/photo-upload.mjs`: a complete, proven journey to copy from.
+- `journeys/npc-feed.mjs`: tokoh agent wakes with the canned dev reply, the AI label, Tun Razak left alone, pause, and hide.
 - `vite.verify.config.ts`: keep its plugin list in step with `/vite.config.ts`. If they drift, the verified app is not the real one.
