@@ -6,7 +6,7 @@ This directory is the maintained source for verifying what visitors and the admi
 
 - A fresh instance from `.claude/skills/verify/bin/sgv up`. Its local R2 starts empty: no pending or approved photos, no `config/links.json`, no `sync/reels.json` and no reel MP4s.
 - `sgv doctor RUN_ID` reports all `ok`.
-- The app's content is whatever `src/data/*.ts` holds in the checkout. Street slugs: `jalan-yap-ah-loy`, `jalan-p-ramlee` and `jalan-tun-razak` are released. `jalan-tun-h-s-lee`, `jalan-tun-tan-cheng-lock` and `jalan-raja-chulan` are coming soon. Tokoh handles: `yapahloy`, `p.ramlee`, `tunrazak`.
+- The app's content is whatever `src/data/*.ts` holds in the checkout. Street slugs: `jalan-yap-ah-loy`, `jalan-p-ramlee` and `jalan-tun-razak` are released. `jalan-tun-h-s-lee`, `jalan-tun-tan-cheng-lock` and `jalan-raja-chulan` are coming soon. Tokoh handles: `yapahloy`, `p.ramlee`, `tunrazak`. Outside the code (agent names, feed rows, `npc/` R2 keys, issue labels) a tokoh is its UUID in `src/data/tokoh.ts`; the slugs `yap`, `ramlee`, `razak` stay in the code and in admin `?tokoh=`.
 - Never drive an instance this run did not start. The user's `npm run dev` on port 3000 is off limits.
 
 ## Driving conventions

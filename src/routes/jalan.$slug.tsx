@@ -122,7 +122,7 @@ function StreetPage() {
         <div className="note">
           Kuala Lumpur · {here.length} hantaran · 1 reel
         </div>
-        <Link className="named" to="/tokoh/$handle" params={{ handle: t.handle }}>
+        <Link className="named" to="/tokoh/$profile" params={{ profile: t.uuid }}>
           <img src={t.avatar} alt="" />
           <div>
             <b>Dinamakan sempena {t.name}</b>

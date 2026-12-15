@@ -1,5 +1,5 @@
 import type { NpcItem } from '../data/npc'
-import { posts, tokoh, type TokohId } from '../data/tokoh'
+import { byUuid, posts, tokoh, tokohList, type TokohId } from '../data/tokoh'
 import { HOUR } from './time'
 
 export type SqlValue = string | number | null
@@ -47,11 +47,11 @@ const owner = new Map(posts.map((p) => [p.id, p.tokoh]))
 function toRow(i: Exclude<NpcItem, { kind: 'post' }>): SqlValue[] {
   switch (i.kind) {
     case 'status':
-      return [i.id, i.tokoh, i.kind, i.publishAt, null, null, i.caption, i.fact?.text ?? null, i.fact?.source ?? null]
+      return [i.id, tokoh[i.tokoh].uuid, i.kind, i.publishAt, null, null, i.caption, i.fact?.text ?? null, i.fact?.source ?? null]
     case 'comment':
-      return [i.id, i.tokoh, i.kind, i.publishAt, i.on, i.replyTo ?? null, i.text, null, null]
+      return [i.id, tokoh[i.tokoh].uuid, i.kind, i.publishAt, i.on, i.replyTo ?? null, i.text, null, null]
     case 'like':
-      return [i.id, i.tokoh, i.kind, i.publishAt, i.on, null, null, null, null]
+      return [i.id, tokoh[i.tokoh].uuid, i.kind, i.publishAt, i.on, null, null, null, null]
   }
 }
 
@@ -59,11 +59,11 @@ const str = (v: SqlValue) => (typeof v === 'string' ? v : null)
 
 function fromRow(r: Row): NpcItem | null {
   const id = str(r.id)
-  const who = str(r.tokoh)
+  const who = byUuid(str(r.tokoh) ?? '')
   const on = str(r.on_post)
   const text = str(r.text)
-  if (!id || !who || !Object.hasOwn(tokoh, who) || typeof r.publish_at !== 'number') return null
-  const base = { id, tokoh: who as TokohId, publishAt: r.publish_at }
+  if (!id || !who || typeof r.publish_at !== 'number') return null
+  const base = { id, tokoh: who, publishAt: r.publish_at }
   switch (r.kind) {
     case 'status': {
       if (!text) return null
@@ -86,19 +86,24 @@ function fromRow(r: Row): NpcItem | null {
 
 function postFromRow(r: Row): NpcItem | null {
   const id = str(r.id)
-  const who = str(r.tokoh)
+  const who = byUuid(str(r.tokoh) ?? '')
   const file = str(r.file)
   const alt = str(r.alt)
   const caption = str(r.caption)
   const media = r.media === 'image' || r.media === 'reel' ? r.media : null
-  if (!id || !who || !Object.hasOwn(tokoh, who) || !file || alt === null || !caption || !media) return null
+  if (!id || !who || !file || alt === null || !caption || !media) return null
   if (typeof r.publish_at !== 'number' || typeof r.request !== 'number') return null
-  return { id, tokoh: who as TokohId, publishAt: r.publish_at, kind: 'post', media, file, alt, caption, request: r.request }
+  return { id, tokoh: who, publishAt: r.publish_at, kind: 'post', media, file, alt, caption, request: r.request }
+}
+
+function rewriteSlugRows(sql: Sql) {
+  for (const t of tokohList) for (const table of ['items', 'media_posts']) sql.exec(`UPDATE OR IGNORE ${table} SET tokoh = ? WHERE tokoh = ?`, t.uuid, t.id)
 }
 
 export class FeedStore {
   constructor(private sql: Sql) {
     for (const s of SCHEMA) sql.exec(s)
+    rewriteSlugRows(sql)
   }
 
   append(items: NpcItem[], now = Date.now()): string[] {
@@ -108,7 +113,7 @@ export class FeedStore {
         const inserted = this.sql.exec(
           `INSERT OR IGNORE INTO media_posts (id, tokoh, publish_at, media, file, alt, caption, request, created_at)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
-          i.id, i.tokoh, i.publishAt, i.media, i.file, i.alt, i.caption, i.request, now,
+          i.id, tokoh[i.tokoh].uuid, i.publishAt, i.media, i.file, i.alt, i.caption, i.request, now,
         )
         if (inserted.length) added.push(i.id)
         continue
@@ -125,8 +130,8 @@ export class FeedStore {
     return added
   }
 
-  private ownerOf(post: string): string | undefined {
-    return owner.get(post) ?? str(this.sql.exec('SELECT tokoh FROM media_posts WHERE id = ?', post)[0]?.tokoh ?? null) ?? undefined
+  private ownerOf(post: string): TokohId | undefined {
+    return owner.get(post) ?? byUuid(str(this.sql.exec('SELECT tokoh FROM media_posts WHERE id = ?', post)[0]?.tokoh ?? null) ?? '')
   }
 
   isPaused(): boolean {

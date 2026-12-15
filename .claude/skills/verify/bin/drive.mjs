@@ -1,9 +1,10 @@
 // Journey library for `sgv drive RUN script.mjs`. Import it from a journey script:
 //   import { session, r2, check } from '../bin/drive.mjs'
-// Env comes from sgv: SGV_URL, SGV_TOKEN, SGV_EVIDENCE, SGV_TOOLS, SGV_RUN_ID.
 import { createRequire } from 'node:module'
-import { mkdirSync, writeFileSync, appendFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync, appendFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
+import { deserialize } from 'node:v8'
 
 const need = (k) => process.env[k] || (console.error(`drive.mjs: ${k} unset; run via "sgv drive RUN script.mjs"`), process.exit(2))
 export const URL_ = need('SGV_URL')
@@ -77,6 +78,27 @@ export const r2 = {
     const r = await fetch(`${R2()}/${encodeURIComponent(key)}`)
     return r.ok ? new Uint8Array(await r.arrayBuffer()) : null
   },
+}
+
+// Unlike the Local Explorer query API, this can read ctx.storage.kv (table _cf_KV, V8-serialized values).
+export function durable(cls, name) {
+  const dir = join(need('SGV_STATE'), 'v3/do', `streetgram-${cls}`)
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.sqlite') && f !== 'metadata.sqlite')) {
+    const db = new DatabaseSync(join(dir, f), { readOnly: true })
+    if (db.prepare('SELECT name FROM __miniflare_do_name').get()?.name !== name) {
+      db.close()
+      continue
+    }
+    return {
+      sql: (q, ...p) => db.prepare(q).all(...p),
+      kv: (key) => {
+        const row = db.prepare('SELECT value FROM _cf_KV WHERE key = ?').get(key)
+        return row ? deserialize(Buffer.from(row.value)) : undefined
+      },
+      close: () => db.close(),
+    }
+  }
+  return null
 }
 
 export function finish() {

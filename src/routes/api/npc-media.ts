@@ -3,7 +3,6 @@ import { npcMediaType } from '../../lib/npc-media'
 import { cfEnv } from '../../lib/photos.server'
 import { byteRange } from '../../lib/video'
 
-// Serves the images and 10-second reels that tokoh agents posted (R2 keys under npc/<tokoh>/).
 async function media({ request }: { request: Request }) {
   const key = new URL(request.url).searchParams.get('key') ?? ''
   const type = npcMediaType(key)

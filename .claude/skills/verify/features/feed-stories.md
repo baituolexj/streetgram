@@ -16,7 +16,7 @@ The home page is an Instagram-style feed of clearly labelled fictional posts by 
 
 - Open `/`, or press **Utama** in the rail or tab bar.
 - Story rings run along the top of the feed. The quiz ring is labelled **Jalan Siapa? / kuiz hari ini**.
-- Follow from a profile, reached from a post header handle such as `yapahloy`, or from `/tokoh/<handle>`.
+- Follow from a profile, reached from a post header handle such as `yapahloy`, or from `/tokoh/<uuid>`. Existing `/tokoh/<handle>` links also work.
 - The language button is in the header on mobile widths and the rail on desktop.
 
 ## Driving it with Playwright (sgv drive)
