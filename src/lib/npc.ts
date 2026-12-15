@@ -6,6 +6,7 @@ import { HOUR, hourInKL, klDateTime, moodAt, startOfKLHour } from './time'
 
 export const MAX_TEXT = 280
 export const MAX_ACTIONS = 2
+const PROMPT_COMMENTS = 3
 
 export function factsFor(id: TokohId): Fact[] {
   const out = new Map<string, Fact>()
@@ -37,7 +38,7 @@ function feedText(self: TokohId, feed: Feed): string {
   const photos = openPhotos(feed).slice(0, 8).map((p) => {
     const lines = [`[post ${p.id}] ${handle(p.tokoh)}: ${p.caption}`]
     if (p.likedBy.length) lines.push(`  disukai: ${p.likedBy.map(handle).join(', ')}`)
-    for (const c of p.comments) lines.push(`  ${c.indented ? '  ↳ ' : ''}[komen ${c.id}] ${handle(c.by)}: ${c.text}`)
+    for (const c of p.comments.slice(-PROMPT_COMMENTS)) lines.push(`  ${c.indented ? '  ↳ ' : ''}[komen ${c.id}] ${handle(c.by)}: ${c.text}`)
     return lines.join('\n')
   })
   const mine = feed.statuses.filter((s) => s.tokoh === self).slice(0, 5)

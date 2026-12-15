@@ -1,6 +1,6 @@
 import type { NpcItem } from './npc'
 import { posts, tokoh, type Comment, type PhotoPost, type StatusPost, type TokohId } from './tokoh'
-import { hourInKL, moodAt } from '../lib/time'
+import { HOUR, hourInKL, moodAt } from '../lib/time'
 
 export interface FeedComment extends Comment {
   indented: boolean
@@ -9,10 +9,16 @@ export interface FeedPhoto extends Omit<PhotoPost, 'likedBy' | 'comments'> {
   likedBy: TokohId[]
   comments: FeedComment[]
 }
+export interface FeedStatus extends StatusPost {
+  publishAt?: number
+}
 export interface Feed {
   photos: FeedPhoto[]
-  statuses: StatusPost[]
+  statuses: FeedStatus[]
 }
+
+const MAX_THREADS = 6
+const STATUS_LIFETIME = 24 * HOUR
 
 function threadOneLevel(comments: Comment[]): FeedComment[] {
   const byId = new Map(comments.map((c) => [c.id, c]))
@@ -21,12 +27,13 @@ function threadOneLevel(comments: Comment[]): FeedComment[] {
     for (let hops = 0; cur.replyTo && byId.has(cur.replyTo) && hops < comments.length; hops++) cur = byId.get(cur.replyTo)!
     return cur.id
   }
-  const out: FeedComment[] = []
-  for (const top of comments.filter((c) => !c.replyTo || !byId.has(c.replyTo))) {
-    out.push({ ...top, indented: false })
-    for (const c of comments) if (c !== top && c.replyTo && root(c) === top.id) out.push({ ...c, indented: true })
-  }
-  return out
+  return comments
+    .filter((c) => !c.replyTo || !byId.has(c.replyTo))
+    .slice(-MAX_THREADS)
+    .flatMap((top) => [
+      { ...top, indented: false },
+      ...comments.filter((c) => c !== top && c.replyTo && root(c) === top.id).map((c) => ({ ...c, indented: true })),
+    ])
 }
 
 export function feedAt(now: Date, items: NpcItem[]): Feed {
@@ -43,8 +50,9 @@ export function feedAt(now: Date, items: NpcItem[]): Feed {
       }
       return { ...p, likedBy, comments: threadOneLevel(comments) }
     })
-  const npcStatuses: StatusPost[] = live
+  const npcStatuses: FeedStatus[] = live
     .filter((i) => i.kind === 'status')
+    .filter((i) => now.getTime() - i.publishAt < STATUS_LIFETIME)
     .reverse()
     .map((i) => ({
       id: i.id,
@@ -52,6 +60,7 @@ export function feedAt(now: Date, items: NpcItem[]): Feed {
       kind: 'status',
       mood: moodAt(tokoh[i.tokoh], hourInKL(new Date(i.publishAt))).label,
       caption: i.caption,
+      publishAt: i.publishAt,
       ...(i.fact ? { fact: i.fact } : {}),
     }))
   const staticStatuses = posts.filter((p): p is StatusPost => p.kind === 'status')

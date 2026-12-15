@@ -3,9 +3,9 @@ import { useSyncedReels } from '../lib/useReels'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { streetBySlug, titleCase } from '../data/streets'
-import { sourceHref, sourceLabel, tokoh, tokohList, upcoming, type StatusPost, type TokohId } from '../data/tokoh'
-import type { FeedPhoto } from '../data/feed'
-import { moodAt } from '../lib/time'
+import { sourceHref, sourceLabel, tokoh, tokohList, upcoming, type TokohId } from '../data/tokoh'
+import type { FeedPhoto, FeedStatus } from '../data/feed'
+import { ageLabel, moodAt } from '../lib/time'
 import { useKLHour, useUI } from './ui'
 
 function Place({ p }: { p: FeedPhoto }) {
@@ -157,10 +157,10 @@ export function ProductCard() {
 }
 
 type Slide =
-  | { kind: 'status'; t: TokohId; label: string; big: string; fact?: string; ago: string }
+  | { kind: 'status'; t: TokohId; label: string; big: string; fact?: string; ago?: string }
   | { kind: 'quiz' }
 
-export function StoryRow({ statuses }: { statuses: StatusPost[] }) {
+export function StoryRow({ statuses, now }: { statuses: FeedStatus[]; now: number }) {
   const hour = useKLHour()
   const ui = useUI()
   const [open, setOpen] = useState<Slide[] | null>(null)
@@ -170,7 +170,14 @@ export function StoryRow({ statuses }: { statuses: StatusPost[] }) {
       ...(m ? [{ kind: 'status' as const, t: id, label: 'Status sekarang · fiksyen', big: m.label, ago: 'sekarang' }] : []),
       ...statuses
         .filter((s) => s.tokoh === id)
-        .map((s, i) => ({ kind: 'status' as const, t: id, label: `${s.mood} · fiksyen`, big: s.caption, fact: s.fact?.text, ago: `${(i + 1) * 3}j` })),
+        .map((s) => ({
+          kind: 'status' as const,
+          t: id,
+          label: `${s.mood} · fiksyen`,
+          big: s.caption,
+          fact: s.fact?.text,
+          ago: s.publishAt === undefined ? undefined : ageLabel(now, s.publishAt),
+        })),
     ]
   }
   return (
@@ -290,7 +297,8 @@ function StoryViewer({ slides, close }: { slides: Slide[]; close: () => void }) 
           <>
             <div className="sh">
               <img src={tokoh[s.t].avatar} alt="" />
-              <b>{tokoh[s.t].handle}</b> · {s.ago}
+              <b>{tokoh[s.t].handle}</b>
+              {s.ago && ` · ${s.ago}`}
               <button className="x" onClick={close} aria-label="Tutup">
                 ×
               </button>
