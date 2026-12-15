@@ -14,7 +14,8 @@ Built with **TanStack Start** (React, SSR) on **Cloudflare Workers**.
 | `/tokoh/:handle` | Profile, e.g. `/tokoh/yapahloy`, with the reel pinned first |
 | `/jalan` | Wall of street plates. Released streets are in colour, coming ones grey |
 | `/jalan/:slug` | Street page: Kini / Dulu cover, who it's named after, crowdsourced photo upload, posts on the street, nearby plates |
-| `/reels` | The 50-second films |
+| `/reels` | Native films and an optional link to the YouTube Shorts channel |
+| `/kedai` | Comic cover and quiz card sample (`?product=cards`), with Gumroad checkout for published items |
 | `POST /api/uploads` | Crowdsourced photos go to R2 under `pending/` and are never shown until approved |
 | `/admin` | Review queue for pending photos (approve or reject). Needs `ADMIN_TOKEN` |
 | `GET /api/photos` | `?street=` lists approved photos, `?key=` serves one. Pending photos need the admin token |
@@ -33,7 +34,7 @@ npm run typecheck
 ## Configure
 Copy `.env.example` to `.env` for build-time public values:
 - `VITE_GMAPS_EMBED_KEY`: a Google **Maps Embed API** key, restricted to your domains. Without it, the Kini half shows a stand-in image.
-- `VITE_GUMROAD_COMIC_URL`, `VITE_GUMROAD_CARDS_URL`: shop links. Without them, the shop shows prices only.
+- `VITE_GUMROAD_COMIC_URL`, `VITE_GUMROAD_CARDS_URL`: shop links. The comic defaults to its published listing. The draft card URL (`tkpuoz`) stays preview-only until you save it in Terbit after publication.
 
 - `VITE_TURNSTILE_SITE_KEY`: Cloudflare Turnstile widget on the upload form (optional).
 
