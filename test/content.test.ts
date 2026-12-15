@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { data } from '../src/data/episodes'
-import { posts, tokoh } from '../src/data/tokoh'
+import { posts, tokoh, upcoming, byHandle } from '../src/data/tokoh'
 import { streetBySlug, streets } from '../src/data/streets'
 import { checkUpload, validKey } from '../src/lib/upload'
 import { stripImageMetadata } from '../src/lib/exif'
@@ -18,6 +18,13 @@ const allText = (id: string) => {
 }
 
 describe('content', () => {
+  it('releases Tun Razak on his street and removes him from upcoming suggestions', () => {
+    const person = byHandle('tunrazak')
+    expect(person?.name).toBe('Tun Razak')
+    expect(upcoming).not.toContain('Tun Razak')
+    expect(streetBySlug('jalan-tun-razak')).toMatchObject({ tokoh: person!.id, slug: person!.street })
+    expect(streetBySlug(person!.street)?.soon).toBeFalsy()
+  })
   it('every Sebenarnya fact is word for word from episodes.ts', () => {
     for (const p of posts) if (p.fact) expect(allText(p.tokoh), p.id).toContain(p.fact.text)
   })

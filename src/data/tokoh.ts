@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee'
+export type TokohId = 'yap' | 'ramlee' | 'razak'
 
 export interface Tokoh {
   id: TokohId
@@ -53,6 +53,25 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [20, '🎤 Persembahan', true],
     ],
   },
+  razak: {
+    id: 'razak',
+    handle: 'tunrazak',
+    name: 'Tun Razak',
+    avatar: '/img/av-razak.jpg',
+    avatarCredit: 'Kerajaan Malaysia · Wikimedia Commons',
+    bio: 'Hari ini turun padang',
+    street: 'jalan-tun-razak',
+    reel: { poster: '/img/reel-razak.jpg', file: 'razak-58703a7a.mp4', youtube: 'https://www.youtube.com/shorts/SHkTQbyaKZE' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [7, '🌱 Di kebun', true],
+      [10, '🗺️ Turun padang', true],
+      [13, '☕ Rehat', true],
+      [14, '📝 Mesyuarat', true],
+      [20, '📚 Membaca', true],
+      [23, '😴 Tidur', false],
+    ],
+  },
 }
 
 export const tokohList = Object.values(tokoh)
@@ -96,9 +115,29 @@ export type Post = PhotoPost | StatusPost
 
 const yap = ep('yap')
 const ramlee = ep('ramlee')
+const razak = ep('razak')
 
 // Newest first.
 export const posts: Post[] = [
+  {
+    id: 'razak-jalan',
+    tokoh: 'razak',
+    kind: 'photo',
+    image: '/img/razak-jalan.jpg',
+    alt: 'Papan tanda hijau Jalan Tun Razak dengan latar langit Kuala Lumpur pada waktu senja.',
+    caption: 'Tadi lalu jalan ni, teringat keluarga peneroka di Lurah Bilut. Kalau atuk atau nenek anda peneroka FELDA, mereka dari rancangan mana?',
+    street: 'jalan-tun-razak',
+    why: 'Episod baharu · Jalan Tun Razak',
+    fact: { text: razak.timeline[1]!.ms, source: 0 },
+  },
+  {
+    id: 'razak-kebun',
+    tokoh: 'razak',
+    kind: 'status',
+    mood: '🌱 Di kebun',
+    caption: 'Kasut penuh lumpur pagi ni. Nasib baik ada sepasang lagi dalam kereta!',
+    fact: { text: razak.timeline[0]!.ms, source: 0 },
+  },
   {
     id: 'ramlee-jalan',
     tokoh: 'ramlee',
@@ -232,4 +271,4 @@ export function sourceHref(t: TokohId, f: Fact): string | undefined {
 }
 
 // Upcoming tokoh, shown as "menyusul" in stories and follow suggestions.
-export const upcoming = ['Tun Razak', 'Chan Sow Lin', 'Tun Sambanthan']
+export const upcoming = ['Chan Sow Lin', 'Tun Sambanthan']
