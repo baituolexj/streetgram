@@ -208,6 +208,7 @@ export function permitted(d: Decision, item: NpcItem, staged: NpcItem[]): boolea
   const thread = history.filter((i) => i.kind === 'comment' && i.on === item.on)
   if (!item.replyTo) return !thread.length && (!!d.goal || d.events.some((e) => e.kind === 'post' && e.post === item.on))
   return (
+    !staged.some((i) => i.kind === 'comment' && i.replyTo) &&
     d.events.some((e) => e.id === item.replyTo && e.post === item.on) &&
     !thread.some((i) => i.kind === 'comment' && i.replyTo === item.replyTo) &&
     thread.filter((i) => i.publishAt > item.publishAt - DAY).length < 2
