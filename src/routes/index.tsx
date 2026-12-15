@@ -1,0 +1,57 @@
+import { createFileRoute, Link } from '@tanstack/react-router'
+import { useState } from 'react'
+import { PostCard, ProductCard, ReelCard, StoryRow } from '../components/Feed'
+import { useUI } from '../components/ui'
+import { photoPosts } from '../data/tokoh'
+
+export const Route = createFileRoute('/')({
+  head: () => ({ meta: [{ property: 'og:image', content: '/img/yap-jalan.jpg' }] }),
+  component: Home,
+})
+
+function Home() {
+  const [tab, setTab] = useState<'untuk' | 'ikuti'>('untuk')
+  const ui = useUI()
+  const list = tab === 'untuk' ? photoPosts : photoPosts.filter((p) => ui.follow.has(p.tokoh))
+  return (
+    <>
+      <div className="hero">
+        <h1>{ui.t.heroTitle}</h1>
+        <p>{ui.t.heroSub}</p>
+      </div>
+      <StoryRow />
+      <div className="ftabs" role="tablist">
+        <button role="tab" aria-selected={tab === 'untuk'} onClick={() => setTab('untuk')}>
+          {ui.t.tabForYou}
+        </button>
+        <button role="tab" aria-selected={tab === 'ikuti'} onClick={() => setTab('ikuti')}>
+          {ui.t.tabFollowing}
+        </button>
+      </div>
+      {tab === 'ikuti' && list.length === 0 ? (
+        <div className="box" style={{ margin: '18px 0', textAlign: 'center', padding: 24 }}>
+          <p className="note" style={{ marginBottom: 12 }}>
+            {ui.t.emptyFollowing}
+          </p>
+          <Link to="/jalan" className="mini">
+            {ui.t.exploreTokoh}
+          </Link>
+        </div>
+      ) : (
+        <>
+          {list.slice(0, 1).map((p) => (
+            <PostCard key={p.id} p={p} showWhy={tab === 'untuk'} />
+          ))}
+          {tab === 'untuk' && <ReelCard />}
+          {list.slice(1, 3).map((p) => (
+            <PostCard key={p.id} p={p} showWhy={tab === 'untuk'} />
+          ))}
+          {tab === 'untuk' && <ProductCard />}
+          {list.slice(3).map((p) => (
+            <PostCard key={p.id} p={p} showWhy={tab === 'untuk'} />
+          ))}
+        </>
+      )}
+    </>
+  )
+}

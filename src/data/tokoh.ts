@@ -1,0 +1,274 @@
+// The tokoh (people behind the street names) and their fictional "Kalau hari ini" content.
+// Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
+import { data, type Episode } from './episodes'
+
+export type TokohId = 'yap' | 'ramlee' | 'razak'
+
+export interface Tokoh {
+  id: TokohId
+  handle: string
+  name: string
+  avatar: string
+  avatarCredit: string
+  bio: string
+  street: string
+  reel: { poster: string; file: string; youtube?: string }
+  // Fixed daily routine on KL time. [startHour, label, active]
+  routine: Array<[number, string, boolean]>
+}
+
+export const tokoh: Record<TokohId, Tokoh> = {
+  yap: {
+    id: 'yap',
+    handle: 'yapahloy',
+    name: 'Yap Ah Loy',
+    avatar: '/img/av-yap.jpg',
+    avatarCredit: 'Pelukis tidak diketahui · Wikimedia Commons',
+    bio: 'Masih sibuk di pekan',
+    street: 'jalan-yap-ah-loy',
+    reel: { poster: '/img/reel-yap.jpg', file: 'yap-59efc649.mp4', youtube: 'https://www.youtube.com/shorts/SsnvpohAlbI' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [7, '🔨 Di lombong', true],
+      [12, '☕ Kopitiam', true],
+      [14, '🧱 Tapak binaan', true],
+      [19, '🏮 Di kongsi', true],
+      [23, '😴 Tidur', false],
+    ],
+  },
+  ramlee: {
+    id: 'ramlee',
+    handle: 'p.ramlee',
+    name: 'P. Ramlee',
+    avatar: '/img/av-ramlee.jpg',
+    avatarCredit: 'The Straits Times, 26 Mei 1950 · Wikimedia Commons',
+    bio: 'Masih di set penggambaran',
+    street: 'jalan-p-ramlee',
+    reel: { poster: '/img/reel-ramlee.jpg', file: 'ramlee-fa274e26.mp4', youtube: 'https://www.youtube.com/shorts/nGfuc29DNhs' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [9, '🎬 Di set', true],
+      [13, '☕ Lepak', true],
+      [15, '🎵 Studio rakaman', true],
+      [20, '🎤 Persembahan', true],
+    ],
+  },
+  razak: {
+    id: 'razak',
+    handle: 'tunrazak',
+    name: 'Tun Razak',
+    avatar: '/img/av-razak.jpg',
+    avatarCredit: 'Kerajaan Malaysia · Wikimedia Commons',
+    bio: 'Hari ini turun padang',
+    street: 'jalan-tun-razak',
+    reel: { poster: '/img/reel-razak.jpg', file: 'razak-58703a7a.mp4', youtube: 'https://www.youtube.com/shorts/SHkTQbyaKZE' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [7, '🌱 Di kebun', true],
+      [10, '🗺️ Turun padang', true],
+      [13, '☕ Rehat', true],
+      [14, '📝 Mesyuarat', true],
+      [20, '📚 Membaca', true],
+      [23, '😴 Tidur', false],
+    ],
+  },
+}
+
+export const tokohList = Object.values(tokoh)
+export const byHandle = (h: string) => tokohList.find((t) => t.handle === h)
+
+const ep = (id: TokohId): Episode => data.episodes.find((e) => e.id === id)!
+
+export interface Fact {
+  text: string
+  // Index into the episode's sources.
+  source: number
+}
+
+interface Base {
+  id: string
+  tokoh: TokohId
+  caption: string
+  fact?: Fact
+}
+
+// AI picture post. Shown in the feed and profile grid.
+export interface PhotoPost extends Base {
+  kind: 'photo'
+  image: string
+  alt: string
+  street?: string
+  place?: string
+  why: string
+  likedBy?: TokohId
+  comment?: { by: TokohId; text: string }
+}
+
+// Text status. Shown only in stories, never in the feed.
+export interface StatusPost extends Base {
+  kind: 'status'
+  mood: string
+  street?: string
+}
+
+export type Post = PhotoPost | StatusPost
+
+const yap = ep('yap')
+const ramlee = ep('ramlee')
+const razak = ep('razak')
+
+// Newest first.
+export const posts: Post[] = [
+  {
+    id: 'razak-jalan',
+    tokoh: 'razak',
+    kind: 'photo',
+    image: '/img/razak-jalan.jpg',
+    alt: 'Papan tanda hijau Jalan Tun Razak dengan latar langit Kuala Lumpur pada waktu senja.',
+    caption: 'Tadi lalu jalan ni, teringat keluarga peneroka di Lurah Bilut. Kalau atuk atau nenek anda peneroka FELDA, mereka dari rancangan mana?',
+    street: 'jalan-tun-razak',
+    why: 'Episod baharu · Jalan Tun Razak',
+    fact: { text: razak.timeline[1]!.ms, source: 0 },
+  },
+  {
+    id: 'razak-kebun',
+    tokoh: 'razak',
+    kind: 'status',
+    mood: '🌱 Di kebun',
+    caption: 'Kasut penuh lumpur pagi ni. Nasib baik ada sepasang lagi dalam kereta!',
+    fact: { text: razak.timeline[0]!.ms, source: 0 },
+  },
+  {
+    id: 'ramlee-jalan',
+    tokoh: 'ramlee',
+    kind: 'photo',
+    image: '/img/ramlee-jalan.jpg',
+    alt: 'Papan tanda biru Jalan P. Ramlee di Kuala Lumpur pada waktu senja dengan lampu kedai kopi di belakang.',
+    caption: 'Dulu orang sebut Jalan Parry. Sekarang lalu sini, rasa macam nak pasang lagu latar sendiri.',
+    street: 'jalan-p-ramlee',
+    why: 'Episod baharu · Jalan P. Ramlee',
+    likedBy: 'yap',
+    comment: { by: 'yap', text: 'Batu-bata kami kekal lama, tapi lagu tuan lagi ramai orang hafal.' },
+    fact: { text: ramlee.timeline[7]!.ms, source: 1 },
+  },
+  {
+    id: 'yap-jalan',
+    tokoh: 'yap',
+    kind: 'photo',
+    image: '/img/yap-jalan.jpg',
+    alt: 'Deretan rumah kedai bata di Jalan Yap Ah Loy pada waktu pagi, dengan papan tanda jalan biru.',
+    caption: 'Lalu sini pagi ni. Masih rasa pelik tengok nama sendiri kat papan tanda.',
+    street: 'jalan-yap-ah-loy',
+    why: 'Popular di KL minggu ini',
+    likedBy: 'ramlee',
+    comment: { by: 'ramlee', text: 'Nama saya pun ada papan tanda. Selamat datang ke kelab!' },
+    fact: { text: 'Selepas kebakaran dan banjir pada 1881, kilang batanya turut membekalkan bahan untuk membina semula pekan.', source: 3 },
+  },
+  {
+    id: 'yap-kerja',
+    tokoh: 'yap',
+    kind: 'status',
+    mood: '🔨 Bekerja',
+    caption: 'Baru nak minum kopi. Tauke lombong panggil mesyuarat lagi.',
+    fact: { text: yap.clues[2].ms, source: 0 },
+  },
+  {
+    id: 'ramlee-take',
+    tokoh: 'ramlee',
+    kind: 'status',
+    mood: '🎬 Di set',
+    caption: 'Take ke-14. Sekali lagi, kali ni bagi ada perasaan sikit!',
+    street: 'jalan-p-ramlee',
+    fact: { text: ramlee.timeline[3]!.ms, source: 0 },
+  },
+  {
+    id: 'ramlee-studio',
+    tokoh: 'ramlee',
+    kind: 'photo',
+    image: '/img/ramlee-studio.jpg',
+    alt: 'Mikrofon vintaj, gitar akustik dan helaian nota muzik di dalam studio rakaman berlampu hangat.',
+    caption: 'Latihan vokal petang ni. Dulu nyanyi di belakang tabir untuk hero, hari ni mikrofon ni sendiri yang tunggu.',
+    place: 'Studio Rakaman, KL',
+    why: 'Di sebalik tabir · Chinta (1948)',
+    likedBy: 'yap',
+    fact: { text: ramlee.clues[0].ms, source: 0 },
+  },
+  {
+    id: 'yap-kopi',
+    tokoh: 'yap',
+    kind: 'photo',
+    image: '/img/yap-kopi.jpg',
+    alt: 'Secawan kopi o dan buku nota di atas meja marmar kopitiam.',
+    caption: 'Lepak jap. Bandar ni boleh tunggu lima minit.',
+    street: 'jalan-tun-tan-cheng-lock',
+    why: 'Berdekatan Jalan Yap Ah Loy',
+    likedBy: 'ramlee',
+    fact: { text: 'Selepas Perang Saudara Selangor, Yap Ah Loy meminjam wang untuk membuka semula lombong.', source: 1 },
+  },
+  {
+    id: 'ramlee-lepak',
+    tokoh: 'ramlee',
+    kind: 'status',
+    mood: '☕ Sedang lepak',
+    caption: 'Lepak di studio. Ada orang minta saya nyanyi untuk hero lagi.',
+    fact: { text: ramlee.timeline[1]!.ms, source: 0 },
+  },
+  {
+    id: 'ramlee-beca',
+    tokoh: 'ramlee',
+    kind: 'photo',
+    image: '/img/ramlee-beca.jpg',
+    alt: 'Sebuah beca klasik diletakkan di tepi deretan rumah kedai dan kopitiam pada waktu petang.',
+    caption: 'Terserempak beca kat tepi kedai kopi tadi. Cerita orang bekerja keras memang tak pernah lapuk.',
+    street: 'jalan-p-ramlee',
+    why: 'Karya sulung · Penarek Becha',
+    fact: { text: ramlee.contribution.body.ms, source: 1 },
+  },
+  {
+    id: 'yap-sesak',
+    tokoh: 'yap',
+    kind: 'photo',
+    image: '/img/yap-sesak.jpg',
+    alt: 'Yap Ah Loy swafoto dalam kereta elektrik, tersekat dalam kesesakan.',
+    caption: 'Sesak lagi. Sempat balas mesej geng pekerja.',
+    street: 'jalan-tun-h-s-lee',
+    why: 'Anda ikuti yapahloy',
+    fact: { text: yap.timeline[2]!.ms, source: 1 },
+  },
+  {
+    id: 'yap-bata',
+    tokoh: 'yap',
+    kind: 'photo',
+    image: '/img/yap-bata.jpg',
+    alt: 'Yap Ah Loy memakai jaket keselamatan di tapak binaan, memeriksa susunan bata.',
+    caption: 'Orang tanya kenapa saya obses dengan bata. Ada sebab.',
+    street: 'jalan-yap-ah-loy',
+    why: 'Berkaitan: kebakaran 1881',
+    fact: { text: yap.timeline[3]!.ms, source: 0 },
+  },
+  {
+    id: 'yap-17',
+    tokoh: 'yap',
+    kind: 'photo',
+    image: '/img/yap-17.jpg',
+    alt: 'Yap Ah Loy muda dengan beg galas di stesen bas, tersenyum gugup.',
+    caption: 'Throwback. Umur 17, baru sampai, terus cari kerja.',
+    place: 'Melaka',
+    why: 'Anda ikuti yapahloy',
+    fact: { text: yap.clues[1].ms, source: 0 },
+  },
+]
+
+export const photoPosts = posts.filter((p): p is PhotoPost => p.kind === 'photo')
+export const statusPosts = posts.filter((p): p is StatusPost => p.kind === 'status')
+
+export function sourceLabel(t: TokohId, f: Fact): string {
+  const s = ep(t).sources[f.source]
+  return s ? s.label.ms : ''
+}
+export function sourceHref(t: TokohId, f: Fact): string | undefined {
+  return ep(t).sources[f.source]?.href
+}
+
+// Upcoming tokoh, shown as "menyusul" in stories and follow suggestions.
+export const upcoming = ['Chan Sow Lin', 'Tun Sambanthan']
