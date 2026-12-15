@@ -42,6 +42,7 @@ export const data: GameData = {
 	streets: {
 		yap: { name: "Jalan Yap Ah Loy", plate: "YAP AH LOY" },
 		ramlee: { name: "Jalan P. Ramlee", plate: "P. RAMLEE" },
+		razak: { name: "Jalan Tun Razak", plate: "TUN RAZAK" },
 		hslee: { name: "Jalan Tun H. S. Lee", plate: "TUN H. S. LEE" },
 		tcl: { name: "Jalan Tun Tan Cheng Lock", plate: "TUN TAN CHENG LOCK" },
 		chulan: { name: "Jalan Raja Chulan", plate: "RAJA CHULAN" },
@@ -230,6 +231,50 @@ export const data: GameData = {
 					},
 					site: "arkib.gov.my",
 					href: "https://www.arkib.gov.my/images/pameran-maya/pramlee-dimana-kan-ku-cari-ganti.pdf#page=9",
+				},
+			],
+		},
+		{
+			id: "razak",
+			hash: "razak",
+			answer: "razak",
+			person: "Tun Abdul Razak Hussein",
+			video: "/api/video?file=razak-58703a7a.mp4",
+			poster: "/img/reel-razak.jpg",
+			clues: [
+				{ ms: "Beliau dikenali sebagai Bapa Pembangunan.", en: "He was known as the Father of Development." },
+				{ ms: "Beliau menjadi Perdana Menteri Malaysia kedua.", en: "He was Malaysia’s second prime minister." },
+				{ ms: "Penyata Razak 1956 membawa cadangan pembaharuan pendidikan.", en: "The 1956 Razak Report proposed education reforms." },
+			],
+			contribution: {
+				title: { ms: "Pembangunan luar bandar", en: "Rural development" },
+				body: {
+					ms: "Tun Abdul Razak mengutamakan usaha memperbaiki kehidupan penduduk kampung.",
+					en: "Tun Abdul Razak made improving life in rural communities a priority.",
+				},
+				also: {
+					ms: "Beliau turun padang untuk melihat sendiri kemajuan projek pembangunan.",
+					en: "He visited communities to check the progress of development projects.",
+				},
+			},
+			timeline: [
+				{ year: "1956", ms: "FELDA ditubuhkan pada 1 Julai 1956.", en: "FELDA was established on 1 July 1956." },
+				{
+					year: "1990",
+					ms: "Menjelang 1990, FELDA telah menempatkan 112,635 peneroka di 317 rancangan di seluruh negara.",
+					en: "By 1990, FELDA had settled 112,635 settlers in 317 schemes nationwide.",
+				},
+			],
+			sources: [
+				{
+					label: same("FELDA · Mengenai FELDA"),
+					site: "felda.gov.my",
+					href: "https://www.felda.gov.my/umum/felda/mengenai-felda",
+				},
+				{
+					label: same("Arkib Negara Malaysia · Tun Razak Penggerak Pembangunan Rakyat / Negara"),
+					site: "pustakailmu.arkib.gov.my",
+					href: "https://pustakailmu.arkib.gov.my/index.php/ms/pustaka-ilmu/jendela-sejarah/tun-razak-penggerak-pembangunan-rakyat-negara",
 				},
 			],
 		},
