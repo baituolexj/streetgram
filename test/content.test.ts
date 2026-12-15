@@ -114,3 +114,12 @@ describe('metadata stripping', () => {
     expect(String.fromCharCode(...out)).toContain('VP8 ')
   })
 })
+
+import { ytId } from '../src/components/MiniPlayer'
+describe('mini player', () => {
+  it('reads the video id from Shorts and youtu.be links', () => {
+    expect(ytId('https://www.youtube.com/shorts/nGfuc29DNhs')).toBe('nGfuc29DNhs')
+    expect(ytId('https://youtu.be/nGfuc29DNhs?si=x')).toBe('nGfuc29DNhs')
+    expect(ytId('https://example.com')).toBeNull()
+  })
+})
