@@ -20,9 +20,16 @@ export interface OldPhoto {
   href?: string
 }
 
+export interface LatLng {
+  lat: number
+  lng: number
+}
+
 export interface Street {
   slug: string
   plate: string
+  /** Map marker on /jalan, a point on the street from OpenStreetMap. */
+  pin: LatLng
   tokoh?: TokohId
   line?: string
   oldName?: string
@@ -39,6 +46,7 @@ export interface Street {
 export const streets: Street[] = [
   {
     slug: 'jalan-yap-ah-loy',
+    pin: { lat: 3.14689, lng: 101.6969 },
     plate: 'YAP AH LOY',
     tokoh: 'yap',
     line: 'Kapitan Cina ketiga Kuala Lumpur, 1868',
@@ -55,6 +63,7 @@ export const streets: Street[] = [
   },
   {
     slug: 'jalan-p-ramlee',
+    pin: { lat: 3.1525, lng: 101.7069 },
     plate: 'P. RAMLEE',
     tokoh: 'ramlee',
     line: 'Seniman Agung. Jalan Parry dinamakan semula pada 1982.',
@@ -66,15 +75,16 @@ export const streets: Street[] = [
   },
   {
     slug: 'jalan-tun-razak',
+    pin: { lat: 3.1577, lng: 101.72117 },
     plate: 'TUN RAZAK',
     tokoh: 'razak',
     line: 'Perdana Menteri Malaysia kedua, dikenali sebagai Bapa Pembangunan.',
     standIn: '/img/razak-jalan.jpg',
     near: ['jalan-p-ramlee'],
   },
-  { slug: 'jalan-tun-h-s-lee', plate: 'TUN H. S. LEE', oldName: 'HIGH STREET', near: ['jalan-yap-ah-loy'], soon: true },
-  { slug: 'jalan-tun-tan-cheng-lock', plate: 'TUN TAN CHENG LOCK', oldName: 'FOCH AVENUE', near: ['jalan-yap-ah-loy'], soon: true },
-  { slug: 'jalan-raja-chulan', plate: 'RAJA CHULAN', oldName: 'WELD ROAD', renamed: '1982', renamedUnverified: true, near: ['jalan-p-ramlee'], soon: true },
+  { slug: 'jalan-tun-h-s-lee', pin: { lat: 3.14475, lng: 101.69665 }, plate: 'TUN H. S. LEE', oldName: 'HIGH STREET', near: ['jalan-yap-ah-loy'], soon: true },
+  { slug: 'jalan-tun-tan-cheng-lock', pin: { lat: 3.14554, lng: 101.69925 }, plate: 'TUN TAN CHENG LOCK', oldName: 'FOCH AVENUE', near: ['jalan-yap-ah-loy'], soon: true },
+  { slug: 'jalan-raja-chulan', pin: { lat: 3.1499, lng: 101.71355 }, plate: 'RAJA CHULAN', oldName: 'WELD ROAD', renamed: '1982', renamedUnverified: true, near: ['jalan-p-ramlee'], soon: true },
 ]
 
 export const streetBySlug = (s: string) => streets.find((x) => x.slug === s)
