@@ -1,0 +1,128 @@
+import type { NpcItem } from '../data/npc'
+import { posts, tokoh, type TokohId } from '../data/tokoh'
+import { HOUR } from './time'
+
+export type SqlValue = string | number | null
+export type Row = Record<string, SqlValue>
+export interface Sql {
+  exec(query: string, ...bindings: SqlValue[]): Row[]
+}
+
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS items (
+    id TEXT PRIMARY KEY,
+    tokoh TEXT NOT NULL,
+    kind TEXT NOT NULL CHECK (kind IN ('status', 'comment', 'like')),
+    publish_at INTEGER NOT NULL,
+    on_post TEXT,
+    reply_to TEXT,
+    text TEXT,
+    fact_text TEXT,
+    fact_source INTEGER,
+    hidden INTEGER NOT NULL DEFAULT 0,
+    created_at INTEGER NOT NULL
+  )`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS one_like_per_post ON items (tokoh, on_post) WHERE kind = 'like'`,
+  `CREATE INDEX IF NOT EXISTS by_publish_at ON items (publish_at)`,
+  `CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value INTEGER NOT NULL)`,
+]
+
+const LIST_WINDOW = 14 * 24 * HOUR
+const LIST_MAX = 300
+
+const owner = new Map(posts.map((p) => [p.id, p.tokoh]))
+
+function toRow(i: NpcItem): SqlValue[] {
+  switch (i.kind) {
+    case 'status':
+      return [i.id, i.tokoh, i.kind, i.publishAt, null, null, i.caption, i.fact?.text ?? null, i.fact?.source ?? null]
+    case 'comment':
+      return [i.id, i.tokoh, i.kind, i.publishAt, i.on, i.replyTo ?? null, i.text, null, null]
+    case 'like':
+      return [i.id, i.tokoh, i.kind, i.publishAt, i.on, null, null, null, null]
+  }
+}
+
+const str = (v: SqlValue) => (typeof v === 'string' ? v : null)
+
+function fromRow(r: Row): NpcItem | null {
+  const id = str(r.id)
+  const who = str(r.tokoh)
+  const on = str(r.on_post)
+  const text = str(r.text)
+  if (!id || !who || !Object.hasOwn(tokoh, who) || typeof r.publish_at !== 'number') return null
+  const base = { id, tokoh: who as TokohId, publishAt: r.publish_at }
+  switch (r.kind) {
+    case 'status': {
+      if (!text) return null
+      const factText = str(r.fact_text)
+      return typeof r.fact_source === 'number' && factText
+        ? { ...base, kind: 'status', caption: text, fact: { text: factText, source: r.fact_source } }
+        : { ...base, kind: 'status', caption: text }
+    }
+    case 'comment': {
+      if (!on || !text) return null
+      const replyTo = str(r.reply_to)
+      return replyTo ? { ...base, kind: 'comment', on, replyTo, text } : { ...base, kind: 'comment', on, text }
+    }
+    case 'like':
+      return on ? { ...base, kind: 'like', on } : null
+    default:
+      return null
+  }
+}
+
+export class FeedStore {
+  constructor(private sql: Sql) {
+    for (const s of SCHEMA) sql.exec(s)
+  }
+
+  append(items: NpcItem[], now = Date.now()): string[] {
+    const added: string[] = []
+    for (const i of items) {
+      if (i.kind === 'like' && owner.get(i.on) === i.tokoh) continue
+      const inserted = this.sql.exec(
+        `INSERT OR IGNORE INTO items (id, tokoh, kind, publish_at, on_post, reply_to, text, fact_text, fact_source, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
+        ...toRow(i),
+        now,
+      )
+      if (inserted.length) added.push(i.id)
+    }
+    return added
+  }
+
+  isPaused(): boolean {
+    return this.sql.exec(`SELECT value FROM settings WHERE name = 'paused'`)[0]?.value === 1
+  }
+
+  setPaused(on: boolean): void {
+    this.sql.exec(`INSERT INTO settings (name, value) VALUES ('paused', ?) ON CONFLICT (name) DO UPDATE SET value = excluded.value`, on ? 1 : 0)
+  }
+
+  list(now: number): NpcItem[] {
+    if (this.isPaused()) return []
+    return this.sql
+      .exec(
+        'SELECT * FROM items WHERE hidden = 0 AND publish_at <= ? AND publish_at > ? ORDER BY publish_at DESC, id DESC LIMIT ?',
+        now,
+        now - LIST_WINDOW,
+        LIST_MAX,
+      )
+      .reverse()
+      .map(fromRow)
+      .filter((i): i is NpcItem => i !== null)
+  }
+
+  hide(id: string): boolean {
+    const hidden = this.sql.exec(
+      `WITH RECURSIVE thread(id) AS (
+         SELECT id FROM items WHERE id = ?
+         UNION SELECT items.id FROM items JOIN thread ON items.reply_to = thread.id
+       )
+       UPDATE items SET hidden = 1 WHERE id IN (SELECT id FROM thread) RETURNING id`,
+      id,
+    )
+    return hidden.length > 0
+  }
+}

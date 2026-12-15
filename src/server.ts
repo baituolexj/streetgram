@@ -1,6 +1,8 @@
-// Worker entry: TanStack Start handles requests; the cron syncs YouTube Shorts.
 import handler from '@tanstack/react-start/server-entry'
+import { ensureNpcSchedules } from './lib/npc.server'
 import { syncReels } from './lib/reels.server'
+
+export { Feed, Tokoh } from './lib/npc.server'
 
 export default {
   fetch: handler.fetch,
@@ -10,5 +12,6 @@ export default {
         if ('error' in r) console.warn('reel sync:', r.error)
       }),
     )
+    ctx.waitUntil(ensureNpcSchedules())
   },
 }
