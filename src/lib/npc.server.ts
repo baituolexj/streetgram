@@ -227,6 +227,17 @@ export class Tokoh extends Think<Cloudflare.Env> {
     return { ok: true, next: await this.scheduleWake(nextAwake(this.tokohId, new Date(Date.now() + 60_000))) }
   }
 
+  // A request whose issue was closed without a delivery was declined: free the slot.
+  private async dropDeclinedRequest(): Promise<void> {
+    const open = this.ctx.storage.kv.get<number>('media:open')
+    const { GITHUB_TOKEN, NPC_REQUEST_REPO } = this.cfg
+    if (!open || this.delivery() || !GITHUB_TOKEN || !NPC_REQUEST_REPO) return
+    const res = await fetch(`https://api.github.com/repos/${NPC_REQUEST_REPO}/issues/${open}`, {
+      headers: { authorization: `Bearer ${GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'streetgram-npc' },
+    }).catch(() => null)
+    if (res?.ok && ((await res.json()) as { state?: string }).state === 'closed') this.ctx.storage.kv.delete('media:open')
+  }
+
   private async closeRequest(d: Delivery, postId: string): Promise<void> {
     this.ctx.storage.kv.delete('media:delivery')
     this.ctx.storage.kv.delete('media:open')
@@ -273,6 +284,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
     const feed = feedObject()
     if (await feed.isPaused()) return { outcome: 'paused' }
     if (!this.takeLlmCall(now)) return { outcome: 'capped' }
+    await this.dropDeclinedRequest()
     this.now = now
     this.view = feedAt(now, await feed.list())
     const turn = (this.turn = new WakeTurn({ self: id, feed: this.view, facts: factsFor(id), now, rand: Math.random }))
