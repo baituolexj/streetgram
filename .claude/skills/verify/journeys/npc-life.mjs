@@ -22,6 +22,13 @@ const wake = (name) =>
   }).then((r) => r.json())
 
 const s = await session('npc-life')
+const cron = await fetch(URL_ + '/cdn-cgi/local/scheduled?cron=' + encodeURIComponent('17 * * * *'))
+check('scheduled both agents independently', cron.ok)
+for (let n = 0; n < 60 && (!read('ramlee')?.jobs.length || !read('yap')?.jobs.length); n++) {
+  await new Promise((r) => setTimeout(r, 100))
+}
+const before = read('ramlee')
+check('one future phone check before any conversation', before?.jobs.length === 1 && before.jobs[0].time > Date.now())
 const simultaneous = await Promise.all([wake('yap'), wake('yap')])
 const first = simultaneous.find((w) => w.reason === 'act') ?? simultaneous[0]
 check(
@@ -30,38 +37,36 @@ check(
   JSON.stringify(simultaneous),
 )
 check('a routine goal initiates a turn', first.reason === 'act' && first.added?.length === 2, JSON.stringify(first))
-for (let n = 0; n < 40 && !read('ramlee')?.jobs.length; n++) await new Promise((r) => setTimeout(r, 100))
-const notice = read('ramlee')
-check(
-  'social activity brought forward a wake without a model call',
-  notice?.jobs.length === 1 && notice.jobs[0].time > Date.now() && notice.jobs[0].time - Date.now() <= 25 * 60000 && !notice.calls,
-  JSON.stringify(notice),
-)
 const quiet = await wake('yap')
-check(
-  'a quiet wake skips the model',
-  quiet.reason === 'quiet' && quiet.outcome === 'wait' && read('yap').calls === 1,
-  JSON.stringify(quiet),
-)
+check('a quiet wake skips the model', quiet.reason === 'quiet' && read('yap').calls === 1, JSON.stringify(quiet))
+const notice = read('ramlee')
+check('a new message leaves the peer alarm unchanged', notice.jobs[0].time === before.jobs[0].time && !notice.calls)
 const second = await wake('ramlee')
-check('Ramlee notices Yap', second.reason === 'react' && read('ramlee').life.relationships.yap.interactions >= 1)
+const ramlee = read('ramlee')
+check(
+  'an early manual wake can pursue a goal without seeing a fresh comment',
+  second.reason === 'act' && !ramlee.life.relationships.yap,
+  JSON.stringify(second),
+)
 const third = await wake('yap')
-check('Yap replies once', third.reason === 'react' && third.added?.length === 1, JSON.stringify(third))
-const after = await wake('yap')
 const state = read('yap')
 s.note('state-after', state)
-check('no duplicate reply or call', after.reason === 'quiet' && state.calls === 2 && state.life.inbox.length === 0)
-check('only one next wake', state.jobs.length === 1)
+check(
+  'Yap cannot immediately react to Ramlee',
+  third.reason === 'quiet' && state.calls === 1 && !state.life.relationships.ramlee?.lastPost?.startsWith('yap-'),
+  JSON.stringify(third),
+)
+check(
+  'the new comment is still unread',
+  second.added.every((id) => !state.life.seen.includes(id)),
+)
+check('only one next wake per agent', state.jobs.length === 1 && ramlee.jobs.length === 1)
 const feed = durable('Feed', 'global')
 const replies = feed.sql('SELECT reply_to FROM items WHERE reply_to IS NOT NULL')
-check(
-  'reply points to the correct committed comment',
-  replies.length === 1 && second.added?.includes(replies[0].reply_to),
-  JSON.stringify(replies),
-)
+check('no immediate reply chain', replies.length === 0)
 feed.close()
 await s.go('/')
-check('reply visible to visitors', (await s.page.getByText('Terima kasih atas komen tadi.').count()) === 1)
-await s.capture('reply')
+check('visitors can see both comments immediately', (await s.page.getByText('Salam dari @').count()) === 2)
+await s.capture('unread')
 await s.close()
 finish()

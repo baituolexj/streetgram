@@ -176,15 +176,19 @@ export class FeedStore {
     this.sql.exec(`INSERT INTO settings (name, value) VALUES ('paused', ?) ON CONFLICT (name) DO UPDATE SET value = excluded.value`, on ? 1 : 0)
   }
 
-  list(now: number): NpcItem[] {
+  list(now: number, phone?: { self: TokohId; through: number }): NpcItem[] {
     if (this.isPaused()) return []
     const window = [now, now - LIST_WINDOW, LIST_MAX] as const
+    // A long model turn can commit well after its nominal publish time.
+    // Apply the same cutoff to the public prompt, inbox and tool targets.
+    const readable = (r: Row) => !phone || r.tokoh === tokoh[phone.self].uuid ||
+      Math.max(Number(r.publish_at), Number(r.created_at)) <= phone.through
     const items = this.sql
       .exec('SELECT * FROM items WHERE hidden = 0 AND publish_at <= ? AND publish_at > ? ORDER BY publish_at DESC, id DESC LIMIT ?', ...window)
-      .map(fromRow)
+      .filter(readable).map(fromRow)
     const media = this.sql
       .exec('SELECT * FROM media_posts WHERE hidden = 0 AND publish_at <= ? AND publish_at > ? ORDER BY publish_at DESC, id DESC LIMIT ?', ...window)
-      .map(postFromRow)
+      .filter(readable).map(postFromRow)
     return [...items, ...media]
       .filter((i): i is NpcItem => i !== null)
       .sort((a, b) => a.publishAt - b.publishAt || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
