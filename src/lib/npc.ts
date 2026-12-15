@@ -2,7 +2,7 @@ import type { Feed } from '../data/feed'
 import type { NpcItem } from '../data/npc'
 import { isActiveTokoh, persona } from '../data/personas'
 import { byHandle, posts, tokoh, type Fact, type TokohId } from '../data/tokoh'
-import { HOUR, hourInKL, moodAt, startOfKLHour } from './time'
+import { HOUR, hourInKL, klDateTime, moodAt, startOfKLHour } from './time'
 
 export const MAX_TEXT = 280
 export const MAX_ACTIONS = 2
@@ -62,7 +62,7 @@ export function buildPrompt(self: TokohId, feed: Feed, facts: Fact[], now: Date)
     undatedPersona(self),
   ].join('\n')
   const user = [
-    `Masa KL sekarang: ${now.toISOString()} (${moodAt(t, hourInKL(now)).label}).`,
+    `Masa KL sekarang: ${klDateTime(now)} (${moodAt(t, hourInKL(now)).label}).`,
     '',
     'Suapan semasa:',
     feedText(self, feed),
