@@ -42,7 +42,7 @@ function Home() {
           {list.slice(0, 1).map((p) => (
             <PostCard key={p.id} p={p} showWhy={tab === 'untuk'} />
           ))}
-          {tab === 'untuk' && <ReelCard id="yap" />}
+          {tab === 'untuk' && <ReelCard />}
           {list.slice(1, 3).map((p) => (
             <PostCard key={p.id} p={p} showWhy={tab === 'untuk'} />
           ))}
