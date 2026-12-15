@@ -56,7 +56,20 @@ function Cover({ s }: { s: Street }) {
         {s.old ? <img src={s.old.src} alt={`${titleCase(s.plate)} dahulu`} style={{ filter: 'none' }} /> : s.standIn && <img src={s.standIn} alt="" />}
         <span className="lab">DULU{s.renamed ? ` · sebelum ${s.renamed}` : ''}</span>
         <span className="stand">
-          {s.old ? `${s.old.credit}${s.old.year ? ' · ' + s.old.year : ''} · ${s.old.licence}` : 'Foto lama belum ada. Ada gambar lama jalan ini? Hantar di bawah.'}
+          {s.old ? (
+            <>
+              {`${s.old.credit}${s.old.year ? ' · ' + s.old.year : ''} · `}
+              {s.old.href ? (
+                <a href={s.old.href} target="_blank" rel="noopener" style={{ color: 'inherit' }}>
+                  {s.old.licence}
+                </a>
+              ) : (
+                s.old.licence
+              )}
+            </>
+          ) : (
+            'Foto lama belum ada. Ada gambar lama jalan ini? Hantar di bawah.'
+          )}
         </span>
       </div>
       <div className="div" />

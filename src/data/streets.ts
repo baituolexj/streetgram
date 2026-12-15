@@ -44,6 +44,13 @@ export const streets: Street[] = [
     line: 'Kapitan Cina ketiga Kuala Lumpur, 1868',
     view: { lat: 3.1469, lng: 101.6978, heading: 35, pitch: 2 },
     standIn: '/img/reel-yap.jpg',
+    old: {
+      src: '/img/old-yap-1884.jpg',
+      credit: 'Kuala Lumpur, G.R. Lambert & Co.',
+      licence: 'Domain awam',
+      year: 'c. 1884',
+      href: 'https://commons.wikimedia.org/wiki/File:Panorama_of_Kuala_Lumpur_ca._1884.jpg',
+    },
     near: ['jalan-tun-h-s-lee', 'jalan-tun-tan-cheng-lock'],
   },
   {
