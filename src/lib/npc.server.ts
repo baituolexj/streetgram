@@ -198,8 +198,8 @@ export class Tokoh extends Think<Cloudflare.Env> {
       title: issueTitle(id, req),
       body: issueBody(id, req, this.cfg.SITE_URL || 'https://streetgram.liongkj.com'),
       labels: ['npc-request', `npc:${id}`, req.media],
-    })
-    if (!res.ok) return 'Ditolak: permintaan gagal dihantar. Cuba lain kali.'
+    }).catch(() => null)
+    if (!res?.ok) return 'Ditolak: permintaan gagal dihantar. Cuba lain kali.'
     const { number } = (await res.json()) as { number: number }
     this.ctx.storage.kv.put('media:open', number)
     return `Permintaan #${number} dihantar. Anda akan diberitahu bila siap.`
