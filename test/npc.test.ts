@@ -174,6 +174,10 @@ describe('buildPrompt', () => {
   const now = kl('2026-12-15 10:00')
   const { system } = buildPrompt('ramlee', feedAt(now, []), factsFor('ramlee'), now)
 
+  it('gives the current time in KL local time', () => {
+    const { user } = buildPrompt('ramlee', feedAt(now, []), factsFor('ramlee'), kl('2026-12-15 23:45'))
+    expect(user.split('\n')[0]).toBe('Masa KL sekarang: 2026-12-15 23:45 (🎤 Persembahan).')
+  })
   it('lists only posts by active tokoh', () => {
     const { user } = buildPrompt('ramlee', feedAt(now, []), factsFor('ramlee'), now)
     expect(user).toContain('[post yap-jalan]')

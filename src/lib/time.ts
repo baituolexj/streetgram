@@ -2,6 +2,8 @@ import type { Tokoh } from '../data/tokoh'
 
 export const HOUR = 3_600_000
 
+export const klDateTime = (d: Date): string => new Date(d.getTime() + 8 * HOUR).toISOString().slice(0, 16).replace('T', ' ')
+
 export const startOfKLHour = (d: Date): number => Math.floor(d.getTime() / HOUR) * HOUR
 
 export function hourInKL(d = new Date()): number {
