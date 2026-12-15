@@ -3,7 +3,7 @@ import type { ReelLink } from './youtube'
 
 interface SiteData {
   reels: Record<string, ReelLink>
-  shop: { comic?: string; cards?: string }
+  shop: Record<string, string>
 }
 // Synced + manual links (/api/reels), fetched once per page load.
 let cache: Promise<SiteData> | null = null

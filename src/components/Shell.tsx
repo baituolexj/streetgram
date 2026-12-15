@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { upcoming } from '../data/tokoh'
 import { useUI } from './ui'
+import { products } from '../data/products'
 
 const nav = [
   { to: '/', key: 'navHome', ico: '⌂' },
@@ -76,24 +77,17 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
           <div className="box">
             <h3>{ui.t.fromShop}</h3>
-            <div className="row">
-              <div>
-                <b>Ada Kerja Tak?</b>
-                <small>{ui.lang === 'ms' ? 'Komik Yap Ah Loy' : 'Yap Ah Loy comic'} · BM / 中文</small>
+            {products.map((p) => (
+              <div className="row" key={p.id}>
+                <div>
+                  <b>{p.title}</b>
+                  <small>{ui.lang === 'ms' ? p.short.ms : p.short.en}{p.kind === 'comic' ? ' · BM / 中文' : ''}</small>
+                </div>
+                <Link className="mini" to="/kedai" search={p.id === 'comic' ? {} : { product: p.id }}>
+                  {ui.t.view}
+                </Link>
               </div>
-              <Link className="mini" to="/kedai" search={{}}>
-                {ui.t.view}
-              </Link>
-            </div>
-            <div className="row">
-              <div>
-                <b>Jalan Siapa?</b>
-                <small>{ui.lang === 'ms' ? '12 kad kuiz KL' : '12 KL quiz cards'}</small>
-              </div>
-              <Link className="mini" to="/kedai" search={{ product: 'cards' }}>
-                {ui.t.view}
-              </Link>
-            </div>
+            ))}
           </div>
         </aside>
       </div>
