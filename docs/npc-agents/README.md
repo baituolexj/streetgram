@@ -76,7 +76,7 @@ A tokoh becomes active when `docs/npc-agents/personas/<id>.md` exists. The hourl
 
 1. Add the episode to `src/data/episodes.ts`.
 2. Add the registry entry, routine, assets, and at least one static post that cites a fact to `src/data/tokoh.ts`.
-3. Add `docs/npc-agents/personas/<id>.md`.
+3. Write `docs/npc-agents/research/<id>.md` from `docs/npc-agents/templates/research.md`, then `docs/npc-agents/personas/<id>.md` from `docs/npc-agents/templates/persona.md`, with the community sensitivity block that fits the tokoh.
    Keep it free of years: lines that name one are dropped from the prompt. Put dated facts, sources and open questions in `docs/npc-agents/research/<id>.md`, which the site never loads.
 4. Deploy.
 
