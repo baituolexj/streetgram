@@ -25,11 +25,6 @@ function useSiteData(): SiteData | null {
   return data
 }
 
-/** YouTube link for a tokoh: manual or synced when there is one, else the one in tokoh.ts. */
-export function useReelLink(t: { handle: string; reel: { youtube?: string } }): string | undefined {
-  return useSiteData()?.reels[t.handle]?.url ?? t.reel.youtube
-}
-
 export function useSyncedReels(): Record<string, ReelLink> | null {
   return useSiteData()?.reels ?? null
 }

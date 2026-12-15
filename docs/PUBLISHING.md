@@ -1,11 +1,26 @@
 # Publishing to streetgram
 
-There are two lanes. Use the quick one whenever you can.
+## Native video
+
+Use the original vertical H.264/AAC MP4. Move the playback index to the front without
+re-encoding and upload the file under a new versioned name for each edit. For example,
+for Yap Ah Loy on macOS, run the following from the repository with the source outside Git.
+
+```sh
+ffmpeg -i /path/to/yap.mp4 -c copy -movflags +faststart /tmp/yap-web.mp4
+file="yap-$(md5 -q /tmp/yap-web.mp4 | cut -c1-8).mp4"
+npx cf r2 objects put "reels/$file" --bucket-name streetgram-uploads --file /tmp/yap-web.mp4 --content-type video/mp4 --local
+```
+
+Repeat the upload without `--local` for the destination account before deploying.
+Set `reel.file` in `src/data/tokoh.ts` to the filename without the `reels/` prefix.
+Never overwrite a published file because its URL is cached for a year.
+Verify playback and seeking from the profile and Reels page. Keep MP4s out of Git.
 
 ## 1. Quick links: no code, no deploy (`/admin` → Terbit)
 For a tokoh **already on the site**, and for the shop:
 - **YouTube Short**: published Shorts are picked up automatically every hour when the title or
-  hashtags name the tokoh (`Jalan Yap Ah Loy`, `#JalanPRamlee`). To link one by hand, paste it in
+  hashtags name the tokoh (`Jalan Yap Ah Loy`, `#JalanPRamlee`). To set the channel metadata by hand, paste it in
   Terbit and press Simpan. A manual link wins over the sync. Clear the box to go back to the sync.
 - **Segerak YouTube sekarang** runs the hourly sync at once.
 - **Gumroad**: paste the product link (`https://<you>.gumroad.com/l/<id>`). Shows in Kedai within a minute.

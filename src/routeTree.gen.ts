@@ -15,6 +15,7 @@ import { Route as ReelsRouteImport } from './routes/reels'
 import { Route as ApiPhotosRouteImport } from './routes/api/photos'
 import { Route as ApiReelsRouteImport } from './routes/api/reels'
 import { Route as ApiUploadsRouteImport } from './routes/api/uploads'
+import { Route as ApiVideoRouteImport } from './routes/api/video'
 import { Route as JalanIndexRouteImport } from './routes/jalan.index'
 import { Route as JalanSlugRouteImport } from './routes/jalan.$slug'
 import { Route as TokohHandleRouteImport } from './routes/tokoh.$handle'
@@ -50,6 +51,11 @@ const ApiReelsRoute = ApiReelsRouteImport.update({
 const ApiUploadsRoute = ApiUploadsRouteImport.update({
   id: '/api/uploads',
   path: '/api/uploads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVideoRoute = ApiVideoRouteImport.update({
+  id: '/api/video',
+  path: '/api/video',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JalanIndexRoute = JalanIndexRouteImport.update({
@@ -90,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/api/photos': typeof ApiPhotosRoute
   '/api/reels': typeof ApiReelsRoute
   '/api/uploads': typeof ApiUploadsRoute
+  '/api/video': typeof ApiVideoRoute
   '/jalan/$slug': typeof JalanSlugRoute
   '/tokoh/$handle': typeof TokohHandleRoute
   '/jalan/': typeof JalanIndexRoute
@@ -104,6 +111,7 @@ export interface FileRoutesByTo {
   '/api/photos': typeof ApiPhotosRoute
   '/api/reels': typeof ApiReelsRoute
   '/api/uploads': typeof ApiUploadsRoute
+  '/api/video': typeof ApiVideoRoute
   '/jalan/$slug': typeof JalanSlugRoute
   '/tokoh/$handle': typeof TokohHandleRoute
   '/jalan': typeof JalanIndexRoute
@@ -119,6 +127,7 @@ export interface FileRoutesById {
   '/api/photos': typeof ApiPhotosRoute
   '/api/reels': typeof ApiReelsRoute
   '/api/uploads': typeof ApiUploadsRoute
+  '/api/video': typeof ApiVideoRoute
   '/jalan/$slug': typeof JalanSlugRoute
   '/tokoh/$handle': typeof TokohHandleRoute
   '/jalan/': typeof JalanIndexRoute
@@ -135,6 +144,7 @@ export interface FileRouteTypes {
     | '/api/photos'
     | '/api/reels'
     | '/api/uploads'
+    | '/api/video'
     | '/jalan/$slug'
     | '/tokoh/$handle'
     | '/jalan/'
@@ -149,6 +159,7 @@ export interface FileRouteTypes {
     | '/api/photos'
     | '/api/reels'
     | '/api/uploads'
+    | '/api/video'
     | '/jalan/$slug'
     | '/tokoh/$handle'
     | '/jalan'
@@ -163,6 +174,7 @@ export interface FileRouteTypes {
     | '/api/photos'
     | '/api/reels'
     | '/api/uploads'
+    | '/api/video'
     | '/jalan/$slug'
     | '/tokoh/$handle'
     | '/jalan/'
@@ -178,6 +190,7 @@ export interface RootRouteChildren {
   ApiPhotosRoute: typeof ApiPhotosRoute
   ApiReelsRoute: typeof ApiReelsRoute
   ApiUploadsRoute: typeof ApiUploadsRoute
+  ApiVideoRoute: typeof ApiVideoRoute
   JalanSlugRoute: typeof JalanSlugRoute
   TokohHandleRoute: typeof TokohHandleRoute
   JalanIndexRoute: typeof JalanIndexRoute
@@ -228,6 +241,13 @@ declare module '@tanstack/react-router' {
       path: '/api/uploads'
       fullPath: '/api/uploads'
       preLoaderRoute: typeof ApiUploadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/video': {
+      id: '/api/video'
+      path: '/api/video'
+      fullPath: '/api/video'
+      preLoaderRoute: typeof ApiVideoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/jalan/': {
@@ -282,6 +302,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPhotosRoute: ApiPhotosRoute,
   ApiReelsRoute: ApiReelsRoute,
   ApiUploadsRoute: ApiUploadsRoute,
+  ApiVideoRoute: ApiVideoRoute,
   JalanSlugRoute: JalanSlugRoute,
   TokohHandleRoute: TokohHandleRoute,
   JalanIndexRoute: JalanIndexRoute,

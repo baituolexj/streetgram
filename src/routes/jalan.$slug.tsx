@@ -1,6 +1,7 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Plate } from '../components/ui'
+import { ReelPoster } from '../components/ReelPoster'
 import { RealPhotos } from '../components/RealPhotos'
 import { UploadBox } from '../components/UploadBox'
 import { mapsLink, streetBySlug, streetViewEmbed, titleCase, type Street } from '../data/streets'
@@ -134,7 +135,7 @@ function StreetPage() {
           Di jalan ini <span>Hantaran dan reel</span>
         </div>
         <div className="grid">
-          <Link to="/tokoh/$handle" params={{ handle: t.handle }} className="gridlink tall" style={{ backgroundImage: `url(${t.reel.poster})`, gridRow: 'span 2', aspectRatio: 'auto' }} aria-label={`Reel ${t.name}`} />
+          <ReelPoster person={t} layout="grid" />
           {here.map((p) => (
             <Link key={p.id} to="/" hash={p.id} className="gridlink" style={{ backgroundImage: `url(${p.image})` }} aria-label={p.alt} />
           ))}

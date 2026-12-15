@@ -1,4 +1,4 @@
-import { useReelLink } from '../lib/useReels'
+import { ReelPoster } from '../components/ReelPoster'
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { Plate, useKLHour, useUI } from '../components/ui'
 import { streetBySlug } from '../data/streets'
@@ -34,7 +34,6 @@ function Profile() {
   const mine = photoPosts.filter((p) => p.tokoh === t.id)
   const s = streetBySlug(t.street)
   const f = ui.follow.has(t.id)
-  const yt = useReelLink(t)
   return (
     <section className="prof">
       <div className="hd">
@@ -59,21 +58,14 @@ function Profile() {
         <button className="shopbtn" aria-pressed={f} onClick={() => ui.toggleFollow(t.id)}>
           {f ? 'Diikuti ✓' : 'Ikuti'}
         </button>
-        {yt && (
-          <a className="shopbtn" style={{ background: 'var(--ink)', textDecoration: 'none' }} href={yt} target="_blank" rel="noopener">
-            YouTube
-          </a>
-        )}
       </div>
       <div className="ptabs">
         <span className="on">▦ HANTARAN</span>
-        <span>▶ REELS</span>
-        <span>⚑ JALAN</span>
+        <Link to="/reels">▶ REELS</Link>
+        <Link to="/jalan/$slug" params={{ slug: t.street }}>⚑ {ui.t.navJalan.toUpperCase()}</Link>
       </div>
       <div className="grid">
-        <button className="tall" style={{ backgroundImage: `url(${t.reel.poster})` }} aria-label={`Reel ${t.name}`}>
-          <span className="badge">📌 ▶</span>
-        </button>
+        <ReelPoster person={t} layout="grid" />
         {mine.map((p) => (
           <Link key={p.id} to="/" hash={p.id} className="gridlink" style={{ backgroundImage: `url(${p.image})` }} aria-label={p.alt} />
         ))}
