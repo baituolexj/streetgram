@@ -29,7 +29,7 @@ export function PostCard({ p, showWhy }: { p: FeedPhoto; showWhy: boolean }) {
       <div className="ph">
         <img src={t.avatar} alt="" />
         <div className="who">
-          <Link to="/tokoh/$handle" params={{ handle: t.handle }} style={{ color: 'inherit', fontSize: 14 }}>
+          <Link to="/tokoh/$profile" params={{ profile: t.uuid }} style={{ color: 'inherit', fontSize: 14 }}>
             <b>{t.handle}</b>
           </Link>{' '}
           <span className="fic">{ui.t.fictionBadge}</span>
@@ -121,7 +121,7 @@ export function ReelCard() {
       <div className="ph">
         <img src={t.avatar} alt="" />
         <div className="who">
-          <Link to="/tokoh/$handle" params={{ handle: t.handle }}><b>{t.handle}</b></Link> <span className="fic">{ui.t.fictionBadge}</span>
+          <Link to="/tokoh/$profile" params={{ profile: t.uuid }}><b>{t.handle}</b></Link> <span className="fic">{ui.t.fictionBadge}</span>
           <br />
           {s && (
             <Link to="/jalan/$slug" params={{ slug: s.slug }}>

@@ -10,7 +10,7 @@ import { feedAt, type Feed as FeedView } from '../data/feed'
 import type { NpcItem } from '../data/npc'
 import { activeTokoh, isActiveTokoh } from '../data/personas'
 import { streetBySlug } from '../data/streets'
-import { tokoh, type TokohId } from '../data/tokoh'
+import { byUuid, tokoh, tokohByUuidOrSlug, type TokohId } from '../data/tokoh'
 import { FeedStore, type Row } from './feed-store'
 import { deliveryNote, issueBody, issueTitle, type Delivery, type MediaRequest } from './npc-media'
 import { WAKE_MESSAGE, WakeTurn, cleanText, factsFor, factsText, nextAwake, nextWake, nowText, openPhotos, soulText, systemRules, type ToolAction } from './npc'
@@ -50,13 +50,18 @@ const namespaces = () => exports as unknown as { Feed: DurableObjectNamespace<Fe
 
 export const feedObject = () => namespaces().Feed.getByName('global')
 
-export const tokohAgent = (id: TokohId) => getAgentByName(namespaces().Tokoh, id)
+export const tokohAgent = (id: TokohId) => getAgentByName(namespaces().Tokoh, tokoh[id].uuid)
 
 export type WakeOutcome =
   | { outcome: 'asleep' | 'paused' | 'capped' | 'rate-limited' }
   | { outcome: 'failed'; error: string }
   | { outcome: 'acted'; model: string; proposed: unknown; added: string[] }
-export type WakeResult = WakeOutcome & { next: string }
+export type WakeResult = (WakeOutcome & { next: string }) | { outcome: 'retired' }
+
+interface Handover {
+  memory: string
+  kv: Record<string, number | Delivery>
+}
 
 const klDate = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).format(d)
 
@@ -87,10 +92,15 @@ export class Tokoh extends Think<Cloudflare.Env> {
   private turn: WakeTurn | null = null
   private view: FeedView | null = null
   private now = new Date()
+  private adoption: Promise<void> | null = null
 
   private get tokohId(): TokohId {
-    if (!isActiveTokoh(this.name)) throw new Error(`no active tokoh named ${this.name}`)
-    return this.name
+    const id = tokohByUuidOrSlug(this.name)
+    if (!id || !isActiveTokoh(id)) throw new Error(`no active tokoh named ${this.name}`)
+    return id
+  }
+  private get slugNamed(): boolean {
+    return byUuid(this.name) === undefined
   }
   private get cfg(): NpcEnv {
     return this.env as unknown as NpcEnv
@@ -196,7 +206,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
     const res = await github(this.cfg, this.ctx.storage.kv, `repos/${NPC_REQUEST_REPO}/issues`, 'POST', {
       title: issueTitle(id, req),
       body: issueBody(id, req, this.cfg.SITE_URL || 'https://streetgram.liongkj.com'),
-      labels: ['npc-request', `npc:${id}`, req.media],
+      labels: ['npc-request', `npc:${tokoh[id].uuid}`, req.media],
     }).catch(() => null)
     if (!res?.ok) return 'Ditolak: permintaan gagal dihantar. Cuba lain kali.'
     const { number } = (await res.json()) as { number: number }
@@ -206,6 +216,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
 
   // Called by /api/admin/npc-deliver once a person has made the file for an open request.
   async deliver(d: Delivery): Promise<{ ok: boolean; error?: string; next?: string }> {
+    await this.adoptLegacy()
     const open = this.ctx.storage.kv.get<number>('media:open')
     if (open !== d.request) return { ok: false, error: `open request is ${open ?? 'none'}, not ${d.request}` }
     this.ctx.storage.kv.put('media:delivery', d)
@@ -237,6 +248,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
   }
 
   async ensureScheduled(): Promise<string> {
+    await this.adoptLegacy()
     const pending = (await this.listSchedules()).find((s) => s.callback === 'wake')
     if (pending) return new Date(pending.time * 1000).toISOString()
     return this.scheduleWake(nextWake(this.tokohId, new Date(), Math.random()))
@@ -249,6 +261,10 @@ export class Tokoh extends Think<Cloudflare.Env> {
   }
 
   async wake(): Promise<WakeResult> {
+    if (this.slugNamed) {
+      await this.retire()
+      return { outcome: 'retired' }
+    }
     const id = this.tokohId
     const now = new Date()
     if (!moodAt(tokoh[id], hourInKL(now)).active) return { outcome: 'asleep', next: await this.scheduleWake(nextAwake(id, now)) }
@@ -264,6 +280,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
   }
 
   private async act(id: TokohId, now: Date): Promise<WakeOutcome> {
+    await this.adoptLegacy()
     const feed = feedObject()
     if (await feed.isPaused()) return { outcome: 'paused' }
     if (!this.takeLlmCall(now)) return { outcome: 'capped' }
@@ -286,6 +303,36 @@ export class Tokoh extends Think<Cloudflare.Env> {
     const d = this.delivery()
     if (posted && d && added.includes(posted.id)) await this.closeRequest(d, posted.id)
     return { outcome: 'acted', model, proposed, added }
+  }
+
+  async handover(): Promise<Handover> {
+    if (!this.slugNamed) throw new Error(`${this.name} is not a legacy agent`)
+    await this.retire()
+    await this.context.load()
+    const kv = this.ctx.storage.kv
+    return {
+      memory: this.context.getBlock('memory')?.content ?? '',
+      kv: Object.fromEntries([...kv.list<number | Delivery>({ prefix: 'media:' }), ...kv.list<number>({ prefix: 'llm-calls:' })]),
+    }
+  }
+
+  private async retire(): Promise<void> {
+    for (const s of await this.listSchedules()) await this.cancelSchedule(s.id)
+    this.ctx.storage.kv.put('retired', true)
+  }
+
+  private adoptLegacy(): Promise<void> {
+    if (this.ctx.storage.kv.get('legacy:adopted')) return Promise.resolve()
+    this.adoption ??= this.takeOverSlugAgent().finally(() => (this.adoption = null))
+    return this.adoption
+  }
+
+  private async takeOverSlugAgent(): Promise<void> {
+    const kv = this.ctx.storage.kv
+    const h = await (await getAgentByName(namespaces().Tokoh, this.tokohId)).handover()
+    if (h.memory) await this.context.setBlock('memory', h.memory)
+    for (const [k, v] of Object.entries(h.kv)) kv.put(k, v)
+    kv.put('legacy:adopted', true)
   }
 
   private takeLlmCall(now: Date): boolean {
