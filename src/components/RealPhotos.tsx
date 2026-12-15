@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { photoSrc, photoSrcSet } from '../lib/images'
 
 interface Photo {
   key: string
@@ -29,7 +30,13 @@ export function RealPhotos({ street }: { street: string }) {
         <div className="rphotos">
           {photos.map((p) => (
             <figure key={p.key}>
-              <img src={`/api/photos?key=${encodeURIComponent(p.key)}`} alt={`Foto oleh ${p.credit || 'penyumbang'}`} loading="lazy" />
+              <img
+                src={photoSrc(p.key, 640)}
+                srcSet={photoSrcSet(p.key)}
+                sizes="(max-width: 700px) 50vw, 240px"
+                alt={`Foto oleh ${p.credit || 'penyumbang'}`}
+                loading="lazy"
+              />
               <figcaption>
                 <b>{p.credit || 'Penyumbang'}</b>
                 {p.year ? ` · ${p.year}` : ''} · {p.licence}

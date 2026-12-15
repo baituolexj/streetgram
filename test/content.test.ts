@@ -194,3 +194,17 @@ describe('Dulu photos', () => {
     }
   })
 })
+
+describe('Images resizing', () => {
+  it('snaps widths and picks a format', async () => {
+    const { snapWidth, pickFormat, photoSrcSet } = await import('../src/lib/images')
+    expect(snapWidth(null)).toBe(null)
+    expect(snapWidth('abc')).toBe(null)
+    expect(snapWidth('100')).toBe(320)
+    expect(snapWidth('641')).toBe(1280)
+    expect(snapWidth('5000')).toBe(1280)
+    expect(pickFormat('image/avif,image/webp,*/*')).toBe('image/avif')
+    expect(pickFormat('image/webp,*/*')).toBe('image/webp')
+    expect(photoSrcSet('approved/a/b.jpg')).toContain('approved%2Fa%2Fb.jpg&w=320 320w')
+  })
+})
