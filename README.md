@@ -1,6 +1,7 @@
-# streetgram · Jalan Siapa?
+# streetgram × Jalan Malaysia
 
-Companion site for the **Jalan Malaysia** Shorts: who are Kuala Lumpur's streets named after?
+The companion site for the **Jalan Malaysia** Shorts: who are Kuala Lumpur's streets named after?
+▶ Episode 01, Yap Ah Loy: https://www.youtube.com/shorts/SsnvpohAlbI
 BM-first, Instagram-style. The tokoh (Yap Ah Loy, P. Ramlee…) "live today" as clearly labelled
 fictional accounts, and every post pairs the fiction with a sourced fact.
 
@@ -13,8 +14,11 @@ Built with **TanStack Start** (React, SSR) on **Cloudflare Workers**.
 | `/tokoh/:handle` | Profile, e.g. `/tokoh/yapahloy`, with the reel pinned first |
 | `/jalan` | Wall of street plates. Released streets are in colour, coming ones grey |
 | `/jalan/:slug` | Street page: Kini / Dulu cover, who it's named after, crowdsourced photo upload, posts on the street, nearby plates |
-| `/reels` | The 50-second films |
+| `/reels` | Native films and an optional link to the YouTube Shorts channel |
+| `/kedai` | Comic cover and quiz card sample (`?product=cards`), with Gumroad checkout for published items |
 | `POST /api/uploads` | Crowdsourced photos go to R2 under `pending/` and are never shown until approved |
+| `/admin` | Review queue for pending photos (approve or reject). Needs `ADMIN_TOKEN` |
+| `GET /api/photos` | `?street=` lists approved photos, `?key=` serves one. Pending photos need the admin token |
 
 Content lives in `src/data/`: `episodes.ts` (sourced history), `tokoh.ts` (profiles, routines, posts) and `streets.ts`.
 **Every "Sebenarnya" fact must be word for word from `episodes.ts`.** `npm test` checks this.
@@ -30,23 +34,47 @@ npm run typecheck
 ## Configure
 Copy `.env.example` to `.env` for build-time public values:
 - `VITE_GMAPS_EMBED_KEY`: a Google **Maps Embed API** key, restricted to your domains. Without it, the Kini half shows a stand-in image.
-- `VITE_GUMROAD_COMIC_URL`, `VITE_GUMROAD_CARDS_URL`: shop links. Without them, the shop shows prices only.
+- `VITE_GUMROAD_COMIC_URL`, `VITE_GUMROAD_CARDS_URL`: shop links. The comic defaults to its published listing. The draft card URL (`tkpuoz`) stays preview-only until you save it in Terbit after publication.
+
+- `VITE_TURNSTILE_SITE_KEY`: Cloudflare Turnstile widget on the upload form (optional).
+
+Worker secrets (`.dev.vars` locally, `npx wrangler secret put NAME` in production):
+- `ADMIN_TOKEN`: required for `/admin`. Also put **Cloudflare Access** in front of `/admin*` and `/api/admin*`.
+- `TURNSTILE_SECRET`: when set, uploads must pass Turnstile.
 
 ### Setting a street's Kini camera
 Open the street in Google Maps Street View and line it up with the old photo. Copy the numbers from the URL
 `…/@LAT,LNG,3a,75y,HEADINGh,PITCHt…` into that street's `view` in `src/data/streets.ts`.
 Old photos go in `old` with credit and licence.
 
+### Reel playback
+The feed, Reels gallery, profiles and street pages open a native HTML video dialog on demand.
+The Worker streams MP4 files from the private UPLOADS bucket via `/api/video?file=…`.
+Only files listed in `src/data/tokoh.ts` are accessible. See [Publishing](docs/PUBLISHING.md)
+to upload a new version or seed local R2.
+
+### YouTube Shorts sync
+An hourly cron (`src/server.ts` → `src/lib/reels.server.ts`) reads the channel's public feed
+(`youtube.com/feeds/videos.xml?channel_id=…`, no API key) and links each Short to a tokoh when its
+title or hashtags name them, e.g. "Jalan Yap Ah Loy" or `#JalanYapAhLoy`. Results are saved to
+R2 at `sync/reels.json` and served at `GET /api/reels`. The feed uses the publish dates to
+feature a person. The video always comes from that person's R2 file.
+- Set `YT_CHANNEL_ID` in `cloudflare.config.ts` to the channel's `UC…` id.
+- Run it now: `curl -X POST -H "authorization: Bearer $ADMIN_TOKEN" https://<site>/api/admin/sync-reels`.
+
+## Publishing
+See [docs/PUBLISHING.md](docs/PUBLISHING.md): quick links in `/admin` → Terbit, new episodes by PR.
+
 ## Deploy
 ```sh
 npx wrangler r2 bucket create streetgram-uploads   # once
-npm run deploy
+npm run deploy                                     # cf deploy (cloudflare.config.ts)
 ```
 
 ## Not done yet
-- Turnstile spam check, rate limit and EXIF/GPS stripping for uploads (see `docs/`)
-- An admin review page for pending uploads
-- NPC agents (Cloudflare Agents SDK). Spec and personas are in `docs/npc-agents/`
-- Reel video playback (the posters link out for now), real YouTube links, Gumroad links
-- English toggle
-- P. Ramlee photo posts
+See the open issues. In short: NPC agents (Cloudflare Agents SDK, spec in `docs/npc-agents/`),
+YouTube links for later episodes, and the Gumroad links.
+
+## Contributing and licence
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+The code is [MIT](LICENSE). The content (writing, images, names and marks) is covered separately by [CONTENT-LICENSE.md](CONTENT-LICENSE.md).
