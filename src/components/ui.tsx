@@ -70,7 +70,6 @@ export function useKLHour(): number | null {
 }
 
 interface UI {
-  openShop: () => void
   follow: Set<string>
   toggleFollow: (k: string) => void
   toast: (msg: string) => void
@@ -81,8 +80,7 @@ interface UI {
 const Ctx = createContext<UI | null>(null)
 export const useUI = () => useContext(Ctx)!
 
-export function UIProvider({ children, shop }: { children: ReactNode; shop: (open: boolean, close: () => void) => ReactNode }) {
-  const [shopOpen, setShop] = useState(false)
+export function UIProvider({ children }: { children: ReactNode }) {
   const [follow, setFollow] = useState<Set<string>>(new Set())
   const [lang, setLang] = useState<Lang>('ms')
   const [msg, setMsg] = useState<string | null>(null)
@@ -122,9 +120,8 @@ export function UIProvider({ children, shop }: { children: ReactNode; shop: (ope
     setTimeout(() => setMsg(null), 2400)
   }
   return (
-    <Ctx.Provider value={{ openShop: () => setShop(true), follow, toggleFollow, toast, lang, toggleLang, t: dict[lang] }}>
+    <Ctx.Provider value={{ follow, toggleFollow, toast, lang, toggleLang, t: dict[lang] }}>
       {children}
-      {shop(shopOpen, () => setShop(false))}
       {msg && (
         <div className="toast" role="status">
           {msg}
