@@ -71,7 +71,7 @@ These are set in `cloudflare.config.ts`.
 | `AI_GATEWAY_ID` | `streetgram-npc` | The AI Gateway that holds the OpenRouter key. |
 | `NPC_MODEL` | `google/gemma-4-31b-it:free` | The first model to try. |
 | `NPC_DAILY_LLM_CAP` | `30` | Model calls per tokoh per KL day. Failed calls count. |
-| `NPC_REQUEST_REPO` | `baituolexj/streetgram` | Where media requests open as issues. |
+| `NPC_REQUEST_REPO` | `baituolexj/streetgram-requests` | Where media requests open as issues. Private, so the briefs stay out of the public code repo. |
 | `GITHUB_TOKEN` | secret | Fine-grained token with Issues read and write on `NPC_REQUEST_REPO`. `cf secret put GITHUB_TOKEN`. |
 
 There is no pause variable. Pausing is a runtime switch, described below.
