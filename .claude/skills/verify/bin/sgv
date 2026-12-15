@@ -1,0 +1,210 @@
+#!/usr/bin/env bash
+# sgv: launch, inspect, drive and tear down isolated streetgram dev instances for verification.
+# Usage: sgv setup | up | doctor RUN | url RUN | env RUN | drive RUN SCRIPT.mjs | r2 RUN ls|get|put ... |
+#        seed-reel RUN HANDLE | fixture-jpeg OUT.jpg | down RUN | ls
+set -euo pipefail
+
+SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO="$(cd "$SKILL_DIR/../../.." && pwd)"
+SGV_HOME="${SGV_HOME:-$HOME/.cache/streetgram-verify}"
+TOOLS="$SGV_HOME/tools"
+RUNS="$SGV_HOME/runs"
+EVIDENCE_ROOT="$SGV_HOME/evidence"
+BUCKET=streetgram-uploads
+PW_VERSION=1.66.0
+
+die() { echo "sgv: $*" >&2; exit 1; }
+
+run_env() {
+  local f="$RUNS/${1:?run id required}/run.env"
+  [[ -f $f ]] || die "no run '$1' (see: sgv ls)"
+  # shellcheck disable=SC1090
+  source "$f"
+}
+
+cmd_setup() {
+  mkdir -p "$TOOLS"
+  if [[ ! -f "$TOOLS/node_modules/playwright-core/package.json" ]] ||
+     ! grep -q "\"version\": \"$PW_VERSION\"" "$TOOLS/node_modules/playwright-core/package.json"; then
+    echo '{"private":true}' > "$TOOLS/package.json"
+    (cd "$TOOLS" && npm install --no-audit --no-fund --silent "playwright-core@$PW_VERSION")
+  fi
+  # Idempotent: a no-op when the matching headless shell is already cached.
+  node "$TOOLS/node_modules/playwright-core/cli.js" install --only-shell chromium >/dev/null 2>&1 ||
+    die "chromium headless shell download failed; rerun: node $TOOLS/node_modules/playwright-core/cli.js install --only-shell chromium"
+  [[ -d "$REPO/node_modules/vite" ]] || (cd "$REPO" && npm ci --no-audit --no-fund)
+}
+
+free_port() {
+  local p
+  for p in $(seq 3101 3199); do
+    ss -Hltn "sport = :$p" | grep -q . || { echo "$p"; return; }
+  done
+  die "no free port in 3101-3199"
+}
+
+cmd_up() {
+  cmd_setup
+  local id port token dir pid
+  id="$(date +%Y%m%d-%H%M%S)-$RANDOM"
+  port="$(free_port)"
+  token="sgv-$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')"
+  dir="$RUNS/$id"
+  mkdir -p "$dir/state" "$EVIDENCE_ROOT/$id"
+  (
+    cd "$REPO"
+    VERIFY_STATE_DIR="$dir/state" ADMIN_TOKEN="$token" CLOUDFLARE_INCLUDE_PROCESS_ENV=true \
+      setsid node_modules/.bin/vite dev --config .claude/skills/verify/vite.verify.config.ts \
+      --port "$port" --strictPort >"$dir/vite.log" 2>&1 &
+    echo $! >"$dir/pgid"
+  )
+  pid="$(cat "$dir/pgid")"
+  cat >"$dir/run.env" <<EOF
+RUN_ID=$id
+PORT=$port
+URL=http://localhost:$port
+PGID=$pid
+TOKEN=$token
+STATE=$dir/state
+LOG=$dir/vite.log
+EVIDENCE=$EVIDENCE_ROOT/$id
+REV=$(git -C "$REPO" rev-parse HEAD)$(git -C "$REPO" diff --quiet HEAD -- . ':!.claude' || echo -dirty)
+EOF
+  # Ready = the SSR page renders AND the Worker answers an authed R2-backed API call.
+  local i
+  for i in $(seq 120); do
+    kill -0 "$pid" 2>/dev/null || { tail -20 "$dir/vite.log" >&2; die "vite exited during startup"; }
+    if curl -sf "http://localhost:$port/" | grep -q 'streetgram' &&
+       [[ "$(curl -s -o /dev/null -w '%{http_code}' -H "authorization: Bearer $token" "http://localhost:$port/api/admin/uploads")" == 200 ]]; then
+      echo "RUN_ID=$id"
+      echo "URL=http://localhost:$port"
+      echo "EVIDENCE=$EVIDENCE_ROOT/$id"
+      return
+    fi
+    sleep 1
+  done
+  tail -20 "$dir/vite.log" >&2
+  die "not ready after 120s (run '$id' left up for inspection; sgv down $id)"
+}
+
+cmd_doctor() {
+  run_env "$1"
+  local ok=1 listener lpid lpgid code
+  check() { if eval "$2"; then echo "ok    $1"; else echo "FAIL  $1"; ok=0; fi; }
+  check "process group $PGID alive" "kill -0 $PGID 2>/dev/null"
+  listener="$(ss -Hltnp "sport = :$PORT" 2>/dev/null | head -1)"
+  lpid="$(grep -o 'pid=[0-9]*' <<<"$listener" | head -1 | cut -d= -f2)"
+  lpgid="$( [[ -n $lpid ]] && ps -o pgid= -p "$lpid" | tr -d ' ' || true)"
+  check "port $PORT owned by this run (listener pgid=${lpgid:-none})" "[[ '$lpgid' == '$PGID' ]]"
+  check "GET / renders streetgram" "curl -sf $URL/ | grep -q streetgram"
+  code="$(curl -s -o /dev/null -w '%{http_code}' -H "authorization: Bearer $TOKEN" "$URL/api/admin/uploads")"
+  check "admin API accepts run token (got $code)" "[[ $code == 200 ]]"
+  code="$(curl -s -o /dev/null -w '%{http_code}' -H 'authorization: Bearer wrong' "$URL/api/admin/uploads")"
+  check "admin API rejects wrong token (got $code)" "[[ $code == 401 ]]"
+  check "local R2 bucket $BUCKET reachable" "curl -sf $URL/cdn-cgi/local/explorer/api/r2/buckets | grep -q $BUCKET"
+  check "state dir is this run's ($STATE)" "[[ -d $STATE/v3 ]]"
+  local head
+  head="$(git -C "$REPO" rev-parse HEAD)$(git -C "$REPO" diff --quiet HEAD -- . ':!.claude' || echo -dirty)"
+  if [[ "$head" == "$REV" ]]; then echo "ok    checkout matches launch ($REV)"
+  else echo "WARN  checkout changed since launch ($REV -> $head); vite hot-reloads, restart if in doubt"; fi
+  [[ $ok == 1 ]] || exit 1
+}
+
+cmd_drive() {
+  run_env "$1"
+  local script="${2:?journey script required}"
+  [[ -f $script ]] || die "no such script: $script"
+  SGV_RUN_ID="$RUN_ID" SGV_URL="$URL" SGV_TOKEN="$TOKEN" SGV_EVIDENCE="$EVIDENCE" SGV_TOOLS="$TOOLS" \
+    SGV_BIN="$SKILL_DIR/bin" node "$script"
+}
+
+explorer() { echo "$URL/cdn-cgi/local/explorer/api/r2/buckets/$BUCKET/objects"; }
+urlkey() { python3 -I -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1],safe=""))' "$1"; }
+
+cmd_r2() {
+  run_env "$1"
+  case "${2:-}" in
+    # The list endpoint omits custom metadata, so each key is re-read metadata-only.
+    ls)  curl -sf "$(explorer)?prefix=$(urlkey "${3:-}")" | python3 -I -c '
+import json,sys,urllib.parse,urllib.request
+base=sys.argv[1]
+for o in json.load(sys.stdin)["result"]:
+    req=urllib.request.Request(base+"/"+urllib.parse.quote(o["key"],safe=""),headers={"cf-metadata-only":"true"})
+    m=json.load(urllib.request.urlopen(req))["result"]
+    print(json.dumps({"key":o["key"],"size":o["size"],"meta":m.get("custom_metadata",{})}))' "$(explorer)" ;;
+    get) curl -sf "$(explorer)/$(urlkey "${3:?key}")" -o "${4:-/dev/stdout}" ;;
+    put) curl -sf -X PUT --data-binary "@${4:?file}" "$(explorer)/$(urlkey "${3:?key}")" >/dev/null && echo "put ${3}" ;;
+    *)   die "usage: sgv r2 RUN ls [prefix] | get KEY [out] | put KEY FILE" ;;
+  esac
+}
+
+cmd_seed_reel() {
+  run_env "$1"
+  local handle="${2:?tokoh handle, e.g. yapahloy}" file tmp
+  file="$(awk -v h="$handle" '
+    index($0, "handle: \x27" h "\x27") { on = 1 }
+    on && match($0, /file: \x27[^\x27]+\x27/) { s = substr($0, RSTART + 7, RLENGTH - 8); print s; exit }' "$REPO/src/data/tokoh.ts")"
+  [[ -n $file ]] || die "no reel file for handle '$handle' in src/data/tokoh.ts"
+  tmp="$(mktemp -d)"
+  # Fedora's ffmpeg-free ships libopenh264, not libx264; both give an H.264 MP4 like the real reels.
+  local venc=libx264
+  ffmpeg -hide_banner -encoders 2>/dev/null | grep -q ' libx264 ' || venc=libopenh264
+  ffmpeg -loglevel error -f lavfi -i "testsrc2=size=360x640:rate=25:duration=4" -f lavfi -i "sine=frequency=440:duration=4" \
+    -c:v "$venc" -pix_fmt yuv420p -c:a aac -shortest -movflags +faststart "$tmp/r.mp4"
+  cmd_r2 "$1" put "reels/$file" "$tmp/r.mp4"
+  rm -rf "$tmp"
+}
+
+cmd_fixture_jpeg() {
+  # A JPEG carrying EXIF camera + GPS tags, to prove the upload path strips them.
+  python3 -I - "${1:?output path}" <<'PY'
+import sys
+from PIL import Image, ImageDraw
+img = Image.new("RGB", (800, 600), (200, 60, 40))
+d = ImageDraw.Draw(img)
+d.rectangle((60, 60, 740, 540), outline=(255, 255, 255), width=12)
+d.text((90, 90), "SGV FIXTURE", fill=(255, 255, 255))
+exif = Image.Exif()
+exif[0x010F] = "SGVCamMake"           # Make
+exif[0x0110] = "SGVCamModel"          # Model
+exif[0x8825] = {1: "N", 2: (3.0, 8.0, 49.0), 3: "E", 4: (101.0, 41.0, 52.0)}  # GPSInfo
+img.save(sys.argv[1], "JPEG", quality=90, exif=exif)
+PY
+}
+
+cmd_down() {
+  run_env "$1"
+  if kill -0 "$PGID" 2>/dev/null; then
+    kill -TERM -- "-$PGID" 2>/dev/null || true
+    for _ in $(seq 20); do kill -0 "$PGID" 2>/dev/null || break; sleep 0.5; done
+    kill -0 "$PGID" 2>/dev/null && kill -KILL -- "-$PGID" 2>/dev/null || true
+  fi
+  ss -Hltn "sport = :$PORT" | grep -q . && echo "WARN  port $PORT still has a listener (not ours anymore?)"
+  cp "$LOG" "$EVIDENCE/vite.log" 2>/dev/null || true
+  rm -rf "$RUNS/$RUN_ID"
+  echo "down $RUN_ID; evidence kept at $EVIDENCE"
+}
+
+cmd_ls() {
+  local f
+  for f in "$RUNS"/*/run.env; do
+    [[ -f $f ]] || continue
+    # shellcheck disable=SC1090
+    (source "$f"; state=down; kill -0 "$PGID" 2>/dev/null && state=up; echo "$RUN_ID  $state  $URL")
+  done
+}
+
+case "${1:-}" in
+  setup) cmd_setup ;;
+  up) cmd_up ;;
+  doctor) cmd_doctor "${2:-}" ;;
+  url) run_env "${2:-}"; echo "$URL" ;;
+  env) run_env "${2:-}"; cat "$RUNS/$RUN_ID/run.env" ;;
+  drive) cmd_drive "${2:-}" "${3:-}" ;;
+  r2) shift; cmd_r2 "$@" ;;
+  seed-reel) cmd_seed_reel "${2:-}" "${3:-}" ;;
+  fixture-jpeg) cmd_fixture_jpeg "${2:-}" ;;
+  down) cmd_down "${2:-}" ;;
+  ls) cmd_ls ;;
+  *) sed -n '2,4p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+esac
