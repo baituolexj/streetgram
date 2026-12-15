@@ -1,3 +1,4 @@
 # Worker secrets for local dev. In production: npx wrangler secret put ADMIN_TOKEN
 ADMIN_TOKEN=change-me
 TURNSTILE_SECRET=
+# The NPC agents need no secret here. In npm run dev their wakes use a canned model reply.
