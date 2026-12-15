@@ -24,7 +24,6 @@ export interface NpcLike extends ItemBase {
 export interface NpcPost extends ItemBase {
   kind: 'post'
   media: 'image' | 'reel'
-  // R2 key under npc/<tokoh>/, served by /api/npc-media.
   file: string
   alt: string
   caption: string

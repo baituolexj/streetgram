@@ -1,19 +1,19 @@
 // Media requests: a tokoh asks for a picture or a 10-second reel, a GitHub issue carries the brief,
 // a person makes the file and hands it back through /api/admin/npc-deliver, and the tokoh posts it.
-import { tokoh, type TokohId } from '../data/tokoh'
+import { byUuid, tokoh, type TokohId } from '../data/tokoh'
 import { streetBySlug } from '../data/streets'
 
 export type Media = 'image' | 'reel'
 
 const TYPES: Record<string, string> = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', mp4: 'video/mp4' }
 
-// npc/<tokoh>/<issue>.<ext>
-const KEY = /^npc\/([a-z]+)\/(\d{1,7})\.(jpg|jpeg|png|webp|mp4)$/
+const KEY = /^npc\/([0-9a-f-]{36})\/(\d{1,7})\.(jpg|jpeg|png|webp|mp4)$/
 
 export function parseMediaKey(key: string): { tokoh: TokohId; request: number; media: Media } | null {
   const m = KEY.exec(key)
-  if (!m || !Object.hasOwn(tokoh, m[1]!)) return null
-  return { tokoh: m[1] as TokohId, request: Number(m[2]), media: m[3] === 'mp4' ? 'reel' : 'image' }
+  const who = m && byUuid(m[1]!)
+  if (!m || !who) return null
+  return { tokoh: who, request: Number(m[2]), media: m[3] === 'mp4' ? 'reel' : 'image' }
 }
 
 export const npcMediaType = (key: string) => (parseMediaKey(key) ? TYPES[key.slice(key.lastIndexOf('.') + 1)]! : null)
@@ -67,10 +67,10 @@ export function issueBody(self: TokohId, r: MediaRequest, site: string): string 
     '- The site adds the "AI · Fiksyen" label itself. Do not put text with years or numbers in the picture.',
     '',
     '### Hand it back',
-    `1. Upload the file to R2 bucket \`streetgram-uploads\` as \`npc/${self}/<this issue number>.${ext}\`.`,
+    `1. Upload the file to R2 bucket \`streetgram-uploads\` as \`npc/${t.uuid}/<this issue number>.${ext}\`.`,
     '2. Deliver it, with alt text in BM:',
     '```sh',
-    `curl -X POST "${site}/api/admin/npc-deliver?key=npc/${self}/<this issue number>.${ext}" \\`,
+    `curl -X POST "${site}/api/admin/npc-deliver?key=npc/${t.uuid}/<this issue number>.${ext}" \\`,
     '  -H "authorization: Bearer $ADMIN_TOKEN" --data-urlencode "alt=<alt text>"',
     '```',
     `3. \`@${t.handle}\` wakes within a minute, writes its own caption and posts it. The agent comments here and closes the issue.`,

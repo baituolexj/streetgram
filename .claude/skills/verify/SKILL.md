@@ -40,6 +40,7 @@ Other read-only helpers:
 - `$S env RUN_ID` shows the URL, TOKEN, STATE, LOG and EVIDENCE paths. The server log is in LOG.
 - `$S r2 RUN_ID ls [prefix]` prints local R2 objects with their custom metadata, one JSON object per line.
 - `$S r2 RUN_ID get KEY [out]` reads one object.
+- `$S sql RUN_ID CLASS NAME 'SELECT …'` queries one Durable Object's SQLite through the local explorer, for example `$S sql RUN_ID Feed global 'SELECT id, tokoh FROM items'`. The explorer refuses `_cf_*` tables such as the KV store. A journey reads those with `durable()` from drive.mjs.
 
 ## Drive
 
@@ -71,6 +72,14 @@ Driving rules:
 - Admin actions need the run token: `TOKEN` in drive.mjs, or `$S env RUN_ID`.
 - In this machine's zsh, `node`, `npm` and `npx` are wrapper functions that can fail with `FUNCNEST`. `sgv` is bash and avoids them. For ad-hoc commands, use `bash -c '…'`.
 
+### Upgrades across revisions
+
+A migration needs state written by older code. Two variables let `up` do that:
+- `SGV_REPO=DIR` runs another checkout, such as an old revision exported with `git archive`.
+- `SGV_STATE=DIR` uses a state directory outside the run, so it survives `down` and the next `up` starts on it.
+
+[journeys/tokoh-uuid-migration.sh](journeys/tokoh-uuid-migration.sh) is the worked example. It runs `origin/main`, seeds what the dev fake can't create, then runs this checkout on the same state.
+
 ## Evidence
 
 Every proof goes to `~/.cache/streetgram-verify/evidence/<RUN_ID>/<feature>/`, which survives `down`:
@@ -98,8 +107,9 @@ To delete old evidence, remove `~/.cache/streetgram-verify/evidence/<RUN_ID>` by
 
 ## Helpers
 
-- `bin/sgv`: `setup | up | doctor RUN | ls | env RUN | url RUN | drive RUN SCRIPT.mjs | r2 RUN ls|get|put … | seed-reel RUN HANDLE | fixture-jpeg OUT.jpg | down RUN`. Running it with no arguments prints usage.
-- `bin/drive.mjs`: `session(feature)` → `{ page, newVisitor(), go(path), capture(name, locator?), note(name, data), close() }`, plus `check(name, ok, detail)`, `finish()`, `r2.ls(prefix)`, `r2.get(key)`, `URL_`, `TOKEN` and `RUN_ID`.
+- `bin/sgv`: `setup | up | doctor RUN | ls | env RUN | url RUN | drive RUN SCRIPT.mjs | r2 RUN ls|get|put … | sql RUN CLASS NAME QUERY | seed-reel RUN HANDLE | fixture-jpeg OUT.jpg | down RUN`. Running it with no arguments prints usage.
+- `bin/drive.mjs`: `session(feature)` → `{ page, newVisitor(), go(path), capture(name, locator?), note(name, data), close() }`, plus `check(name, ok, detail)`, `finish()`, `r2.ls(prefix)`, `r2.get(key)`, `URL_`, `TOKEN` and `RUN_ID`. `durable(cls, name)` opens one Durable Object's SQLite file read-only and returns `{ sql(query, ...params), kv(key), close() }`, or null when that object was never created.
 - `journeys/photo-upload.mjs`: a complete, proven journey to copy from.
 - `journeys/npc-feed.mjs`: tokoh agent wakes with the canned dev reply, the AI label, Tun Razak left alone, pause, and hide.
+- `journeys/tokoh-uuid-migration.sh`: the slug-to-UUID tokoh upgrade from old code to this checkout. Run it directly. It takes about three minutes, because it waits for a legacy agent's alarm.
 - `vite.verify.config.ts`: keep its plugin list in step with `/vite.config.ts`. If they drift, the verified app is not the real one.
