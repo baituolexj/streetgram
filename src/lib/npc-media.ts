@@ -1,13 +1,13 @@
 // Media requests: a tokoh asks for a picture or a 10-second reel, a GitHub issue carries the brief,
 // a person makes the file and hands it back through /api/admin/npc-deliver, and the tokoh posts it.
-import { byUuid, tokoh, type TokohId } from '../data/tokoh'
+import { byUuid, tokoh, tokohByUuidOrSlug, type TokohId } from '../data/tokoh'
 import { streetBySlug } from '../data/streets'
 
 export type Media = 'image' | 'reel'
 
 const TYPES: Record<string, string> = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', mp4: 'video/mp4' }
 
-const KEY = /^npc\/([0-9a-f-]{36})\/(\d{1,7})\.(jpg|jpeg|png|webp|mp4)$/
+const KEY = /^npc\/([0-9a-f-]{36}|[a-z]+)\/(\d{1,7})\.(jpg|jpeg|png|webp|mp4)$/
 
 export function parseMediaKey(key: string): { tokoh: TokohId; request: number; media: Media } | null {
   const m = KEY.exec(key)
@@ -16,7 +16,11 @@ export function parseMediaKey(key: string): { tokoh: TokohId; request: number; m
   return { tokoh: who, request: Number(m[2]), media: m[3] === 'mp4' ? 'reel' : 'image' }
 }
 
-export const npcMediaType = (key: string) => (parseMediaKey(key) ? TYPES[key.slice(key.lastIndexOf('.') + 1)]! : null)
+// Published posts and pending deliveries keep the original R2 key across the upgrade.
+export function npcMediaType(key: string) {
+  const m = KEY.exec(key)
+  return m && tokohByUuidOrSlug(m[1]!) ? TYPES[m[3]!]! : null
+}
 
 export interface MediaRequest {
   media: Media

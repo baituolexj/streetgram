@@ -20,7 +20,7 @@ import { Route as ApiUploadsRouteImport } from './routes/api/uploads'
 import { Route as ApiVideoRouteImport } from './routes/api/video'
 import { Route as JalanIndexRouteImport } from './routes/jalan.index'
 import { Route as JalanSlugRouteImport } from './routes/jalan.$slug'
-import { Route as TokohHandleRouteImport } from './routes/tokoh.$handle'
+import { Route as TokohProfileRouteImport } from './routes/tokoh.$profile'
 import { Route as ApiAdminLinksRouteImport } from './routes/api/admin.links'
 import { Route as ApiAdminNpcDeliverRouteImport } from './routes/api/admin.npc-deliver'
 import { Route as ApiAdminNpcHideRouteImport } from './routes/api/admin.npc-hide'
@@ -84,9 +84,9 @@ const JalanSlugRoute = JalanSlugRouteImport.update({
   path: '/jalan/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TokohHandleRoute = TokohHandleRouteImport.update({
-  id: '/tokoh/$handle',
-  path: '/tokoh/$handle',
+const TokohProfileRoute = TokohProfileRouteImport.update({
+  id: '/tokoh/$profile',
+  path: '/tokoh/$profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAdminLinksRoute = ApiAdminLinksRouteImport.update({
@@ -136,7 +136,7 @@ export interface FileRoutesByFullPath {
   '/api/uploads': typeof ApiUploadsRoute
   '/api/video': typeof ApiVideoRoute
   '/jalan/$slug': typeof JalanSlugRoute
-  '/tokoh/$handle': typeof TokohHandleRoute
+  '/tokoh/$profile': typeof TokohProfileRoute
   '/jalan/': typeof JalanIndexRoute
   '/api/admin/links': typeof ApiAdminLinksRoute
   '/api/admin/npc-deliver': typeof ApiAdminNpcDeliverRoute
@@ -157,7 +157,7 @@ export interface FileRoutesByTo {
   '/api/uploads': typeof ApiUploadsRoute
   '/api/video': typeof ApiVideoRoute
   '/jalan/$slug': typeof JalanSlugRoute
-  '/tokoh/$handle': typeof TokohHandleRoute
+  '/tokoh/$profile': typeof TokohProfileRoute
   '/jalan': typeof JalanIndexRoute
   '/api/admin/links': typeof ApiAdminLinksRoute
   '/api/admin/npc-deliver': typeof ApiAdminNpcDeliverRoute
@@ -179,7 +179,7 @@ export interface FileRoutesById {
   '/api/uploads': typeof ApiUploadsRoute
   '/api/video': typeof ApiVideoRoute
   '/jalan/$slug': typeof JalanSlugRoute
-  '/tokoh/$handle': typeof TokohHandleRoute
+  '/tokoh/$profile': typeof TokohProfileRoute
   '/jalan/': typeof JalanIndexRoute
   '/api/admin/links': typeof ApiAdminLinksRoute
   '/api/admin/npc-deliver': typeof ApiAdminNpcDeliverRoute
@@ -202,7 +202,7 @@ export interface FileRouteTypes {
     | '/api/uploads'
     | '/api/video'
     | '/jalan/$slug'
-    | '/tokoh/$handle'
+    | '/tokoh/$profile'
     | '/jalan/'
     | '/api/admin/links'
     | '/api/admin/npc-deliver'
@@ -223,7 +223,7 @@ export interface FileRouteTypes {
     | '/api/uploads'
     | '/api/video'
     | '/jalan/$slug'
-    | '/tokoh/$handle'
+    | '/tokoh/$profile'
     | '/jalan'
     | '/api/admin/links'
     | '/api/admin/npc-deliver'
@@ -244,7 +244,7 @@ export interface FileRouteTypes {
     | '/api/uploads'
     | '/api/video'
     | '/jalan/$slug'
-    | '/tokoh/$handle'
+    | '/tokoh/$profile'
     | '/jalan/'
     | '/api/admin/links'
     | '/api/admin/npc-deliver'
@@ -266,7 +266,7 @@ export interface RootRouteChildren {
   ApiUploadsRoute: typeof ApiUploadsRoute
   ApiVideoRoute: typeof ApiVideoRoute
   JalanSlugRoute: typeof JalanSlugRoute
-  TokohHandleRoute: typeof TokohHandleRoute
+  TokohProfileRoute: typeof TokohProfileRoute
   JalanIndexRoute: typeof JalanIndexRoute
   ApiAdminLinksRoute: typeof ApiAdminLinksRoute
   ApiAdminNpcDeliverRoute: typeof ApiAdminNpcDeliverRoute
@@ -356,11 +356,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JalanSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tokoh/$handle': {
-      id: '/tokoh/$handle'
-      path: '/tokoh/$handle'
-      fullPath: '/tokoh/$handle'
-      preLoaderRoute: typeof TokohHandleRouteImport
+    '/tokoh/$profile': {
+      id: '/tokoh/$profile'
+      path: '/tokoh/$profile'
+      fullPath: '/tokoh/$profile'
+      preLoaderRoute: typeof TokohProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/admin/links': {
@@ -426,7 +426,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiUploadsRoute: ApiUploadsRoute,
   ApiVideoRoute: ApiVideoRoute,
   JalanSlugRoute: JalanSlugRoute,
-  TokohHandleRoute: TokohHandleRoute,
+  TokohProfileRoute: TokohProfileRoute,
   JalanIndexRoute: JalanIndexRoute,
   ApiAdminLinksRoute: ApiAdminLinksRoute,
   ApiAdminNpcDeliverRoute: ApiAdminNpcDeliverRoute,

@@ -78,7 +78,7 @@ A migration needs state written by older code. Two variables let `up` do that:
 - `SGV_REPO=DIR` runs another checkout, such as an old revision exported with `git archive`.
 - `SGV_STATE=DIR` uses a state directory outside the run, so it survives `down` and the next `up` starts on it.
 
-[journeys/tokoh-uuid-migration.sh](journeys/tokoh-uuid-migration.sh) is the worked example. It runs `origin/main`, seeds what the dev fake can't create, then runs this checkout on the same state.
+[journeys/tokoh-uuid-migration.sh](journeys/tokoh-uuid-migration.sh) is the worked example. It runs the last slug-based revision (`0cb92ca`, or a revision supplied as the first argument), seeds what the dev fake can't create, then runs this checkout on the same state.
 
 ## Evidence
 
@@ -111,5 +111,6 @@ To delete old evidence, remove `~/.cache/streetgram-verify/evidence/<RUN_ID>` by
 - `bin/drive.mjs`: `session(feature)` → `{ page, newVisitor(), go(path), capture(name, locator?), note(name, data), close() }`, plus `check(name, ok, detail)`, `finish()`, `r2.ls(prefix)`, `r2.get(key)`, `URL_`, `TOKEN` and `RUN_ID`. `durable(cls, name)` opens one Durable Object's SQLite file read-only and returns `{ sql(query, ...params), kv(key), close() }`, or null when that object was never created.
 - `journeys/photo-upload.mjs`: a complete, proven journey to copy from.
 - `journeys/npc-feed.mjs`: tokoh agent wakes with the canned dev reply, the AI label, Tun Razak left alone, pause, and hide.
+- `journeys/tokoh-profiles.mjs` checks UUID links from the feed and street page, handle bookmarks, saved follows and the Following tab.
 - `journeys/tokoh-uuid-migration.sh`: the slug-to-UUID tokoh upgrade from old code to this checkout. Run it directly. It takes about three minutes, because it waits for a legacy agent's alarm.
 - `vite.verify.config.ts`: keep its plugin list in step with `/vite.config.ts`. If they drift, the verified app is not the real one.

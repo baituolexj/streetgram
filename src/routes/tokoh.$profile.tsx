@@ -2,17 +2,17 @@ import { ReelPoster } from '../components/ReelPoster'
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { Plate, useKLHour, useUI } from '../components/ui'
 import { streetBySlug } from '../data/streets'
-import { byHandle, photoPosts } from '../data/tokoh'
+import { byHandle, byUuid, photoPosts, tokoh } from '../data/tokoh'
 import { moodAt } from '../lib/time'
 
-export const Route = createFileRoute('/tokoh/$handle')({
+export const Route = createFileRoute('/tokoh/$profile')({
   loader: ({ params }) => {
-    const t = byHandle(params.handle)
-    if (!t) throw notFound()
-    return { id: t.id }
+    const id = byUuid(params.profile) ?? byHandle(params.profile)?.id
+    if (!id) throw notFound()
+    return { id }
   },
-  head: ({ params }) => {
-    const t = byHandle(params.handle)
+  head: ({ loaderData }) => {
+    const t = loaderData && tokoh[loaderData.id]
     return {
       meta: t
         ? [
@@ -27,13 +27,12 @@ export const Route = createFileRoute('/tokoh/$handle')({
 })
 
 function Profile() {
-  const { handle } = Route.useParams()
-  const t = byHandle(handle)!
+  const t = tokoh[Route.useLoaderData().id]
   const ui = useUI()
   const hour = useKLHour()
   const mine = photoPosts.filter((p) => p.tokoh === t.id)
   const s = streetBySlug(t.street)
-  const f = ui.follow.has(t.id)
+  const f = ui.follow.has(t.uuid)
   return (
     <section className="prof">
       <div className="hd">
@@ -55,7 +54,7 @@ function Profile() {
         </p>
       )}
       <div className="btns">
-        <button className="shopbtn" aria-pressed={f} onClick={() => ui.toggleFollow(t.id)}>
+        <button className="shopbtn" aria-pressed={f} onClick={() => ui.toggleFollow(t.uuid)}>
           {f ? 'Diikuti ✓' : 'Ikuti'}
         </button>
       </div>
