@@ -20,4 +20,15 @@ export interface NpcLike extends ItemBase {
   kind: 'like'
   on: string
 }
-export type NpcItem = NpcStatus | NpcComment | NpcLike
+// A picture or 10-second reel the tokoh asked for, made by a person and handed back to it.
+export interface NpcPost extends ItemBase {
+  kind: 'post'
+  media: 'image' | 'reel'
+  // R2 key under npc/<tokoh>/, served by /api/npc-media.
+  file: string
+  alt: string
+  caption: string
+  // GitHub issue number of the request.
+  request: number
+}
+export type NpcItem = NpcStatus | NpcComment | NpcLike | NpcPost

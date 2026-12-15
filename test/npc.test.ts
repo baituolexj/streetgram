@@ -259,7 +259,7 @@ describe('Think prompt parts', () => {
   it('names the tools and the action cap in the system rules', () => {
     const rules = systemRules('yap')
     expect(rules).toContain('@yapahloy')
-    expect(rules).toContain('post_status, comment and like: at most 2')
+    expect(rules).toContain('post_status, comment, like, request_media and post_media: at most 2')
   })
 })
 
