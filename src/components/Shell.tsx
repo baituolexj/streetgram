@@ -126,7 +126,7 @@ const GUMROAD_CARDS = import.meta.env.VITE_GUMROAD_CARDS_URL as string | undefin
 export function ShopSheet({ open, close }: { open: boolean; close: () => void }) {
   if (!open) return null
   const items = [
-    { t: 'ADA KERJA TAK?', name: 'Ada Kerja Tak?', d: 'Komik 10 muka surat tentang Yap Ah Loy. Edisi BM dan 中文.', price: 'RM —', href: GUMROAD_COMIC },
+    { t: 'ADA KERJA TAK?', name: 'Ada Kerja Tak?', d: 'Komik 10 muka surat tentang Yap Ah Loy. Edisi BM dan 中文.', price: 'RM 7.99', href: GUMROAD_COMIC },
     { t: 'JALAN SIAPA?', name: 'Jalan Siapa? · Set 12 kad KL', d: 'Kad kuiz cetak untuk keluarga dan kelas.', price: 'RM 15', href: GUMROAD_CARDS, cards: true },
   ]
   return (
