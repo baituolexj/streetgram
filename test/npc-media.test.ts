@@ -1,3 +1,4 @@
+import { decide } from '../src/lib/npc-life'
 import { describe, expect, it } from 'vitest'
 import { feedAt } from '../src/data/feed'
 import type { NpcItem } from '../src/data/npc'
@@ -60,15 +61,16 @@ describe('agent media in the feed and the wake', () => {
     expect(photo.likedBy).toEqual(['ramlee'])
   })
   it('counts a media request and a post against the two-action cap', () => {
-    const t = new WakeTurn({ self: 'yap', feed: feedAt(now, []), facts: factsFor('yap'), now, rand: () => 0 })
-    expect(t.take()).toBeNull()
+    const t = new WakeTurn({ self: 'yap', feed: feedAt(now, []), facts: factsFor('yap'), now, decision: decide('yap', now, feedAt(now, []), [], undefined, true) })
+    expect(t.reserveRequest()).toBeNull()
+    expect(t.reserveRequest()).toMatch(/^Ditolak/)
     const d = { request: 4, media: 'image' as const, file: 'npc/yap/4.jpg', alt: 'Bata.' }
     expect(typeof t.addPost(d, 'Bata pagi ni.')).toBe('object')
     expect(t.addPost(d, 'Lagi.')).toMatch(/^Ditolak/)
     expect(t.apply({ type: 'like', post: 'ramlee-beca' })).toMatch(/^Ditolak/)
   })
   it('rejects a media caption that breaks the text rules', () => {
-    const t = new WakeTurn({ self: 'yap', feed: feedAt(now, []), facts: factsFor('yap'), now, rand: () => 0 })
+    const t = new WakeTurn({ self: 'yap', feed: feedAt(now, []), facts: factsFor('yap'), now, decision: decide('yap', now, feedAt(now, []), [], undefined, true) })
     expect(t.addPost({ request: 4, media: 'image', file: 'npc/yap/4.jpg', alt: 'Bata.' }, 'Dibina 1881')).toMatch(/^Ditolak/)
   })
 })

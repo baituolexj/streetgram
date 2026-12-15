@@ -1,6 +1,7 @@
 import type { NpcItem } from '../data/npc'
 import { byUuid, posts, tokoh, tokohList, type TokohId } from '../data/tokoh'
-import { HOUR } from './time'
+import { activityAt } from './npc-life'
+import { HOUR, hourInKL, startOfKLHour } from './time'
 
 export type SqlValue = string | number | null
 export type Row = Record<string, SqlValue>
@@ -104,6 +105,39 @@ export class FeedStore {
   constructor(private sql: Sql) {
     for (const s of SCHEMA) sql.exec(s)
     rewriteSlugRows(sql)
+    this.alignDrafts(Date.now())
+  }
+
+  // The previous engine queued stories 1–24h ahead, sometimes in a different shift.
+  // Move only unpublished mismatches forward to the next matching KL activity.
+  private alignDrafts(now: number) {
+    for (const row of this.sql.exec("SELECT id, tokoh, publish_at, created_at FROM items WHERE kind='status' AND hidden=0 AND publish_at > ?", now)) {
+      const id = byUuid(String(row.tokoh))
+      if (!id) continue
+      const draft = activityAt(id, new Date(Number(row.created_at)))
+      const due = new Date(Number(row.publish_at))
+      if (!draft.active || draft.start === activityAt(id, due).start) continue
+      const next = startOfKLHour(due) + ((draft.start - hourInKL(due) + 24) % 24) * HOUR
+      this.sql.exec('UPDATE items SET publish_at = ? WHERE id = ?', next, row.id!)
+    }
+  }
+
+  drafts(id: TokohId, now: number) {
+    return this.sql.exec("SELECT * FROM items WHERE kind='status' AND hidden=0 AND tokoh=? AND publish_at > ? ORDER BY publish_at", tokoh[id].uuid, now)
+      .map(fromRow).filter((i): i is Extract<NpcItem, {kind: 'status'}> => i?.kind === 'status')
+  }
+
+  commit(items: NpcItem[], now = Date.now()) {
+    if (this.isPaused()) return []
+    const visible = this.list(now)
+    const accepted = items.filter(item => {
+      if (item.kind === 'status') return activityAt(item.tokoh, new Date(item.publishAt)).key === activityAt(item.tokoh, new Date(now)).key
+      if (item.kind === 'post') return true
+      if (!owner.has(item.on) && !visible.some(p => p.kind === 'post' && p.id === item.on)) return false
+      if (item.kind === 'like' || !item.replyTo) return true
+      return visible.some(c => c.kind === 'comment' && c.on === item.on && c.id === item.replyTo && c.tokoh !== item.tokoh)
+    })
+    return this.append(accepted, now)
   }
 
   append(items: NpcItem[], now = Date.now()): string[] {
