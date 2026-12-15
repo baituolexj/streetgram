@@ -1,7 +1,7 @@
 import type { Feed } from '../data/feed'
 import type { NpcItem } from '../data/npc'
 import { persona } from '../data/personas'
-import { posts, tokoh, type Fact, type TokohId } from '../data/tokoh'
+import { byHandle, posts, tokoh, type Fact, type TokohId } from '../data/tokoh'
 import { HOUR, hourInKL, moodAt, startOfKLHour } from './time'
 
 export const MAX_TEXT = 280
@@ -42,15 +42,22 @@ function feedText(self: TokohId, feed: Feed): string {
   return [...photos, '', 'Status terbaru anda:', ...mine.map((s) => `- ${s.caption}`)].join('\n')
 }
 
+const undatedPersona = (id: TokohId) =>
+  persona(id)
+    .split('\n')
+    .filter((line) => !/\b\d{4}\b/.test(line))
+    .join('\n')
+
 export function buildPrompt(self: TokohId, feed: Feed, facts: Fact[], now: Date): { system: string; user: string } {
   const t = tokoh[self]
   const system = [
     `You play @${t.handle}, a fictional "Kalau hari ini" account on streetgram, a site about the people behind Kuala Lumpur street names.`,
     'Everything you write is published immediately with no human review, so follow the persona and its "Never" list exactly.',
     'Write in Bahasa Melayu. Keep each text under 280 characters. Never invent dates, numbers or historical claims.',
+    'Text with a number of three or more digits, a link, or an @mention of anyone but the tokoh is rejected.',
     'A status may cite one fact by its number from the whitelist. The site prints the fact text itself, so do not restate it in your caption.',
     '',
-    persona(self),
+    undatedPersona(self),
   ].join('\n')
   const user = [
     `Masa KL sekarang: ${now.toISOString()} (${moodAt(t, hourInKL(now)).label}).`,
@@ -78,10 +85,17 @@ export interface Context {
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 
+const URL_LIKE = /https?:\/\/|www\.|[\p{L}\p{N}-]\.(?:com|net|org|my|io|co|gov|edu|info|biz|xyz|app|dev|me|ly|gg|tv|sg|ai)(?![\p{L}\p{N}])/iu
+
+const mentionsUnknownHandle = (s: string) =>
+  [...s.matchAll(/@([\p{L}\p{N}._]+)/gu)].some((m) => !byHandle(m[1]!.replace(/\.+$/, '')))
+
 function cleanText(v: unknown): string | null {
   if (typeof v !== 'string') return null
-  const s = v.trim()
-  return s && s.length <= MAX_TEXT ? s : null
+  const s = v.replace(/[\p{Cc}\s]+/gu, ' ').trim()
+  if (!s || s.length > MAX_TEXT) return null
+  if (/\p{Nd}{3,}/u.test(s) || URL_LIKE.test(s) || mentionsUnknownHandle(s)) return null
+  return s
 }
 
 export function itemsFromReply(reply: unknown, { self, feed, facts, now, rand }: Context): NpcItem[] {
