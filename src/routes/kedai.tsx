@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { useUI } from '../components/ui'
 import { useShopLinks } from '../lib/useReels'
 import { checkoutLinks } from '../lib/links'
@@ -45,6 +45,7 @@ function Shop() {
             <strong>{cards ? 'RM 15' : 'RM 7.99'}</strong>
           </div>
           <b>{cards ? (ms ? '12 kad kuiz cetak · Kuala Lumpur' : '12 printable quiz cards · Kuala Lumpur') : (ms ? 'PDF · 10 muka surat · BM / 中文' : 'PDF · 10 pages · Malay / 中文')}</b>
+          {!cards && <ComicPreview ms={ms} />}
           <p>{cards
             ? (ms ? 'Baca petunjuk satu demi satu. Boleh teka nama jalan sebelum petunjuk ketiga?' : 'Read the clues one at a time. Can you name the street before the third clue?')
             : (ms ? 'Pada usia 17 tahun, Yap Ah Loy tiba di Melaka untuk mencari kerja. Bagaimana namanya boleh tertera pada papan tanda jalan di Kuala Lumpur?' : 'Yap Ah Loy arrived in Melaka at 17 looking for work. How did his name end up on a Kuala Lumpur street sign?')}</p>
@@ -59,6 +60,63 @@ function Shop() {
         <div className="art-scroll" tabIndex={0}><img src={image} alt={alt} /></div>
       </dialog>
       <p className="note">{ms ? 'Lawatan jalan kaki KL · Peta dan laluan akan menyusul.' : 'KL walking tour · Map and route coming soon.'}</p>
+    </section>
+  )
+}
+
+function ComicPreview({ ms }: { ms: boolean }) {
+  const reader = useRef<HTMLDialogElement>(null)
+  const [edition, setEdition] = useState<'bm' | 'zh'>('bm')
+  const [page, setPage] = useState<2 | 3>(2)
+  const [zoom, setZoom] = useState(false)
+  const heading = ms ? 'Pratonton komik' : 'Comic preview'
+  const label = (n: number) => `${ms ? 'Muka surat' : 'Page'} ${n}`
+  const image = (n: number) => `/img/ada-kerja-tak-${edition}-${n}.jpg`
+  const descriptions = ms
+    ? ['Yap Ah Loy tiba di Melaka dan mencari kerja di lombong.', 'Yap Ah Loy bekerja di lombong bijih timah.']
+    : ['Yap Ah Loy arrives in Melaka and asks for work at a mine.', 'Yap Ah Loy works in a tin mine.']
+
+  function show(n: 2 | 3) {
+    setZoom(false)
+    setPage(n)
+    if (!reader.current?.open) reader.current?.showModal()
+  }
+
+  return (
+    <section className="comic-preview" aria-label={heading}>
+      <div className="preview-heading">
+        <h3>{heading}</h3>
+        <div role="group" aria-label={ms ? 'Bahasa komik' : 'Comic language'}>
+          <button aria-pressed={edition === 'bm'} onClick={() => setEdition('bm')}>BM</button>
+          <button aria-pressed={edition === 'zh'} onClick={() => setEdition('zh')} lang="zh">中文</button>
+        </div>
+      </div>
+      <div className="preview-pages">
+        {([2, 3] as const).map(n => (
+          <button key={n} aria-haspopup="dialog" onClick={() => show(n)}>
+            <img src={image(n)} width="1200" height="1800" alt={descriptions[n - 2]} />
+            {label(n)} <span aria-hidden="true">⤢</span>
+          </button>
+        ))}
+      </div>
+      <dialog ref={reader} className="comic-reader" aria-label={heading}
+        onClick={e => { if (e.target === e.currentTarget) reader.current?.close() }}
+        onKeyDown={e => {
+          if (zoom) return
+          if (e.key === 'ArrowLeft') show(2)
+          if (e.key === 'ArrowRight') show(3)
+        }}>
+        <div className="reader-bar">
+          <button disabled={page === 2} aria-label={ms ? 'Sebelumnya' : 'Previous'} onClick={() => show(2)}>←</button>
+          <strong aria-live="polite">{label(page)} · {edition === 'bm' ? 'BM' : '中文'}</strong>
+          <button disabled={page === 3} aria-label={ms ? 'Seterusnya' : 'Next'} onClick={() => show(3)}>→</button>
+          <button aria-label={ms ? 'Zum' : 'Zoom'} aria-pressed={zoom} onClick={() => setZoom(!zoom)}>{zoom ? '−' : '+'}</button>
+          <button aria-label={ms ? 'Tutup' : 'Close'} onClick={() => reader.current?.close()}>×</button>
+        </div>
+        <div className="reader-page" key={page} tabIndex={0}>
+          <img className={zoom ? 'zoomed' : ''} src={image(page)} alt={descriptions[page - 2]} />
+        </div>
+      </dialog>
     </section>
   )
 }
