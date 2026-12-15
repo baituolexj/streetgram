@@ -15,14 +15,13 @@ import { FeedStore, type Row } from './feed-store'
 import { deliveryNote, issueBody, issueTitle, type Delivery, type MediaRequest } from './npc-media'
 import { WAKE_MESSAGE, WakeTurn, cleanText, factsFor, factsText, nextAwake, nextWake, nowText, openPhotos, soulText, systemRules, type ToolAction } from './npc'
 import { hourInKL, moodAt } from './time'
+import { github, githubConfigured, type GithubAppConfig } from './github-app'
 
-interface NpcEnv {
+interface NpcEnv extends GithubAppConfig {
   AI?: Ai
   AI_GATEWAY_ID?: string
   NPC_MODEL?: string
   NPC_DAILY_LLM_CAP?: string
-  // Fine-grained token with Issues read and write on NPC_REQUEST_REPO. Without it, request_media is off.
-  GITHUB_TOKEN?: string
   NPC_REQUEST_REPO?: string
   SITE_URL?: string
 }
@@ -65,19 +64,6 @@ const klDate = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/K
 function dailyCap(v: string | undefined): number {
   const n = Number(v)
   return v !== undefined && v.trim() !== '' && Number.isInteger(n) && n >= 0 ? n : 30
-}
-
-function github(token: string, path: string, method: string, body: unknown): Promise<Response> {
-  return fetch(`https://api.github.com/${path}`, {
-    method,
-    headers: {
-      authorization: `Bearer ${token}`,
-      accept: 'application/vnd.github+json',
-      'user-agent': 'streetgram-npc',
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify(body),
-  })
 }
 
 const DEFAULT_MODEL = 'google/gemma-4-31b-it:free'
@@ -195,9 +181,9 @@ export class Tokoh extends Think<Cloudflare.Env> {
   }
 
   private async requestMedia(input: MediaRequest): Promise<string> {
-    const { GITHUB_TOKEN, NPC_REQUEST_REPO } = this.cfg
+    const { NPC_REQUEST_REPO } = this.cfg
     if (!this.turn) return 'Ditolak: tiada giliran aktif.'
-    if (!GITHUB_TOKEN || !NPC_REQUEST_REPO) return 'Ditolak: permintaan media belum dibuka.'
+    if (!githubConfigured(this.cfg)) return 'Ditolak: permintaan media belum dibuka.'
     const open = this.ctx.storage.kv.get<number>('media:open')
     if (open) return `Ditolak: permintaan #${open} masih dibuka.`
     const idea = cleanText(input.idea)
@@ -208,7 +194,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
     if (spent) return spent
     const req: MediaRequest = { media: input.media, idea, caption, ...(street ? { street } : {}) }
     const id = this.tokohId
-    const res = await github(GITHUB_TOKEN, `repos/${NPC_REQUEST_REPO}/issues`, 'POST', {
+    const res = await github(this.cfg, this.ctx.storage.kv, `repos/${NPC_REQUEST_REPO}/issues`, 'POST', {
       title: issueTitle(id, req),
       body: issueBody(id, req, this.cfg.SITE_URL || 'https://streetgram.liongkj.com'),
       labels: ['npc-request', `npc:${id}`, req.media],
@@ -230,22 +216,20 @@ export class Tokoh extends Think<Cloudflare.Env> {
   // A request whose issue was closed without a delivery was declined: free the slot.
   private async dropDeclinedRequest(): Promise<void> {
     const open = this.ctx.storage.kv.get<number>('media:open')
-    const { GITHUB_TOKEN, NPC_REQUEST_REPO } = this.cfg
-    if (!open || this.delivery() || !GITHUB_TOKEN || !NPC_REQUEST_REPO) return
-    const res = await fetch(`https://api.github.com/repos/${NPC_REQUEST_REPO}/issues/${open}`, {
-      headers: { authorization: `Bearer ${GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'streetgram-npc' },
-    }).catch(() => null)
+    const { NPC_REQUEST_REPO } = this.cfg
+    if (!open || this.delivery() || !githubConfigured(this.cfg)) return
+    const res = await github(this.cfg, this.ctx.storage.kv, `repos/${NPC_REQUEST_REPO}/issues/${open}`).catch(() => null)
     if (res?.ok && ((await res.json()) as { state?: string }).state === 'closed') this.ctx.storage.kv.delete('media:open')
   }
 
   private async closeRequest(d: Delivery, postId: string): Promise<void> {
     this.ctx.storage.kv.delete('media:delivery')
     this.ctx.storage.kv.delete('media:open')
-    const { GITHUB_TOKEN, NPC_REQUEST_REPO, SITE_URL } = this.cfg
-    if (!GITHUB_TOKEN || !NPC_REQUEST_REPO) return
+    const { NPC_REQUEST_REPO, SITE_URL } = this.cfg
+    if (!githubConfigured(this.cfg)) return
     const url = `${SITE_URL || 'https://streetgram.liongkj.com'}/#${postId}`
-    await github(GITHUB_TOKEN, `repos/${NPC_REQUEST_REPO}/issues/${d.request}/comments`, 'POST', { body: `Posted by the tokoh agent: ${url}` }).catch(() => null)
-    await github(GITHUB_TOKEN, `repos/${NPC_REQUEST_REPO}/issues/${d.request}`, 'PATCH', { state: 'closed', state_reason: 'completed' }).catch(() => null)
+    await github(this.cfg, this.ctx.storage.kv, `repos/${NPC_REQUEST_REPO}/issues/${d.request}/comments`, 'POST', { body: `Posted by the tokoh agent: ${url}` }).catch(() => null)
+    await github(this.cfg, this.ctx.storage.kv, `repos/${NPC_REQUEST_REPO}/issues/${d.request}`, 'PATCH', { state: 'closed', state_reason: 'completed' }).catch(() => null)
   }
 
   // Hide Think's built-in workspace tools: a tokoh gets only its own actions and set_context.
