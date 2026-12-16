@@ -120,7 +120,9 @@ export function decide(
   const plan = previous?.followUp
   const followUp = plan && (plan.slot.split('/')[0]! > day || goals.some((g) => g.slot === plan.slot)) ? plan : undefined
   const history = new Map((previous?.history ?? []).filter((i) => i.publishAt > time - 14 * DAY).map((i) => [i.id, i]))
-  const photos = new Map(feed.photos.filter((p) => isActiveTokoh(p.tokoh)).map((p) => [p.id, p]))
+  const photos = new Map(
+    [...feed.photos, ...feed.statuses].filter((p) => isActiveTokoh(p.tokoh)).map((p) => [p.id, p] as const),
+  )
   const seen = new Set(previous?.seen)
   const retained = new Set<string>()
   const relationships = structuredClone(previous?.relationships ?? {})
@@ -161,7 +163,7 @@ export function decide(
       inbox.push({
         ...base,
         kind: item.kind === 'post' ? 'post' : 'story',
-        post: item.kind === 'post' ? item.id : undefined,
+        post: item.id,
         text: item.caption,
       })
     }
@@ -217,7 +219,7 @@ export function permitted(d: Decision, item: NpcItem, staged: NpcItem[]): boolea
       !!d.goal && !history.some((i) => i.kind === 'status' && activityAt(item.tokoh, new Date(i.publishAt)).key === d.life.activity.key)
     )
   const thread = history.filter((i) => i.kind === 'comment' && i.on === item.on)
-  if (!item.replyTo) return !thread.length && (!!d.goal || d.events.some((e) => e.kind === 'post' && e.post === item.on))
+  if (!item.replyTo) return !thread.length && (!!d.goal || d.events.some((e) => (e.kind === 'post' || e.kind === 'story') && e.post === item.on))
   return (
     !staged.some((i) => i.kind === 'comment' && i.replyTo) &&
     d.events.some((e) => e.id === item.replyTo && e.post === item.on) &&

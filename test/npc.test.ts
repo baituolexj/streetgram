@@ -58,6 +58,8 @@ describe('feedAt', () => {
       mood: '🎬 Di set',
       caption: 'Take pertama pagi ni.',
       publishAt: at('2026-12-15 11:30'),
+      likedBy: [],
+      comments: [],
     })
   })
   it('drops a stored fact whose text is no longer word for word in episodes.ts', () => {

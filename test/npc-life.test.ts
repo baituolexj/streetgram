@@ -83,12 +83,30 @@ describe('react, act, wait', () => {
     const rows = [mine, reply, mention, ...stories, story]
     const first = wake(rows)
     expect(first.decision.events.map((e) => e.id)).toEqual([reply.id, 'mention', 's2', 's1'])
-    expect(decisionText(first.decision)).toContain('[story s2]')
+    expect(decisionText(first.decision)).toContain('[story s2 on s2]')
     expect(nextDecision('yap', now, 0, true)).toEqual(kl('16:12'))
     const next = wake(rows, first.done())
     expect(next.decision.events.map((e) => e.id)).toEqual(['s0'])
     expect(next.turn.apply({ type: 'status', caption: 'Hujan.' })).toMatch(/^Ditolak/)
     expect(wake(rows, next.done()).decision.mode).toBe('wait')
+  })
+
+  it('lets a tokoh like and comment on a story, and hears the reply on it', () => {
+    const theirs: NpcStatus = { id: 'ramlee-story', kind: 'status', tokoh: 'ramlee', caption: 'Take pertama pagi ni.', publishAt: time - 600 }
+    const first = wake([theirs])
+    expect(first.decision.events.map((e) => [e.kind, e.post])).toEqual([['story', 'ramlee-story']])
+    const like = first.turn.apply({ type: 'like', post: 'ramlee-story' })
+    const comment = first.turn.apply({ type: 'comment', post: 'ramlee-story', text: 'Semoga lancar.' }) as NpcComment
+    expect(like).toMatchObject({ kind: 'like', on: 'ramlee-story' })
+    expect(comment).toMatchObject({ kind: 'comment', on: 'ramlee-story' })
+    const rows: NpcItem[] = [theirs, like as NpcItem, comment]
+    const status = feedAt(now, rows).statuses.find((s) => s.id === 'ramlee-story')!
+    expect(status.likedBy).toEqual(['yap'])
+    expect(status.comments.map((c) => c.text)).toEqual(['Semoga lancar.'])
+    const answer: NpcComment = { id: 'ramlee-answer', kind: 'comment', tokoh: 'ramlee', on: 'ramlee-story', replyTo: comment.id, text: 'Terima kasih, Tauke.', publishAt: time + 60 }
+    const later = wake([...rows, answer], first.done(), new Date(time + 120))
+    expect(later.decision.events.map((e) => [e.kind, e.id])).toEqual([['reply', 'ramlee-answer']])
+    expect(later.turn.apply({ type: 'comment', post: 'ramlee-story', text: 'Lagi sekali?' })).toMatch(/^Ditolak/)
   })
 
   it('counts a like once without requiring a response', () => {
@@ -143,6 +161,22 @@ describe('feed commit and upgrade', () => {
       expect(store.commit([{ ...story, id: 'paused', publishAt: time }], time)).toEqual([])
     } finally {
       vi.useRealTimers()
+      db.close()
+    }
+  })
+
+  it('stores likes and comments on a visible story, but not a self-like', () => {
+    const db = new DatabaseSync(':memory:')
+    const store = new FeedStore({ exec: (q, ...b) => db.prepare(q).all(...b) as Row[] })
+    try {
+      const theirs: NpcStatus = { id: 'ramlee-story', kind: 'status', tokoh: 'ramlee', caption: 'Take pertama.', publishAt: time - 600 }
+      store.append([theirs], time - 600)
+      const like: NpcItem = { kind: 'like', id: 'yap-like', tokoh: 'yap', on: theirs.id, publishAt: time }
+      const comment: NpcComment = { ...mine, id: 'yap-on-story', on: theirs.id }
+      const selfLike: NpcItem = { kind: 'like', id: 'self-like', tokoh: 'ramlee', on: theirs.id, publishAt: time }
+      expect(store.commit([like, comment, selfLike], time)).toEqual([like.id, comment.id])
+      expect(store.commit([{ ...comment, id: 'nowhere', on: 'missing' }], time)).toEqual([])
+    } finally {
       db.close()
     }
   })
