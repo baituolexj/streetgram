@@ -11,6 +11,7 @@ describe('shop catalogue', () => {
     expect(l.comic).toBe('https://baituolexj.gumroad.com/l/zgsgqn')
     expect(l['suara-siapa']).toBe('https://baituolexj.gumroad.com/l/hxubkm')
     expect(l['tanah-ni-untuk-siapa']).toBe('https://baituolexj.gumroad.com/l/bbramh')
+    expect(l['kita-buat-sendiri']).toBe('https://baituolexj.gumroad.com/l/fqkwfc')
   })
 
   it('lets the publisher activate or override a checkout from Terbit', () => {
