@@ -120,7 +120,7 @@ function StreetPage() {
       <section className="sinfo">
         <h1>{streetName(s)}</h1>
         <div className="note">
-          Kuala Lumpur · {here.length} hantaran · 1 reel
+          {s.city ?? 'Kuala Lumpur'} · {here.length} hantaran · 1 reel
         </div>
         <Link className="named" to="/tokoh/$profile" params={{ profile: t.uuid }}>
           <img src={t.avatar} alt="" />
