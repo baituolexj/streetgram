@@ -44,6 +44,7 @@ export const data: GameData = {
 		ramlee: { name: "Jalan P. Ramlee", plate: "P. RAMLEE" },
 		razak: { name: "Jalan Tun Razak", plate: "TUN RAZAK" },
 		chan: { name: "Jalan Chan Sow Lin", plate: "CHAN SOW LIN" },
+		wu: { name: "Jalan Wu Lien Teh", plate: "WU LIEN TEH" },
 		sambanthan: { name: "Jalan Tun Sambanthan", plate: "TUN SAMBANTHAN" },
 		hslee: { name: "Jalan Tun H. S. Lee", plate: "TUN H. S. LEE" },
 		tcl: { name: "Jalan Tun Tan Cheng Lock", plate: "TUN TAN CHENG LOCK" },
@@ -373,6 +374,59 @@ export const data: GameData = {
 					label: same("NLFCS · About us"),
 					site: "nlfcs.com.my",
 					href: "https://www.nlfcs.com.my/About_us.html",
+				},
+			],
+		},
+		{
+			id: "wu",
+			hash: "wu",
+			answer: "wu",
+			person: "Wu Lien-teh",
+			video: "",
+			poster: "/img/reel-wu.jpg",
+			clues: [
+				{
+					ms: "Di Harbin, dia menyuruh semua orang memakai pelitup kain kasa dan kapas untuk melawan wabak.",
+					en: "In Harbin he had everyone wear gauze-and-cotton masks to fight the plague.",
+				},
+				{ ms: "Dia lahir di Pulau Pinang pada 1879.", en: "He was born in Penang in 1879." },
+				{
+					ms: "Pada 2015, papan tanda jalan namanya di Ipoh dilaporkan dieja Wu Lean Teh.",
+					en: "In 2015, the sign for his street in Ipoh was reported to read Wu Lean Teh.",
+				},
+			],
+			contribution: {
+				title: { ms: "Berguna. Semua orang mesti pakai.", en: "It works. Everyone must wear one." },
+				body: {
+					ms: "Di Harbin, dia mendapati wabak itu merebak dari orang ke orang melalui udara, bukan melalui kutu tikus. Pelitup kain kasa dan kapas dibuat dalam jumlah yang besar.",
+					en: "In Harbin he found that the plague spread from person to person through the air, not through rat fleas. Gauze-and-cotton masks were made in huge numbers.",
+				},
+				also: {
+					ms: "Kemudian dia membuka klinik di Ipoh dan merawat orang miskin secara percuma selama lebih dua dekad.",
+					en: "Later he opened a clinic in Ipoh and treated the poor for free for more than two decades.",
+				},
+			},
+			timeline: [
+				{ year: "1879", ms: "Wu Lien-teh lahir di Pulau Pinang pada 1879.", en: "Wu Lien-teh was born in Penang in 1879." },
+				{ year: "1910", ms: "Dia tiba di Harbin pada Disember 1910.", en: "He reached Harbin in December 1910." },
+				{ year: "1935", ms: "Dia dicalonkan untuk Hadiah Nobel dalam Fisiologi atau Perubatan pada 1935.", en: "He was nominated for the Nobel Prize in Physiology or Medicine in 1935." },
+				{ year: "1960", ms: "Wu Lien-teh meninggal dunia pada 1960.", en: "Wu Lien-teh died in 1960." },
+			],
+			sources: [
+				{
+					label: same("BiblioAsia (NLB) · The Plague Fighter"),
+					site: "biblioasia.nlb.gov.sg",
+					href: "https://biblioasia.nlb.gov.sg/files/pdf/vol-16/issue-2/v16-issue2_PlagueFighter.pdf",
+				},
+				{
+					label: same("Protein & Cell · Wu Lien-teh (PMC4291938)"),
+					site: "pmc.ncbi.nlm.nih.gov",
+					href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4291938",
+				},
+				{
+					label: same("The Star · A tale of a doctor and a misspelled street name (2015)"),
+					site: "thestar.com.my",
+					href: "https://www.thestar.com.my/metro/community/2015/08/01/a-tale-of-a-doctor-and-a-misspelled-street-name-the-influence-of-nobel-prize-nominee-is-still-felt-t",
 				},
 			],
 		},
