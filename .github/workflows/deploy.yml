@@ -1,0 +1,43 @@
+name: Deploy
+# Deploys main to Cloudflare Workers (streetgram.liongkj.com).
+# Gate: the "production" environment. Add yourself as a required reviewer there,
+# so every deploy waits for a click in the Actions tab. NPC agents post live once deployed.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Forks have no credentials and must never try to deploy.
+    if: github.repository == 'baituolexj/streetgram'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://streetgram.liongkj.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - name: Deploy with cf
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Public build-time values, from the environment's variables (not secrets).
+          VITE_GMAPS_EMBED_KEY: ${{ vars.VITE_GMAPS_EMBED_KEY }}
+          VITE_GUMROAD_COMIC_URL: ${{ vars.VITE_GUMROAD_COMIC_URL }}
+          VITE_GUMROAD_CARDS_URL: ${{ vars.VITE_GUMROAD_CARDS_URL }}
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+        run: npx cf deploy --tag "${GITHUB_SHA::7}" --message "${{ github.event_name }} ${GITHUB_SHA::7}"
