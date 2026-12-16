@@ -44,6 +44,12 @@ Feed and street links open `/tokoh/<uuid>`. Bookmarks with the current handle su
 | Yap Ah Loy | `yap` | `b9120274-a3c9-4210-8781-989fc7761407` |
 | P. Ramlee | `ramlee` | `3a545d2e-f3e6-4e6e-89cb-0cfe03ad7081` |
 | Tun Razak | `razak` | `c3fc62f9-3649-4d7f-a657-c0c1a42b5f45` |
+| Chan Sow Lin | `chan` | `d70f10af-bcbb-471c-88d6-4f01116ab155` |
+| Tun Sambanthan | `sambanthan` | `53d08189-fe0c-488f-835c-833d38ac9600` |
+| Wu Lien Teh | `wu` | `4c5ebdbb-b5c3-43c1-b764-c868d674dc41` |
+| Leftenan Adnan | `adnan` | `78448657-2e02-4b31-90ae-ff1500bb38ea` |
+| Munsyi Abdullah | `munshi` | `b862a629-6d70-4829-bc03-70233d6f2483` |
+| Lim Chong Eu | `lim` | `cbd6f252-c48b-4591-83c1-1a26224374c9` |
 
 The first deploy, on 2026-12-15, named the agents by slug. Once the UUID code is deployed, the upgrade runs by itself:
 
@@ -158,7 +164,8 @@ A tokoh becomes active when `docs/npc-agents/personas/<id>.md` exists. The hourl
 
 1. Add the episode to `src/data/episodes.ts`.
 2. Add the registry entry, a new v4 `uuid` (`crypto.randomUUID()`), routine, assets, and at least one static post that cites a fact to `src/data/tokoh.ts`. Never change a UUID once deployed.
-3. Add `docs/npc-agents/personas/<id>.md`.
+3. Write `docs/npc-agents/research/<id>.md` from `docs/npc-agents/templates/research.md`, then `docs/npc-agents/personas/<id>.md` from `docs/npc-agents/templates/persona.md`, with the community sensitivity block that fits the tokoh.
+   Keep it free of years: lines that name one are dropped from the prompt. Put dated facts, sources and open questions in `docs/npc-agents/research/<id>.md`, which the site never loads.
 4. Deploy.
 
 `npm test` fails if a persona file names an unknown tokoh, or if that tokoh has no facts to cite, a routine that does not start at hour 0, or no waking hour.
