@@ -28,6 +28,10 @@ export interface LatLng {
 export interface Street {
   slug: string
   plate: string
+  /** Road type on the sign when it is not "Jalan", e.g. "Lebuhraya". */
+  kind?: string
+  /** Town for map searches. Defaults to Kuala Lumpur. */
+  city?: string
   /** Map marker on /jalan, a point on the street from OpenStreetMap. */
   pin: LatLng
   tokoh?: TokohId
@@ -101,6 +105,48 @@ export const streets: Street[] = [
     standIn: '/img/reel-sambanthan.jpg',
     near: [],
   },
+  {
+    slug: 'jalan-wu-lien-teh',
+    city: 'Ipoh',
+    pin: { lat: 4.6114, lng: 101.1205 },
+    plate: 'WU LIEN TEH',
+    tokoh: 'wu',
+    line: 'Doktor wabak dari Pulau Pinang, di Ipoh. Papan tandanya pernah dilaporkan dieja Wu Lean Teh.',
+    standIn: '/img/reel-wu.jpg',
+    near: [],
+  },
+  {
+    slug: 'jalan-leftenan-adnan',
+    city: 'Seremban',
+    pin: { lat: 2.7245, lng: 101.9405 },
+    plate: 'LEFTENAN ADNAN',
+    tokoh: 'adnan',
+    line: 'Pegawai Rejimen Melayu dari Kajang. Dahulu Locke Road, Seremban.',
+    oldName: 'LOCKE ROAD',
+    standIn: '/img/reel-adnan.jpg',
+    near: [],
+  },
+  {
+    slug: 'jalan-munshi-abdullah',
+    city: 'Melaka',
+    pin: { lat: 2.1990, lng: 102.2480 },
+    plate: 'MUNSHI ABDULLAH',
+    tokoh: 'munshi',
+    line: 'Guru bahasa dan penulis Hikayat Abdullah, dari Melaka.',
+    standIn: '/img/reel-munshi.jpg',
+    near: [],
+  },
+  {
+    slug: 'lebuhraya-tun-dr-lim-chong-eu',
+    city: 'Pulau Pinang',
+    pin: { lat: 5.3820, lng: 100.3270 },
+    plate: 'TUN DR LIM CHONG EU',
+    kind: 'Lebuhraya',
+    tokoh: 'lim',
+    line: 'Ketua Menteri Pulau Pinang. Lebuh raya ini melalui zon perindustrian Bayan Lepas.',
+    standIn: '/img/reel-lim.jpg',
+    near: [],
+  },
   { slug: 'jalan-tun-h-s-lee', pin: { lat: 3.14475, lng: 101.69665 }, plate: 'TUN H. S. LEE', oldName: 'HIGH STREET', near: ['jalan-yap-ah-loy'], soon: true },
   { slug: 'jalan-tun-tan-cheng-lock', pin: { lat: 3.14554, lng: 101.69925 }, plate: 'TUN TAN CHENG LOCK', oldName: 'FOCH AVENUE', near: ['jalan-yap-ah-loy'], soon: true },
   { slug: 'jalan-raja-chulan', pin: { lat: 3.1499, lng: 101.71355 }, plate: 'RAJA CHULAN', oldName: 'WELD ROAD', renamed: '1982', renamedUnverified: true, near: ['jalan-p-ramlee'], soon: true },
@@ -108,8 +154,11 @@ export const streets: Street[] = [
 
 export const streetBySlug = (s: string) => streets.find((x) => x.slug === s)
 
-export const titleCase = (plate: string) =>
-  'Jalan ' + plate.toLowerCase().replace(/\b\p{L}/gu, (c) => c.toUpperCase())
+export const titleCase = (plate: string, kind = 'Jalan') =>
+  kind + ' ' + plate.toLowerCase().replace(/\b\p{L}/gu, (c) => c.toUpperCase())
+
+/** Full road name, e.g. "Jalan Yap Ah Loy" or "Lebuhraya Tun Dr Lim Chong Eu". */
+export const streetName = (s: Pick<Street, 'plate' | 'kind'>) => titleCase(s.plate, s.kind)
 
 export function streetViewEmbed(v: StreetView, key: string): string {
   const q = new URLSearchParams({
@@ -125,5 +174,5 @@ export function streetViewEmbed(v: StreetView, key: string): string {
 export function mapsLink(s: Street): string {
   if (s.view)
     return `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${s.view.lat},${s.view.lng}&heading=${s.view.heading}&pitch=${s.view.pitch}`
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(titleCase(s.plate) + ', Kuala Lumpur')}`
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${streetName(s)}, ${s.city ?? 'Kuala Lumpur'}`)}`
 }

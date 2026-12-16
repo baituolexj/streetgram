@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -119,6 +119,86 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [22, '😴 Tidur', false],
     ],
   },
+  wu: {
+    id: 'wu',
+    uuid: '4c5ebdbb-b5c3-43c1-b764-c868d674dc41' as TokohUuid,
+    handle: 'drwulienteh',
+    name: 'Wu Lien Teh',
+    avatar: '/img/av-wu.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Klinik buka pukul tujuh',
+    street: 'jalan-wu-lien-teh',
+    reel: { poster: '/img/reel-wu.jpg' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [7, '🩺 Di klinik', true],
+      [12, '☕ Kopitiam', true],
+      [14, '🔬 Makmal', true],
+      [17, '📚 Perpustakaan', true],
+      [21, '😴 Tidur', false],
+    ],
+  },
+  adnan: {
+    id: 'adnan',
+    uuid: '78448657-2e02-4b31-90ae-ff1500bb38ea' as TokohUuid,
+    handle: 'leftenanadnan',
+    name: 'Leftenan Adnan',
+    avatar: '/img/av-adnan.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Bangun sebelum subuh',
+    street: 'jalan-leftenan-adnan',
+    reel: { poster: '/img/reel-adnan.jpg' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [6, '🏃 Latihan pagi', true],
+      [8, '📋 Di kem', true],
+      [12, '☕ Rehat', true],
+      [14, '🎓 Latih rekrut', true],
+      [18, '⚽ Sukan petang', true],
+      [20, '📖 Membaca', true],
+      [22, '😴 Tidur', false],
+    ],
+  },
+  munshi: {
+    id: 'munshi',
+    uuid: 'b862a629-6d70-4829-bc03-70233d6f2483' as TokohUuid,
+    handle: 'munsyiabdullah',
+    name: 'Munsyi Abdullah',
+    avatar: '/img/av-munshi.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Buku nota sentiasa di poket',
+    street: 'jalan-munshi-abdullah',
+    reel: { poster: '/img/reel-munshi.jpg' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [6, '✍️ Menulis', true],
+      [9, '🏫 Mengajar bahasa', true],
+      [13, '☕ Rehat', true],
+      [14, '📚 Di perpustakaan', true],
+      [17, '🚶 Jalan-jalan di bandar', true],
+      [21, '😴 Tidur', false],
+    ],
+  },
+  lim: {
+    id: 'lim',
+    uuid: 'cbd6f252-c48b-4591-83c1-1a26224374c9' as TokohUuid,
+    handle: 'drlimchongeu',
+    name: 'Lim Chong Eu',
+    avatar: '/img/av-lim.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Pulau Pinang, pagi-pagi lagi',
+    street: 'lebuhraya-tun-dr-lim-chong-eu',
+    reel: { poster: '/img/reel-lim.jpg' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [6, '🚶 Jalan pagi', true],
+      [8, '🏭 Lawat kilang', true],
+      [12, '☕ Rehat', true],
+      [14, '📐 Mesyuarat perancangan', true],
+      [19, '📚 Membaca', true],
+      [22, '😴 Tidur', false],
+    ],
+  },
 }
 
 export const tokohList = Object.values(tokoh)
@@ -185,10 +265,78 @@ const yap = ep('yap')
 const ramlee = ep('ramlee')
 const razak = ep('razak')
 const chan = ep('chan')
+const lim = ep('lim')
+const munshi = ep('munshi')
+const adnan = ep('adnan')
+const wu = ep('wu')
 const sambanthan = ep('sambanthan')
 
 // Newest first.
 export const posts: Post[] = [
+  {
+    id: 'lim-kilang',
+    tokoh: 'lim',
+    kind: 'status',
+    mood: '🏭 Lawat kilang',
+    caption: 'Pagi ni lawat kilang. Operator muda tunjuk kerja dia bawah mikroskop. Tangan dia lebih tenang daripada tangan saya.',
+    fact: { text: lim.contribution.also.ms, source: 0 },
+  },
+  {
+    id: 'lim-sawah',
+    tokoh: 'lim',
+    kind: 'status',
+    mood: '🚶 Jalan pagi',
+    caption: 'Kapal terbang lalu atas kepala masa jalan pagi. Dulu sini sawah. Sekarang orang buat cip.',
+    fact: { text: lim.clues[0].ms, source: 0 },
+  },
+  {
+    id: 'munshi-nota',
+    tokoh: 'munshi',
+    kind: 'status',
+    mood: '✍️ Menulis',
+    caption: 'Pagi ni saya tulis apa yang saya nampak semalam. Kalau tak ditulis, esok orang lupa.',
+    fact: { text: munshi.clues[0].ms, source: 0 },
+  },
+  {
+    id: 'munshi-kelas',
+    tokoh: 'munshi',
+    kind: 'status',
+    mood: '🏫 Mengajar bahasa',
+    caption: 'Murid baru tanya, kenapa satu perkataan ada banyak makna. Saya kata, sebab itulah bahasa kita kaya.',
+    fact: { text: munshi.contribution.body.ms, source: 0 },
+  },
+  {
+    id: 'adnan-kawad',
+    tokoh: 'adnan',
+    kind: 'status',
+    mood: '🎓 Latih rekrut',
+    caption: 'Rekrut baru hari ini. Kawad belum kemas, tapi semangat dah ada. Esok kita cuba lagi.',
+    fact: { text: adnan.clues[0].ms, source: 0 },
+  },
+  {
+    id: 'adnan-kampung',
+    tokoh: 'adnan',
+    kind: 'status',
+    mood: '☕ Rehat',
+    caption: 'Rindu kampung. Teh o panas dan bunyi hujan atas atap zink.',
+    fact: { text: adnan.clues[1].ms, source: 0 },
+  },
+  {
+    id: 'wu-klinik',
+    tokoh: 'wu',
+    kind: 'status',
+    mood: '🩺 Di klinik',
+    caption: 'Klinik penuh pagi ni. Ramai datang awal, jadi saya pun datang lebih awal.',
+    fact: { text: wu.contribution.also.ms, source: 0 },
+  },
+  {
+    id: 'wu-papan',
+    tokoh: 'wu',
+    kind: 'status',
+    mood: '☕ Kopitiam',
+    caption: 'Orang tanya, tak kisah ke nama salah eja? Saya kata, asal jalan tu sampai ke klinik.',
+    fact: { text: wu.clues[2].ms, source: 2 },
+  },
   {
     id: 'sambanthan-ladang',
     tokoh: 'sambanthan',
