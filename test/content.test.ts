@@ -39,6 +39,12 @@ describe('content', () => {
     expect(upcoming).not.toContain('Leftenan Adnan')
     expect(streetBySlug(person!.street)).toMatchObject({ tokoh: person!.id })
   })
+  it('releases Munsyi Abdullah on his street', () => {
+    const person = byHandle('munsyiabdullah')
+    expect(person?.name).toBe('Munsyi Abdullah')
+    expect(upcoming).not.toContain('Munsyi Abdullah')
+    expect(streetBySlug(person!.street)).toMatchObject({ tokoh: person!.id })
+  })
   it('every Sebenarnya fact is word for word from episodes.ts', () => {
     for (const p of posts) if (p.fact) expect(episodeText(p.tokoh), p.id).toContain(p.fact.text)
   })

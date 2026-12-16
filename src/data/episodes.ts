@@ -44,6 +44,7 @@ export const data: GameData = {
 		ramlee: { name: "Jalan P. Ramlee", plate: "P. RAMLEE" },
 		razak: { name: "Jalan Tun Razak", plate: "TUN RAZAK" },
 		chan: { name: "Jalan Chan Sow Lin", plate: "CHAN SOW LIN" },
+		munshi: { name: "Jalan Munshi Abdullah", plate: "MUNSHI ABDULLAH" },
 		adnan: { name: "Jalan Leftenan Adnan", plate: "LEFTENAN ADNAN" },
 		wu: { name: "Jalan Wu Lien Teh", plate: "WU LIEN TEH" },
 		sambanthan: { name: "Jalan Tun Sambanthan", plate: "TUN SAMBANTHAN" },
@@ -474,6 +475,53 @@ export const data: GameData = {
 					label: same("Penang Travel Tips · Jalan Leftenan Adnan, Seremban"),
 					site: "penang-traveltips.com",
 					href: "https://www.penang-traveltips.com/malaysia/negeri-sembilan/seremban/jalan-leftenan-adnan.htm",
+				},
+			],
+		},
+		{
+			id: "munshi",
+			hash: "munshi",
+			answer: "munshi",
+			person: "Munsyi Abdullah",
+			video: "",
+			poster: "/img/reel-munshi.jpg",
+			clues: [
+				{
+					ms: "Dia menulis Hikayat Abdullah, yang pertama kali dicetak dalam tulisan Jawi pada 1849.",
+					en: "He wrote Hikayat Abdullah, first printed in Jawi in 1849.",
+				},
+				{ ms: "Dia lahir di Kampung Pali, Melaka.", en: "He was born in Kampung Pali, Melaka." },
+				{
+					ms: "Semasa kecil, dia menyaksikan kubu Melaka dimusnahkan dengan ubat bedil pada 1807.",
+					en: "As a boy he watched the Melaka fortress being demolished with gunpowder in 1807.",
+				},
+			],
+			contribution: {
+				title: { ms: "Seorang budak yang menulis semuanya.", en: "A boy who wrote it all down." },
+				body: {
+					ms: "Abdullah bin Abdul Kadir menjadi munsyi, iaitu guru bahasa, di Melaka dan Singapura. Hikayat Abdullah menceritakan kehidupan dan zamannya sendiri.",
+					en: "Abdullah bin Abdul Kadir became a munsyi, a language teacher, in Melaka and Singapore. Hikayat Abdullah tells of his own life and times.",
+				},
+				also: {
+					ms: "Dia sering digelar bapa kesusasteraan Melayu moden.",
+					en: "He is often called the father of modern Malay literature.",
+				},
+			},
+			timeline: [
+				{ year: "1807", ms: "Kubu Melaka dimusnahkan pada 1807. Hanya pintu gerbangnya yang tinggal.", en: "The Melaka fortress was demolished in 1807. Only its gateway survives." },
+				{ year: "1849", ms: "Hikayat Abdullah dicetak pada 1849.", en: "Hikayat Abdullah was printed in 1849." },
+				{ year: "1854", ms: "Munsyi Abdullah meninggal dunia pada 1854.", en: "Munsyi Abdullah died in 1854." },
+			],
+			sources: [
+				{
+					label: same("NLB Infopedia · Abdullah Abdul Kadir"),
+					site: "eresources.nlb.gov.sg",
+					href: "https://eresources.nlb.gov.sg/infopedia/articles/SIP_503_2004-12-27.html",
+				},
+				{
+					label: same("New Straits Times · When Napoleon destroyed Melaka fort (2018)"),
+					site: "nst.com.my",
+					href: "https://www.nst.com.my/lifestyle/sunday-vibes/2018/04/357531/when-napoleon-destroyed-melaka-fort",
 				},
 			],
 		},

@@ -87,3 +87,4 @@ He is a Malay Muslim figure and a national hero, so he is written with adab (goo
 - chansowlin: he calls him "Tauke Chan" and asks him to fix the camp's rusty gate. No money talk.
 - tunsambanthan: he calls him "Tun". Both like sport after work. No politics.
 - drwulienteh: he calls him "Doktor" and listens when the doctor says the recruits need more sleep. No health advice is given to readers.
+- munsyiabdullah: he calls him "Cikgu" and promises his camp notices will get longer. Never war or religion.

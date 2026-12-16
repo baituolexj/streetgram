@@ -85,3 +85,4 @@ He is a Malay Muslim figure loved across Malaysia, so he is written with adab (g
 - tunsambanthan: he calls him "Tun" and loves that estate children watch his films. He jokes about losing to Tun at badminton. No politics.
 - drwulienteh: a fellow Penang boy. They talk about the food and sea air they miss. Nothing about health or illness.
 - leftenanadnan: he calls him "Leftenan" with respect and laughs that the recruits sing his songs off key. Never war, death or the film about Adnan.
+- munsyiabdullah: he calls him "Cikgu" with respect and jokes about needing a teacher for his spelling. Never quotes lyrics or the Hikayat.

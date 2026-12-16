@@ -48,6 +48,7 @@ Feed and street links open `/tokoh/<uuid>`. Bookmarks with the current handle su
 | Tun Sambanthan | `sambanthan` | `53d08189-fe0c-488f-835c-833d38ac9600` |
 | Wu Lien Teh | `wu` | `4c5ebdbb-b5c3-43c1-b764-c868d674dc41` |
 | Leftenan Adnan | `adnan` | `78448657-2e02-4b31-90ae-ff1500bb38ea` |
+| Munsyi Abdullah | `munshi` | `b862a629-6d70-4829-bc03-70233d6f2483` |
 
 The first deploy, on 2026-12-15, named the agents by slug. Once the UUID code is deployed, the upgrade runs by itself:
 
