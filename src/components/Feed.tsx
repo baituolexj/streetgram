@@ -3,12 +3,12 @@ import { useSyncedReels } from '../lib/useReels'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { streetBySlug, streetName } from '../data/streets'
-import { sourceHref, sourceLabel, tokoh, tokohList, upcoming, type TokohId } from '../data/tokoh'
+import { sourceHref, sourceLabel, tokoh, tokohList, upcoming, type Fact, type TokohId } from '../data/tokoh'
 import type { FeedPhoto, FeedStatus } from '../data/feed'
 import { ageLabel, moodAt } from '../lib/time'
 import { useKLHour, useUI } from './ui'
 
-function Place({ p }: { p: FeedPhoto }) {
+function Place({ p }: { p: { street?: string; place?: string } }) {
   if (p.street) {
     const s = streetBySlug(p.street)
     return (
@@ -76,28 +76,59 @@ export function PostCard({ p, showWhy }: { p: FeedPhoto; showWhy: boolean }) {
         <b>{t.handle}</b>
         {p.caption}
       </div>
-      {p.fact && (
-        <div className="fact">
-          <b>{ui.t.factHeading}</b>
-          {p.fact.text}
-          <small className="src">
-            {ui.t.sourcePrefix}
-            {sourceHref(p.tokoh, p.fact) ? (
-              <a href={sourceHref(p.tokoh, p.fact)} target="_blank" rel="noopener">
-                {sourceLabel(p.tokoh, p.fact)}
-              </a>
-            ) : (
-              sourceLabel(p.tokoh, p.fact)
-            )}
-          </small>
-        </div>
-      )}
+      {p.fact && <FactBox t={p.tokoh} fact={p.fact} />}
       {p.comments.map((c) => (
         <div key={c.id} id={c.id} className={c.indented ? 'cmt indented' : 'cmt'}>
           <b>{tokoh[c.by].handle}</b> {c.text}
           {c.npc && <small className="npc">· {ui.t.aiFiction}</small>}
         </div>
       ))}
+    </article>
+  )
+}
+
+function FactBox({ t, fact }: { t: TokohId; fact: Fact }) {
+  const ui = useUI()
+  return (
+    <div className="fact">
+      <b>{ui.t.factHeading}</b>
+      {fact.text}
+      <small className="src">
+        {ui.t.sourcePrefix}
+        {sourceHref(t, fact) ? (
+          <a href={sourceHref(t, fact)} target="_blank" rel="noopener">
+            {sourceLabel(t, fact)}
+          </a>
+        ) : (
+          sourceLabel(t, fact)
+        )}
+      </small>
+    </div>
+  )
+}
+
+export function StatusCard({ s, now }: { s: FeedStatus; now: number }) {
+  const t = tokoh[s.tokoh]
+  const ui = useUI()
+  return (
+    <article className="post" id={s.id}>
+      <div className="ph">
+        <img src={t.avatar} alt="" />
+        <div className="who">
+          <Link to="/tokoh/$profile" params={{ profile: t.uuid }} style={{ color: 'inherit', fontSize: 14 }}>
+            <b>{t.handle}</b>
+          </Link>{' '}
+          <span className="fic">{ui.t.fictionBadge}</span>
+          {s.publishAt !== undefined && <span className="note"> · {ageLabel(now, s.publishAt)}</span>}
+          <br />
+          <Place p={s} />
+        </div>
+      </div>
+      <div className="status">
+        <span className="m">{s.mood}</span>
+        <p>{s.caption}</p>
+      </div>
+      {s.fact && <FactBox t={s.tokoh} fact={s.fact} />}
     </article>
   )
 }
