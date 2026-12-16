@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -16,7 +16,8 @@ export interface Tokoh {
   avatarCredit: string
   bio: string
   street: string
-  reel: { poster: string; file: string; youtube?: string }
+  // `file` is the MP4 in R2 under reels/. Without it the poster links to `youtube`.
+  reel: { poster: string; file?: string; youtube?: string }
   // Fixed daily routine on KL time. [startHour, label, active]
   routine: Array<[number, string, boolean]>
 }
@@ -77,6 +78,25 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [14, '📝 Mesyuarat', true],
       [20, '📚 Membaca', true],
       [23, '😴 Tidur', false],
+    ],
+  },
+  chan: {
+    id: 'chan',
+    uuid: 'd70f10af-bcbb-471c-88d6-4f01116ab155' as TokohUuid,
+    handle: 'chansowlin',
+    name: 'Chan Sow Lin',
+    avatar: '/img/av-chan.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Di bengkel sejak subuh',
+    street: 'jalan-chan-sow-lin',
+    reel: { poster: '/img/reel-chan.jpg', youtube: 'https://www.youtube.com/shorts/54LQjg3tyCc' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [6, '🔥 Di bengkel', true],
+      [12, '☕ Kopitiam', true],
+      [13, '🔧 Ajar perantis', true],
+      [18, '⛏️ Lawat lombong', true],
+      [21, '😴 Tidur', false],
     ],
   },
 }
@@ -144,9 +164,26 @@ export type Post = PhotoPost | StatusPost
 const yap = ep('yap')
 const ramlee = ep('ramlee')
 const razak = ep('razak')
+const chan = ep('chan')
 
 // Newest first.
 export const posts: Post[] = [
+  {
+    id: 'chan-bengkel',
+    tokoh: 'chan',
+    kind: 'status',
+    mood: '🔥 Di bengkel',
+    caption: 'Gear rosak lagi pagi ni. Tak apa. Kita buat sendiri.',
+    fact: { text: chan.clues[0].ms, source: 0 },
+  },
+  {
+    id: 'chan-perantis',
+    tokoh: 'chan',
+    kind: 'status',
+    mood: '🔧 Ajar perantis',
+    caption: 'Budak baru tanya boleh belajar tak. Boleh. Syaratnya satu: dah pandai, ajar orang lain.',
+    fact: { text: chan.contribution.also.ms, source: 0 },
+  },
   {
     id: 'razak-jalan',
     tokoh: 'razak',
@@ -298,4 +335,4 @@ export function sourceHref(t: TokohId, f: Fact): string | undefined {
 }
 
 // Upcoming tokoh, shown as "menyusul" in stories and follow suggestions.
-export const upcoming = ['Chan Sow Lin', 'Tun Sambanthan']
+export const upcoming = ['Tun Sambanthan']

@@ -14,6 +14,13 @@ describe('content', () => {
     expect(streetBySlug('jalan-tun-razak')).toMatchObject({ tokoh: person!.id, slug: person!.street })
     expect(streetBySlug(person!.street)?.soon).toBeFalsy()
   })
+  it('releases Chan Sow Lin on his street, with the reel linking to YouTube until the MP4 is in R2', () => {
+    const person = byHandle('chansowlin')
+    expect(person?.name).toBe('Chan Sow Lin')
+    expect(upcoming).not.toContain('Chan Sow Lin')
+    expect(streetBySlug(person!.street)).toMatchObject({ tokoh: person!.id })
+    expect(person!.reel.file ?? person!.reel.youtube).toBeTruthy()
+  })
   it('every Sebenarnya fact is word for word from episodes.ts', () => {
     for (const p of posts) if (p.fact) expect(episodeText(p.tokoh), p.id).toContain(p.fact.text)
   })

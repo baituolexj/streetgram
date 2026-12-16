@@ -1,7 +1,7 @@
 import { tokohList } from '../data/tokoh'
 
 export function reelKey(file: string | null) {
-  const person = tokohList.find((t) => t.reel.file === file)
+  const person = file ? tokohList.find((t) => t.reel.file === file) : undefined
   return person ? `reels/${person.reel.file}` : null
 }
 

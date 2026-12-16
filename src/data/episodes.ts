@@ -43,6 +43,7 @@ export const data: GameData = {
 		yap: { name: "Jalan Yap Ah Loy", plate: "YAP AH LOY" },
 		ramlee: { name: "Jalan P. Ramlee", plate: "P. RAMLEE" },
 		razak: { name: "Jalan Tun Razak", plate: "TUN RAZAK" },
+		chan: { name: "Jalan Chan Sow Lin", plate: "CHAN SOW LIN" },
 		hslee: { name: "Jalan Tun H. S. Lee", plate: "TUN H. S. LEE" },
 		tcl: { name: "Jalan Tun Tan Cheng Lock", plate: "TUN TAN CHENG LOCK" },
 		chulan: { name: "Jalan Raja Chulan", plate: "RAJA CHULAN" },
@@ -275,6 +276,55 @@ export const data: GameData = {
 					label: same("Arkib Negara Malaysia · Tun Razak Penggerak Pembangunan Rakyat / Negara"),
 					site: "pustakailmu.arkib.gov.my",
 					href: "https://pustakailmu.arkib.gov.my/index.php/ms/pustaka-ilmu/jendela-sejarah/tun-razak-penggerak-pembangunan-rakyat-negara",
+				},
+			],
+		},
+		{
+			id: "chan",
+			hash: "chan",
+			answer: "chan",
+			person: "Chan Sow Lin",
+			video: "https://www.youtube.com/shorts/54LQjg3tyCc",
+			poster: "/img/reel-chan.jpg",
+			clues: [
+				{
+					ms: "Dia membuka kilang besi Chop Mee Lee di Jalan Ampang, antara yang terawal milik orang Cina di Selangor.",
+					en: "He opened the Chop Mee Lee iron foundry on Jalan Ampang, one of the earliest Chinese-owned foundries in Selangor.",
+				},
+				{
+					ms: "Dia lahir di Panyu, Guangdong, dalam keluarga miskin.",
+					en: "He was born in Panyu, Guangdong, to a poor family.",
+				},
+				{
+					ms: "Hari ini namanya juga nama sebuah stesen pertukaran LRT dan MRT di Kuala Lumpur.",
+					en: "Today his name is also the name of an LRT and MRT interchange station in Kuala Lumpur.",
+				},
+			],
+			contribution: {
+				title: { ms: "Kita buat sendiri.", en: "We make it ourselves." },
+				body: {
+					ms: "Chan Sow Lin bermula sebagai pelombong bijih timah, kemudian menjadi pemilik lombong. Kilang besinya membuat alat dan jentera, terutamanya untuk perlombongan bijih timah.",
+					en: "Chan Sow Lin started as a tin miner and later became a mine owner. His foundry made tools and machinery, mainly for tin mining.",
+				},
+				also: {
+					ms: "Juruteknik dari Guangzhou dan Hong Kong dibawa untuk melatih pekerja tempatan. Kemudian, lebih banyak bengkel besi dibuka.",
+					en: "Technicians from Guangzhou and Hong Kong were brought in to train local workers. More ironworks opened after that.",
+				},
+			},
+			timeline: [
+				{ year: "1845", ms: "Chan Sow Lin lahir di Panyu, Guangdong, pada 1845.", en: "Chan Sow Lin was born in Panyu, Guangdong, in 1845." },
+				{ year: "1927", ms: "Chan Sow Lin meninggal dunia pada 1927.", en: "Chan Sow Lin died in 1927." },
+			],
+			sources: [
+				{
+					label: same("The Star · Chan Sow Lin's legacy: father of iron works (2014)"),
+					site: "thestar.com.my",
+					href: "https://www.thestar.com.my/news/community/2014/03/21/chan-sow-lins-legacy-father-of-iron-works-contributed-much-to-establishing-modern-kl",
+				},
+				{
+					label: same("Pek Wee Chuen · Malaysiakini (2018)"),
+					site: "malaysiakini.com",
+					href: "https://www.malaysiakini.com/columns/443601",
 				},
 			],
 		},

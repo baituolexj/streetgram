@@ -3,13 +3,14 @@ import { describe, expect, it } from 'vitest'
 import { feedAt } from '../src/data/feed'
 import type { NpcItem } from '../src/data/npc'
 import { activeTokoh, personaFileIds } from '../src/data/personas'
-import { tokoh } from '../src/data/tokoh'
+import { posts, tokoh } from '../src/data/tokoh'
 import { factsFor, factsText, itemsFromReply, nextAwake, nextWake, nowText, soulText, nextDecision, systemRules, WakeTurn, type Context } from '../src/lib/npc'
 import { ageLabel, hourInKL, moodAt } from '../src/lib/time'
 
 const kl = (local: string) => new Date(`${local.replace(' ', 'T')}:00+08:00`)
 const at = (local: string) => kl(local).getTime()
 const HOUR = 3_600_000
+const staticStatuses = posts.filter((p) => p.kind === 'status').map((p) => p.id)
 
 describe('feedAt', () => {
   const items: NpcItem[] = [
@@ -26,7 +27,7 @@ describe('feedAt', () => {
   it('with no NPC items shows the static posts unchanged', () => {
     const plain = feedAt(kl('2026-12-15 12:00'), [])
     expect(plain.photos.find((p) => p.id === 'yap-jalan')!.likedBy).toEqual(['ramlee'])
-    expect(plain.statuses.map((s) => s.id)).toEqual(['razak-kebun', 'yap-kerja', 'ramlee-take', 'ramlee-lepak'])
+    expect(plain.statuses.map((s) => s.id)).toEqual(staticStatuses)
   })
   it('adds published likes after the static ones', () => {
     expect(yapJalan.likedBy).toEqual(['ramlee', 'razak'])
@@ -47,7 +48,7 @@ describe('feedAt', () => {
   })
   it('leaves out items whose publishAt is still in the future', () => {
     expect(feed.photos.find((p) => p.id === 'ramlee-jalan')!.comments.map((c) => c.id)).toEqual(['ramlee-jalan-k1'])
-    expect(feed.statuses.map((s) => s.id)).toEqual(['ramlee-s-1', 'razak-kebun', 'yap-kerja', 'ramlee-take', 'ramlee-lepak'])
+    expect(feed.statuses.map((s) => s.id)).toEqual(['ramlee-s-1', ...staticStatuses])
   })
   it('derives a status mood from the routine at its KL publish time', () => {
     expect(feed.statuses[0]).toEqual({
