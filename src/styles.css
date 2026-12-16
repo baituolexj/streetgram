@@ -242,6 +242,10 @@ body{font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-s
 .factcard b{letter-spacing:.12em;font-size:11px;color:#000e7e}
 .buy button:disabled{opacity:.5;box-shadow:none}
 .dropzone-err{color:var(--red)}
+.signup{display:flex;flex-wrap:wrap;gap:8px}
+.signup label{flex-basis:100%;font-size:13px}
+.signup input{flex:1;font:16px system-ui;padding:6px 8px;border:2px solid var(--ink);border-radius:6px;background:var(--bg)}
+.signup-box p{margin:0;font-size:13px}.signup-box .note{margin-top:8px;font-size:12px}
 .grid .gridlink{aspect-ratio:1;background:#ccc center/cover;outline:2px solid var(--ink);outline-offset:-2px;display:block}
 .grid .gridlink video{width:100%;height:100%;object-fit:cover;display:block}
 .grid .stc{aspect-ratio:1;overflow:hidden;text-decoration:none}

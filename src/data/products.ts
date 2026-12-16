@@ -3,6 +3,8 @@
 // override or clear any link without a deploy.
 type T = { ms: string; en: string }
 
+export const GUMROAD_FOLLOW = { action: 'https://gumroad.com/follow_from_embed_form', sellerId: '7354078444716' } as const
+
 export interface Product {
   /** URL key (/kedai?product=…) and the key used in Terbit. 'comic' is kept for the first comic. */
   id: string

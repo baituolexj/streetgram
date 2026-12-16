@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { upcoming } from '../data/tokoh'
 import { useUI } from './ui'
 import { products } from '../data/products'
+import { EpisodeSignup } from './EpisodeSignup'
 
 const nav = [
   { to: '/', key: 'navHome', ico: '⌂' },
@@ -57,24 +58,19 @@ export function Shell({ children }: { children: ReactNode }) {
           {children}
         </main>
         <aside className="aside">
+          <EpisodeSignup />
           {upcoming.length > 0 && (
             <div className="box">
               <h3>{ui.t.suggestedTitle}</h3>
-              {upcoming.map((n) => {
-                const on = ui.follow.has(n)
-                return (
-                  <div className="row" key={n}>
-                    <span className="ph0">?</span>
-                    <div>
-                      <b>{n}</b>
-                      <small>{ui.t.episodeSoon}</small>
-                    </div>
-                    <button className="mini" aria-pressed={on} onClick={() => ui.toggleFollow(n)}>
-                      {on ? ui.t.notified : ui.t.notifyMe}
-                    </button>
+              {upcoming.map((n) => (
+                <div className="row" key={n}>
+                  <span className="ph0">?</span>
+                  <div>
+                    <b>{n}</b>
+                    <small>{ui.t.episodeSoon}</small>
                   </div>
-                )
-              })}
+                </div>
+              ))}
             </div>
           )}
           <div className="box">
