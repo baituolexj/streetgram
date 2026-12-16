@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -138,6 +138,27 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [21, '😴 Tidur', false],
     ],
   },
+  adnan: {
+    id: 'adnan',
+    uuid: '78448657-2e02-4b31-90ae-ff1500bb38ea' as TokohUuid,
+    handle: 'leftenanadnan',
+    name: 'Leftenan Adnan',
+    avatar: '/img/av-adnan.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Bangun sebelum subuh',
+    street: 'jalan-leftenan-adnan',
+    reel: { poster: '/img/reel-adnan.jpg' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [6, '🏃 Latihan pagi', true],
+      [8, '📋 Di kem', true],
+      [12, '☕ Rehat', true],
+      [14, '🎓 Latih rekrut', true],
+      [18, '⚽ Sukan petang', true],
+      [20, '📖 Membaca', true],
+      [22, '😴 Tidur', false],
+    ],
+  },
 }
 
 export const tokohList = Object.values(tokoh)
@@ -204,11 +225,28 @@ const yap = ep('yap')
 const ramlee = ep('ramlee')
 const razak = ep('razak')
 const chan = ep('chan')
+const adnan = ep('adnan')
 const wu = ep('wu')
 const sambanthan = ep('sambanthan')
 
 // Newest first.
 export const posts: Post[] = [
+  {
+    id: 'adnan-kawad',
+    tokoh: 'adnan',
+    kind: 'status',
+    mood: '🎓 Latih rekrut',
+    caption: 'Rekrut baru hari ini. Kawad belum kemas, tapi semangat dah ada. Esok kita cuba lagi.',
+    fact: { text: adnan.clues[0].ms, source: 0 },
+  },
+  {
+    id: 'adnan-kampung',
+    tokoh: 'adnan',
+    kind: 'status',
+    mood: '☕ Rehat',
+    caption: 'Rindu kampung. Teh o panas dan bunyi hujan atas atap zink.',
+    fact: { text: adnan.clues[1].ms, source: 0 },
+  },
   {
     id: 'wu-klinik',
     tokoh: 'wu',

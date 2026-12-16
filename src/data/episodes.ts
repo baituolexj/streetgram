@@ -44,6 +44,7 @@ export const data: GameData = {
 		ramlee: { name: "Jalan P. Ramlee", plate: "P. RAMLEE" },
 		razak: { name: "Jalan Tun Razak", plate: "TUN RAZAK" },
 		chan: { name: "Jalan Chan Sow Lin", plate: "CHAN SOW LIN" },
+		adnan: { name: "Jalan Leftenan Adnan", plate: "LEFTENAN ADNAN" },
 		wu: { name: "Jalan Wu Lien Teh", plate: "WU LIEN TEH" },
 		sambanthan: { name: "Jalan Tun Sambanthan", plate: "TUN SAMBANTHAN" },
 		hslee: { name: "Jalan Tun H. S. Lee", plate: "TUN H. S. LEE" },
@@ -427,6 +428,52 @@ export const data: GameData = {
 					label: same("The Star · A tale of a doctor and a misspelled street name (2015)"),
 					site: "thestar.com.my",
 					href: "https://www.thestar.com.my/metro/community/2015/08/01/a-tale-of-a-doctor-and-a-misspelled-street-name-the-influence-of-nobel-prize-nominee-is-still-felt-t",
+				},
+			],
+		},
+		{
+			id: "adnan",
+			hash: "adnan",
+			answer: "adnan",
+			person: "Leftenan Adnan Saidi",
+			video: "",
+			poster: "/img/reel-adnan.jpg",
+			clues: [
+				{ ms: "Dia menyertai Rejimen Melayu pada 1933.", en: "He joined the Malay Regiment in 1933." },
+				{ ms: "Dia lahir di Kampung Sungai Ramal, Kajang, Selangor.", en: "He was born in Kampung Sungai Ramal, Kajang, Selangor." },
+				{ ms: "Jalan namanya di Seremban dahulu dikenali sebagai Locke Road.", en: "His street in Seremban used to be Locke Road." },
+			],
+			contribution: {
+				title: { ms: "Dia kira, dia tunggu.", en: "He counted, and he waited." },
+				body: {
+					ms: "Rejimen Melayu bermula di Port Dickson sebagai kompeni percubaan seramai 25 rekrut. Adnan Saidi naik pangkat daripada sarjan hingga menjadi leftenan muda.",
+					en: "The Malay Regiment began at Port Dickson as an experimental company of 25 recruits. Adnan Saidi rose from sergeant to second lieutenant.",
+				},
+				also: {
+					ms: "Menurut catatan, di Bukit Chandu dia perasan sepasukan askar yang menyamar berbaris empat, bukan tiga seperti askar British.",
+					en: "According to the accounts, at Bukit Chandu he noticed that a column of disguised soldiers marched in fours, not in threes like British troops.",
+				},
+			},
+			timeline: [
+				{ year: "1915", ms: "Adnan Saidi lahir pada 1915.", en: "Adnan Saidi was born in 1915." },
+				{ year: "1933", ms: "Rejimen Melayu bermula di Port Dickson pada 1933.", en: "The Malay Regiment began at Port Dickson in 1933." },
+				{ year: "1942", ms: "Dia gugur dalam Pertempuran Pasir Panjang pada Februari 1942.", en: "He fell in the Battle of Pasir Panjang in February 1942." },
+			],
+			sources: [
+				{
+					label: same("NLB Infopedia · Adnan Saidi"),
+					site: "eresources.nlb.gov.sg",
+					href: "https://eresources.nlb.gov.sg/infopedia/articles/SIP_456_2005-01-18.html",
+				},
+				{
+					label: same("NLB Infopedia · Malay Regiment"),
+					site: "eresources.nlb.gov.sg",
+					href: "https://eresources.nlb.gov.sg/infopedia/articles/SIP_1748_2011-01-07.html",
+				},
+				{
+					label: same("Penang Travel Tips · Jalan Leftenan Adnan, Seremban"),
+					site: "penang-traveltips.com",
+					href: "https://www.penang-traveltips.com/malaysia/negeri-sembilan/seremban/jalan-leftenan-adnan.htm",
 				},
 			],
 		},

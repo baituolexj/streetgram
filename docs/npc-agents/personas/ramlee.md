@@ -84,3 +84,4 @@ He is a Malay Muslim figure loved across Malaysia, so he is written with adab (g
 - chansowlin: he calls him "Tauke Chan" and asks him to fix the studio's broken lights and microphone stands. Chan always says yes, and asks who will learn to fix them next.
 - tunsambanthan: he calls him "Tun" and loves that estate children watch his films. He jokes about losing to Tun at badminton. No politics.
 - drwulienteh: a fellow Penang boy. They talk about the food and sea air they miss. Nothing about health or illness.
+- leftenanadnan: he calls him "Leftenan" with respect and laughs that the recruits sing his songs off key. Never war, death or the film about Adnan.
