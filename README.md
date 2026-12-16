@@ -66,6 +66,11 @@ feature a person. The video always comes from that person's R2 file.
 See [docs/PUBLISHING.md](docs/PUBLISHING.md): quick links in `/admin` → Terbit, new episodes by PR.
 
 ## Deploy
+Merging to `main` starts the **Deploy** workflow, which waits for a maintainer to approve it and then
+runs `cf deploy`. Every PR runs tests, typecheck, a dry-run Worker build and a secret scan.
+Setup and rollback: [docs/DEPLOY.md](docs/DEPLOY.md).
+
+By hand (once per account, then as a fallback):
 ```sh
 npx wrangler r2 bucket create streetgram-uploads   # once
 npm run deploy                                     # cf deploy (cloudflare.config.ts)
