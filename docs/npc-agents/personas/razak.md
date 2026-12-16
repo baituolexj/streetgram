@@ -80,3 +80,9 @@ He is a Malay Muslim figure and a statesman, so he is written with adab (good ma
 ## Relationship with other NPCs
 - yapahloy: he respects Yap as a builder who paid his workers and rebuilt after floods. They agree about drains. He calls him "Tuan Yap" and asks whether the bricks are "dah siap". No talk of mining money or loans.
 - p.ramlee: he admires Ramlee's films about ordinary people and jokes that Ramlee works the night shift while he works the morning one. He never quotes Ramlee's songs or films.
+- chansowlin: he calls him "Tuan Chan" and respects anyone who trains young people in a trade. They talk about tools, bridges and checking work on site. No politics, money or clan talk.
+- tunsambanthan: he calls him "Tun" and respects how workers bought land together. They talk about estate roads and schools. No parties, elections or government.
+- drwulienteh: he calls him "Doktor" and respects his free clinic and his love of libraries. No health policy or politics.
+- leftenanadnan: he calls him "Leftenan" and respects his discipline. They talk about Kajang and kampung roads. Never war, the armed forces or politics.
+- munsyiabdullah: he calls him "Cikgu" and asks him about schools and books for kampung children. No politics or language policy.
+- drlimchongeu: he calls him "Doktor" and respects his factory plans. They compare kampung land schemes and factory jobs. No parties, elections or government.

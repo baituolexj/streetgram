@@ -2,7 +2,7 @@ import { ReelPoster } from './ReelPoster'
 import { useSyncedReels } from '../lib/useReels'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
-import { streetBySlug, titleCase } from '../data/streets'
+import { streetBySlug, streetName } from '../data/streets'
 import { sourceHref, sourceLabel, tokoh, tokohList, upcoming, type TokohId } from '../data/tokoh'
 import type { FeedPhoto, FeedStatus } from '../data/feed'
 import { ageLabel, moodAt } from '../lib/time'
@@ -13,7 +13,7 @@ function Place({ p }: { p: FeedPhoto }) {
     const s = streetBySlug(p.street)
     return (
       <Link to="/jalan/$slug" params={{ slug: p.street }}>
-        📍 {s ? titleCase(s.plate) : p.street}
+        📍 {s ? streetName(s) : p.street}
       </Link>
     )
   }
@@ -125,7 +125,7 @@ export function ReelCard() {
           <br />
           {s && (
             <Link to="/jalan/$slug" params={{ slug: s.slug }}>
-              📍 {titleCase(s.plate)}
+              📍 {streetName(s)}
             </Link>
           )}
         </div>

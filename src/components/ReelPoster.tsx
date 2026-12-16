@@ -6,6 +6,26 @@ export function ReelPoster({ person, layout }: { person: Tokoh; layout: 'feed' |
   const { t, lang } = useUI()
   const [open, setOpen] = useState(false)
   const className = 'reel-poster ' + (layout === 'feed' ? 'media' : layout === 'gallery' ? 'rc' : 'gridlink tall')
+  // No copy in R2 yet: link out to the Short on YouTube instead of opening the player.
+  if (!person.reel.file) {
+    const inner = (
+      <>
+        <img src={person.reel.poster} alt="" />
+        {layout === 'feed' && <span className="ai">{lang === 'ms' ? 'Dramatisasi' : 'Dramatization'} · AI</span>}
+        <span className="reel-label">
+          {layout === 'gallery' && <strong>{person.name}</strong>}
+          {person.reel.youtube ? (lang === 'ms' ? 'Tonton di YouTube ↗' : 'Watch on YouTube ↗') : t.episodeSoon}
+        </span>
+      </>
+    )
+    return person.reel.youtube ? (
+      <a className={className} href={person.reel.youtube} target="_blank" rel="noopener" aria-label={`${lang === 'ms' ? 'Tonton di YouTube' : 'Watch on YouTube'} — ${person.name}`}>
+        {inner}
+      </a>
+    ) : (
+      <div className={className}>{inner}</div>
+    )
+  }
   return (
     <>
       <button className={className} onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label={`${t.playReel} — ${person.name}`}>
@@ -22,15 +42,17 @@ export function ReelPoster({ person, layout }: { person: Tokoh; layout: 'feed' |
   )
 }
 
+const playable = tokohList.filter((p) => p.reel.file)
+
 function ReelViewer({ person, gallery, close }: { person: Tokoh; gallery: boolean; close: () => void }) {
   const { t } = useUI()
   const dialog = useRef<HTMLDialogElement>(null)
   const touchY = useRef<number | null>(null)
-  const [index, setIndex] = useState(tokohList.findIndex((p) => p.id === person.id))
+  const [index, setIndex] = useState(playable.findIndex((p) => p.id === person.id))
   const [failed, setFailed] = useState(false)
-  const current = tokohList[index]
+  const current = playable[index]!
   const move = (step: number) => {
-    if (!gallery || !tokohList[index + step]) return
+    if (!gallery || !playable[index + step]) return
     setFailed(false)
     setIndex(index + step)
   }
@@ -60,7 +82,7 @@ function ReelViewer({ person, gallery, close }: { person: Tokoh; gallery: boolea
         <strong aria-live="polite">{current.name}</strong>
         {gallery && <>
           <button aria-label={t.previousReel} disabled={index === 0} onClick={() => move(-1)}>↑</button>
-          <button aria-label={t.nextReel} disabled={index === tokohList.length - 1} onClick={() => move(1)}>↓</button>
+          <button aria-label={t.nextReel} disabled={index === playable.length - 1} onClick={() => move(1)}>↓</button>
         </>}
         <button aria-label={t.closeReel} onClick={close}>×</button>
       </div>

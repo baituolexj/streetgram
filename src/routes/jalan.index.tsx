@@ -42,7 +42,7 @@ function JalanIndex() {
                 {t && <video src={`/api/video?file=${t.reel.file}`} muted loop playsInline preload="none" aria-hidden onPlaying={(e) => e.currentTarget.classList.add('on')} onPause={(e) => e.currentTarget.classList.remove('on')} />}
               </div>
               <div className="wtext">
-                <Plate name={s.plate} />
+                <Plate name={s.plate} kind={s.kind} />
                 {t && <div className="wwho"><img src={t.avatar} alt="" /><span>Dinamakan sempena <b>{t.name}</b></span></div>}
                 <small>{s.line}</small>
               </div>
@@ -55,7 +55,7 @@ function JalanIndex() {
       <div className="wsoon">
         {soon.map((s) => (
           <Link key={s.slug} to="/jalan/$slug" params={{ slug: s.slug }} className="wcell lock" onClick={go(s.slug)}>
-            <Plate name={s.plate} />
+            <Plate name={s.plate} kind={s.kind} />
             {s.oldName && <small>dulu <s>{s.oldName}</s></small>}
           </Link>
         ))}

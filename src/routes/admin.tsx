@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
-import { streetBySlug, titleCase } from '../data/streets'
+import { streetBySlug, streetName } from '../data/streets'
 import { tokohList } from '../data/tokoh'
 import { products } from '../data/products'
 
@@ -94,7 +94,7 @@ function Admin() {
           <div className="post" key={p.key}>
             <div className="ph">
               <div className="who">
-                <b>{s ? titleCase(s.plate) : p.street}</b>
+                <b>{s ? streetName(s) : p.street}</b>
                 <br />
                 <a>
                   {p.credit || 'Tanpa nama'} · {p.year || 'tahun?'} · {new Date(p.received).toLocaleString('ms-MY')}
