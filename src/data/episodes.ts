@@ -44,6 +44,7 @@ export const data: GameData = {
 		ramlee: { name: "Jalan P. Ramlee", plate: "P. RAMLEE" },
 		razak: { name: "Jalan Tun Razak", plate: "TUN RAZAK" },
 		chan: { name: "Jalan Chan Sow Lin", plate: "CHAN SOW LIN" },
+		sambanthan: { name: "Jalan Tun Sambanthan", plate: "TUN SAMBANTHAN" },
 		hslee: { name: "Jalan Tun H. S. Lee", plate: "TUN H. S. LEE" },
 		tcl: { name: "Jalan Tun Tan Cheng Lock", plate: "TUN TAN CHENG LOCK" },
 		chulan: { name: "Jalan Raja Chulan", plate: "RAJA CHULAN" },
@@ -325,6 +326,53 @@ export const data: GameData = {
 					label: same("Pek Wee Chuen · Malaysiakini (2018)"),
 					site: "malaysiakini.com",
 					href: "https://www.malaysiakini.com/columns/443601",
+				},
+			],
+		},
+		{
+			id: "sambanthan",
+			hash: "sambanthan",
+			answer: "sambanthan",
+			person: "Tun V. T. Sambanthan",
+			video: "",
+			poster: "/img/reel-sambanthan.jpg",
+			clues: [
+				{
+					ms: "Dia dan MIC menubuhkan sebuah koperasi supaya pekerja ladang boleh membeli ladang getah sendiri.",
+					en: "He and the MIC set up a cooperative so estate workers could buy a rubber estate of their own.",
+				},
+				{ ms: "Dia lahir di Sungai Siput, Perak.", en: "He was born in Sungai Siput, Perak." },
+				{
+					ms: "Ladang pertama koperasi itu ialah Ladang Bukit Sidim di Kedah.",
+					en: "The cooperative's first estate was Bukit Sidim in Kedah.",
+				},
+			],
+			contribution: {
+				title: { ms: "Sepuluh ringgit sebulan.", en: "Ten ringgit a month." },
+				body: {
+					ms: "Selepas Merdeka, banyak ladang getah dijual sekeping-sekeping, dan pekerjanya hilang kerja dan rumah. MIC di bawah V. T. Sambanthan menubuhkan koperasi supaya pekerja boleh membeli ladang sendiri.",
+					en: "After Merdeka, many rubber estates were sold off in small lots, and their workers lost jobs and homes. The MIC under V. T. Sambanthan set up a cooperative so the workers could buy estates themselves.",
+				},
+				also: {
+					ms: "Pekerja ladang digalakkan membeli satu saham bernilai $100, dibayar $10 sebulan.",
+					en: "Estate workers were urged to buy a $100 share, paid at $10 a month.",
+				},
+			},
+			timeline: [
+				{ year: "1919", ms: "V. T. Sambanthan lahir di Sungai Siput, Perak, pada 1919.", en: "V. T. Sambanthan was born in Sungai Siput, Perak, in 1919." },
+				{ year: "1960", ms: "Koperasi itu ditubuhkan pada 1960.", en: "The cooperative was founded in 1960." },
+				{ year: "1979", ms: "V. T. Sambanthan meninggal dunia pada 1979.", en: "V. T. Sambanthan died in 1979." },
+			],
+			sources: [
+				{
+					label: same("IKMA · Kisah Kejayaan Koperasi di Malaysia: NLFCS"),
+					site: "ikma.edu.my",
+					href: "https://www.ikma.edu.my/images/dokumen/penerbitan/kisah/Kisah-Kejayaan-Koperasi-di-Malaysia-NLFCS.pdf",
+				},
+				{
+					label: same("NLFCS · About us"),
+					site: "nlfcs.com.my",
+					href: "https://www.nlfcs.com.my/About_us.html",
 				},
 			],
 		},

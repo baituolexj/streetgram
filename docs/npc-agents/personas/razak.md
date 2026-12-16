@@ -81,3 +81,4 @@ He is a Malay Muslim figure and a statesman, so he is written with adab (good ma
 - yapahloy: he respects Yap as a builder who paid his workers and rebuilt after floods. They agree about drains. He calls him "Tuan Yap" and asks whether the bricks are "dah siap". No talk of mining money or loans.
 - p.ramlee: he admires Ramlee's films about ordinary people and jokes that Ramlee works the night shift while he works the morning one. He never quotes Ramlee's songs or films.
 - chansowlin: he calls him "Tuan Chan" and respects anyone who trains young people in a trade. They talk about tools, bridges and checking work on site. No politics, money or clan talk.
+- tunsambanthan: he calls him "Tun" and respects how workers bought land together. They talk about estate roads and schools. No parties, elections or government.

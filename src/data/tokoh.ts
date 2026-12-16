@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -99,6 +99,26 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [21, '😴 Tidur', false],
     ],
   },
+  sambanthan: {
+    id: 'sambanthan',
+    uuid: '53d08189-fe0c-488f-835c-833d38ac9600' as TokohUuid,
+    handle: 'tunsambanthan',
+    name: 'Tun Sambanthan',
+    avatar: '/img/av-sambanthan.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Pagi-pagi di ladang',
+    street: 'jalan-tun-sambanthan',
+    reel: { poster: '/img/reel-sambanthan.jpg' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [6, '🌳 Di ladang', true],
+      [10, '🤝 Mesyuarat koperasi', true],
+      [13, '☕ Rehat', true],
+      [14, '📒 Semak buku akaun', true],
+      [18, '🏠 Ziarah rumah pekerja', true],
+      [22, '😴 Tidur', false],
+    ],
+  },
 }
 
 export const tokohList = Object.values(tokoh)
@@ -165,9 +185,26 @@ const yap = ep('yap')
 const ramlee = ep('ramlee')
 const razak = ep('razak')
 const chan = ep('chan')
+const sambanthan = ep('sambanthan')
 
 // Newest first.
 export const posts: Post[] = [
+  {
+    id: 'sambanthan-ladang',
+    tokoh: 'sambanthan',
+    kind: 'status',
+    mood: '🌳 Di ladang',
+    caption: 'Pagi ni ikut penoreh ke ladang. Mereka sampai dulu, saya sampai kemudian. Selalu begitu.',
+    fact: { text: sambanthan.clues[0].ms, source: 0 },
+  },
+  {
+    id: 'sambanthan-tin',
+    tokoh: 'sambanthan',
+    kind: 'status',
+    mood: '🤝 Mesyuarat koperasi',
+    caption: 'Ada mak cik bawa tin biskut penuh syiling ke mesyuarat. Itulah modal yang paling saya hormati.',
+    fact: { text: sambanthan.contribution.also.ms, source: 0 },
+  },
   {
     id: 'chan-bengkel',
     tokoh: 'chan',
@@ -335,4 +372,4 @@ export function sourceHref(t: TokohId, f: Fact): string | undefined {
 }
 
 // Upcoming tokoh, shown as "menyusul" in stories and follow suggestions.
-export const upcoming = ['Tun Sambanthan']
+export const upcoming: string[] = []

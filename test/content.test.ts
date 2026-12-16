@@ -21,6 +21,12 @@ describe('content', () => {
     expect(streetBySlug(person!.street)).toMatchObject({ tokoh: person!.id })
     expect(person!.reel.file ?? person!.reel.youtube).toBeTruthy()
   })
+  it('releases Tun Sambanthan on his street', () => {
+    const person = byHandle('tunsambanthan')
+    expect(person?.name).toBe('Tun Sambanthan')
+    expect(upcoming).not.toContain('Tun Sambanthan')
+    expect(streetBySlug(person!.street)).toMatchObject({ tokoh: person!.id })
+  })
   it('every Sebenarnya fact is word for word from episodes.ts', () => {
     for (const p of posts) if (p.fact) expect(episodeText(p.tokoh), p.id).toContain(p.fact.text)
   })
