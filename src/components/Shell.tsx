@@ -57,24 +57,26 @@ export function Shell({ children }: { children: ReactNode }) {
           {children}
         </main>
         <aside className="aside">
-          <div className="box">
-            <h3>{ui.t.suggestedTitle}</h3>
-            {upcoming.map((n) => {
-              const on = ui.follow.has(n)
-              return (
-                <div className="row" key={n}>
-                  <span className="ph0">?</span>
-                  <div>
-                    <b>{n}</b>
-                    <small>{ui.t.episodeSoon}</small>
+          {upcoming.length > 0 && (
+            <div className="box">
+              <h3>{ui.t.suggestedTitle}</h3>
+              {upcoming.map((n) => {
+                const on = ui.follow.has(n)
+                return (
+                  <div className="row" key={n}>
+                    <span className="ph0">?</span>
+                    <div>
+                      <b>{n}</b>
+                      <small>{ui.t.episodeSoon}</small>
+                    </div>
+                    <button className="mini" aria-pressed={on} onClick={() => ui.toggleFollow(n)}>
+                      {on ? ui.t.notified : ui.t.notifyMe}
+                    </button>
                   </div>
-                  <button className="mini" aria-pressed={on} onClick={() => ui.toggleFollow(n)}>
-                    {on ? ui.t.notified : ui.t.notifyMe}
-                  </button>
-                </div>
-              )
-            })}
-          </div>
+                )
+              })}
+            </div>
+          )}
           <div className="box">
             <h3>{ui.t.fromShop}</h3>
             {products.map((p) => (

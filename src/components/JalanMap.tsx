@@ -42,7 +42,9 @@ export function JalanMap({ streets }: { streets: Street[] }) {
       const m = map
       const labels = () => m.getContainer().classList.toggle('far', m.getZoom() < 14)
       m.on('zoomend', labels)
-      m.fitBounds(L.latLngBounds(streets.map((s) => [s.pin.lat, s.pin.lng])), { padding: [48, 48] })
+      // Open on KL. Streets in other towns are still pinned, a zoom-out away.
+      const kl = streets.filter((s) => !s.city)
+      m.fitBounds(L.latLngBounds((kl.length ? kl : streets).map((s) => [s.pin.lat, s.pin.lng])), { padding: [48, 48] })
       labels()
     })
     return () => {

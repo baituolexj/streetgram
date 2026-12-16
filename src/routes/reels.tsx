@@ -21,10 +21,12 @@ function Reels() {
       <p className="note">{lang === 'ms' ? 'Filem pendek dengan visual dan suara AI.' : 'Short films with AI visuals and voices.'}</p>
       <div className="rgrid">
         {tokohList.map((person) => <ReelPoster key={person.id} person={person} layout="gallery" />)}
-        <div className="rc soon">
-          <b>{upcoming[0]}</b>
-          <span className="note">{t.episodeSoon}</span>
-        </div>
+        {upcoming[0] && (
+          <div className="rc soon">
+            <b>{upcoming[0]}</b>
+            <span className="note">{t.episodeSoon}</span>
+          </div>
+        )}
       </div>
     </section>
   )
