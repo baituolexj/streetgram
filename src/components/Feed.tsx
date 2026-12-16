@@ -83,6 +83,11 @@ export function PostCard({ p, showWhy }: { p: FeedPhoto; showWhy: boolean }) {
           {c.npc && <small className="npc">· {ui.t.aiFiction}</small>}
         </div>
       ))}
+      <div className="cmt">
+        <Link to="/p/$id" params={{ id: p.id }} className="perma">
+          {ui.t.viewPost}
+        </Link>
+      </div>
     </article>
   )
 }
@@ -134,7 +139,7 @@ export function StatusCard({ s, now }: { s: FeedStatus; now: number }) {
 }
 
 function share(p: FeedPhoto) {
-  const url = `${location.origin}/#${p.id}`
+  const url = `${location.origin}/p/${p.id}`
   if (navigator.share) navigator.share({ title: 'streetgram × Jalan Malaysia', text: p.caption, url }).catch(() => {})
   else navigator.clipboard?.writeText(url).catch(() => {})
 }
@@ -193,7 +198,7 @@ export function ProductCard() {
 }
 
 type Slide =
-  | { kind: 'status'; t: TokohId; label: string; big: string; fact?: string; ago?: string }
+  | { kind: 'status'; t: TokohId; label: string; big: string; fact?: string; ago?: string; id?: string }
   | { kind: 'quiz' }
 
 export function StoryRow({ statuses, now }: { statuses: FeedStatus[]; now: number }) {
@@ -209,6 +214,7 @@ export function StoryRow({ statuses, now }: { statuses: FeedStatus[]; now: numbe
         .map((s) => ({
           kind: 'status' as const,
           t: id,
+          id: s.id,
           label: `${s.mood} · fiksyen`,
           big: s.caption,
           fact: s.fact?.text,
@@ -268,6 +274,7 @@ export function StoryRow({ statuses, now }: { statuses: FeedStatus[]; now: numbe
 const QUIZ = { q: 'Jalan ini dahulu dikenali sebagai Jalan Parry. Sekarang namanya?', options: ['Jalan Raja Chulan', 'Jalan P. Ramlee', 'Jalan Tun Perak'], answer: 1 }
 
 function StoryViewer({ slides, close }: { slides: Slide[]; close: () => void }) {
+  const ui = useUI()
   const [i, setI] = useState(0)
   const [pick, setPick] = useState<number | null>(null)
   const s = slides[i]!
@@ -335,6 +342,11 @@ function StoryViewer({ slides, close }: { slides: Slide[]; close: () => void }) 
               <img src={tokoh[s.t].avatar} alt="" />
               <b>{tokoh[s.t].handle}</b>
               {s.ago && ` · ${s.ago}`}
+              {s.id && (
+                <Link to="/p/$id" params={{ id: s.id }} className="perma">
+                  {ui.t.viewPost}
+                </Link>
+              )}
               <button className="x" onClick={close} aria-label="Tutup">
                 ×
               </button>
