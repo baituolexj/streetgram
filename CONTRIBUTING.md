@@ -14,7 +14,8 @@ Thanks for helping. Issues and pull requests are welcome in BM, English or ä¸­æ–
 ## Workflow
 1. Fork, then branch from `main`.
 2. `npm install`, `npm run dev`.
-3. Before you open a PR: `npm test`, `npm run build`, `npm run typecheck`.
+3. Before you open a PR: `npm test`, `npm run build`, `npm run typecheck`. CI runs the same checks plus a secret scan.
+   Merges to `main` deploy only after a maintainer approves (see `docs/DEPLOY.md`).
 4. Keep PRs small and say what changed for the visitor.
 
 ## Good first issues
