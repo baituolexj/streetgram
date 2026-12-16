@@ -4,7 +4,7 @@ import { Plate } from '../components/ui'
 import { ReelPoster } from '../components/ReelPoster'
 import { RealPhotos } from '../components/RealPhotos'
 import { UploadBox } from '../components/UploadBox'
-import { mapsLink, streetBySlug, streetViewEmbed, titleCase, type Street } from '../data/streets'
+import { mapsLink, streetBySlug, streetViewEmbed, streetName, type Street } from '../data/streets'
 import { photoPosts, tokoh } from '../data/tokoh'
 
 // Public Maps Embed API key. Restrict it to your domains in Google Cloud.
@@ -18,7 +18,7 @@ export const Route = createFileRoute('/jalan/$slug')({
   head: ({ params }) => {
     const s = streetBySlug(params.slug)
     if (!s) return {}
-    const name = titleCase(s.plate)
+    const name = streetName(s)
     return {
       meta: [
         { title: `${name} · streetgram` },
@@ -38,7 +38,7 @@ function Cover({ s }: { s: Street }) {
         {s.view && EMBED_KEY ? (
           <iframe
             src={streetViewEmbed(s.view, EMBED_KEY)}
-            title={`Street View ${titleCase(s.plate)}`}
+            title={`Street View ${streetName(s)}`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
@@ -53,7 +53,7 @@ function Cover({ s }: { s: Street }) {
         {!(s.view && EMBED_KEY) && <span className="stand">Gambar sementara. Street View langsung akan dipaparkan di sini.</span>}
       </div>
       <div className="half old" hidden={side !== 'old'}>
-        {s.old ? <img src={s.old.src} alt={`${titleCase(s.plate)} dahulu`} style={{ filter: 'none' }} /> : s.standIn && <img src={s.standIn} alt="" />}
+        {s.old ? <img src={s.old.src} alt={`${streetName(s)} dahulu`} style={{ filter: 'none' }} /> : s.standIn && <img src={s.standIn} alt="" />}
         <span className="lab">DULU{s.renamed ? ` · sebelum ${s.renamed}` : ''}</span>
         <span className="stand">
           {s.old ? (
@@ -102,7 +102,7 @@ function StreetPage() {
     return (
       <section className="sinfo">
         <p>
-          <Plate name={s.plate} />
+          <Plate name={s.plate} kind={s.kind} />
         </p>
         <h1>Jalan ini menyusul</h1>
         <p>{s.oldName && <>Dahulu <b>{s.oldName}</b>. </>}Episod dan halaman jalan ini belum dibuka.</p>
@@ -118,7 +118,7 @@ function StreetPage() {
     <>
       <Cover s={s} />
       <section className="sinfo">
-        <h1>{titleCase(s.plate)}</h1>
+        <h1>{streetName(s)}</h1>
         <div className="note">
           Kuala Lumpur · {here.length} hantaran · 1 reel
         </div>
@@ -144,7 +144,7 @@ function StreetPage() {
         <div className="chips">
           {s.near.map((n) => {
             const x = streetBySlug(n)
-            return x ? <Plate key={n} name={x.plate} to={n} /> : null
+            return x ? <Plate key={n} name={x.plate} kind={x.kind} to={n} /> : null
           })}
         </div>
       </section>

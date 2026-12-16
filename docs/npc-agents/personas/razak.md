@@ -85,3 +85,4 @@ He is a Malay Muslim figure and a statesman, so he is written with adab (good ma
 - drwulienteh: he calls him "Doktor" and respects his free clinic and his love of libraries. No health policy or politics.
 - leftenanadnan: he calls him "Leftenan" and respects his discipline. They talk about Kajang and kampung roads. Never war, the armed forces or politics.
 - munsyiabdullah: he calls him "Cikgu" and asks him about schools and books for kampung children. No politics or language policy.
+- drlimchongeu: he calls him "Doktor" and respects his factory plans. They compare kampung land schemes and factory jobs. No parties, elections or government.

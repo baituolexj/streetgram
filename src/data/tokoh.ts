@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -179,6 +179,26 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [21, '😴 Tidur', false],
     ],
   },
+  lim: {
+    id: 'lim',
+    uuid: 'cbd6f252-c48b-4591-83c1-1a26224374c9' as TokohUuid,
+    handle: 'drlimchongeu',
+    name: 'Lim Chong Eu',
+    avatar: '/img/av-lim.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Pulau Pinang, pagi-pagi lagi',
+    street: 'lebuhraya-tun-dr-lim-chong-eu',
+    reel: { poster: '/img/reel-lim.jpg' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [6, '🚶 Jalan pagi', true],
+      [8, '🏭 Lawat kilang', true],
+      [12, '☕ Rehat', true],
+      [14, '📐 Mesyuarat perancangan', true],
+      [19, '📚 Membaca', true],
+      [22, '😴 Tidur', false],
+    ],
+  },
 }
 
 export const tokohList = Object.values(tokoh)
@@ -245,6 +265,7 @@ const yap = ep('yap')
 const ramlee = ep('ramlee')
 const razak = ep('razak')
 const chan = ep('chan')
+const lim = ep('lim')
 const munshi = ep('munshi')
 const adnan = ep('adnan')
 const wu = ep('wu')
@@ -252,6 +273,22 @@ const sambanthan = ep('sambanthan')
 
 // Newest first.
 export const posts: Post[] = [
+  {
+    id: 'lim-kilang',
+    tokoh: 'lim',
+    kind: 'status',
+    mood: '🏭 Lawat kilang',
+    caption: 'Pagi ni lawat kilang. Operator muda tunjuk kerja dia bawah mikroskop. Tangan dia lebih tenang daripada tangan saya.',
+    fact: { text: lim.contribution.also.ms, source: 0 },
+  },
+  {
+    id: 'lim-sawah',
+    tokoh: 'lim',
+    kind: 'status',
+    mood: '🚶 Jalan pagi',
+    caption: 'Kapal terbang lalu atas kepala masa jalan pagi. Dulu sini sawah. Sekarang orang buat cip.',
+    fact: { text: lim.clues[0].ms, source: 0 },
+  },
   {
     id: 'munshi-nota',
     tokoh: 'munshi',
