@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { PostCard, ProductCard, ReelCard, StoryRow } from '../components/Feed'
 import { useUI } from '../components/ui'
+import { EpisodeSignup } from '../components/EpisodeSignup'
 import { tokoh } from '../data/tokoh'
 import { feedAt } from '../data/feed'
 import { loadNpcFeed } from '../lib/npc.functions'
@@ -57,6 +58,9 @@ function Home() {
           ))}
         </>
       )}
+      <div className="signup-m">
+        <EpisodeSignup />
+      </div>
     </>
   )
 }

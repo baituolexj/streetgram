@@ -44,3 +44,10 @@ export function EpisodeSignup() {
     </section>
   )
 }
+
+export function focusSignup() {
+  const box = [...document.querySelectorAll<HTMLElement>('.signup-box')].find((b) => b.getClientRects().length > 0)
+  if (!box) return
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  box.querySelector<HTMLInputElement>('input[type=email]')?.focus({ preventScroll: true })
+}

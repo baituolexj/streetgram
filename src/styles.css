@@ -221,8 +221,10 @@ body{font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-s
 .reel .media img{aspect-ratio:4/5}
 .buy{padding:0 0 10px}
 .pin{padding:0 0 8px}
-.aside .box{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:14px 0}
-.aside .box h3{font:700 12px system-ui;letter-spacing:.12em;text-transform:uppercase}
+.signup-m{display:none;margin:18px 14px 0}
+@media(max-width:1080px){.signup-m{display:block}}
+.aside .box,.signup-m .box{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:14px 0}
+.aside .box h3,.signup-m .box h3{font:700 12px system-ui;letter-spacing:.12em;text-transform:uppercase}
 .row .ph0{border:2px dashed var(--mute);background:none}
 .cover{border-bottom:3px solid var(--ink)}
 .cover .div{background:var(--ink);width:4px}
