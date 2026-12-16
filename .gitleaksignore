@@ -1,0 +1,2 @@
+# False positive: a PEM template around a throwaway key the test generates at runtime.
+059149686db8d21ba40132343735b34d00fbb009:test/github-app.test.ts:private-key:7
