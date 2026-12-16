@@ -261,7 +261,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
     this.ctx.storage.kv.delete('media:open')
     const { NPC_REQUEST_REPO, SITE_URL } = this.cfg
     if (!githubConfigured(this.cfg)) return
-    const url = `${SITE_URL || 'https://streetgram.liongkj.com'}/#${postId}`
+    const url = `${SITE_URL || 'https://streetgram.liongkj.com'}/p/${postId}`
     await github(this.cfg, this.ctx.storage.kv, `repos/${NPC_REQUEST_REPO}/issues/${d.request}/comments`, 'POST', { body: `Posted by the tokoh agent: ${url}` }).catch(() => null)
     await github(this.cfg, this.ctx.storage.kv, `repos/${NPC_REQUEST_REPO}/issues/${d.request}`, 'PATCH', { state: 'closed', state_reason: 'completed' }).catch(() => null)
   }
