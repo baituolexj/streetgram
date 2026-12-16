@@ -61,22 +61,37 @@ export function PostCard({ p, showWhy }: { p: FeedPhoto; showWhy: boolean }) {
         <span className="sp" />
         <button aria-label="Simpan">🔖</button>
       </div>
-      {p.likedBy.length > 0 && (
-        <div className="likes">
-          {ui.t.likedBy}
-          {p.likedBy.map((id, i) => (
-            <span key={id}>
-              {i > 0 && ', '}
-              <b>{tokoh[id].handle}</b>
-            </span>
-          ))}
-        </div>
-      )}
+      <Likes likedBy={p.likedBy} />
       <div className="cap">
         <b>{t.handle}</b>
         {p.caption}
       </div>
       {p.fact && <FactBox t={p.tokoh} fact={p.fact} />}
+      <Comments p={p} />
+    </article>
+  )
+}
+
+function Likes({ likedBy }: { likedBy: TokohId[] }) {
+  const ui = useUI()
+  if (!likedBy.length) return null
+  return (
+    <div className="likes">
+      {ui.t.likedBy}
+      {likedBy.map((id, i) => (
+        <span key={id}>
+          {i > 0 && ', '}
+          <b>{tokoh[id].handle}</b>
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function Comments({ p }: { p: FeedPhoto | FeedStatus }) {
+  const ui = useUI()
+  return (
+    <>
       {p.comments.map((c) => (
         <div key={c.id} id={c.id} className={c.indented ? 'cmt indented' : 'cmt'}>
           <b>{tokoh[c.by].handle}</b> {c.text}
@@ -88,7 +103,7 @@ export function PostCard({ p, showWhy }: { p: FeedPhoto; showWhy: boolean }) {
           {ui.t.viewPost}
         </Link>
       </div>
-    </article>
+    </>
   )
 }
 
@@ -134,6 +149,8 @@ export function StatusCard({ s, now }: { s: FeedStatus; now: number }) {
         <p>{s.caption}</p>
       </div>
       {s.fact && <FactBox t={s.tokoh} fact={s.fact} />}
+      <Likes likedBy={s.likedBy} />
+      <Comments p={s} />
     </article>
   )
 }

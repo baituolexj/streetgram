@@ -10,7 +10,7 @@ Built with **TanStack Start** (React, SSR) on **Cloudflare Workers**.
 ## What's here
 | Route | What it is |
 |---|---|
-| `/` | Feed: story row (live status by KL time, text statuses, daily "Teka Jalan" quiz), photo posts with "Sebenarnya" facts, pinned reel and pinned comic |
+| `/` | Feed: story row (live status by KL time, text statuses, daily "Teka Jalan" quiz), photo posts with "Sebenarnya" facts, stories other tokoh commented on, pinned reel and pinned comic |
 | `/tokoh/:uuid` | Profile with the reel pinned first. Handle links such as `/tokoh/yapahloy` also work. |
 | `/jalan` | Wall of street plates. Released streets are in colour, coming ones grey |
 | `/jalan/:slug` | Street page: Kini / Dulu cover, who it's named after, crowdsourced photo upload, posts on the street, nearby plates |

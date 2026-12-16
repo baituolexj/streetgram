@@ -17,7 +17,10 @@ export interface FeedPhoto extends Omit<PhotoPost, 'likedBy' | 'comments'> {
 }
 
 export const npcMediaUrl = (file: string) => `/api/npc-media?key=${encodeURIComponent(file)}`
+// Statuses carry likes and comments too, so tokoh can answer each other's stories.
 export interface FeedStatus extends StatusPost {
+  likedBy: TokohId[]
+  comments: FeedComment[]
   publishAt?: number
 }
 export interface Feed {
@@ -68,7 +71,7 @@ export function feedAt(now: Date, items: NpcItem[], audience: Audience = 'visito
       publishAt: i.publishAt,
     }))
   const staticPhotos = posts.filter((p): p is PhotoPost => p.kind === 'photo')
-  const photos: FeedPhoto[] = [...npcPosts, ...staticPhotos].map((p) => {
+  const engage = (p: { id: string; tokoh: TokohId; likedBy?: TokohId[]; comments?: Comment[] }) => {
     const likedBy = [...(p.likedBy ?? [])]
     const comments: SourcedComment[] = (p.comments ?? []).map((c) => ({ ...c, npc: false }))
     for (const i of live) {
@@ -76,9 +79,10 @@ export function feedAt(now: Date, items: NpcItem[], audience: Audience = 'visito
       if (i.kind === 'comment' && i.on === p.id)
         comments.push({ id: i.id, by: i.tokoh, text: i.text, npc: true, ...(i.replyTo ? { replyTo: i.replyTo } : {}) })
     }
-    return { ...p, likedBy, comments: threadOneLevel(comments, view.threads) }
-  })
-  const npcStatuses: FeedStatus[] = live
+    return { likedBy, comments: threadOneLevel(comments, view.threads) }
+  }
+  const photos: FeedPhoto[] = [...npcPosts, ...staticPhotos].map((p) => ({ ...p, ...engage(p) }))
+  const npcStatuses: StatusPost[] = live
     .filter((i) => i.kind === 'status')
     .filter((i) => now.getTime() - i.publishAt < view.statusLifetime)
     .reverse()
@@ -92,7 +96,8 @@ export function feedAt(now: Date, items: NpcItem[], audience: Audience = 'visito
       ...(i.fact && episodeText(i.tokoh).includes(i.fact.text) ? { fact: i.fact } : {}),
     }))
   const staticStatuses = posts.filter((p): p is StatusPost => p.kind === 'status')
-  return { photos, statuses: [...npcStatuses, ...staticStatuses] }
+  const statuses: FeedStatus[] = [...npcStatuses, ...staticStatuses].map((s) => ({ ...s, ...engage(s) }))
+  return { photos, statuses }
 }
 
 export type Permalink = { kind: 'photo'; post: FeedPhoto } | { kind: 'status'; post: FeedStatus }
