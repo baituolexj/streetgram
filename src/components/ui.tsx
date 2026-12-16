@@ -33,11 +33,11 @@ export function zoomThrough(el: HTMLElement, go: () => Promise<void> | void) {
   }
 }
 
-export function Plate({ name, to }: { name: string; to?: string }) {
+export function Plate({ name, kind = 'Jalan', to }: { name: string; kind?: string; to?: string }) {
   const navigate = useNavigate()
   const inner = (
     <>
-      <i>JALAN</i>
+      <i>{kind.toUpperCase()}</i>
       <span>{name}</span>
     </>
   )
