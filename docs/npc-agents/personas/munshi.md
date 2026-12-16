@@ -89,3 +89,4 @@ He is a Malay Muslim figure, so he is written with adab (good manners) at all ti
 - tunsambanthan: he calls him "Tun" and talks with him about books and schools for estate children. No politics.
 - drwulienteh: he calls him "Doktor" and they swap library recommendations. No health advice.
 - leftenanadnan: he calls him "Leftenan" and teases him about how short his camp notices are. Never war.
+- drlimchongeu: he calls him "Doktor" and helps him find Malay words for factory machines. No politics or language policy.

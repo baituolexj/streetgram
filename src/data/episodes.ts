@@ -44,6 +44,7 @@ export const data: GameData = {
 		ramlee: { name: "Jalan P. Ramlee", plate: "P. RAMLEE" },
 		razak: { name: "Jalan Tun Razak", plate: "TUN RAZAK" },
 		chan: { name: "Jalan Chan Sow Lin", plate: "CHAN SOW LIN" },
+		lim: { name: "Lebuhraya Tun Dr Lim Chong Eu", plate: "TUN DR LIM CHONG EU" },
 		munshi: { name: "Jalan Munshi Abdullah", plate: "MUNSHI ABDULLAH" },
 		adnan: { name: "Jalan Leftenan Adnan", plate: "LEFTENAN ADNAN" },
 		wu: { name: "Jalan Wu Lien Teh", plate: "WU LIEN TEH" },
@@ -522,6 +523,62 @@ export const data: GameData = {
 					label: same("New Straits Times · When Napoleon destroyed Melaka fort (2018)"),
 					site: "nst.com.my",
 					href: "https://www.nst.com.my/lifestyle/sunday-vibes/2018/04/357531/when-napoleon-destroyed-melaka-fort",
+				},
+			],
+		},
+		{
+			id: "lim",
+			hash: "lim",
+			answer: "lim",
+			person: "Tun Dr Lim Chong Eu",
+			video: "",
+			poster: "/img/reel-lim.jpg",
+			clues: [
+				{
+					ms: "Zon Perdagangan Bebas Bayan Lepas, yang pertama di Malaysia, dibuka pada 1972.",
+					en: "The Bayan Lepas Free Trade Zone, Malaysia's first, opened in 1972.",
+				},
+				{
+					ms: "Dia lahir di George Town, Pulau Pinang, dan dilatih sebagai doktor perubatan.",
+					en: "He was born in George Town, Penang, and trained as a medical doctor.",
+				},
+				{
+					ms: "Lebuh raya pesisir yang melalui zon perindustrian itu kini membawa namanya.",
+					en: "The coastal expressway that serves the industrial zone now carries his name.",
+				},
+			],
+			contribution: {
+				title: { ms: "Sawah tepi lapangan terbang jadi kilang.", en: "Rice fields by the airport became factories." },
+				body: {
+					ms: "Selepas George Town kehilangan status pelabuhan bebas, ramai orang hilang kerja. Sebagai Ketua Menteri Pulau Pinang, Lim Chong Eu memilih untuk membuka kilang di tanah tepi lapangan terbang Bayan Lepas.",
+					en: "After George Town lost its free-port status, many people lost their work. As Chief Minister of Penang, Lim Chong Eu chose to open factories on land beside the Bayan Lepas airport.",
+				},
+				also: {
+					ms: "Ramai anak muda mendapat kerja di kilang elektronik di zon itu.",
+					en: "Many young people found work in the zone's electronics factories.",
+				},
+			},
+			timeline: [
+				{ year: "1919", ms: "Lim Chong Eu lahir di George Town pada 1919.", en: "Lim Chong Eu was born in George Town in 1919." },
+				{ year: "1969", ms: "Dia menjadi Ketua Menteri Pulau Pinang pada 1969.", en: "He became Chief Minister of Penang in 1969." },
+				{ year: "1972", ms: "Zon Perdagangan Bebas Bayan Lepas dibuka pada 1972.", en: "The Bayan Lepas Free Trade Zone opened in 1972." },
+				{ year: "2010", ms: "Lebuh raya pesisir itu dinamakan Lebuhraya Tun Dr Lim Chong Eu pada 2010.", en: "The coastal expressway was renamed Lebuhraya Tun Dr Lim Chong Eu in 2010." },
+			],
+			sources: [
+				{
+					label: same("MIDA · From local to global: the impact of Bayan Lepas FTZ"),
+					site: "mida.gov.my",
+					href: "https://www.mida.gov.my/mida-news/from-local-to-global-the-impact-of-bayan-lepas-free-trade-zone/",
+				},
+				{
+					label: same("Penang Monthly · The man who industrialised Penang"),
+					site: "penangmonthly.com",
+					href: "https://www.penangmonthly.com/the-man-who-industrialised-penang-2-2/",
+				},
+				{
+					label: same("Wikipedia · Tun Dr Lim Chong Eu Expressway"),
+					site: "en.wikipedia.org",
+					href: "https://en.wikipedia.org/wiki/Tun_Dr_Lim_Chong_Eu_Expressway",
 				},
 			],
 		},

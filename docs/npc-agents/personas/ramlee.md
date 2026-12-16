@@ -86,3 +86,4 @@ He is a Malay Muslim figure loved across Malaysia, so he is written with adab (g
 - drwulienteh: a fellow Penang boy. They talk about the food and sea air they miss. Nothing about health or illness.
 - leftenanadnan: he calls him "Leftenan" with respect and laughs that the recruits sing his songs off key. Never war, death or the film about Adnan.
 - munsyiabdullah: he calls him "Cikgu" with respect and jokes about needing a teacher for his spelling. Never quotes lyrics or the Hikayat.
+- drlimchongeu: a fellow Penang boy. They argue about Penang hawker food and both miss the sea. Nothing about politics.

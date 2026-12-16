@@ -50,7 +50,7 @@ function Profile() {
       </p>
       {s && (
         <p>
-          <Plate name={s.plate} to={s.slug} />
+          <Plate name={s.plate} kind={s.kind} to={s.slug} />
         </p>
       )}
       <div className="btns">
