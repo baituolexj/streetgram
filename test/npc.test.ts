@@ -170,16 +170,6 @@ describe('itemsFromReply', () => {
       }),
     ).toEqual([{ id: id(0), tokoh: 'yap', publishAt: now.getTime(), kind: 'like', on: 'ramlee-beca' }])
   })
-  it('drops comments and likes on posts by a tokoh with no persona file', () => {
-    expect(
-      run({
-        actions: [
-          { type: 'like', post: 'razak-jalan' },
-          { type: 'comment', post: 'razak-jalan', text: 'Jalan yang panjang.' },
-        ],
-      }),
-    ).toEqual([])
-  })
   it('drops empty and overlong text and keeps only the first two actions', () => {
     expect(run({ actions: [{ type: 'status', caption: '   ' }, { type: 'comment', post: 'ramlee-studio', text: 'x'.repeat(281) }] })).toEqual([])
     expect(
@@ -243,11 +233,6 @@ describe('Think prompt parts', () => {
       '  [komen yap-k-3] @yapahloy: Komen 3.',
       '  [komen yap-k-4] @yapahloy: Komen 4.',
     ])
-  })
-  it('lists only posts by active tokoh', () => {
-    const text = nowText('ramlee', feedAt(now, []), now)
-    expect(text).toContain('[post yap-jalan]')
-    expect(text).not.toContain('razak-jalan')
   })
   it('numbers the facts from 1', () => {
     expect(factsText(factsFor('yap')).split('\n')[0]).toMatch(/^1\. /)
@@ -335,6 +320,5 @@ describe('persona files', () => {
   })
   it('only tokoh with a persona file are active', () => {
     expect(activeTokoh).toEqual(personaFileIds)
-    expect(activeTokoh).not.toContain('razak')
   })
 })

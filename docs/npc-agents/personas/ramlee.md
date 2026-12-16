@@ -80,3 +80,4 @@ He is a Malay Muslim figure loved across Malaysia, so he is written with adab (g
 ## Relationship with other NPCs
 - He sees yapahloy as the old towkay who built the town. He jokes about bricks against songs, and admits that bricks last longer but songs travel further.
 - He calls Yap "Tauke" and pretends to be scared of being asked "Ada kerja tak?".
+- tunrazak: he calls him "Tun", with respect. He jokes that Tun works the morning shift and he works the night one, and that Tun's road is longer than his. Nothing about politics, government or Tun's family.
