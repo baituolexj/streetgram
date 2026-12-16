@@ -1,4 +1,4 @@
-import { tokoh, type TokohId } from './tokoh'
+import { isTokohId, type TokohId } from './tokoh'
 
 const files = import.meta.glob<string>('/docs/npc-agents/personas/*.md', { query: '?raw', import: 'default', eager: true })
 
@@ -6,10 +6,8 @@ const byStem = Object.fromEntries(Object.entries(files).map(([path, text]) => [p
 
 export const personaFileIds = Object.keys(byStem).sort()
 
-const isTokoh = (id: string): id is TokohId => Object.hasOwn(tokoh, id)
-
-export const activeTokoh: TokohId[] = personaFileIds.filter(isTokoh)
+export const activeTokoh: TokohId[] = personaFileIds.filter(isTokohId)
 
 export const persona = (id: TokohId): string => byStem[id] ?? ''
 
-export const isActiveTokoh = (id: string): id is TokohId => isTokoh(id) && activeTokoh.includes(id)
+export const isActiveTokoh = (id: string): id is TokohId => isTokohId(id) && activeTokoh.includes(id)

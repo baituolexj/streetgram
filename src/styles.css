@@ -148,10 +148,6 @@ main{padding:18px 0 90px;max-width:560px;width:100%;justify-self:center}
 .cgrid div{aspect-ratio:1;border-radius:8px;background:repeating-linear-gradient(45deg,var(--line) 0 8px,transparent 8px 16px);border:1px dashed var(--mute);display:flex;align-items:flex-end;font-size:10px;line-height:1.25;padding:5px;color:var(--mute)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips a{text-decoration:none}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:12px}
-.wcell{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 8px}
-.wcell small{font-size:12px;color:var(--mute)}
-.wcell.lock .plate{background:#cfc7b5;outline-color:#b3aa96;color:#7b7466}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}
 .rc{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;text-decoration:none;background:var(--line);display:block}
 .rc img{width:100%;height:100%;object-fit:cover}
@@ -228,7 +224,7 @@ body{font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-s
 .row .ph0{border:2px dashed var(--mute);background:none}
 .cover{border-bottom:3px solid var(--ink)}
 .cover .div{background:var(--ink);width:4px}
-.named,.wcell{background:none;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);border-radius:8px}
+.named{background:none;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);border-radius:8px}
 .rc{border:3px solid var(--ink)}
 .prof .hd img{border:4px solid var(--red);box-shadow:0 0 0 3px var(--ink)}
 .sinfo h1{font-size:34px}
@@ -279,27 +275,78 @@ body:has(.reel-viewer[open]){overflow:hidden}
 
 /* Shop and Reels */
 .shopbtn,.aside a.mini,.shorts-link{text-decoration:none}
-.reels-heading,.product-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.reels-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .shorts-link{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:650;min-height:44px}
 .shorts-link span{border-radius:5px;background:#c51911;color:white;padding:2px 7px;font-size:11px}
 .shorts-link:hover,.aside a.mini:hover{text-decoration:underline}
 .comic-cover{display:block;border:3px solid var(--ink)}
 .comic-cover img{display:block;width:100%;height:auto}
-.shop-products{display:flex;border-bottom:2px solid var(--ink);margin:14px 0 18px}
-.shop-products a{flex:1;text-align:center;font-weight:650;padding:11px 4px;text-decoration:none;color:#625c51}
-.shop-products a[aria-current=page]{box-shadow:inset 0 -4px var(--red);color:var(--ink)}
-.product-detail{overflow:hidden;background:var(--bg);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 4px var(--ink);margin-bottom:24px}
-.product-art{display:block;position:relative;width:100%;background:var(--paper);padding:0;border:0;border-bottom:2px solid var(--ink);cursor:zoom-in}
-.product-art img{display:block;width:100%;max-height:410px;object-fit:contain}
-.product-art span{display:block;background:var(--ink);color:white;font-size:13px;font-weight:600;padding:6px}
-.product-info{padding:clamp(14px,3vw,24px)}
-.product-heading h2{font:italic 700 clamp(26px,4vw,34px)/1.2 "Playfair Display",Georgia,serif;margin:0}
-.product-heading strong{font-size:18px}
-.product-info>b{display:block;font-size:13px;color:var(--navy);margin-top:10px}
-.product-info .shopbtn{margin-top:18px}
-.art-viewer{padding:0;border:0;background:transparent;max-width:96vw;max-height:96dvh}
-.art-viewer::backdrop{background:#000d}
-.art-viewer button{display:block;margin:0 0 6px auto;border:0;background:white;border-radius:50%;height:44px;width:44px;font-size:25px}
-.art-scroll{max-width:96vw;max-height:calc(96dvh - 50px);overflow:auto;overscroll-behavior:contain}
-.art-scroll img{display:block;max-width:min(1005px,175vw)}
-body:has(.art-viewer[open]){overflow:hidden}
+
+/* Jalan index */
+.jsub{margin:0 0 16px;color:var(--mute);font-size:15px}
+.wall{display:flex;flex-direction:column;gap:12px}
+.wall .wcell{display:flex;overflow:hidden;text-decoration:none;border:2px solid var(--ink);border-radius:8px;box-shadow:0 3px 0 var(--ink)}
+.wall .wcell:hover .wgo{transform:translateX(3px)}
+.wthumb{width:120px;flex:none;background:#333 center/cover;border-right:2px solid var(--ink);position:relative;overflow:hidden}
+.wthumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}
+.wthumb video.on{opacity:1}
+.wtext{padding:12px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex:1}
+.wwho{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.wwho b{color:var(--ink);font-size:14px}
+.wwho img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid var(--ink)}
+.wtext>small{color:var(--mute);font-size:13px;line-height:1.35}
+.wgo{align-self:center;padding:0 16px;font-size:22px;font-weight:700;transition:transform .15s}
+.wsoon-title{font:700 12px system-ui;letter-spacing:.12em;text-transform:uppercase;border-top:2px solid var(--ink);padding-top:14px;margin:30px 0 12px;display:flex;justify-content:space-between}
+.wsoon-title span{color:var(--mute);letter-spacing:.04em;text-transform:none;font-weight:500}
+.wsoon{display:flex;flex-wrap:wrap;gap:16px 22px}
+.wsoon .wcell{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-decoration:none}
+.wsoon small{font-size:12px;color:var(--mute)}
+.wcell.lock .plate{background:#cfc7b5;outline-color:#b3aa96;color:#7b7466}
+@media(max-width:520px){.wthumb{width:96px}.wgo{display:none}}
+/* Jalan map */
+.jmap{height:320px;border:2px solid var(--ink);border-radius:8px;box-shadow:0 3px 0 var(--ink);background:var(--paper);z-index:0}
+.jmap .leaflet-tile-pane{filter:grayscale(1) sepia(.35) contrast(.85) brightness(1.06)}
+.jmap.far .mdot span{display:none}
+.mpin{background:none;border:0}
+.mpin .plate{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;padding:1px 6px 2px;border-width:1.5px;outline-width:1.5px;box-shadow:0 2px 4px #0006;cursor:pointer}
+.mpin .plate span{font-size:12px}
+.mpin .plate::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:8px;margin-left:-1px;background:var(--ink)}
+.mdot{background:none;border:0}
+.mdot i{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#9e9584;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--ink)}
+.mdot span{position:absolute;left:10px;top:-8px;white-space:nowrap;font:700 11px/1 "Barlow Condensed";letter-spacing:.03em;color:#4a453c;background:#fffc;padding:2px 4px;border-radius:3px;cursor:pointer}
+.leaflet-container{font:inherit}
+.jmapwrap{position:relative;margin:0 0 18px}
+.mreel{position:absolute;top:10px;z-index:1000;margin:0;pointer-events:none;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--ink);color:#fff;box-shadow:0 3px 0 var(--ink)}
+.mreel.left{left:54px}.mreel.right{right:10px}
+.mreel video{display:block;width:100px;aspect-ratio:9/16;object-fit:cover;background:#000}
+.mreel figcaption{text-align:center;font-size:12px;font-weight:700;padding:3px 6px}
+@media(max-width:520px){.jmap{height:260px}}
+/* Kedai: shophouse front */
+.kedai{padding-top:0}
+.ksign{background:var(--navy);color:#fff;text-align:center;padding:12px 10px 10px;border:3px solid var(--ink);border-radius:6px 6px 0 0;box-shadow:inset 0 0 0 3px var(--navy),inset 0 0 0 5px #fff}
+.ksign h1{font:700 clamp(28px,6vw,40px)/1 "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase;margin:4px 0;color:#fff}
+.ksign small{font:600 12px "Barlow Condensed";letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.kawning{position:relative;height:30px;background:repeating-linear-gradient(90deg,var(--red) 0 32px,#fff8ec 32px 64px);border:2px solid var(--ink);border-top:0}
+.kawning::after{content:"";position:absolute;left:-2px;right:-2px;top:100%;height:12px;background:radial-gradient(circle at 16px 0,var(--red) 15px,transparent 16px) -2px 0/64px 12px repeat-x,radial-gradient(circle at 48px 0,#fff8ec 15px,transparent 16px) -2px 0/64px 12px repeat-x}
+.kfront{border:2px solid var(--ink);border-top:0;padding:16px 12px 12px;background:#fff8ec}
+.krow{font:700 12px system-ui;letter-spacing:.12em;text-transform:uppercase;margin:6px 0 14px}
+.kshelf{list-style:none;margin:0 0 22px;padding:0 6px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.kshelf li{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:3px}
+.kshelf li b{font-size:15px;line-height:1.15;margin-top:12px}
+.kshelf li small{font-size:12px;color:var(--mute);margin-bottom:6px}
+.kgood{position:relative;padding-bottom:12px}
+.kgood::after{content:"";position:absolute;left:-10px;right:-10px;bottom:0;height:12px;background:linear-gradient(#c08a52,#8b5a2b);border-block:2px solid var(--ink);box-shadow:0 6px 0 rgba(60,30,10,.18)}
+/* Every comic banner shares one template; this crops its front cover (474..780 x 52..511 of 1005x565) to 2:3. */
+.kcover{display:block;position:relative;overflow:hidden;aspect-ratio:2/3;background:var(--paper);border:2px solid var(--ink);border-radius:3px;transition:transform .15s}
+.kcover img{display:block;position:absolute;width:328.4%;max-width:none;height:auto;left:-154.9%;top:-11.33%}
+.kcover.card{aspect-ratio:auto;display:grid;place-items:end center;overflow:visible;background:none;border:0;padding:0 10px 10px 0}
+.kcover.card img{position:static;width:100%;height:auto;border:2px solid var(--ink);border-radius:3px;box-shadow:5px 5px 0 -2px #fff8ec,5px 5px 0 0 var(--ink),10px 10px 0 -2px #fff8ec,10px 10px 0 0 var(--ink)}
+.kshelf li:hover .kcover{transform:translateY(-4px) rotate(-1deg)}
+.kshelf li.sel .kcover{outline:3px solid var(--red);outline-offset:2px}
+.ktag{position:absolute;top:-6px;right:-8px;z-index:1;font:700 17px "Barlow Condensed";background:#f3cf3f;color:var(--ink);padding:3px 8px 3px 16px;border:2px solid var(--ink);clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%);transform:rotate(8deg)}
+.kbuy,.ksoon{align-self:end;display:flex;align-items:center;justify-content:center;min-height:40px;padding:6px 14px;border-radius:8px;font-size:14px}
+.kbuy{background:var(--navy);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.kbuy:active{transform:translateY(3px);box-shadow:none}
+.ksoon{border:2px dashed var(--mute);color:var(--mute)}
+.kfoot{font-size:13px;color:var(--mute);margin:0;text-align:center}
+@media(max-width:520px){.kshelf{grid-template-columns:repeat(2,1fr)}}

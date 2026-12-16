@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # sgv: launch, inspect, drive and tear down isolated streetgram dev instances for verification.
 # Usage: sgv setup | up | doctor RUN | url RUN | env RUN | drive RUN SCRIPT.mjs | r2 RUN ls|get|put ... |
-#        seed-reel RUN HANDLE | fixture-jpeg OUT.jpg | down RUN | ls
+#        sql RUN CLASS NAME QUERY | seed-reel RUN HANDLE | fixture-jpeg OUT.jpg | down RUN | ls
 set -euo pipefail
 
 SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-REPO="$(cd "$SKILL_DIR/../../.." && pwd)"
+REPO="$(cd "${SGV_REPO:-$SKILL_DIR/../../..}" && pwd)"
 SGV_HOME="${SGV_HOME:-$HOME/.cache/streetgram-verify}"
 TOOLS="$SGV_HOME/tools"
 RUNS="$SGV_HOME/runs"
@@ -35,6 +35,11 @@ cmd_setup() {
   [[ -d "$REPO/node_modules/vite" ]] || (cd "$REPO" && npm ci --no-audit --no-fund)
 }
 
+rev() {
+  git -C "$REPO" rev-parse -q HEAD >/dev/null 2>&1 || { echo untracked; return; }
+  echo "$(git -C "$REPO" rev-parse HEAD)$(git -C "$REPO" diff --quiet HEAD -- . ':!.claude' || echo -dirty)"
+}
+
 free_port() {
   local p
   for p in $(seq 3101 3199); do
@@ -50,10 +55,11 @@ cmd_up() {
   port="$(free_port)"
   token="sgv-$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')"
   dir="$RUNS/$id"
-  mkdir -p "$dir/state" "$EVIDENCE_ROOT/$id"
+  local state="${SGV_STATE:-$dir/state}"
+  mkdir -p "$dir" "$state" "$EVIDENCE_ROOT/$id"
   (
     cd "$REPO"
-    VERIFY_STATE_DIR="$dir/state" ADMIN_TOKEN="$token" CLOUDFLARE_INCLUDE_PROCESS_ENV=true \
+    VERIFY_STATE_DIR="$state" ADMIN_TOKEN="$token" CLOUDFLARE_INCLUDE_PROCESS_ENV=true \
       setsid node_modules/.bin/vite dev --config .claude/skills/verify/vite.verify.config.ts \
       --port "$port" --strictPort >"$dir/vite.log" 2>&1 &
     echo $! >"$dir/pgid"
@@ -65,10 +71,11 @@ PORT=$port
 URL=http://localhost:$port
 PGID=$pid
 TOKEN=$token
-STATE=$dir/state
+STATE=$state
 LOG=$dir/vite.log
 EVIDENCE=$EVIDENCE_ROOT/$id
-REV=$(git -C "$REPO" rev-parse HEAD)$(git -C "$REPO" diff --quiet HEAD -- . ':!.claude' || echo -dirty)
+REPO=$REPO
+REV=$(rev)
 EOF
   # Ready = the SSR page renders AND the Worker answers an authed R2-backed API call.
   local i
@@ -104,7 +111,7 @@ cmd_doctor() {
   check "local R2 bucket $BUCKET reachable" "curl -sf $URL/cdn-cgi/local/explorer/api/r2/buckets | grep -q $BUCKET"
   check "state dir is this run's ($STATE)" "[[ -d $STATE/v3 ]]"
   local head
-  head="$(git -C "$REPO" rev-parse HEAD)$(git -C "$REPO" diff --quiet HEAD -- . ':!.claude' || echo -dirty)"
+  head="$(rev)"
   if [[ "$head" == "$REV" ]]; then echo "ok    checkout matches launch ($REV)"
   else echo "WARN  checkout changed since launch ($REV -> $head); vite hot-reloads, restart if in doubt"; fi
   [[ $ok == 1 ]] || exit 1
@@ -114,7 +121,7 @@ cmd_drive() {
   run_env "$1"
   local script="${2:?journey script required}"
   [[ -f $script ]] || die "no such script: $script"
-  SGV_RUN_ID="$RUN_ID" SGV_URL="$URL" SGV_TOKEN="$TOKEN" SGV_EVIDENCE="$EVIDENCE" SGV_TOOLS="$TOOLS" \
+  SGV_RUN_ID="$RUN_ID" SGV_URL="$URL" SGV_TOKEN="$TOKEN" SGV_EVIDENCE="$EVIDENCE" SGV_TOOLS="$TOOLS" SGV_STATE="$STATE" \
     SGV_BIN="$SKILL_DIR/bin" node "$script"
 }
 
@@ -136,6 +143,16 @@ for o in json.load(sys.stdin)["result"]:
     put) curl -sf -X PUT --data-binary "@${4:?file}" "$(explorer)/$(urlkey "${3:?key}")" >/dev/null && echo "put ${3}" ;;
     *)   die "usage: sgv r2 RUN ls [prefix] | get KEY [out] | put KEY FILE" ;;
   esac
+}
+
+cmd_sql() {
+  run_env "$1"
+  local cls="${2:?class, e.g. Tokoh}" name="${3:?object name}" query="${4:?sql}" ns
+  ns="$(curl -sf "$URL/cdn-cgi/local/explorer/api/workers/durable_objects/namespaces" |
+    python3 -I -c 'import json,sys;print(next(n["id"] for n in json.load(sys.stdin)["result"] if n["class"]==sys.argv[1]))' "$cls")"
+  python3 -I -c 'import json,sys;print(json.dumps({"durable_object_name":sys.argv[1],"queries":[{"sql":sys.argv[2]}]}))' "$name" "$query" |
+    curl -sf -X POST -H 'content-type: application/json' --data-binary @- "$URL/cdn-cgi/local/explorer/api/workers/durable_objects/namespaces/$ns/query"
+  echo
 }
 
 cmd_seed_reel() {
@@ -202,6 +219,7 @@ case "${1:-}" in
   env) run_env "${2:-}"; cat "$RUNS/$RUN_ID/run.env" ;;
   drive) cmd_drive "${2:-}" "${3:-}" ;;
   r2) shift; cmd_r2 "$@" ;;
+  sql) shift; cmd_sql "$@" ;;
   seed-reel) cmd_seed_reel "${2:-}" "${3:-}" ;;
   fixture-jpeg) cmd_fixture_jpeg "${2:-}" ;;
   down) cmd_down "${2:-}" ;;

@@ -4,8 +4,12 @@ import { data, type Episode } from './episodes'
 
 export type TokohId = 'yap' | 'ramlee' | 'razak'
 
+declare const uuidBrand: unique symbol
+export type TokohUuid = string & { readonly [uuidBrand]: true }
+
 export interface Tokoh {
   id: TokohId
+  uuid: TokohUuid
   handle: string
   name: string
   avatar: string
@@ -20,6 +24,7 @@ export interface Tokoh {
 export const tokoh: Record<TokohId, Tokoh> = {
   yap: {
     id: 'yap',
+    uuid: 'b9120274-a3c9-4210-8781-989fc7761407' as TokohUuid,
     handle: 'yapahloy',
     name: 'Yap Ah Loy',
     avatar: '/img/av-yap.jpg',
@@ -38,6 +43,7 @@ export const tokoh: Record<TokohId, Tokoh> = {
   },
   ramlee: {
     id: 'ramlee',
+    uuid: '3a545d2e-f3e6-4e6e-89cb-0cfe03ad7081' as TokohUuid,
     handle: 'p.ramlee',
     name: 'P. Ramlee',
     avatar: '/img/av-ramlee.jpg',
@@ -55,6 +61,7 @@ export const tokoh: Record<TokohId, Tokoh> = {
   },
   razak: {
     id: 'razak',
+    uuid: 'c3fc62f9-3649-4d7f-a657-c0c1a42b5f45' as TokohUuid,
     handle: 'tunrazak',
     name: 'Tun Razak',
     avatar: '/img/av-razak.jpg',
@@ -76,6 +83,9 @@ export const tokoh: Record<TokohId, Tokoh> = {
 
 export const tokohList = Object.values(tokoh)
 export const byHandle = (h: string) => tokohList.find((t) => t.handle === h)
+export const byUuid = (uuid: string): TokohId | undefined => tokohList.find((t) => t.uuid === uuid)?.id
+export const isTokohId = (s: string): s is TokohId => Object.hasOwn(tokoh, s)
+export const tokohByUuidOrSlug = (s: string): TokohId | undefined => byUuid(s) ?? (isTokohId(s) ? s : undefined)
 
 const ep = (id: TokohId): Episode => data.episodes.find((e) => e.id === id)!
 

@@ -6,7 +6,7 @@ This directory is the maintained source for verifying what visitors and the admi
 
 - A fresh instance from `.claude/skills/verify/bin/sgv up`. Its local R2 starts empty: no pending or approved photos, no `config/links.json`, no `sync/reels.json` and no reel MP4s.
 - `sgv doctor RUN_ID` reports all `ok`.
-- The app's content is whatever `src/data/*.ts` holds in the checkout. Street slugs: `jalan-yap-ah-loy`, `jalan-p-ramlee` and `jalan-tun-razak` are released. `jalan-tun-h-s-lee`, `jalan-tun-tan-cheng-lock` and `jalan-raja-chulan` are coming soon. Tokoh handles: `yapahloy`, `p.ramlee`, `tunrazak`.
+- The app's content is whatever `src/data/*.ts` holds in the checkout. Street slugs: `jalan-yap-ah-loy`, `jalan-p-ramlee` and `jalan-tun-razak` are released. `jalan-tun-h-s-lee`, `jalan-tun-tan-cheng-lock` and `jalan-raja-chulan` are coming soon. Tokoh handles: `yapahloy`, `p.ramlee`, `tunrazak`. Outside the code (agent names, feed rows, `npc/` R2 keys, issue labels) a tokoh is its UUID in `src/data/tokoh.ts`; the slugs `yap`, `ramlee`, `razak` stay in the code and in admin `?tokoh=`.
 - Never drive an instance this run did not start. The user's `npm run dev` on port 3000 is off limits.
 
 ## Driving conventions
@@ -34,5 +34,5 @@ Each feature file starts with an H1 title and one paragraph describing the user-
 - [Street photo upload and review](./photo-upload.md): upload on a street page, hidden while pending, admin approve or reject, then public with credit. **Proven journey:** `journeys/photo-upload.mjs`.
 - [Reel playback](./reel-playback.md): native video dialog from the feed, profile, street page and Reels gallery, with gallery next/previous and the error state. Spot-checked 2026-12-15: profile open, playback, range 206, close, error state, private 404. No journey script yet.
 - [Feed, stories and quiz](./feed-stories.md): the home feed, story viewer, daily Teka Jalan quiz, For you / Following tabs, follow and language toggle. Spot-checked 2026-12-15: which language button is visible at 1280 and 390 px, and the quiz ring. No journey script yet.
-- [Admin Terbit links](./admin-terbit.md): saving YouTube and Gumroad links without a deploy, how they show in the Shop, and the YouTube sync button. Written from the code, never driven.
-- [Street wall and street pages](./street-wall.md): the plate wall, Kini/Dulu cover, upcoming streets and nearby plates. Spot-checked 2026-12-15: 6 wall cells, 3 locked. No journey script yet.
+- [Admin Terbit links](./admin-terbit.md): saving YouTube and Gumroad links without a deploy, how they show in the Shop, and the YouTube sync button. Written from the code, never driven. The Shop layout itself (signboard, shelves, price tags, one Gumroad link per comic, `?product=` highlight) is driven by `journeys/shop-jalan.mjs`.
+- [Street wall and street pages](./street-wall.md): the plate wall, Kini/Dulu cover, upcoming streets and nearby plates. **Journey:** `journeys/shop-jalan.mjs` covers the map pins, the wall (3 open rows, 3 in Menyusul), hover-to-play reels on rows and pins (desktop), and opening a street from a row or pin, at 1280 and 390 px.

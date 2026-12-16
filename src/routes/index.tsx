@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { PostCard, ProductCard, ReelCard, StoryRow } from '../components/Feed'
 import { useUI } from '../components/ui'
+import { tokoh } from '../data/tokoh'
 import { feedAt } from '../data/feed'
 import { loadNpcFeed } from '../lib/npc.functions'
 
@@ -16,7 +17,7 @@ function Home() {
   const ui = useUI()
   const { serverNow, items } = Route.useLoaderData()
   const feed = feedAt(new Date(serverNow), items)
-  const list = tab === 'untuk' ? feed.photos : feed.photos.filter((p) => ui.follow.has(p.tokoh))
+  const list = tab === 'untuk' ? feed.photos : feed.photos.filter((p) => ui.follow.has(tokoh[p.tokoh].uuid))
   return (
     <>
       <div className="hero">

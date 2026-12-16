@@ -3,10 +3,8 @@ import { describe, expect, it } from 'vitest'
 import type { NpcItem } from '../src/data/npc'
 import { FeedStore, type Row } from '../src/lib/feed-store'
 
-const store = () => {
-  const db = new DatabaseSync(':memory:')
-  return new FeedStore({ exec: (q, ...b) => db.prepare(q).all(...b) as Row[] })
-}
+const open = (db: DatabaseSync) => new FeedStore({ exec: (q, ...b) => db.prepare(q).all(...b) as Row[] })
+const store = () => open(new DatabaseSync(':memory:'))
 
 const status: NpcItem = {
   id: 'yap-s-1',
@@ -89,5 +87,40 @@ describe('FeedStore media posts', () => {
     expect(s.append([{ id: 'ramlee-l-9', tokoh: 'ramlee', kind: 'like', publishAt: 1600, on: 'yap-media-7' }])).toEqual(['ramlee-l-9'])
     expect(s.hide('yap-media-7')).toBe(true)
     expect(s.list(5000).map((i) => i.id)).toEqual(['ramlee-l-9'])
+  })
+})
+
+describe('FeedStore tokoh ids', () => {
+  const yap = 'b9120274-a3c9-4210-8781-989fc7761407'
+  const ramlee = '3a545d2e-f3e6-4e6e-89cb-0cfe03ad7081'
+  it('stores the tokoh UUID and lists the slug', () => {
+    const db = new DatabaseSync(':memory:')
+    open(db).append([status])
+    expect(db.prepare('SELECT tokoh FROM items').all()).toEqual([{ tokoh: yap }])
+    expect(open(db).list(5000)).toEqual([status])
+  })
+  it('rewrites rows stored with a slug to the UUID, every time it opens', () => {
+    const db = new DatabaseSync(':memory:')
+    open(db)
+    db.prepare(`INSERT INTO items (id, tokoh, kind, publish_at, on_post, created_at) VALUES ('old-like', 'ramlee', 'like', 1000, 'yap-kopi', 1)`).run()
+    db.prepare(`INSERT INTO media_posts (id, tokoh, publish_at, media, file, alt, caption, request, created_at) VALUES ('old-post', 'yap', 1100, 'image', 'npc/yap/2.jpg', 'Bata.', 'Bata pagi.', 2, 1)`).run()
+    const s = open(db)
+    open(db)
+    expect(db.prepare('SELECT id, tokoh FROM items UNION ALL SELECT id, tokoh FROM media_posts').all()).toEqual([
+      { id: 'old-like', tokoh: ramlee },
+      { id: 'old-post', tokoh: yap },
+    ])
+    expect(s.list(5000).map((i) => [i.id, i.tokoh])).toEqual([
+      ['old-like', 'ramlee'],
+      ['old-post', 'yap'],
+    ])
+    expect(s.append([{ id: 'yap-l-2', tokoh: 'yap', kind: 'like', publishAt: 1200, on: 'old-post' }])).toEqual([])
+  })
+  it('keeps a slug like that duplicates a UUID like, and does not list it', () => {
+    const db = new DatabaseSync(':memory:')
+    open(db).append([like])
+    db.prepare(`INSERT INTO items (id, tokoh, kind, publish_at, on_post, created_at) VALUES ('dup', 'yap', 'like', 1000, 'razak-jalan', 1)`).run()
+    expect(open(db).list(5000)).toEqual([like])
+    expect(db.prepare(`SELECT tokoh FROM items WHERE id = 'dup'`).all()).toEqual([{ tokoh: 'yap' }])
   })
 })

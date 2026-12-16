@@ -7,7 +7,7 @@
 - `wall` heading **Jalan**, with the note `3 daripada 6 jalan dibuka` (it changes as `src/data/streets.ts` changes) and one link per street. Coming-soon streets have the class `lock` and a caption like `Dulu HIGH STREET · menyusul`.
 - `wall-open` makes clicking a plate run the zoom animation and navigate to `/jalan/<slug>`.
 - `cover-toggle` uses the **Kini** / **Dulu** buttons (`aria-pressed`) to swap the halves. Dulu shows the archival photo with credit and licence link, or the invitation text when there is none.
-- `named-after` is the link **Dinamakan sempena <tokoh>**, which goes to `/tokoh/<handle>`.
+- `named-after` is the link **Dinamakan sempena <tokoh>**, which goes to `/tokoh/<uuid>`.
 - `street-grid` holds a reel tile plus post tiles linking to `/#<post-id>`.
 - `nearby` plates link to the neighbouring streets.
 - `street-soon` shows a coming-soon page with the old name and the upload form.
@@ -26,10 +26,10 @@ Preconditions:
 
 - A fresh instance. No Maps key is needed: without `VITE_GMAPS_EMBED_KEY` the KINI half shows a stand-in image and the note `Gambar sementara. Street View langsung akan dipaparkan di sini.`
 
-- **Wall.** `s.go('/jalan')`. The heading is `Jalan`, `page.locator('.wall a.wcell')` has 6 links, and `.wall a.wcell.lock` has 3.
+- **Wall.** `s.go('/jalan')`. The heading is `Jalan`. `page.locator('.wall a.wcell')` has 3 open-street rows (photo, plate, tokoh), and the **Menyusul** list `.wsoon a.wcell.lock` has 3 grey plates with their old names.
 - **Open by plate.** Click the `a.wcell` that contains the text `Dinamakan sempena Yap Ah Loy`, then `page.waitForURL('**/jalan/jalan-yap-ah-loy')`. The heading is `Jalan Yap Ah Loy`.
 - **Cover.** `getByRole('button', { name: 'Kini' })` has `aria-pressed=true`. Click `getByRole('button', { name: 'Dulu' })`: `getByRole('img', { name: 'Jalan Yap Ah Loy dahulu' })` is visible, and the credit link `Domain awam` points to Wikimedia Commons.
-- **Named after.** Click `getByRole('link', { name: /Dinamakan sempena Yap Ah Loy/ })`, then `waitForURL('**/tokoh/yapahloy')`. The heading is `Yap Ah Loy`.
+- **Named after.** Click `getByRole('link', { name: /Dinamakan sempena Yap Ah Loy/ })`, then `waitForURL('**/tokoh/b9120274-a3c9-4210-8781-989fc7761407')`. The heading is `Yap Ah Loy`.
 - **Nearby.** Back on the street page, the `Jalan berdekatan` plates link to `/jalan/jalan-tun-h-s-lee` and `/jalan/jalan-tun-tan-cheng-lock`.
 - **Coming soon.** `s.go('/jalan/jalan-tun-h-s-lee')`. The heading is `Jalan ini menyusul`, the text `HIGH STREET` shows, and `form.up` is present.
 - **Unknown.** `s.go('/jalan/no-such-street')`. The heading is `Jalan ini tiada`.
