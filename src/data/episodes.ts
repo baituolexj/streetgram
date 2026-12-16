@@ -44,6 +44,8 @@ export const data: GameData = {
 		ramlee: { name: "Jalan P. Ramlee", plate: "P. RAMLEE" },
 		razak: { name: "Jalan Tun Razak", plate: "TUN RAZAK" },
 		chan: { name: "Jalan Chan Sow Lin", plate: "CHAN SOW LIN" },
+		lim: { name: "Lebuhraya Tun Dr Lim Chong Eu", plate: "TUN DR LIM CHONG EU" },
+		munshi: { name: "Jalan Munshi Abdullah", plate: "MUNSHI ABDULLAH" },
 		adnan: { name: "Jalan Leftenan Adnan", plate: "LEFTENAN ADNAN" },
 		wu: { name: "Jalan Wu Lien Teh", plate: "WU LIEN TEH" },
 		sambanthan: { name: "Jalan Tun Sambanthan", plate: "TUN SAMBANTHAN" },
@@ -474,6 +476,109 @@ export const data: GameData = {
 					label: same("Penang Travel Tips · Jalan Leftenan Adnan, Seremban"),
 					site: "penang-traveltips.com",
 					href: "https://www.penang-traveltips.com/malaysia/negeri-sembilan/seremban/jalan-leftenan-adnan.htm",
+				},
+			],
+		},
+		{
+			id: "munshi",
+			hash: "munshi",
+			answer: "munshi",
+			person: "Munsyi Abdullah",
+			video: "",
+			poster: "/img/reel-munshi.jpg",
+			clues: [
+				{
+					ms: "Dia menulis Hikayat Abdullah, yang pertama kali dicetak dalam tulisan Jawi pada 1849.",
+					en: "He wrote Hikayat Abdullah, first printed in Jawi in 1849.",
+				},
+				{ ms: "Dia lahir di Kampung Pali, Melaka.", en: "He was born in Kampung Pali, Melaka." },
+				{
+					ms: "Semasa kecil, dia menyaksikan kubu Melaka dimusnahkan dengan ubat bedil pada 1807.",
+					en: "As a boy he watched the Melaka fortress being demolished with gunpowder in 1807.",
+				},
+			],
+			contribution: {
+				title: { ms: "Seorang budak yang menulis semuanya.", en: "A boy who wrote it all down." },
+				body: {
+					ms: "Abdullah bin Abdul Kadir menjadi munsyi, iaitu guru bahasa, di Melaka dan Singapura. Hikayat Abdullah menceritakan kehidupan dan zamannya sendiri.",
+					en: "Abdullah bin Abdul Kadir became a munsyi, a language teacher, in Melaka and Singapore. Hikayat Abdullah tells of his own life and times.",
+				},
+				also: {
+					ms: "Dia sering digelar bapa kesusasteraan Melayu moden.",
+					en: "He is often called the father of modern Malay literature.",
+				},
+			},
+			timeline: [
+				{ year: "1807", ms: "Kubu Melaka dimusnahkan pada 1807. Hanya pintu gerbangnya yang tinggal.", en: "The Melaka fortress was demolished in 1807. Only its gateway survives." },
+				{ year: "1849", ms: "Hikayat Abdullah dicetak pada 1849.", en: "Hikayat Abdullah was printed in 1849." },
+				{ year: "1854", ms: "Munsyi Abdullah meninggal dunia pada 1854.", en: "Munsyi Abdullah died in 1854." },
+			],
+			sources: [
+				{
+					label: same("NLB Infopedia · Abdullah Abdul Kadir"),
+					site: "eresources.nlb.gov.sg",
+					href: "https://eresources.nlb.gov.sg/infopedia/articles/SIP_503_2004-12-27.html",
+				},
+				{
+					label: same("New Straits Times · When Napoleon destroyed Melaka fort (2018)"),
+					site: "nst.com.my",
+					href: "https://www.nst.com.my/lifestyle/sunday-vibes/2018/04/357531/when-napoleon-destroyed-melaka-fort",
+				},
+			],
+		},
+		{
+			id: "lim",
+			hash: "lim",
+			answer: "lim",
+			person: "Tun Dr Lim Chong Eu",
+			video: "",
+			poster: "/img/reel-lim.jpg",
+			clues: [
+				{
+					ms: "Zon Perdagangan Bebas Bayan Lepas, yang pertama di Malaysia, dibuka pada 1972.",
+					en: "The Bayan Lepas Free Trade Zone, Malaysia's first, opened in 1972.",
+				},
+				{
+					ms: "Dia lahir di George Town, Pulau Pinang, dan dilatih sebagai doktor perubatan.",
+					en: "He was born in George Town, Penang, and trained as a medical doctor.",
+				},
+				{
+					ms: "Lebuh raya pesisir yang melalui zon perindustrian itu kini membawa namanya.",
+					en: "The coastal expressway that serves the industrial zone now carries his name.",
+				},
+			],
+			contribution: {
+				title: { ms: "Sawah tepi lapangan terbang jadi kilang.", en: "Rice fields by the airport became factories." },
+				body: {
+					ms: "Selepas George Town kehilangan status pelabuhan bebas, ramai orang hilang kerja. Sebagai Ketua Menteri Pulau Pinang, Lim Chong Eu memilih untuk membuka kilang di tanah tepi lapangan terbang Bayan Lepas.",
+					en: "After George Town lost its free-port status, many people lost their work. As Chief Minister of Penang, Lim Chong Eu chose to open factories on land beside the Bayan Lepas airport.",
+				},
+				also: {
+					ms: "Ramai anak muda mendapat kerja di kilang elektronik di zon itu.",
+					en: "Many young people found work in the zone's electronics factories.",
+				},
+			},
+			timeline: [
+				{ year: "1919", ms: "Lim Chong Eu lahir di George Town pada 1919.", en: "Lim Chong Eu was born in George Town in 1919." },
+				{ year: "1969", ms: "Dia menjadi Ketua Menteri Pulau Pinang pada 1969.", en: "He became Chief Minister of Penang in 1969." },
+				{ year: "1972", ms: "Zon Perdagangan Bebas Bayan Lepas dibuka pada 1972.", en: "The Bayan Lepas Free Trade Zone opened in 1972." },
+				{ year: "2010", ms: "Lebuh raya pesisir itu dinamakan Lebuhraya Tun Dr Lim Chong Eu pada 2010.", en: "The coastal expressway was renamed Lebuhraya Tun Dr Lim Chong Eu in 2010." },
+			],
+			sources: [
+				{
+					label: same("MIDA · From local to global: the impact of Bayan Lepas FTZ"),
+					site: "mida.gov.my",
+					href: "https://www.mida.gov.my/mida-news/from-local-to-global-the-impact-of-bayan-lepas-free-trade-zone/",
+				},
+				{
+					label: same("Penang Monthly · The man who industrialised Penang"),
+					site: "penangmonthly.com",
+					href: "https://www.penangmonthly.com/the-man-who-industrialised-penang-2-2/",
+				},
+				{
+					label: same("Wikipedia · Tun Dr Lim Chong Eu Expressway"),
+					site: "en.wikipedia.org",
+					href: "https://en.wikipedia.org/wiki/Tun_Dr_Lim_Chong_Eu_Expressway",
 				},
 			],
 		},
