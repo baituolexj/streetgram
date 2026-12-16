@@ -137,7 +137,7 @@ function StreetPage() {
         <div className="grid">
           <ReelPoster person={t} layout="grid" />
           {here.map((p) => (
-            <Link key={p.id} to="/" hash={p.id} className="gridlink" style={{ backgroundImage: `url(${p.image})` }} aria-label={p.alt} />
+            <Link key={p.id} to="/p/$id" params={{ id: p.id }} className="gridlink" style={{ backgroundImage: `url(${p.image})` }} aria-label={p.alt} />
           ))}
         </div>
         <div className="sec">Jalan berdekatan</div>

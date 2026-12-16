@@ -8,7 +8,7 @@
 - `wall-open` makes clicking a plate run the zoom animation and navigate to `/jalan/<slug>`.
 - `cover-toggle` uses the **Kini** / **Dulu** buttons (`aria-pressed`) to swap the halves. Dulu shows the archival photo with credit and licence link, or the invitation text when there is none.
 - `named-after` is the link **Dinamakan sempena <tokoh>**, which goes to `/tokoh/<uuid>`.
-- `street-grid` holds a reel tile plus post tiles linking to `/#<post-id>`.
+- `street-grid` holds a reel tile plus post tiles linking to `/p/<post-id>`.
 - `nearby` plates link to the neighbouring streets.
 - `street-soon` shows a coming-soon page with the old name and the upload form.
 - `street-404` handles an unknown slug: the root not-found page, **Jalan ini tiada**.

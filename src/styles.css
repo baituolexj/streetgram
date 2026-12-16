@@ -65,6 +65,8 @@ main{padding:18px 0 90px;max-width:560px;width:100%;justify-self:center}
 .status .m{font:600 13px system-ui;opacity:.85}
 .status p{margin:0;font:700 26px/1.15 Georgia,serif}
 .status.set{background:#1f1b16}
+.perma{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:inherit}
+.status+.fact{margin-top:12px}
 .acts{display:flex;gap:16px;padding:8px 12px 2px;font-size:20px}
 .acts button{background:none;border:0;padding:4px;min-width:36px;min-height:36px}
 .acts button[aria-pressed=true]{color:var(--red)}
@@ -241,6 +243,8 @@ body{font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-s
 .buy button:disabled{opacity:.5;box-shadow:none}
 .dropzone-err{color:var(--red)}
 .grid .gridlink{aspect-ratio:1;background:#ccc center/cover;outline:2px solid var(--ink);outline-offset:-2px;display:block}
+.grid .gridlink video{width:100%;height:100%;object-fit:cover;display:block}
+.grid .stc{aspect-ratio:1;overflow:hidden;text-decoration:none}
 .rphotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .rphotos figure{margin:0;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--paper)}
 .rphotos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}

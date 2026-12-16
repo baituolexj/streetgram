@@ -25,8 +25,14 @@ export interface Feed {
   statuses: FeedStatus[]
 }
 
-const MAX_THREADS = 6
-const STATUS_LIFETIME = 24 * HOUR
+// Statuses are 24-hour Stories on the home feed and for agents. A permalink keeps
+// resolving them for as long as the Feed DO still returns the item.
+const VIEWS = {
+  visitor: { threads: 6, statusLifetime: 24 * HOUR },
+  agent: { threads: Infinity, statusLifetime: 24 * HOUR },
+  permalink: { threads: Infinity, statusLifetime: Infinity },
+} as const
+export type Audience = keyof typeof VIEWS
 
 function threadOneLevel(comments: SourcedComment[], limit: number): FeedComment[] {
   const byId = new Map(comments.map((c) => [c.id, c]))
@@ -44,7 +50,8 @@ function threadOneLevel(comments: SourcedComment[], limit: number): FeedComment[
     ])
 }
 
-export function feedAt(now: Date, items: NpcItem[], audience: 'visitor' | 'agent' = 'visitor'): Feed {
+export function feedAt(now: Date, items: NpcItem[], audience: Audience = 'visitor'): Feed {
+  const view = VIEWS[audience]
   const live = items.filter((i) => i.publishAt <= now.getTime()).sort((a, b) => a.publishAt - b.publishAt)
   const npcPosts: Array<PhotoPost & { video?: string; publishAt: number }> = live
     .filter((i) => i.kind === 'post')
@@ -69,11 +76,11 @@ export function feedAt(now: Date, items: NpcItem[], audience: 'visitor' | 'agent
       if (i.kind === 'comment' && i.on === p.id)
         comments.push({ id: i.id, by: i.tokoh, text: i.text, npc: true, ...(i.replyTo ? { replyTo: i.replyTo } : {}) })
     }
-    return { ...p, likedBy, comments: threadOneLevel(comments, audience === 'agent' ? Infinity : MAX_THREADS) }
+    return { ...p, likedBy, comments: threadOneLevel(comments, view.threads) }
   })
   const npcStatuses: FeedStatus[] = live
     .filter((i) => i.kind === 'status')
-    .filter((i) => now.getTime() - i.publishAt < STATUS_LIFETIME)
+    .filter((i) => now.getTime() - i.publishAt < view.statusLifetime)
     .reverse()
     .map((i) => ({
       id: i.id,
@@ -86,4 +93,19 @@ export function feedAt(now: Date, items: NpcItem[], audience: 'visitor' | 'agent
     }))
   const staticStatuses = posts.filter((p): p is StatusPost => p.kind === 'status')
   return { photos, statuses: [...npcStatuses, ...staticStatuses] }
+}
+
+export type Permalink = { kind: 'photo'; post: FeedPhoto } | { kind: 'status'; post: FeedStatus }
+
+export function postAt(now: Date, items: NpcItem[], id: string): Permalink | undefined {
+  const { photos, statuses } = feedAt(now, items, 'permalink')
+  const photo = photos.find((p) => p.id === id)
+  if (photo) return { kind: 'photo', post: photo }
+  const status = statuses.find((s) => s.id === id)
+  return status && { kind: 'status', post: status }
+}
+
+export function profileFeed(now: Date, items: NpcItem[], id: TokohId): Feed {
+  const { photos, statuses } = feedAt(now, items, 'permalink')
+  return { photos: photos.filter((p) => p.tokoh === id), statuses: statuses.filter((s) => s.tokoh === id) }
 }
