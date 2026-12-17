@@ -7,6 +7,14 @@ fictional accounts, and every post pairs the fiction with a sourced fact.
 
 Built with **TanStack Start** (React, SSR) on **Cloudflare Workers**.
 
+[Explore the live site](https://streetgram.liongkj.com) · [Build a page for your city](city/README.md) · [Classroom activity and usage](docs/community.md) · [Contribute](CONTRIBUTING.md)
+
+<img src="docs/screenshots/feed.jpg" width="260" alt="Malay-language feed with a Jalan Tun Razak post"> <img src="docs/screenshots/profile.jpg" width="260" alt="Yap Ah Loy’s fictional profile and illustrated posts">
+
+## Tell a story about your street
+
+Start with a street name, an imagined diary entry and a source. Run `npm ci` and `npm run city` with Node 22.18+ for a [standalone example](city/README.md). Open `city/dist/index.html` to read it. No Cloudflare setup is needed.
+
 ## What's here
 | Route | What it is |
 |---|---|

@@ -22,3 +22,12 @@ Thanks for helping. Issues and pull requests are welcome in BM, English or 中�
 - Add a street to `src/data/streets.ts` with its Street View `view` numbers (see README).
 - Find a public-domain old photo for a street's "Dulu" side.
 - Improve the English strings in `src/lib/i18n.ts`.
+
+## Help without writing code
+
+[Choose the community form](https://github.com/baituolexj/streetgram/issues/new/choose) and pick one small task.
+
+- **Research** — check a street's former name against a dated archive. Include the page number, link and wording you recommend.
+- **Translation** — switch between BM and English on the same profile. Quote the current line, suggest a replacement and explain the nuance.
+- **Local history** — [make a page for another city](city/README.md) and share the link and one source.
+- **Teaching** — try the [classroom activity](docs/community.md) and tell us which claim learners found hard to verify. Leave out personal information.
