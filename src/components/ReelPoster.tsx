@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { tokohList, type Tokoh } from '../data/tokoh'
 import { useUI } from './ui'
+import { useSyncedReels } from '../lib/useReels'
 
 export function ReelPoster({ person, layout }: { person: Tokoh; layout: 'feed' | 'grid' | 'gallery' }) {
   const { t, lang } = useUI()
   const [open, setOpen] = useState(false)
+  // Hand-set link first, then the hourly channel sync (/api/reels), so a new Short shows up without a code change.
+  const synced = useSyncedReels()
+  const youtube = person.reel.youtube ?? synced?.[person.handle]?.url
   const className = 'reel-poster ' + (layout === 'feed' ? 'media' : layout === 'gallery' ? 'rc' : 'gridlink tall')
   // No copy in R2 yet: link out to the Short on YouTube instead of opening the player.
   if (!person.reel.file) {
@@ -14,12 +18,12 @@ export function ReelPoster({ person, layout }: { person: Tokoh; layout: 'feed' |
         {layout === 'feed' && <span className="ai">{lang === 'ms' ? 'Dramatisasi' : 'Dramatization'} · AI</span>}
         <span className="reel-label">
           {layout === 'gallery' && <strong>{person.name}</strong>}
-          {person.reel.youtube ? (lang === 'ms' ? 'Tonton di YouTube ↗' : 'Watch on YouTube ↗') : t.episodeSoon}
+          {youtube ? (lang === 'ms' ? 'Tonton di YouTube ↗' : 'Watch on YouTube ↗') : t.episodeSoon}
         </span>
       </>
     )
-    return person.reel.youtube ? (
-      <a className={className} href={person.reel.youtube} target="_blank" rel="noopener" aria-label={`${lang === 'ms' ? 'Tonton di YouTube' : 'Watch on YouTube'} — ${person.name}`}>
+    return youtube ? (
+      <a className={className} href={youtube} target="_blank" rel="noopener" aria-label={`${lang === 'ms' ? 'Tonton di YouTube' : 'Watch on YouTube'} — ${person.name}`}>
         {inner}
       </a>
     ) : (
