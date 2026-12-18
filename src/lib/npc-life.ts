@@ -88,13 +88,13 @@ export interface Decision {
   mode: 'react' | 'act' | 'wait'
 }
 
+// One personal goal a day keeps the free-model budget for replies. The shift is a
+// stable draw so a restarted agent picks the same one.
 function dailyGoals(self: TokohId, day: string): Goal[] {
-  return tokoh[self].routine
-    .filter(([, , active]) => active)
-    .map(([hour, label]) => ({
-      slot: day + '/' + hour,
-      task: intentions[self]?.[hour] ?? 'Notice something about ' + label,
-    }))
+  const shifts = tokoh[self].routine.filter(([, , active]) => active)
+  const pick = [...self + day].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0, 0x811c9dc5) % shifts.length
+  const [hour, label] = shifts[pick]!
+  return [{ slot: day + '/' + hour, task: intentions[self]?.[hour] ?? 'Notice something about ' + label }]
 }
 
 function mentions(text: string, self: TokohId) {
@@ -118,7 +118,8 @@ export function decide(
   const today = previous?.activity.key.startsWith(day + '/') ? previous.goals : dailyGoals(self, day)
   const goals = today.filter((g) => Number(g.slot.split('/')[1]) >= activity.start)
   const plan = previous?.followUp
-  const followUp = plan && (plan.slot.split('/')[0]! > day || goals.some((g) => g.slot === plan.slot)) ? plan : undefined
+  const [planDay, planHour] = plan?.slot.split('/') ?? []
+  const followUp = plan && (planDay! > day || (planDay === day && Number(planHour) >= activity.start)) ? plan : undefined
   const history = new Map((previous?.history ?? []).filter((i) => i.publishAt > time - 14 * DAY).map((i) => [i.id, i]))
   const photos = new Map(
     [...feed.photos, ...feed.statuses].filter((p) => isActiveTokoh(p.tokoh)).map((p) => [p.id, p] as const),

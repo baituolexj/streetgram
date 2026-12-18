@@ -44,7 +44,7 @@ function checks(self: TokohId, at: number, seed: number, handoffs: boolean) {
     const free = a.state === 'free'
     let check = start
     for (let i = 0; check < a.until; i++) {
-      check += ((free ? 5 : 15) + Math.floor(roll(i) * (free ? 26 : 46))) * MIN
+      check += ((free ? 20 : 45) + Math.floor(roll(i) * (free ? 41 : 61))) * MIN
       times.push(check)
     }
   }

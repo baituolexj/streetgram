@@ -5,7 +5,7 @@ import type { NpcItem } from '../src/data/npc'
 import { deliveryNote, issueBody, issueTitle, npcMediaType, parseMediaKey } from '../src/lib/npc-media'
 import { factsFor, WakeTurn } from '../src/lib/npc'
 
-const now = new Date('2026-12-15T10:00:00+08:00')
+const now = new Date('2026-12-17T10:00:00+08:00')
 
 describe('media keys', () => {
   it('reads tokoh, request and media from the R2 key', () => {

@@ -3,8 +3,6 @@ import { getAgentByName } from 'agents'
 import type { ContextConfig } from 'agents/context'
 import { Think, type TurnConfig } from '@cloudflare/think'
 import { tool } from 'ai'
-import { createWorkersAI } from 'workers-ai-provider'
-import { openai } from 'workers-ai-provider/openai'
 import { z } from 'zod'
 import { feedAt, type Feed as FeedView } from '../data/feed'
 import type { NpcItem } from '../data/npc'
@@ -17,6 +15,7 @@ import { WAKE_MESSAGE, WakeTurn, cleanText, factsFor, factsText, nowText, openPo
 import { decide, decisionText, finish, restoreReadState, type Life, type Decision } from './npc-life'
 import { attention, consider, nextCheck, readThrough } from './npc-attention'
 import { github, githubConfigured, type GithubAppConfig } from './github-app'
+import { DEFAULT_MODEL, npcModel } from './npc-model'
 
 interface NpcEnv extends GithubAppConfig {
   AI?: Ai
@@ -70,15 +69,14 @@ interface Handover {
   kv: Record<string, number | Delivery>
 }
 
-const klDate = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).format(d)
+// Workers AI Neurons and OpenRouter's free requests both reset at 00:00 UTC, so the cap counts UTC days.
+const utcDate = (d: Date) => d.toISOString().slice(0, 10)
 
 function dailyCap(v: string | undefined): number {
   const n = Number(v)
-  return v !== undefined && v.trim() !== '' && Number.isInteger(n) && n >= 0 ? n : 30
+  return v !== undefined && v.trim() !== '' && Number.isInteger(n) && n >= 0 ? n : 2
 }
 
-const DEFAULT_MODEL = 'google/gemma-4-31b-it:free'
-const FALLBACK_MODELS = ['z-ai/glm-5.3:free', 'openrouter/free']
 // Clear the transcript once it holds this many messages. MEMORY is a context block, so it survives.
 const MAX_TRANSCRIPT = 40
 
@@ -106,7 +104,7 @@ const LIFE = 'npc:life:v1'
 // block, facts and the live feed are read-only blocks, "memory" is a writable block the model keeps
 // with set_context, and every published action is a tool checked by WakeTurn before it is stored.
 export class Tokoh extends Think<Cloudflare.Env> {
-  override maxSteps = 4
+  override maxSteps = 2
   private turn: WakeTurn | null = null
   private view: FeedView | null = null
   private decision: Decision | null = null
@@ -131,11 +129,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
   override getModel() {
     const { AI, AI_GATEWAY_ID, NPC_MODEL } = this.cfg
     if (!AI || !AI_GATEWAY_ID) throw new Error('AI binding or AI_GATEWAY_ID missing')
-    // OpenRouter through AI Gateway, with the key stored on the gateway (no key in the Worker).
-    return createWorkersAI({ binding: AI, providers: [openai] })(`openrouter/${NPC_MODEL || DEFAULT_MODEL}`, {
-      gateway: { id: AI_GATEWAY_ID },
-      fallback: { mode: 'server', models: FALLBACK_MODELS.map((m) => `openrouter/${m}`) },
-    })
+    return npcModel({ AI, AI_GATEWAY_ID, NPC_MODEL })
   }
 
   override getSystemPrompt() {
@@ -271,8 +265,9 @@ export class Tokoh extends Think<Cloudflare.Env> {
   }
 
   // Hide Think's built-in workspace tools: a tokoh gets only its own actions and set_context.
+  // A 429 means the day's free requests are gone. Retrying it only spends more of them.
   override beforeTurn(): TurnConfig {
-    return { activeTools: ['post_status', 'comment', 'like', 'request_media', 'post_media', 'plan_activity', 'set_context'], temperature: 0.9, maxOutputTokens: 2000 }
+    return { activeTools: ['post_status', 'comment', 'like', 'request_media', 'post_media', 'plan_activity', 'set_context'], temperature: 0.9, maxOutputTokens: 2000, maxRetries: 0 }
   }
 
   async ensureScheduled(): Promise<string> {
@@ -403,7 +398,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
   }
 
   private takeLlmCall(now: Date): boolean {
-    const key = `llm-calls:${klDate(now)}`
+    const key = `llm-calls:${utcDate(now)}`
     const used = this.ctx.storage.kv.get<number>(key) ?? 0
     if (used >= dailyCap(this.cfg.NPC_DAILY_LLM_CAP)) return false
     this.ctx.storage.kv.put(key, used + 1)

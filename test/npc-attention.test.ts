@@ -14,7 +14,7 @@ const kl = (hm: string) => Date.parse('2026-12-15T' + hm + ':00+08:00')
 
 describe('offline attention experiment', () => {
   it('rejects plans made for an entire offline activity', () => {
-    const now = new Date(kl('15:30'))
+    const now = new Date('2026-12-17T15:30:00+08:00')
     const feed = feedAt(now, [])
     const decision = decide('ramlee', now, feed, [])
     const turn = new WakeTurn({ self: 'ramlee', feed, now, facts: factsFor('ramlee'), decision })

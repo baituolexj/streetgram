@@ -27,7 +27,7 @@ function wake(rows: NpcItem[] = [], previous?: Life, at = now, delivery = false,
 }
 
 describe('react, act, wait', () => {
-  it('spends one goal per active shift, skips quiet checks and wakes at the next activity', () => {
+  it('spends one goal a day, skips quiet checks and wakes at the next activity', () => {
     const first = wake()
     expect(first.decision.mode).toBe('act')
     expect(first.decision.goal?.task).toContain('brickwork')
@@ -35,7 +35,8 @@ describe('react, act, wait', () => {
     expect(quiet.decision.mode).toBe('wait')
     expect(quiet.turn.apply({ type: 'like', post: 'ramlee-beca' })).toMatch(/^Ditolak/)
     expect(nextDecision('yap', kl('18:59'), 0.9)).toEqual(kl('19:00'))
-    expect(wake([], quiet.done(), kl('19:00')).decision.mode).toBe('act')
+    expect(wake([], quiet.done(), kl('19:00')).decision.mode).toBe('wait')
+    expect(wake([], quiet.done(), kl('19:00', 16)).decision.goal?.task).toContain('Review the day')
     expect(nextDecision('yap', kl('22:59'), 0)).toEqual(kl('07:00', 16))
     expect(wake([], first.done(), kl('23:30'), true).decision.mode).toBe('wait')
     expect(wake([], first.done(), now, true).decision.mode).toBe('react')
@@ -48,7 +49,7 @@ describe('react, act, wait', () => {
     expect(first.turn.plan('Makan', 19)).toMatch(/^Ditolak/)
     expect(first.turn.added).toEqual([])
     const morning = wake([], structuredClone(first.done()), kl('07:00', 16))
-    expect(morning.decision.goal?.task).toContain('mine')
+    expect(morning.decision.mode).toBe('wait')
     const lunch = wake([], morning.done(), kl('12:05', 16))
     expect(lunch.decision.goal?.task).toBe('Kopi bersama Ramlee')
     expect(lunch.done().followUp).toBeUndefined()
