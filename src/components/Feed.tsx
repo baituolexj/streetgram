@@ -7,6 +7,7 @@ import { sourceHref, sourceLabel, tokoh, tokohList, upcoming, type Fact, type To
 import type { FeedPhoto, FeedStatus } from '../data/feed'
 import { ageLabel, moodAt } from '../lib/time'
 import { useKLHour, useUI } from './ui'
+import { focusSignup } from './EpisodeSignup'
 
 function Place({ p }: { p: { street?: string; place?: string } }) {
   if (p.street) {
@@ -220,7 +221,6 @@ type Slide =
 
 export function StoryRow({ statuses, now }: { statuses: FeedStatus[]; now: number }) {
   const hour = useKLHour()
-  const ui = useUI()
   const [open, setOpen] = useState<Slide[] | null>(null)
   const forTokoh = (id: TokohId): Slide[] => {
     const m = hour === null ? null : moodAt(tokoh[id], hour)
@@ -270,10 +270,7 @@ export function StoryRow({ statuses, now }: { statuses: FeedStatus[]; now: numbe
           <button
             className="st"
             key={n}
-            onClick={() => {
-              if (!ui.follow.has(n)) ui.toggleFollow(n)
-              ui.toast(`Kami akan beritahu bila episod ${n} keluar.`)
-            }}
+            onClick={focusSignup}
           >
             <div className="ring soon">
               <span>?</span>

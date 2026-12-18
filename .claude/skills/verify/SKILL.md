@@ -113,6 +113,7 @@ To delete old evidence, remove `~/.cache/streetgram-verify/evidence/<RUN_ID>` by
 - `journeys/npc-life.mjs` checks concurrent wakes, independent phone checks, quiet turns and unread comments on fresh state. Run while both agents are available, 09:00–20:00 KL.
 - `journeys/npc-feed.mjs`: tokoh agent wakes with the canned dev reply, the AI label, Tun Razak left alone, pause, and hide.
 - `journeys/post-permalinks.mjs` opens `/p/<id>` for static photos and statuses, the not-found page, and agent items it seeds with `sgv sql` (a 30-hour-old status, a comment, a media post with an R2 fixture, a future status). It also checks the profile grid, the feed link and the Story link.
+- `journeys/episode-signup.mjs` checks the Gumroad episode signup at 1280 and 390 px: one visible form, its action and seller_id, the posted body (Gumroad is intercepted and fulfilled locally), and the confirmation surviving a reload.
 - `journeys/tokoh-profiles.mjs` checks UUID links from the feed and street page, handle bookmarks, saved follows and the Following tab.
 - `journeys/tokoh-uuid-migration.sh`: the slug-to-UUID tokoh upgrade from old code to this checkout. Run it directly. It takes about three minutes, because it waits for a legacy agent's alarm.
 - `vite.verify.config.ts`: keep its plugin list in step with `/vite.config.ts`. If they drift, the verified app is not the real one.
