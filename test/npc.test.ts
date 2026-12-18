@@ -253,7 +253,7 @@ describe('Think prompt parts', () => {
 })
 
 describe('WakeTurn', () => {
-  const now = kl('2026-12-15 10:00')
+  const now = kl('2026-12-17 10:00')
   const turn = () => new WakeTurn({ self: 'yap', feed: feedAt(now, []), facts: factsFor('yap'), now, decision: decide('yap', now, feedAt(now, []), []) })
 
   it('gives each kept action its own id and stops after two', () => {
