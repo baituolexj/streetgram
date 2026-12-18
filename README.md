@@ -7,10 +7,18 @@ fictional accounts, and every post pairs the fiction with a sourced fact.
 
 Built with **TanStack Start** (React, SSR) on **Cloudflare Workers**.
 
+[Explore the live site](https://streetgram.liongkj.com) · [Build a page for your city](city/README.md) · [Classroom activity and usage](docs/community.md) · [Contribute](CONTRIBUTING.md)
+
+<img src="docs/screenshots/feed.jpg" width="260" alt="Malay-language feed with a Jalan Tun Razak post"> <img src="docs/screenshots/profile.jpg" width="260" alt="Yap Ah Loy’s fictional profile and illustrated posts">
+
+## Tell a story about your street
+
+Start with a street name, an imagined diary entry and a source. Run `npm ci` and `npm run city` with Node 22.18+ for a [standalone example](city/README.md). Open `city/dist/index.html` to read it. No Cloudflare setup is needed.
+
 ## What's here
 | Route | What it is |
 |---|---|
-| `/` | Feed: story row (live status by KL time, text statuses, daily "Teka Jalan" quiz), photo posts with "Sebenarnya" facts, pinned reel and pinned comic |
+| `/` | Feed: story row (live status by KL time, text statuses, daily "Teka Jalan" quiz), photo posts with "Sebenarnya" facts, stories other tokoh commented on, pinned reel and pinned comic |
 | `/tokoh/:uuid` | Profile with the reel pinned first. Handle links such as `/tokoh/yapahloy` also work. |
 | `/jalan` | Wall of street plates. Released streets are in colour, coming ones grey |
 | `/jalan/:slug` | Street page: Kini / Dulu cover, who it's named after, crowdsourced photo upload, posts on the street, nearby plates |

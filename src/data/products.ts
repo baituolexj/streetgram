@@ -3,6 +3,8 @@
 // override or clear any link without a deploy.
 type T = { ms: string; en: string }
 
+export const GUMROAD_FOLLOW = { action: 'https://gumroad.com/follow_from_embed_form', sellerId: '7354078444716' } as const
+
 export interface Product {
   /** URL key (/kedai?product=…) and the key used in Terbit. 'comic' is kept for the first comic. */
   id: string
@@ -78,6 +80,23 @@ export const products: Product[] = [
       en: 'Mak Som tapped rubber on someone else’s land. Then FELDA was founded, and her family cleared the forest for land of their own.',
     },
     alt: { ms: 'Kulit komik Tanah Ni Untuk Siapa? dalam BM dan bahasa Cina', en: 'Tanah Ni Untuk Siapa? comic covers in Malay and Chinese' },
+  },
+  {
+    id: 'kita-buat-sendiri',
+    kind: 'comic',
+    title: 'Kita Buat Sendiri!',
+    price: 'RM 7.99',
+    url: 'https://baituolexj.gumroad.com/l/fqkwfc',
+    image: '/img/kita-buat-sendiri.png',
+    width: 1005,
+    height: 565,
+    short: { ms: 'Komik Chan Sow Lin', en: 'Chan Sow Lin comic' },
+    meta: comicMeta,
+    blurb: {
+      ms: 'Mesin lombong rosak lagi, dan alat ganti datang dari jauh. Bagaimana kilang besi Chan Sow Lin mengajar Kuala Lumpur membuat alat sendiri?',
+      en: 'The mine machines broke again, and spare parts came from far away. How did Chan Sow Lin\u2019s ironworks teach Kuala Lumpur to make its own?',
+    },
+    alt: { ms: 'Kulit komik Kita Buat Sendiri! dalam BM dan bahasa Cina', en: 'Kita Buat Sendiri! comic covers in Malay and Chinese' },
   },
   {
     id: 'cards',

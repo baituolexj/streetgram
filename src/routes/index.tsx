@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
-import { PostCard, ProductCard, ReelCard, StoryRow } from '../components/Feed'
+import { PostCard, ProductCard, ReelCard, StatusCard, StoryRow } from '../components/Feed'
 import { useUI } from '../components/ui'
+import { EpisodeSignup } from '../components/EpisodeSignup'
 import { tokoh } from '../data/tokoh'
-import { feedAt } from '../data/feed'
+import { feedAt, type FeedPhoto, type FeedStatus } from '../data/feed'
 import { loadNpcFeed } from '../lib/npc.functions'
 
 export const Route = createFileRoute('/')({
@@ -17,7 +18,16 @@ function Home() {
   const ui = useUI()
   const { serverNow, items } = Route.useLoaderData()
   const feed = feedAt(new Date(serverNow), items)
-  const list = tab === 'untuk' ? feed.photos : feed.photos.filter((p) => ui.follow.has(tokoh[p.tokoh].uuid))
+  // Stories that drew a like or comment from another tokoh join the feed as cards, newest first,
+  // among the agents' own photos. The fixed photos follow.
+  const talked = feed.statuses.filter((s) => s.publishAt !== undefined && (s.comments.length > 0 || s.likedBy.length > 0))
+  const all: Array<FeedPhoto | FeedStatus> = [
+    ...[...feed.photos.filter((p) => p.publishAt !== undefined), ...talked].sort((a, b) => b.publishAt! - a.publishAt!),
+    ...feed.photos.filter((p) => p.publishAt === undefined),
+  ]
+  const list = tab === 'untuk' ? all : all.filter((p) => ui.follow.has(tokoh[p.tokoh].uuid))
+  const card = (p: FeedPhoto | FeedStatus) =>
+    p.kind === 'status' ? <StatusCard key={p.id} s={p} now={serverNow} /> : <PostCard key={p.id} p={p} showWhy={tab === 'untuk'} />
   return (
     <>
       <div className="hero">
@@ -44,19 +54,16 @@ function Home() {
         </div>
       ) : (
         <>
-          {list.slice(0, 1).map((p) => (
-            <PostCard key={p.id} p={p} showWhy={tab === 'untuk'} />
-          ))}
+          {list.slice(0, 1).map(card)}
           {tab === 'untuk' && <ReelCard />}
-          {list.slice(1, 3).map((p) => (
-            <PostCard key={p.id} p={p} showWhy={tab === 'untuk'} />
-          ))}
+          {list.slice(1, 3).map(card)}
           {tab === 'untuk' && <ProductCard />}
-          {list.slice(3).map((p) => (
-            <PostCard key={p.id} p={p} showWhy={tab === 'untuk'} />
-          ))}
+          {list.slice(3).map(card)}
         </>
       )}
+      <div className="signup-m">
+        <EpisodeSignup />
+      </div>
     </>
   )
 }

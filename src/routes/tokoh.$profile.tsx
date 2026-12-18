@@ -2,14 +2,17 @@ import { ReelPoster } from '../components/ReelPoster'
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { Plate, useKLHour, useUI } from '../components/ui'
 import { streetBySlug } from '../data/streets'
-import { byHandle, byUuid, photoPosts, tokoh } from '../data/tokoh'
+import { byHandle, byUuid, tokoh } from '../data/tokoh'
+import { profileFeed } from '../data/feed'
+import { loadNpcFeed } from '../lib/npc.functions'
 import { moodAt } from '../lib/time'
 
 export const Route = createFileRoute('/tokoh/$profile')({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const id = byUuid(params.profile) ?? byHandle(params.profile)?.id
     if (!id) throw notFound()
-    return { id }
+    const { serverNow, items } = await loadNpcFeed()
+    return { id, ...profileFeed(new Date(serverNow), items, id) }
   },
   head: ({ loaderData }) => {
     const t = loaderData && tokoh[loaderData.id]
@@ -27,10 +30,10 @@ export const Route = createFileRoute('/tokoh/$profile')({
 })
 
 function Profile() {
-  const t = tokoh[Route.useLoaderData().id]
+  const { id, photos, statuses } = Route.useLoaderData()
+  const t = tokoh[id]
   const ui = useUI()
   const hour = useKLHour()
-  const mine = photoPosts.filter((p) => p.tokoh === t.id)
   const s = streetBySlug(t.street)
   const f = ui.follow.has(t.uuid)
   return (
@@ -50,7 +53,7 @@ function Profile() {
       </p>
       {s && (
         <p>
-          <Plate name={s.plate} to={s.slug} />
+          <Plate name={s.plate} kind={s.kind} to={s.slug} />
         </p>
       )}
       <div className="btns">
@@ -65,11 +68,27 @@ function Profile() {
       </div>
       <div className="grid">
         <ReelPoster person={t} layout="grid" />
-        {mine.map((p) => (
-          <Link key={p.id} to="/" hash={p.id} className="gridlink" style={{ backgroundImage: `url(${p.image})` }} aria-label={p.alt} />
+        {photos.map((p) => (
+          <Link key={p.id} to="/p/$id" params={{ id: p.id }} className="gridlink" style={p.video ? undefined : { backgroundImage: `url(${p.image})` }} aria-label={p.alt}>
+            {p.video && <video src={p.video} muted playsInline preload="metadata" />}
+          </Link>
         ))}
       </div>
-      {mine.length === 0 && <p className="note">Hantaran foto pertama menyusul.</p>}
+      {photos.length === 0 && <p className="note">Hantaran foto pertama menyusul.</p>}
+      {statuses.length > 0 && (
+        <>
+          <div className="ptabs">
+            <span className="on">❝ {ui.t.statuses.toUpperCase()}</span>
+          </div>
+          <div className="grid">
+            {statuses.map((st) => (
+              <Link key={st.id} to="/p/$id" params={{ id: st.id }} className="stc">
+                {st.caption}
+              </Link>
+            ))}
+          </div>
+        </>
+      )}
     </section>
   )
 }

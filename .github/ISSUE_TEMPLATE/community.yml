@@ -1,0 +1,27 @@
+name: Street research, translation or city page
+description: Suggest a correction, share a source or show how you used the project.
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Contribution
+      options:
+        - Historical research or correction
+        - Translation
+        - Another city
+        - Classroom or community use
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: City, street or page URL
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What should change or what did you try?
+      description: Include a source for history, both versions for translations or a public link for a city page. Omit student names and private details.
+    validations:
+      required: true

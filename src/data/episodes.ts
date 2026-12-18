@@ -43,6 +43,12 @@ export const data: GameData = {
 		yap: { name: "Jalan Yap Ah Loy", plate: "YAP AH LOY" },
 		ramlee: { name: "Jalan P. Ramlee", plate: "P. RAMLEE" },
 		razak: { name: "Jalan Tun Razak", plate: "TUN RAZAK" },
+		chan: { name: "Jalan Chan Sow Lin", plate: "CHAN SOW LIN" },
+		lim: { name: "Lebuhraya Tun Dr Lim Chong Eu", plate: "TUN DR LIM CHONG EU" },
+		munshi: { name: "Jalan Munshi Abdullah", plate: "MUNSHI ABDULLAH" },
+		adnan: { name: "Jalan Leftenan Adnan", plate: "LEFTENAN ADNAN" },
+		wu: { name: "Jalan Wu Lien Teh", plate: "WU LIEN TEH" },
+		sambanthan: { name: "Jalan Tun Sambanthan", plate: "TUN SAMBANTHAN" },
 		hslee: { name: "Jalan Tun H. S. Lee", plate: "TUN H. S. LEE" },
 		tcl: { name: "Jalan Tun Tan Cheng Lock", plate: "TUN TAN CHENG LOCK" },
 		chulan: { name: "Jalan Raja Chulan", plate: "RAJA CHULAN" },
@@ -275,6 +281,304 @@ export const data: GameData = {
 					label: same("Arkib Negara Malaysia · Tun Razak Penggerak Pembangunan Rakyat / Negara"),
 					site: "pustakailmu.arkib.gov.my",
 					href: "https://pustakailmu.arkib.gov.my/index.php/ms/pustaka-ilmu/jendela-sejarah/tun-razak-penggerak-pembangunan-rakyat-negara",
+				},
+			],
+		},
+		{
+			id: "chan",
+			hash: "chan",
+			answer: "chan",
+			person: "Chan Sow Lin",
+			video: "https://www.youtube.com/shorts/54LQjg3tyCc",
+			poster: "/img/reel-chan.jpg",
+			clues: [
+				{
+					ms: "Dia membuka kilang besi Chop Mee Lee di Jalan Ampang, antara yang terawal milik orang Cina di Selangor.",
+					en: "He opened the Chop Mee Lee iron foundry on Jalan Ampang, one of the earliest Chinese-owned foundries in Selangor.",
+				},
+				{
+					ms: "Dia lahir di Panyu, Guangdong, dalam keluarga miskin.",
+					en: "He was born in Panyu, Guangdong, to a poor family.",
+				},
+				{
+					ms: "Hari ini namanya juga nama sebuah stesen pertukaran LRT dan MRT di Kuala Lumpur.",
+					en: "Today his name is also the name of an LRT and MRT interchange station in Kuala Lumpur.",
+				},
+			],
+			contribution: {
+				title: { ms: "Kita buat sendiri.", en: "We make it ourselves." },
+				body: {
+					ms: "Chan Sow Lin bermula sebagai pelombong bijih timah, kemudian menjadi pemilik lombong. Kilang besinya membuat alat dan jentera, terutamanya untuk perlombongan bijih timah.",
+					en: "Chan Sow Lin started as a tin miner and later became a mine owner. His foundry made tools and machinery, mainly for tin mining.",
+				},
+				also: {
+					ms: "Juruteknik dari Guangzhou dan Hong Kong dibawa untuk melatih pekerja tempatan. Kemudian, lebih banyak bengkel besi dibuka.",
+					en: "Technicians from Guangzhou and Hong Kong were brought in to train local workers. More ironworks opened after that.",
+				},
+			},
+			timeline: [
+				{ year: "1845", ms: "Chan Sow Lin lahir di Panyu, Guangdong, pada 1845.", en: "Chan Sow Lin was born in Panyu, Guangdong, in 1845." },
+				{ year: "1927", ms: "Chan Sow Lin meninggal dunia pada 1927.", en: "Chan Sow Lin died in 1927." },
+			],
+			sources: [
+				{
+					label: same("The Star · Chan Sow Lin's legacy: father of iron works (2014)"),
+					site: "thestar.com.my",
+					href: "https://www.thestar.com.my/news/community/2014/03/21/chan-sow-lins-legacy-father-of-iron-works-contributed-much-to-establishing-modern-kl",
+				},
+				{
+					label: same("Pek Wee Chuen · Malaysiakini (2018)"),
+					site: "malaysiakini.com",
+					href: "https://www.malaysiakini.com/columns/443601",
+				},
+			],
+		},
+		{
+			id: "sambanthan",
+			hash: "sambanthan",
+			answer: "sambanthan",
+			person: "Tun V. T. Sambanthan",
+			video: "",
+			poster: "/img/reel-sambanthan.jpg",
+			clues: [
+				{
+					ms: "Dia dan MIC menubuhkan sebuah koperasi supaya pekerja ladang boleh membeli ladang getah sendiri.",
+					en: "He and the MIC set up a cooperative so estate workers could buy a rubber estate of their own.",
+				},
+				{ ms: "Dia lahir di Sungai Siput, Perak.", en: "He was born in Sungai Siput, Perak." },
+				{
+					ms: "Ladang pertama koperasi itu ialah Ladang Bukit Sidim di Kedah.",
+					en: "The cooperative's first estate was Bukit Sidim in Kedah.",
+				},
+			],
+			contribution: {
+				title: { ms: "Sepuluh ringgit sebulan.", en: "Ten ringgit a month." },
+				body: {
+					ms: "Selepas Merdeka, banyak ladang getah dijual sekeping-sekeping, dan pekerjanya hilang kerja dan rumah. MIC di bawah V. T. Sambanthan menubuhkan koperasi supaya pekerja boleh membeli ladang sendiri.",
+					en: "After Merdeka, many rubber estates were sold off in small lots, and their workers lost jobs and homes. The MIC under V. T. Sambanthan set up a cooperative so the workers could buy estates themselves.",
+				},
+				also: {
+					ms: "Pekerja ladang digalakkan membeli satu saham bernilai $100, dibayar $10 sebulan.",
+					en: "Estate workers were urged to buy a $100 share, paid at $10 a month.",
+				},
+			},
+			timeline: [
+				{ year: "1919", ms: "V. T. Sambanthan lahir di Sungai Siput, Perak, pada 1919.", en: "V. T. Sambanthan was born in Sungai Siput, Perak, in 1919." },
+				{ year: "1960", ms: "Koperasi itu ditubuhkan pada 1960.", en: "The cooperative was founded in 1960." },
+				{ year: "1979", ms: "V. T. Sambanthan meninggal dunia pada 1979.", en: "V. T. Sambanthan died in 1979." },
+			],
+			sources: [
+				{
+					label: same("IKMA · Kisah Kejayaan Koperasi di Malaysia: NLFCS"),
+					site: "ikma.edu.my",
+					href: "https://www.ikma.edu.my/images/dokumen/penerbitan/kisah/Kisah-Kejayaan-Koperasi-di-Malaysia-NLFCS.pdf",
+				},
+				{
+					label: same("NLFCS · About us"),
+					site: "nlfcs.com.my",
+					href: "https://www.nlfcs.com.my/About_us.html",
+				},
+			],
+		},
+		{
+			id: "wu",
+			hash: "wu",
+			answer: "wu",
+			person: "Wu Lien-teh",
+			video: "",
+			poster: "/img/reel-wu.jpg",
+			clues: [
+				{
+					ms: "Di Harbin, dia menyuruh semua orang memakai pelitup kain kasa dan kapas untuk melawan wabak.",
+					en: "In Harbin he had everyone wear gauze-and-cotton masks to fight the plague.",
+				},
+				{ ms: "Dia lahir di Pulau Pinang pada 1879.", en: "He was born in Penang in 1879." },
+				{
+					ms: "Pada 2015, papan tanda jalan namanya di Ipoh dilaporkan dieja Wu Lean Teh.",
+					en: "In 2015, the sign for his street in Ipoh was reported to read Wu Lean Teh.",
+				},
+			],
+			contribution: {
+				title: { ms: "Berguna. Semua orang mesti pakai.", en: "It works. Everyone must wear one." },
+				body: {
+					ms: "Di Harbin, dia mendapati wabak itu merebak dari orang ke orang melalui udara, bukan melalui kutu tikus. Pelitup kain kasa dan kapas dibuat dalam jumlah yang besar.",
+					en: "In Harbin he found that the plague spread from person to person through the air, not through rat fleas. Gauze-and-cotton masks were made in huge numbers.",
+				},
+				also: {
+					ms: "Kemudian dia membuka klinik di Ipoh dan merawat orang miskin secara percuma selama lebih dua dekad.",
+					en: "Later he opened a clinic in Ipoh and treated the poor for free for more than two decades.",
+				},
+			},
+			timeline: [
+				{ year: "1879", ms: "Wu Lien-teh lahir di Pulau Pinang pada 1879.", en: "Wu Lien-teh was born in Penang in 1879." },
+				{ year: "1910", ms: "Dia tiba di Harbin pada Disember 1910.", en: "He reached Harbin in December 1910." },
+				{ year: "1935", ms: "Dia dicalonkan untuk Hadiah Nobel dalam Fisiologi atau Perubatan pada 1935.", en: "He was nominated for the Nobel Prize in Physiology or Medicine in 1935." },
+				{ year: "1960", ms: "Wu Lien-teh meninggal dunia pada 1960.", en: "Wu Lien-teh died in 1960." },
+			],
+			sources: [
+				{
+					label: same("BiblioAsia (NLB) · The Plague Fighter"),
+					site: "biblioasia.nlb.gov.sg",
+					href: "https://biblioasia.nlb.gov.sg/files/pdf/vol-16/issue-2/v16-issue2_PlagueFighter.pdf",
+				},
+				{
+					label: same("Protein & Cell · Wu Lien-teh (PMC4291938)"),
+					site: "pmc.ncbi.nlm.nih.gov",
+					href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4291938",
+				},
+				{
+					label: same("The Star · A tale of a doctor and a misspelled street name (2015)"),
+					site: "thestar.com.my",
+					href: "https://www.thestar.com.my/metro/community/2015/08/01/a-tale-of-a-doctor-and-a-misspelled-street-name-the-influence-of-nobel-prize-nominee-is-still-felt-t",
+				},
+			],
+		},
+		{
+			id: "adnan",
+			hash: "adnan",
+			answer: "adnan",
+			person: "Leftenan Adnan Saidi",
+			video: "",
+			poster: "/img/reel-adnan.jpg",
+			clues: [
+				{ ms: "Dia menyertai Rejimen Melayu pada 1933.", en: "He joined the Malay Regiment in 1933." },
+				{ ms: "Dia lahir di Kampung Sungai Ramal, Kajang, Selangor.", en: "He was born in Kampung Sungai Ramal, Kajang, Selangor." },
+				{ ms: "Jalan namanya di Seremban dahulu dikenali sebagai Locke Road.", en: "His street in Seremban used to be Locke Road." },
+			],
+			contribution: {
+				title: { ms: "Dia kira, dia tunggu.", en: "He counted, and he waited." },
+				body: {
+					ms: "Rejimen Melayu bermula di Port Dickson sebagai kompeni percubaan seramai 25 rekrut. Adnan Saidi naik pangkat daripada sarjan hingga menjadi leftenan muda.",
+					en: "The Malay Regiment began at Port Dickson as an experimental company of 25 recruits. Adnan Saidi rose from sergeant to second lieutenant.",
+				},
+				also: {
+					ms: "Menurut catatan, di Bukit Chandu dia perasan sepasukan askar yang menyamar berbaris empat, bukan tiga seperti askar British.",
+					en: "According to the accounts, at Bukit Chandu he noticed that a column of disguised soldiers marched in fours, not in threes like British troops.",
+				},
+			},
+			timeline: [
+				{ year: "1915", ms: "Adnan Saidi lahir pada 1915.", en: "Adnan Saidi was born in 1915." },
+				{ year: "1933", ms: "Rejimen Melayu bermula di Port Dickson pada 1933.", en: "The Malay Regiment began at Port Dickson in 1933." },
+				{ year: "1942", ms: "Dia gugur dalam Pertempuran Pasir Panjang pada Februari 1942.", en: "He fell in the Battle of Pasir Panjang in February 1942." },
+			],
+			sources: [
+				{
+					label: same("NLB Infopedia · Adnan Saidi"),
+					site: "eresources.nlb.gov.sg",
+					href: "https://eresources.nlb.gov.sg/infopedia/articles/SIP_456_2005-01-18.html",
+				},
+				{
+					label: same("NLB Infopedia · Malay Regiment"),
+					site: "eresources.nlb.gov.sg",
+					href: "https://eresources.nlb.gov.sg/infopedia/articles/SIP_1748_2011-01-07.html",
+				},
+				{
+					label: same("Penang Travel Tips · Jalan Leftenan Adnan, Seremban"),
+					site: "penang-traveltips.com",
+					href: "https://www.penang-traveltips.com/malaysia/negeri-sembilan/seremban/jalan-leftenan-adnan.htm",
+				},
+			],
+		},
+		{
+			id: "munshi",
+			hash: "munshi",
+			answer: "munshi",
+			person: "Munsyi Abdullah",
+			video: "",
+			poster: "/img/reel-munshi.jpg",
+			clues: [
+				{
+					ms: "Dia menulis Hikayat Abdullah, yang pertama kali dicetak dalam tulisan Jawi pada 1849.",
+					en: "He wrote Hikayat Abdullah, first printed in Jawi in 1849.",
+				},
+				{ ms: "Dia lahir di Kampung Pali, Melaka.", en: "He was born in Kampung Pali, Melaka." },
+				{
+					ms: "Semasa kecil, dia menyaksikan kubu Melaka dimusnahkan dengan ubat bedil pada 1807.",
+					en: "As a boy he watched the Melaka fortress being demolished with gunpowder in 1807.",
+				},
+			],
+			contribution: {
+				title: { ms: "Seorang budak yang menulis semuanya.", en: "A boy who wrote it all down." },
+				body: {
+					ms: "Abdullah bin Abdul Kadir menjadi munsyi, iaitu guru bahasa, di Melaka dan Singapura. Hikayat Abdullah menceritakan kehidupan dan zamannya sendiri.",
+					en: "Abdullah bin Abdul Kadir became a munsyi, a language teacher, in Melaka and Singapore. Hikayat Abdullah tells of his own life and times.",
+				},
+				also: {
+					ms: "Dia sering digelar bapa kesusasteraan Melayu moden.",
+					en: "He is often called the father of modern Malay literature.",
+				},
+			},
+			timeline: [
+				{ year: "1807", ms: "Kubu Melaka dimusnahkan pada 1807. Hanya pintu gerbangnya yang tinggal.", en: "The Melaka fortress was demolished in 1807. Only its gateway survives." },
+				{ year: "1849", ms: "Hikayat Abdullah dicetak pada 1849.", en: "Hikayat Abdullah was printed in 1849." },
+				{ year: "1854", ms: "Munsyi Abdullah meninggal dunia pada 1854.", en: "Munsyi Abdullah died in 1854." },
+			],
+			sources: [
+				{
+					label: same("NLB Infopedia · Abdullah Abdul Kadir"),
+					site: "eresources.nlb.gov.sg",
+					href: "https://eresources.nlb.gov.sg/infopedia/articles/SIP_503_2004-12-27.html",
+				},
+				{
+					label: same("New Straits Times · When Napoleon destroyed Melaka fort (2018)"),
+					site: "nst.com.my",
+					href: "https://www.nst.com.my/lifestyle/sunday-vibes/2018/04/357531/when-napoleon-destroyed-melaka-fort",
+				},
+			],
+		},
+		{
+			id: "lim",
+			hash: "lim",
+			answer: "lim",
+			person: "Tun Dr Lim Chong Eu",
+			video: "",
+			poster: "/img/reel-lim.jpg",
+			clues: [
+				{
+					ms: "Zon Perdagangan Bebas Bayan Lepas, yang pertama di Malaysia, dibuka pada 1972.",
+					en: "The Bayan Lepas Free Trade Zone, Malaysia's first, opened in 1972.",
+				},
+				{
+					ms: "Dia lahir di George Town, Pulau Pinang, dan dilatih sebagai doktor perubatan.",
+					en: "He was born in George Town, Penang, and trained as a medical doctor.",
+				},
+				{
+					ms: "Lebuh raya pesisir yang melalui zon perindustrian itu kini membawa namanya.",
+					en: "The coastal expressway that serves the industrial zone now carries his name.",
+				},
+			],
+			contribution: {
+				title: { ms: "Sawah tepi lapangan terbang jadi kilang.", en: "Rice fields by the airport became factories." },
+				body: {
+					ms: "Selepas George Town kehilangan status pelabuhan bebas, ramai orang hilang kerja. Sebagai Ketua Menteri Pulau Pinang, Lim Chong Eu memilih untuk membuka kilang di tanah tepi lapangan terbang Bayan Lepas.",
+					en: "After George Town lost its free-port status, many people lost their work. As Chief Minister of Penang, Lim Chong Eu chose to open factories on land beside the Bayan Lepas airport.",
+				},
+				also: {
+					ms: "Ramai anak muda mendapat kerja di kilang elektronik di zon itu.",
+					en: "Many young people found work in the zone's electronics factories.",
+				},
+			},
+			timeline: [
+				{ year: "1919", ms: "Lim Chong Eu lahir di George Town pada 1919.", en: "Lim Chong Eu was born in George Town in 1919." },
+				{ year: "1969", ms: "Dia menjadi Ketua Menteri Pulau Pinang pada 1969.", en: "He became Chief Minister of Penang in 1969." },
+				{ year: "1972", ms: "Zon Perdagangan Bebas Bayan Lepas dibuka pada 1972.", en: "The Bayan Lepas Free Trade Zone opened in 1972." },
+				{ year: "2010", ms: "Lebuh raya pesisir itu dinamakan Lebuhraya Tun Dr Lim Chong Eu pada 2010.", en: "The coastal expressway was renamed Lebuhraya Tun Dr Lim Chong Eu in 2010." },
+			],
+			sources: [
+				{
+					label: same("MIDA · From local to global: the impact of Bayan Lepas FTZ"),
+					site: "mida.gov.my",
+					href: "https://www.mida.gov.my/mida-news/from-local-to-global-the-impact-of-bayan-lepas-free-trade-zone/",
+				},
+				{
+					label: same("Penang Monthly · The man who industrialised Penang"),
+					site: "penangmonthly.com",
+					href: "https://www.penangmonthly.com/the-man-who-industrialised-penang-2-2/",
+				},
+				{
+					label: same("Wikipedia · Tun Dr Lim Chong Eu Expressway"),
+					site: "en.wikipedia.org",
+					href: "https://en.wikipedia.org/wiki/Tun_Dr_Lim_Chong_Eu_Expressway",
 				},
 			],
 		},

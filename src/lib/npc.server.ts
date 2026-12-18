@@ -13,7 +13,7 @@ import { streetBySlug } from '../data/streets'
 import { byUuid, tokoh, tokohByUuidOrSlug, type TokohId } from '../data/tokoh'
 import { FeedStore, type Row } from './feed-store'
 import { deliveryNote, issueBody, issueTitle, type Delivery, type MediaRequest } from './npc-media'
-import { WAKE_MESSAGE, WakeTurn, cleanText, factsFor, factsText, nowText, openPhotos, soulText, systemRules, type ToolAction } from './npc'
+import { WAKE_MESSAGE, WakeTurn, cleanText, factsFor, factsText, nowText, openPosts, soulText, systemRules, type ToolAction } from './npc'
 import { decide, decisionText, finish, restoreReadState, type Life, type Decision } from './npc-life'
 import { attention, consider, nextCheck, readThrough } from './npc-attention'
 import { github, githubConfigured, type GithubAppConfig } from './github-app'
@@ -83,7 +83,11 @@ const FALLBACK_MODELS = ['z-ai/glm-5.3:free', 'openrouter/free']
 const MAX_TRANSCRIPT = 40
 
 function fakeActions(self: TokohId, feed: FeedView, decision: Decision): ToolAction[] {
-  const others = openPhotos(feed).filter(p => p.tokoh !== self)
+  // Answer the freshest post or story in the inbox first, like the model is asked to.
+  const fresh = new Set(decision.events.filter(e => e.kind === 'post' || e.kind === 'story').map(e => e.post))
+  const others = openPosts(feed)
+    .filter(p => p.tokoh !== self)
+    .sort((a, b) => Number(fresh.has(b.id)) - Number(fresh.has(a.id)))
   const unliked = others.find(p => !p.likedBy.includes(self))
   const target = others.find(p => !p.comments.some(c => c.by === self))
   const reply = decision.events.find(e => e.kind === 'comment' || e.kind === 'reply')
@@ -176,12 +180,12 @@ export class Tokoh extends Think<Cloudflare.Env> {
         execute: async (input) => run({ type: 'status', ...input }),
       }),
       comment: tool({
-        description: 'Comment on a photo post in the feed, or reply to one comment on it.',
+        description: 'Comment on a photo post or a story (status) in the feed, or reply to one comment on it.',
         inputSchema: z.object({ post: z.string(), replyTo: z.string().optional(), text: z.string() }),
         execute: async (input) => run({ type: 'comment', ...input }),
       }),
       like: tool({
-        description: 'Like a photo post in the feed that is not yours.',
+        description: 'Like a photo post or a story (status) in the feed that is not yours.',
         inputSchema: z.object({ post: z.string() }),
         execute: async (input) => run({ type: 'like', ...input }),
       }),
@@ -261,7 +265,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
     this.ctx.storage.kv.delete('media:open')
     const { NPC_REQUEST_REPO, SITE_URL } = this.cfg
     if (!githubConfigured(this.cfg)) return
-    const url = `${SITE_URL || 'https://streetgram.liongkj.com'}/#${postId}`
+    const url = `${SITE_URL || 'https://streetgram.liongkj.com'}/p/${postId}`
     await github(this.cfg, this.ctx.storage.kv, `repos/${NPC_REQUEST_REPO}/issues/${d.request}/comments`, 'POST', { body: `Posted by the tokoh agent: ${url}` }).catch(() => null)
     await github(this.cfg, this.ctx.storage.kv, `repos/${NPC_REQUEST_REPO}/issues/${d.request}`, 'PATCH', { state: 'closed', state_reason: 'completed' }).catch(() => null)
   }

@@ -2,18 +2,19 @@ import { ReelPoster } from './ReelPoster'
 import { useSyncedReels } from '../lib/useReels'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
-import { streetBySlug, titleCase } from '../data/streets'
-import { sourceHref, sourceLabel, tokoh, tokohList, upcoming, type TokohId } from '../data/tokoh'
+import { streetBySlug, streetName } from '../data/streets'
+import { sourceHref, sourceLabel, tokoh, tokohList, upcoming, type Fact, type TokohId } from '../data/tokoh'
 import type { FeedPhoto, FeedStatus } from '../data/feed'
 import { ageLabel, moodAt } from '../lib/time'
 import { useKLHour, useUI } from './ui'
+import { focusSignup } from './EpisodeSignup'
 
-function Place({ p }: { p: FeedPhoto }) {
+function Place({ p }: { p: { street?: string; place?: string } }) {
   if (p.street) {
     const s = streetBySlug(p.street)
     return (
       <Link to="/jalan/$slug" params={{ slug: p.street }}>
-        📍 {s ? titleCase(s.plate) : p.street}
+        📍 {s ? streetName(s) : p.street}
       </Link>
     )
   }
@@ -61,49 +62,102 @@ export function PostCard({ p, showWhy }: { p: FeedPhoto; showWhy: boolean }) {
         <span className="sp" />
         <button aria-label="Simpan">🔖</button>
       </div>
-      {p.likedBy.length > 0 && (
-        <div className="likes">
-          {ui.t.likedBy}
-          {p.likedBy.map((id, i) => (
-            <span key={id}>
-              {i > 0 && ', '}
-              <b>{tokoh[id].handle}</b>
-            </span>
-          ))}
-        </div>
-      )}
+      <Likes likedBy={p.likedBy} />
       <div className="cap">
         <b>{t.handle}</b>
         {p.caption}
       </div>
-      {p.fact && (
-        <div className="fact">
-          <b>{ui.t.factHeading}</b>
-          {p.fact.text}
-          <small className="src">
-            {ui.t.sourcePrefix}
-            {sourceHref(p.tokoh, p.fact) ? (
-              <a href={sourceHref(p.tokoh, p.fact)} target="_blank" rel="noopener">
-                {sourceLabel(p.tokoh, p.fact)}
-              </a>
-            ) : (
-              sourceLabel(p.tokoh, p.fact)
-            )}
-          </small>
-        </div>
-      )}
+      {p.fact && <FactBox t={p.tokoh} fact={p.fact} />}
+      <Comments p={p} />
+    </article>
+  )
+}
+
+function Likes({ likedBy }: { likedBy: TokohId[] }) {
+  const ui = useUI()
+  if (!likedBy.length) return null
+  return (
+    <div className="likes">
+      {ui.t.likedBy}
+      {likedBy.map((id, i) => (
+        <span key={id}>
+          {i > 0 && ', '}
+          <b>{tokoh[id].handle}</b>
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function Comments({ p }: { p: FeedPhoto | FeedStatus }) {
+  const ui = useUI()
+  return (
+    <>
       {p.comments.map((c) => (
         <div key={c.id} id={c.id} className={c.indented ? 'cmt indented' : 'cmt'}>
           <b>{tokoh[c.by].handle}</b> {c.text}
           {c.npc && <small className="npc">· {ui.t.aiFiction}</small>}
         </div>
       ))}
+      <div className="cmt">
+        <Link to="/p/$id" params={{ id: p.id }} className="perma">
+          {ui.t.viewPost}
+        </Link>
+      </div>
+    </>
+  )
+}
+
+function FactBox({ t, fact }: { t: TokohId; fact: Fact }) {
+  const ui = useUI()
+  return (
+    <div className="fact">
+      <b>{ui.t.factHeading}</b>
+      {fact.text}
+      <small className="src">
+        {ui.t.sourcePrefix}
+        {sourceHref(t, fact) ? (
+          <a href={sourceHref(t, fact)} target="_blank" rel="noopener">
+            {sourceLabel(t, fact)}
+          </a>
+        ) : (
+          sourceLabel(t, fact)
+        )}
+      </small>
+    </div>
+  )
+}
+
+export function StatusCard({ s, now }: { s: FeedStatus; now: number }) {
+  const t = tokoh[s.tokoh]
+  const ui = useUI()
+  return (
+    <article className="post" id={s.id}>
+      <div className="ph">
+        <img src={t.avatar} alt="" />
+        <div className="who">
+          <Link to="/tokoh/$profile" params={{ profile: t.uuid }} style={{ color: 'inherit', fontSize: 14 }}>
+            <b>{t.handle}</b>
+          </Link>{' '}
+          <span className="fic">{ui.t.fictionBadge}</span>
+          {s.publishAt !== undefined && <span className="note"> · {ageLabel(now, s.publishAt)}</span>}
+          <br />
+          <Place p={s} />
+        </div>
+      </div>
+      <div className="status">
+        <span className="m">{s.mood}</span>
+        <p>{s.caption}</p>
+      </div>
+      {s.fact && <FactBox t={s.tokoh} fact={s.fact} />}
+      <Likes likedBy={s.likedBy} />
+      <Comments p={s} />
     </article>
   )
 }
 
 function share(p: FeedPhoto) {
-  const url = `${location.origin}/#${p.id}`
+  const url = `${location.origin}/p/${p.id}`
   if (navigator.share) navigator.share({ title: 'streetgram × Jalan Malaysia', text: p.caption, url }).catch(() => {})
   else navigator.clipboard?.writeText(url).catch(() => {})
 }
@@ -125,7 +179,7 @@ export function ReelCard() {
           <br />
           {s && (
             <Link to="/jalan/$slug" params={{ slug: s.slug }}>
-              📍 {titleCase(s.plate)}
+              📍 {streetName(s)}
             </Link>
           )}
         </div>
@@ -162,12 +216,11 @@ export function ProductCard() {
 }
 
 type Slide =
-  | { kind: 'status'; t: TokohId; label: string; big: string; fact?: string; ago?: string }
+  | { kind: 'status'; t: TokohId; label: string; big: string; fact?: string; ago?: string; id?: string }
   | { kind: 'quiz' }
 
 export function StoryRow({ statuses, now }: { statuses: FeedStatus[]; now: number }) {
   const hour = useKLHour()
-  const ui = useUI()
   const [open, setOpen] = useState<Slide[] | null>(null)
   const forTokoh = (id: TokohId): Slide[] => {
     const m = hour === null ? null : moodAt(tokoh[id], hour)
@@ -178,6 +231,7 @@ export function StoryRow({ statuses, now }: { statuses: FeedStatus[]; now: numbe
         .map((s) => ({
           kind: 'status' as const,
           t: id,
+          id: s.id,
           label: `${s.mood} · fiksyen`,
           big: s.caption,
           fact: s.fact?.text,
@@ -216,10 +270,7 @@ export function StoryRow({ statuses, now }: { statuses: FeedStatus[]; now: numbe
           <button
             className="st"
             key={n}
-            onClick={() => {
-              if (!ui.follow.has(n)) ui.toggleFollow(n)
-              ui.toast(`Kami akan beritahu bila episod ${n} keluar.`)
-            }}
+            onClick={focusSignup}
           >
             <div className="ring soon">
               <span>?</span>
@@ -237,6 +288,7 @@ export function StoryRow({ statuses, now }: { statuses: FeedStatus[]; now: numbe
 const QUIZ = { q: 'Jalan ini dahulu dikenali sebagai Jalan Parry. Sekarang namanya?', options: ['Jalan Raja Chulan', 'Jalan P. Ramlee', 'Jalan Tun Perak'], answer: 1 }
 
 function StoryViewer({ slides, close }: { slides: Slide[]; close: () => void }) {
+  const ui = useUI()
   const [i, setI] = useState(0)
   const [pick, setPick] = useState<number | null>(null)
   const s = slides[i]!
@@ -304,6 +356,11 @@ function StoryViewer({ slides, close }: { slides: Slide[]; close: () => void }) 
               <img src={tokoh[s.t].avatar} alt="" />
               <b>{tokoh[s.t].handle}</b>
               {s.ago && ` · ${s.ago}`}
+              {s.id && (
+                <Link to="/p/$id" params={{ id: s.id }} className="perma">
+                  {ui.t.viewPost}
+                </Link>
+              )}
               <button className="x" onClick={close} aria-label="Tutup">
                 ×
               </button>

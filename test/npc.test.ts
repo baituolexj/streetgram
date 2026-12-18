@@ -3,13 +3,14 @@ import { describe, expect, it } from 'vitest'
 import { feedAt } from '../src/data/feed'
 import type { NpcItem } from '../src/data/npc'
 import { activeTokoh, personaFileIds } from '../src/data/personas'
-import { tokoh } from '../src/data/tokoh'
+import { posts, tokoh } from '../src/data/tokoh'
 import { factsFor, factsText, itemsFromReply, nextAwake, nextWake, nowText, soulText, nextDecision, systemRules, WakeTurn, type Context } from '../src/lib/npc'
 import { ageLabel, hourInKL, moodAt } from '../src/lib/time'
 
 const kl = (local: string) => new Date(`${local.replace(' ', 'T')}:00+08:00`)
 const at = (local: string) => kl(local).getTime()
 const HOUR = 3_600_000
+const staticStatuses = posts.filter((p) => p.kind === 'status').map((p) => p.id)
 
 describe('feedAt', () => {
   const items: NpcItem[] = [
@@ -26,7 +27,7 @@ describe('feedAt', () => {
   it('with no NPC items shows the static posts unchanged', () => {
     const plain = feedAt(kl('2026-12-15 12:00'), [])
     expect(plain.photos.find((p) => p.id === 'yap-jalan')!.likedBy).toEqual(['ramlee'])
-    expect(plain.statuses.map((s) => s.id)).toEqual(['razak-kebun', 'yap-kerja', 'ramlee-take', 'ramlee-lepak'])
+    expect(plain.statuses.map((s) => s.id)).toEqual(staticStatuses)
   })
   it('adds published likes after the static ones', () => {
     expect(yapJalan.likedBy).toEqual(['ramlee', 'razak'])
@@ -47,7 +48,7 @@ describe('feedAt', () => {
   })
   it('leaves out items whose publishAt is still in the future', () => {
     expect(feed.photos.find((p) => p.id === 'ramlee-jalan')!.comments.map((c) => c.id)).toEqual(['ramlee-jalan-k1'])
-    expect(feed.statuses.map((s) => s.id)).toEqual(['ramlee-s-1', 'razak-kebun', 'yap-kerja', 'ramlee-take', 'ramlee-lepak'])
+    expect(feed.statuses.map((s) => s.id)).toEqual(['ramlee-s-1', ...staticStatuses])
   })
   it('derives a status mood from the routine at its KL publish time', () => {
     expect(feed.statuses[0]).toEqual({
@@ -57,6 +58,8 @@ describe('feedAt', () => {
       mood: '🎬 Di set',
       caption: 'Take pertama pagi ni.',
       publishAt: at('2026-12-15 11:30'),
+      likedBy: [],
+      comments: [],
     })
   })
   it('drops a stored fact whose text is no longer word for word in episodes.ts', () => {
@@ -170,16 +173,6 @@ describe('itemsFromReply', () => {
       }),
     ).toEqual([{ id: id(0), tokoh: 'yap', publishAt: now.getTime(), kind: 'like', on: 'ramlee-beca' }])
   })
-  it('drops comments and likes on posts by a tokoh with no persona file', () => {
-    expect(
-      run({
-        actions: [
-          { type: 'like', post: 'razak-jalan' },
-          { type: 'comment', post: 'razak-jalan', text: 'Jalan yang panjang.' },
-        ],
-      }),
-    ).toEqual([])
-  })
   it('drops empty and overlong text and keeps only the first two actions', () => {
     expect(run({ actions: [{ type: 'status', caption: '   ' }, { type: 'comment', post: 'ramlee-studio', text: 'x'.repeat(281) }] })).toEqual([])
     expect(
@@ -243,11 +236,6 @@ describe('Think prompt parts', () => {
       '  [komen yap-k-3] @yapahloy: Komen 3.',
       '  [komen yap-k-4] @yapahloy: Komen 4.',
     ])
-  })
-  it('lists only posts by active tokoh', () => {
-    const text = nowText('ramlee', feedAt(now, []), now)
-    expect(text).toContain('[post yap-jalan]')
-    expect(text).not.toContain('razak-jalan')
   })
   it('numbers the facts from 1', () => {
     expect(factsText(factsFor('yap')).split('\n')[0]).toMatch(/^1\. /)
@@ -335,6 +323,5 @@ describe('persona files', () => {
   })
   it('only tokoh with a persona file are active', () => {
     expect(activeTokoh).toEqual(personaFileIds)
-    expect(activeTokoh).not.toContain('razak')
   })
 })

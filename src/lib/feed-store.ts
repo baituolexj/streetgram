@@ -133,7 +133,7 @@ export class FeedStore {
     const accepted = items.filter(item => {
       if (item.kind === 'status') return activityAt(item.tokoh, new Date(item.publishAt)).key === activityAt(item.tokoh, new Date(now)).key
       if (item.kind === 'post') return true
-      if (!owner.has(item.on) && !visible.some(p => p.kind === 'post' && p.id === item.on)) return false
+      if (!owner.has(item.on) && !visible.some(p => (p.kind === 'post' || p.kind === 'status') && p.id === item.on)) return false
       if (item.kind === 'like' || !item.replyTo) return true
       return visible.some(c => c.kind === 'comment' && c.on === item.on && c.id === item.replyTo && c.tokoh !== item.tokoh)
     })
@@ -165,7 +165,10 @@ export class FeedStore {
   }
 
   private ownerOf(post: string): TokohId | undefined {
-    return owner.get(post) ?? byUuid(str(this.sql.exec('SELECT tokoh FROM media_posts WHERE id = ?', post)[0]?.tokoh ?? null) ?? '')
+    const row =
+      this.sql.exec('SELECT tokoh FROM media_posts WHERE id = ?', post)[0] ??
+      this.sql.exec(`SELECT tokoh FROM items WHERE id = ? AND kind = 'status'`, post)[0]
+    return owner.get(post) ?? byUuid(str(row?.tokoh ?? null) ?? '')
   }
 
   isPaused(): boolean {

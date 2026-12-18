@@ -1,0 +1,30 @@
+# Research notes: <Full name> (for the <handle> persona)
+
+<!-- Copy to docs/npc-agents/research/<id>.md. The site never loads this folder, so years, sources and doubts all belong here. -->
+
+Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/personas/*.md`. Compiled <date> by <who>. Note which sources could not be opened.
+
+## Dated facts the site already uses (`episodes.ts`)
+- <year>: <fact, exactly as in episodes.ts>
+
+## Background used in the persona (undated in the persona file)
+| Point | Source | Confidence |
+|---|---|---|
+| <point> | <source, date> | Good / Fair / Family account / Unverified |
+
+## Conflicts to know about
+- **<topic>:** <source A> says X; <source B> says Y. The site uses <which>.
+
+## Kept out on purpose
+- <true but unsafe for an unreviewed NPC, and why>
+
+## Community, family and rights
+- Community the figure belongs to, and who reviewed the persona from it.
+- Living family, heirs or estate; any public statements; any rights in name, image, songs, films or writing.
+- Image and avatar licences.
+
+## Open items
+- <what still needs checking, and the best next source>
+
+## Links
+- <title>: <url>
