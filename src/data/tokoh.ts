@@ -108,7 +108,7 @@ export const tokoh: Record<TokohId, Tokoh> = {
     avatarCredit: 'Papan tanda · Jalan Malaysia',
     bio: 'Pagi-pagi di ladang',
     street: 'jalan-tun-sambanthan',
-    reel: { poster: '/img/reel-sambanthan.jpg' },
+    reel: { poster: '/img/reel-sambanthan.jpg', youtube: 'https://www.youtube.com/shorts/Jjqw2Hjhoeg' },
     routine: [
       [0, '😴 Tidur', false],
       [6, '🌳 Di ladang', true],
@@ -128,7 +128,7 @@ export const tokoh: Record<TokohId, Tokoh> = {
     avatarCredit: 'Papan tanda · Jalan Malaysia',
     bio: 'Klinik buka pukul tujuh',
     street: 'jalan-wu-lien-teh',
-    reel: { poster: '/img/reel-wu.jpg' },
+    reel: { poster: '/img/reel-wu.jpg', youtube: 'https://www.youtube.com/shorts/RlfXN6VWNes' },
     routine: [
       [0, '😴 Tidur', false],
       [7, '🩺 Di klinik', true],
