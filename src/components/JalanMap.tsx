@@ -1,19 +1,11 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
 import { RiArrowRightSLine } from 'react-icons/ri'
-import { streets, streetName, type Street } from '../data/streets'
-import { tokoh } from '../data/tokoh'
+import { streets, streetStories, streetName, type Street } from '../data/streets'
 import { useUI } from './ui'
 
 export const cityOf = (s: Street) => s.city ?? 'Kuala Lumpur'
-const streetPhotos: Record<string, string> = {
-  ramlee: '/img/ramlee-sign.jpg',
-  yap: '/img/street-yap.jpg',
-  chan: '/img/street-chan.jpg',
-  razak: '/img/street-razak.jpg',
-  sambanthan: '/img/street-sambanthan.jpg',
-}
-const pinImage = (s: Street) => streetPhotos[s.tokoh!] ?? tokoh[s.tokoh!].avatar
+const pinImage = (s: Street) => streetStories[s.tokoh!].photo
 
 export function JalanMap({ selected, choose }: { selected: Street; choose: (s: Street) => void }) {
   const ms = useUI().lang === 'ms'

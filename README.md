@@ -20,7 +20,7 @@ Start with a street name, an imagined diary entry and a source. Run `npm ci` and
 |---|---|
 | `/` | Feed: story row (live status by KL time, text statuses, daily "Teka Jalan" quiz), photo posts with "Sebenarnya" facts, stories other tokoh commented on, pinned reel and pinned comic |
 | `/tokoh/:uuid` | Profile with the reel pinned first. Handle links such as `/tokoh/yapahloy` also work. |
-| `/jalan` | Wall of street plates. Released streets are in colour, coming ones grey |
+| `/jalan` | Street map with a city selector, photo pins and a list |
 | `/jalan/:slug` | Street page: Kini / Dulu cover, who it's named after, crowdsourced photo upload, posts on the street, nearby plates |
 | `/reels` | Native films and an optional link to the YouTube Shorts channel |
 | `/kedai` | Comic cover and quiz card sample (`?product=cards`), with Gumroad checkout for published items |
@@ -41,7 +41,7 @@ npm run typecheck
 
 ## Configure
 Copy `.env.example` to `.env` for build-time public values:
-- `VITE_GMAPS_EMBED_KEY`: a Google **Maps Embed API** key, restricted to your domains. Without it, the Kini half shows a stand-in image.
+- `VITE_GMAPS_EMBED_KEY`: a Google **Maps Embed API** key restricted to that API and the site referrers. Kini loads a credited photo first. Press Street View to load Google’s interactive panorama. With no key, the button opens the panorama in Google Maps.
 - `VITE_GUMROAD_COMIC_URL`, `VITE_GUMROAD_CARDS_URL`: shop links. The comic defaults to its published listing. The draft card URL (`tkpuoz`) stays preview-only until you save it in Terbit after publication.
 
 - `VITE_TURNSTILE_SITE_KEY`: Cloudflare Turnstile widget on the upload form (optional).
@@ -51,9 +51,8 @@ Worker secrets (`.dev.vars` locally, `npx wrangler secret put NAME` in productio
 - `TURNSTILE_SECRET`: when set, uploads must pass Turnstile.
 
 ### Setting a street's Kini camera
-Open the street in Google Maps Street View and line it up with the old photo. Copy the numbers from the URL
-`…/@LAT,LNG,3a,75y,HEADINGh,PITCHt…` into that street's `view` in `src/data/streets.ts`.
-Old photos go in `old` with credit and licence.
+Choose an outdoor panorama on the named road, verify its address in the embed and save its coordinates in `view` in `src/data/streets.ts`. A map pin may return a different road. Optional heading and pitch are in degrees, with pitch zero at the horizon.
+Add a licensed photo and a sourced Dulu note to `streetStories`. Keep small map photos in `public/img/`, larger street photos under `public/img/wide/` and credits in `public/img/CREDITS.txt`. Reserve `old` for documented historical images with credit, source and licence. Label city photos explicitly.
 
 ### Reel playback
 The feed, Reels gallery, profiles and street pages open a native HTML video dialog on demand.

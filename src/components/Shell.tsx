@@ -1,8 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
-import { upcoming } from '../data/tokoh'
 import { useUI } from './ui'
-import { products } from '../data/products'
 import { EpisodeSignup } from './EpisodeSignup'
 
 const nav = [
@@ -27,7 +25,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <button className="mini" onClick={ui.toggleLang} aria-label="Tukar bahasa / Switch language">
             {ui.t.langLabel}
           </button>
-          <Link className="shopbtn" to="/kedai">
+          <Link className="shopbtn" aria-label={ui.t.navShop} to="/kedai">
             🛍 {ui.t.navShop}
           </Link>
         </div>
@@ -39,12 +37,12 @@ export function Shell({ children }: { children: ReactNode }) {
             <b>streetgram<i> × Jalan Malaysia</i></b>
           </Link>
           {nav.map((n) => (
-            <Link key={n.to} className="nav" to={n.to} activeOptions={{ exact: n.to === '/' }} activeProps={{ 'aria-current': 'page' }}>
+            <Link key={n.to} className="nav" aria-label={ui.t[n.key]} to={n.to} activeOptions={{ exact: n.to === '/' }} activeProps={{ 'aria-current': 'page' }}>
               <span className="ico">{n.ico}</span>
               <span className="lbl">{ui.t[n.key]}</span>
             </Link>
           ))}
-          <Link className="shopbtn" to="/kedai">
+          <Link className="shopbtn" aria-label={ui.t.navShop} to="/kedai">
             🛍 <span>{ui.t.navShop}</span>
           </Link>
           <button className="mini lbl" onClick={ui.toggleLang} style={{ alignSelf: 'flex-start', marginTop: 6 }}>
@@ -54,40 +52,14 @@ export function Shell({ children }: { children: ReactNode }) {
             {ui.t.disclaimer}
           </p>
         </nav>
-        <main id="view" tabIndex={-1}>
-          {children}
-        </main>
-        <aside className="aside">
-          <EpisodeSignup />
-          {upcoming.length > 0 && (
-            <div className="box">
-              <h3>{ui.t.suggestedTitle}</h3>
-              {upcoming.map((n) => (
-                <div className="row" key={n}>
-                  <span className="ph0">?</span>
-                  <div>
-                    <b>{n}</b>
-                    <small>{ui.t.episodeSoon}</small>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-          <div className="box">
-            <h3>{ui.t.fromShop}</h3>
-            {products.map((p) => (
-              <div className="row" key={p.id}>
-                <div>
-                  <b>{p.title}</b>
-                  <small>{ui.lang === 'ms' ? p.short.ms : p.short.en}{p.kind === 'comic' ? ' · BM / 中文' : ''}</small>
-                </div>
-                <Link className="mini" to="/kedai" search={p.id === 'comic' ? {} : { product: p.id }}>
-                  {ui.t.view}
-                </Link>
-              </div>
-            ))}
-          </div>
-        </aside>
+        <div className="page-column">
+          <main id="view" tabIndex={-1}>
+            {children}
+          </main>
+          <footer className="episode-footer">
+            <EpisodeSignup />
+          </footer>
+        </div>
       </div>
       <nav className="tabbar" aria-label="Utama">
         {nav.map((n) => (
