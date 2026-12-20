@@ -1,84 +1,61 @@
-import { Link, createFileRoute, useNavigate, useRouter } from '@tanstack/react-router'
-import { useEffect } from 'react'
-import type { MouseEvent, PointerEvent } from 'react'
+import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
+import { useRef } from 'react'
+import { RiCloseLine, RiListUnordered } from 'react-icons/ri'
 import { loadWorldMap } from '../lib/npc.functions'
-import { WorldNow } from '../components/WorldNow'
-import { JalanMap } from '../components/JalanMap'
-import { Plate, zoomThrough } from '../components/ui'
+import { cityOf, JalanMap } from '../components/JalanMap'
+import { useUI } from '../components/ui'
 import leafletCss from 'leaflet/dist/leaflet.css?url'
-import { streets } from '../data/streets'
+import petaCss from '../peta.css?url'
+import { streets, streetName } from '../data/streets'
 import { tokoh } from '../data/tokoh'
 
+const open = streets.filter(s => s.tokoh)
+const cities = [...new Set(open.map(cityOf))]
+
 export const Route = createFileRoute('/jalan/')({
-  head: () => ({ meta: [{ title: 'Jalan · streetgram' }], links: [{ rel: 'stylesheet', href: leafletCss }] }),
+  validateSearch: (s): { city?: string; street?: string } => {
+    const street = open.find(item => item.slug === s.street)
+    if (street) return { street: street.slug }
+    return typeof s.city === 'string' && cities.includes(s.city) ? { city: s.city } : {}
+  },
+  head: () => ({ meta: [{ title: 'Peta · streetgram' }], links: [{ rel: 'stylesheet', href: leafletCss }, { rel: 'stylesheet', href: petaCss }] }),
   loader: () => loadWorldMap(),
   component: JalanIndex,
 })
 
 function JalanIndex() {
+  const { catalog } = Route.useLoaderData()
+  const { street, city } = Route.useSearch()
+  const selected = open.find(s => s.slug === street) ?? open.find(s => cityOf(s) === city) ?? open.find(s => s.tokoh === 'ramlee')!
   const navigate = useNavigate()
-  const router = useRouter()
-  useEffect(() => {
-    const timer = setInterval(() => { if (document.visibilityState === 'visible') void router.invalidate() }, 60_000)
-    return () => clearInterval(timer)
-  }, [router])
-  const { world, catalog } = Route.useLoaderData()
-  const open = streets.filter((s) => !s.soon)
-  const soon = streets.filter((s) => s.soon)
-  const go = (slug: string) => (e: MouseEvent<HTMLAnchorElement>) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
-    const plate = e.currentTarget.querySelector<HTMLElement>('.plate')
-    if (!plate) return
-    e.preventDefault()
-    zoomThrough(plate, () => navigate({ to: '/jalan/$slug', params: { slug } }))
-  }
-  const reel = (play: boolean) => (e: PointerEvent<HTMLAnchorElement>) => {
-    const v = e.currentTarget.querySelector('video')
-    if (!v || e.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (play) void v.play().catch(() => {})
-    else v.pause()
-  }
+  const list = useRef<HTMLDialogElement>(null)
+  const ms = useUI().lang === 'ms'
+  const label = ms ? 'Senarai jalan' : 'Street list'
   return (
-    <section className="sinfo">
-      <h1>Jalan</h1>
-      <p className="jsub">Setiap papan tanda ada orangnya. Ketik jalan untuk kenal siapa.</p>
-      {world && <WorldNow world={world} map />}
-      <JalanMap streets={streets} world={world} />
-      <details className="world-catalog">
-        <summary>Khazanah sejarah · {catalog.entries.length} tokoh</summary>
-        {catalog.entries.map(entry => <div key={entry.id}>
-          <Link to="/tokoh/$profile" params={{ profile: tokoh[entry.id].uuid }}>{entry.name}</Link>
-          {entry.facts.map((fact, i) => <p key={i}>{fact.text} {fact.editorial && <small>· Sumber tambahan</small>} <a href={fact.source} target="_blank" rel="noopener noreferrer">Sumber</a></p>)}
-        </div>)}
-        <p className="note">{catalog.candidateCount} jalan dalam senarai penyelidikan.</p>
-      </details>
-      <div className="wall">
-        {open.map((s) => {
-          const t = s.tokoh && tokoh[s.tokoh]
-          return (
-            <Link key={s.slug} to="/jalan/$slug" params={{ slug: s.slug }} className="wcell" onClick={go(s.slug)} onPointerEnter={reel(true)} onPointerLeave={reel(false)}>
-              <div className="wthumb" style={{ backgroundImage: `url(${s.standIn})` }}>
-                {t && <video src={`/api/video?file=${t.reel.file}`} muted loop playsInline preload="none" aria-hidden onPlaying={(e) => e.currentTarget.classList.add('on')} onPause={(e) => e.currentTarget.classList.remove('on')} />}
-              </div>
-              <div className="wtext">
-                <Plate name={s.plate} kind={s.kind} />
-                {t && <div className="wwho"><img src={t.avatar} alt="" /><span>Dinamakan sempena <b>{t.name}</b></span></div>}
-                <small>{s.line}</small>
-              </div>
-              <span className="wgo" aria-hidden>→</span>
-            </Link>
-          )
-        })}
+    <section className="sg-atlas" aria-labelledby="peta-title">
+      <h1 className="peta-sr-only" id="peta-title">{ms ? 'Peta Jalan' : 'Street Map'}</h1>
+      <div className="sg-picker">
+        <select aria-label={ms ? 'Bandar' : 'City'} value={cityOf(selected)}
+          onChange={e => navigate({ to: '/jalan', search: { city: e.target.value } })}>
+          {cities.map(name => <option key={name}>{name}</option>)}
+        </select>
+        <button aria-label={label} onClick={() => list.current?.showModal()}><RiListUnordered /></button>
       </div>
-      <h2 className="wsoon-title">Menyusul <span>{soon.length} jalan lagi</span></h2>
-      <div className="wsoon">
-        {soon.map((s) => (
-          <Link key={s.slug} to="/jalan/$slug" params={{ slug: s.slug }} className="wcell lock" onClick={go(s.slug)}>
-            <Plate name={s.plate} kind={s.kind} />
-            {s.oldName && <small>dulu <s>{s.oldName}</s></small>}
-          </Link>
-        ))}
-      </div>
+      <JalanMap selected={selected} choose={s => navigate({ to: '/jalan', replace: true, search: { street: s.slug } })} />
+      <dialog className="sg-dialog" ref={list} aria-label={label}>
+        <div className="sg-row"><b>{label}</b><button aria-label={ms ? 'Tutup' : 'Close'} onClick={() => list.current?.close()}><RiCloseLine /></button></div>
+        {streets.map(s => <Link key={s.slug} to="/jalan/$slug" params={{ slug: s.slug }}>
+          {streetName(s)} <small>· {cityOf(s)} {s.soon && (ms ? '· Menyusul' : '· Soon')}</small>
+        </Link>)}
+        <details className="world-catalog">
+          <summary>Khazanah sejarah · {catalog.entries.length} tokoh</summary>
+          {catalog.entries.map(entry => <div key={entry.id}>
+            <Link to="/tokoh/$profile" params={{ profile: tokoh[entry.id].uuid }}>{entry.name}</Link>
+            {entry.facts.map((fact, i) => <p key={i}>{fact.text} {fact.editorial && <small>· Sumber tambahan</small>} <a href={fact.source} target="_blank" rel="noopener noreferrer">Sumber</a></p>)}
+          </div>)}
+          <p className="note">{catalog.candidateCount} jalan dalam senarai penyelidikan.</p>
+        </details>
+      </dialog>
     </section>
   )
 }
