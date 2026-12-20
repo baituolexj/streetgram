@@ -2,7 +2,6 @@ import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useRef } from 'react'
 import { RiCloseLine, RiListUnordered } from 'react-icons/ri'
 import { loadWorldMap } from '../lib/npc.functions'
-import { KopitiamLink } from '../components/KopitiamLink'
 import { cityOf, JalanMap } from '../components/JalanMap'
 import { useUI } from '../components/ui'
 import leafletCss from 'leaflet/dist/leaflet.css?url'
@@ -33,33 +32,30 @@ function JalanIndex() {
   const ms = useUI().lang === 'ms'
   const label = ms ? 'Senarai jalan' : 'Street list'
   return (
-    <>
-      <section className="sg-atlas" aria-labelledby="peta-title">
-        <h1 className="peta-sr-only" id="peta-title">{ms ? 'Peta Jalan' : 'Street Map'}</h1>
-        <div className="sg-picker">
-          <select aria-label={ms ? 'Bandar' : 'City'} value={cityOf(selected)}
-            onChange={e => navigate({ to: '/jalan', search: { city: e.target.value } })}>
-            {cities.map(name => <option key={name}>{name}</option>)}
-          </select>
-          <button aria-label={label} onClick={() => list.current?.showModal()}><RiListUnordered /></button>
-        </div>
-        <JalanMap selected={selected} choose={s => navigate({ to: '/jalan', replace: true, search: { street: s.slug } })} />
-        <dialog className="sg-dialog" ref={list} aria-label={label}>
-          <div className="sg-row"><b>{label}</b><button aria-label={ms ? 'Tutup' : 'Close'} onClick={() => list.current?.close()}><RiCloseLine /></button></div>
-          {streets.map(s => <Link key={s.slug} to="/jalan/$slug" params={{ slug: s.slug }}>
-            {streetName(s)} <small>· {cityOf(s)} {s.soon && (ms ? '· Menyusul' : '· Soon')}</small>
-          </Link>)}
-          <details className="world-catalog">
-            <summary>Khazanah sejarah · {catalog.entries.length} tokoh</summary>
-            {catalog.entries.map(entry => <div key={entry.id}>
-              <Link to="/tokoh/$profile" params={{ profile: tokoh[entry.id].uuid }}>{entry.name}</Link>
-              {entry.facts.map((fact, i) => <p key={i}>{fact.text} {fact.editorial && <small>· Sumber tambahan</small>} <a href={fact.source} target="_blank" rel="noopener noreferrer">Sumber</a></p>)}
-            </div>)}
-            <p className="note">{catalog.candidateCount} jalan dalam senarai penyelidikan.</p>
-          </details>
-        </dialog>
-      </section>
-      <KopitiamLink />
-    </>
+    <section className="sg-atlas" aria-labelledby="peta-title">
+      <h1 className="peta-sr-only" id="peta-title">{ms ? 'Peta Jalan' : 'Street Map'}</h1>
+      <div className="sg-picker">
+        <select aria-label={ms ? 'Bandar' : 'City'} value={cityOf(selected)}
+          onChange={e => navigate({ to: '/jalan', search: { city: e.target.value } })}>
+          {cities.map(name => <option key={name}>{name}</option>)}
+        </select>
+        <button aria-label={label} onClick={() => list.current?.showModal()}><RiListUnordered /></button>
+      </div>
+      <JalanMap selected={selected} choose={s => navigate({ to: '/jalan', replace: true, search: { street: s.slug } })} />
+      <dialog className="sg-dialog" ref={list} aria-label={label}>
+        <div className="sg-row"><b>{label}</b><button aria-label={ms ? 'Tutup' : 'Close'} onClick={() => list.current?.close()}><RiCloseLine /></button></div>
+        {streets.map(s => <Link key={s.slug} to="/jalan/$slug" params={{ slug: s.slug }}>
+          {streetName(s)} <small>· {cityOf(s)} {s.soon && (ms ? '· Menyusul' : '· Soon')}</small>
+        </Link>)}
+        <details className="world-catalog">
+          <summary>Khazanah sejarah · {catalog.entries.length} tokoh</summary>
+          {catalog.entries.map(entry => <div key={entry.id}>
+            <Link to="/tokoh/$profile" params={{ profile: tokoh[entry.id].uuid }}>{entry.name}</Link>
+            {entry.facts.map((fact, i) => <p key={i}>{fact.text} {fact.editorial && <small>· Sumber tambahan</small>} <a href={fact.source} target="_blank" rel="noopener noreferrer">Sumber</a></p>)}
+          </div>)}
+          <p className="note">{catalog.candidateCount} jalan dalam senarai penyelidikan.</p>
+        </details>
+      </dialog>
+    </section>
   )
 }
