@@ -2,7 +2,6 @@ import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { Shell } from '../components/Shell'
 import { UIProvider } from '../components/ui'
-import pilotCss from '../pilot.css?url'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -10,7 +9,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { name: 'theme-color', content: '#f7f3e9' },
+      { name: 'theme-color', content: '#000e7e' },
       { title: 'streetgram × Jalan Malaysia' },
       {
         name: 'description',
@@ -20,7 +19,6 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
-      { rel: 'stylesheet', href: pilotCss },
       { rel: 'icon', type: 'image/png', href: '/img/mark.png' },
     ],
   }),
