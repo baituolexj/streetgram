@@ -7,7 +7,8 @@ import { useUI } from '../components/ui'
 import leafletCss from 'leaflet/dist/leaflet.css?url'
 import petaCss from '../peta.css?url'
 import { streets, streetName } from '../data/streets'
-import { tokoh } from '../data/tokoh'
+import { tokoh, tokohList } from '../data/tokoh'
+import { seo } from '../lib/seo'
 
 const open = streets.filter(s => s.tokoh)
 const cities = [...new Set(open.map(cityOf))]
@@ -18,7 +19,14 @@ export const Route = createFileRoute('/jalan/')({
     if (street) return { street: street.slug }
     return typeof s.city === 'string' && cities.includes(s.city) ? { city: s.city } : {}
   },
-  head: () => ({ meta: [{ title: 'Peta · streetgram' }], links: [{ rel: 'stylesheet', href: leafletCss }, { rel: 'stylesheet', href: petaCss }] }),
+  head: () => {
+    const { meta, links } = seo({
+      title: 'Peta Nama Jalan Bersejarah di Malaysia · streetgram',
+      description: `Peta jalan yang dinamakan sempena tokoh seperti ${tokohList.slice(0, 3).map((t) => t.name).join(', ')} dan lain-lain. Ketahui siapa di sebalik setiap nama jalan.`,
+      path: '/jalan',
+    })
+    return { meta, links: [{ rel: 'stylesheet', href: leafletCss }, { rel: 'stylesheet', href: petaCss }, ...links] }
+  },
   loader: () => loadWorldMap(),
   component: JalanIndex,
 })

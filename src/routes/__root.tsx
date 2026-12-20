@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { Shell } from '../components/Shell'
 import { UIProvider } from '../components/ui'
 import appCss from '../styles.css?url'
+import { SITE_NAME, websiteJsonLd } from '../lib/seo'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -10,12 +11,13 @@ export const Route = createRootRoute({
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { name: 'theme-color', content: '#000e7e' },
-      { title: 'streetgram × Jalan Malaysia' },
+      { title: SITE_NAME },
       {
         name: 'description',
         content: 'Siapa di sebalik nama jalan di Kuala Lumpur? Kenali tokoh, tonton filem pendek, dan lihat jalan itu dulu dan kini.',
       },
-      { property: 'og:site_name', content: 'streetgram × Jalan Malaysia' },
+      { property: 'og:site_name', content: SITE_NAME },
+      websiteJsonLd,
     ],
     links: [
       { rel: 'stylesheet', href: appCss },

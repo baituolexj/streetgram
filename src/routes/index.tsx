@@ -7,9 +7,15 @@ import { useUI } from '../components/ui'
 import { tokoh } from '../data/tokoh'
 import { feedAt, type FeedPhoto, type FeedStatus } from '../data/feed'
 import { loadNpcFeed } from '../lib/npc.functions'
+import { seo } from '../lib/seo'
 
 export const Route = createFileRoute('/')({
-  head: () => ({ meta: [{ property: 'og:image', content: '/img/yap-jalan.jpg' }] }),
+  head: () =>
+    seo({
+      title: 'Jalan Malaysia: Siapa di Sebalik Nama Jalan di KL?',
+      description: 'Siapa di sebalik nama jalan di Kuala Lumpur? Kenali tokoh, tonton filem pendek, dan lihat jalan itu dulu dan kini.',
+      path: '/',
+    }),
   loader: () => loadNpcFeed(),
   component: Home,
 })
