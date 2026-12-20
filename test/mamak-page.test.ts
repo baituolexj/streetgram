@@ -26,7 +26,15 @@ describe('Mamak public page', () => {
     expect(html).toContain('id="roster-open"')
     expect(html).toContain('id="latest"')
     expect(html).toContain('Demo berskrip')
-    expect(html).not.toMatch(/(?:src|href)="https?:/)
+    expect(html.replace(/<link rel="canonical"[^>]*>/, '')).not.toMatch(/(?:src|href)="https?:/)
+  })
+
+  it('tells search engines what the page is and where it lives', () => {
+    const html = renderMamakPage()
+    expect(html).toContain('<title>Mamak Hujan: Lepak Bersama Tokoh Nama Jalan KL</title>')
+    expect(html).toContain('<link rel="canonical" href="https://streetgram.liongkj.com/mamak"/>')
+    expect(html).toContain('<meta property="og:image" content="https://streetgram.liongkj.com/img/yap-jalan.jpg"/>')
+    expect(html).toMatch(/<meta name="description" content="Kedai mamak fiksyen/)
   })
 
   it('preserves a roster label as data without letting it break out of the script tag', () => {
