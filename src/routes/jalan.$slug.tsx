@@ -1,10 +1,13 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
-import { useState } from 'react'
-import { Plate } from '../components/ui'
+import { useRef, useState } from 'react'
+import { RiCompass3Line, RiArrowRightSLine, RiArrowRightUpLine, RiCameraLine, RiHistoryLine, RiImageLine, RiMapPinLine } from 'react-icons/ri'
+import streetCss from '../street.css?url'
+import { Plate, useUI } from '../components/ui'
 import { ReelPoster } from '../components/ReelPoster'
 import { RealPhotos } from '../components/RealPhotos'
 import { UploadBox } from '../components/UploadBox'
-import { mapsLink, streetBySlug, streetViewEmbed, streetName, type Street } from '../data/streets'
+import { data } from '../data/episodes'
+import { coverPhoto, streetStories, locationLink, mapsLink, streetBySlug, streetViewEmbed, streetName, type Street } from '../data/streets'
 import { photoPosts, tokoh } from '../data/tokoh'
 
 // Public Maps Embed API key. Restrict it to your domains in Google Cloud.
@@ -20,10 +23,11 @@ export const Route = createFileRoute('/jalan/$slug')({
     if (!s) return {}
     const name = streetName(s)
     return {
+      links: [{ rel: 'stylesheet', href: streetCss }],
       meta: [
         { title: `${name} · streetgram` },
         { property: 'og:title', content: `${name}: siapa di sebalik nama jalan ini?` },
-        ...(s.standIn ? [{ property: 'og:image', content: s.standIn }] : []),
+        ...(s.tokoh ? [{ property: 'og:image', content: coverPhoto(streetStories[s.tokoh]) }] : []),
       ],
     }
   },
@@ -31,71 +35,89 @@ export const Route = createFileRoute('/jalan/$slug')({
 })
 
 function Cover({ s }: { s: Street }) {
-  const [side, setSide] = useState<'now' | 'old'>('now')
+  const { lang } = useUI()
+  const ms = lang === 'ms'
+  const [side, setSide] = useState<'now' | 'old' | 'pano'>('now')
+  const touch = useRef<{ x: number; y: number } | null>(null)
+  const story = streetStories[s.tokoh!]
+  const old = side === 'old'
+  const camera = s.view && EMBED_KEY ? streetViewEmbed(s.view, EMBED_KEY) : null
   return (
-    <div className="cover">
-      <div className="half now" hidden={side !== 'now'}>
-        {s.view && EMBED_KEY ? (
-          <iframe
-            src={streetViewEmbed(s.view, EMBED_KEY)}
-            title={`Street View ${streetName(s)}`}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
-        ) : (
-          s.standIn && <img src={s.standIn} alt="" />
-        )}
-        <span className="lab">KINI</span>
-        <a className="sv" href={mapsLink(s)} target="_blank" rel="noopener">
-          ⟳ Street View
-        </a>
-        {!(s.view && EMBED_KEY) && <span className="stand">Gambar sementara. Street View langsung akan dipaparkan di sini.</span>}
-      </div>
-      <div className="half old" hidden={side !== 'old'}>
-        {s.old ? <img src={s.old.src} alt={`${streetName(s)} dahulu`} style={{ filter: 'none' }} /> : s.standIn && <img src={s.standIn} alt="" />}
-        <span className="lab">DULU{s.renamed ? ` · sebelum ${s.renamed}` : ''}</span>
-        <span className="stand">
-          {s.old ? (
-            <>
-              {`${s.old.credit}${s.old.year ? ' · ' + s.old.year : ''} · `}
-              {s.old.href ? (
-                <a href={s.old.href} target="_blank" rel="noopener" style={{ color: 'inherit' }}>
-                  {s.old.licence}
-                </a>
-              ) : (
-                s.old.licence
-              )}
-            </>
-          ) : (
-            'Foto lama belum ada. Ada gambar lama jalan ini? Hantar di bawah.'
-          )}
-        </span>
-      </div>
-      <div className="div" />
-      {s.oldName && (
-        <div className="names">
-          <div />
-          <div hidden={side !== 'old'}>
-            <span className="plate oldplate">
-              <span>{s.oldName}</span>
-            </span>
-          </div>
+    <>
+      <div className="street-heading">
+        <Link to="/jalan" search={{ street: s.slug }}>
+          <RiMapPinLine aria-hidden />{s.city ?? 'Kuala Lumpur'}<RiArrowRightSLine aria-hidden />
+        </Link>
+        <div className="street-switch" role="group" aria-label={ms ? 'Zaman' : 'Period'}
+          onKeyDown={e => {
+            if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+            e.preventDefault()
+            const next = e.key === 'ArrowRight'
+            setSide(next ? 'old' : 'now')
+            e.currentTarget.querySelectorAll('button')[Number(next)].focus()
+          }}>
+          <button aria-pressed={!old} onClick={() => setSide('now')}>{ms ? 'Kini' : 'Now'}</button>
+          <button aria-pressed={old} onClick={() => setSide('old')}>{ms ? 'Dulu' : 'Then'}</button>
         </div>
-      )}
-      <div className="ctabs">
-        <button aria-pressed={side === 'now'} onClick={() => setSide('now')}>
-          Kini
-        </button>
-        <button aria-pressed={side === 'old'} onClick={() => setSide('old')}>
-          Dulu
-        </button>
       </div>
-    </div>
+      <h1>{streetName(s)}</h1>
+      <div className="street-scene" aria-live="polite"
+        onTouchStart={e => {
+          const t = e.touches[0]
+          touch.current = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null
+        }}
+        onTouchCancel={() => { touch.current = null }}
+        onTouchEnd={e => {
+          const start = touch.current
+          touch.current = null
+          if (!start || side === 'pano') return
+          const dx = e.changedTouches[0].clientX - start.x
+          const dy = e.changedTouches[0].clientY - start.y
+          if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) setSide(dx < 0 ? 'old' : 'now')
+        }}>
+        {old ? (
+          <div className="street-history">
+            {s.old && <img src={s.old.src} alt={story.title} />}
+            <div>
+              <small><RiHistoryLine aria-hidden />{s.oldName ? (ms ? 'Nama dahulu' : 'Former name') : (ms ? 'Catatan sejarah' : 'History')}</small>
+              <h2>{story.title}</h2>
+              <p>{story.note[lang]}</p>
+              <a href={story.source.href} target="_blank" rel="noopener">{ms ? 'Sumber' : 'Source'} · {story.source.site} <RiArrowRightUpLine aria-hidden /></a>
+              {s.old && <a href={s.old.href} target="_blank" rel="noopener">{s.old.credit} · {s.old.licence} <RiArrowRightUpLine aria-hidden /></a>}
+            </div>
+          </div>
+        ) : (
+          <>
+            {side === 'pano' && camera ? (
+              <iframe title={`Street View · ${streetName(s)}`} src={camera}
+                referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+            ) : (
+              <figure>
+                <img src={coverPhoto(story)} alt={story.caption[lang]} fetchPriority="high" />
+                <figcaption><a href="/img/CREDITS.txt" target="_blank" rel="noopener"><RiCameraLine aria-hidden />{story.caption[lang]}</a></figcaption>
+              </figure>
+            )}
+            <div className="street-tools">
+              {camera ? <button className="panorama" aria-pressed={side === 'pano'}
+                onClick={() => setSide(side === 'pano' ? 'now' : 'pano')}>
+                {side === 'pano' ? <><RiImageLine aria-hidden />{ms ? 'Lihat foto' : 'Show photo'}</> : <><RiCompass3Line aria-hidden />Street View</>}
+              </button> : (
+                <a className="panorama" href={mapsLink(s)} target="_blank" rel="noopener">
+                  Street View <RiArrowRightUpLine aria-hidden />
+                </a>
+              )}
+              <a href={locationLink(s)} target="_blank" rel="noopener">Google Maps <RiArrowRightUpLine aria-hidden /></a>
+            </div>
+          </>
+        )}
+      </div>
+    </>
   )
 }
 
 function StreetPage() {
+  const { lang } = useUI()
+  const ms = lang === 'ms'
   const { slug } = Route.useParams()
   const s = streetBySlug(slug)!
   if (s.soon || !s.tokoh)
@@ -113,41 +135,47 @@ function StreetPage() {
       </section>
     )
   const t = tokoh[s.tokoh]
+  const { contribution } = data.episodes.find(e => e.id === t.id)!
   const here = photoPosts.filter((p) => p.street === s.slug)
   return (
-    <>
+    <article className="street-page" key={s.slug}>
       <Cover s={s} />
-      <section className="sinfo">
-        <h1>{streetName(s)}</h1>
-        <div className="note">
-          {s.city ?? 'Kuala Lumpur'} · {here.length} hantaran · 1 reel
+      <Link className="street-person" to="/tokoh/$profile" params={{ profile: t.uuid }}>
+        <img src={t.avatar} alt="" />
+        <div>
+          <small>{ms ? 'Dinamakan sempena' : 'Named after'}</small>
+          <b>{t.name}</b>
+          {ms && <span>{s.line}</span>}
         </div>
-        <Link className="named" to="/tokoh/$profile" params={{ profile: t.uuid }}>
-          <img src={t.avatar} alt="" />
-          <div>
-            <b>Dinamakan sempena {t.name}</b>
-            <small>{s.line}</small>
-          </div>
-        </Link>
-        <RealPhotos street={s.slug} />
-        <UploadBox street={s.slug} />
-        <div className="sec">
-          Di jalan ini <span>Hantaran dan reel</span>
-        </div>
-        <div className="grid">
+        <RiArrowRightSLine aria-hidden />
+      </Link>
+      <div className="street-posts">
+        <h2>{ms ? 'Di jalan ini' : 'On this street'}</h2>
+        <details>
+          <summary><RiCameraLine aria-hidden />{ms ? 'Kongsi foto' : 'Share photo'}</summary>
+          <UploadBox street={s.slug} />
+        </details>
+        <div className={here.length ? 'grid' : 'grid street-episode'}>
           <ReelPoster person={t} layout="grid" />
-          {here.map((p) => (
+          {!here.length && <div>
+            <h3>{contribution.title[lang]}</h3>
+            <p>{contribution.body[lang]}</p>
+          </div>}
+          {here.map(p => (
             <Link key={p.id} to="/p/$id" params={{ id: p.id }} className="gridlink" style={{ backgroundImage: `url(${p.image})` }} aria-label={p.alt} />
           ))}
         </div>
-        <div className="sec">Jalan berdekatan</div>
-        <div className="chips">
-          {s.near.map((n) => {
-            const x = streetBySlug(n)
-            return x ? <Plate key={n} name={x.plate} kind={x.kind} to={n} /> : null
-          })}
-        </div>
-      </section>
-    </>
+        <RealPhotos street={s.slug} />
+        {s.near.length > 0 && <>
+          <h2>{ms ? 'Jalan berdekatan' : 'Nearby streets'}</h2>
+          <div className="chips">
+            {s.near.map(n => {
+              const x = streetBySlug(n)
+              return x ? <Plate key={n} name={x.plate} kind={x.kind} to={n} /> : null
+            })}
+          </div>
+        </>}
+      </div>
+    </article>
   )
 }

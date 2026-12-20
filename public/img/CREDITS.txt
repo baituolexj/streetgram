@@ -49,6 +49,8 @@ melaka.jpg • Stadhuys in Perspective. Bhirom Sughontha, CC BY-SA 4.0.
 https://commons.wikimedia.org/wiki/File:Stadhuys_in_Perspective.JPG
 https://creativecommons.org/licenses/by-sa/4.0/
 
+The street-*.jpg photos below also appear resized in /img/wide/ with the same names and licences.
+
 street-yap.jpg • Jalan Tun H S Lee-Jalan Yap Ah Loy-Lebuh Pasar Besar, central Kuala Lumpur.jpg. Two hundred percent, CC BY-SA 3.0.
 https://commons.wikimedia.org/wiki/File:Jalan_Tun_H_S_Lee-Jalan_Yap_Ah_Loy-Lebuh_Pasar_Besar%2C_central_Kuala_Lumpur.jpg
 https://creativecommons.org/licenses/by-sa/3.0/
@@ -66,3 +68,15 @@ https://commons.wikimedia.org/wiki/File:Jalan_Tun_Sambanthan%2C_Kuala_Lumpur_202
 https://creativecommons.org/publicdomain/zero/1.0/
 
 ada-kerja-tak-{bm,zh}-{2,3}.jpg • Jalan Malaysia, Ada Kerja Tak? Malay and Chinese editions, first two story pages after the cover.
+
+street-adnan.jpg • Fui Chiu Association Building, Seremban. AyyanD, CC BY-SA 4.0. Resized.
+https://commons.wikimedia.org/wiki/File:Fui_Chiu_Association_Building%2C_Seremban.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+street-lim.jpg • Lim Chong Eu Expressway (facing south). HundenvonPenang, CC BY-SA 4.0. Resized.
+https://commons.wikimedia.org/wiki/File:Lim_Chong_Eu_Expressway%28facing_south%29.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+street-munshi.jpg • Jalan Munshi Abdullah, Melaka (211112). *angys*, CC BY-SA 4.0. Resized.
+https://commons.wikimedia.org/wiki/File:Jalan_Munshi_Abdullah%2C_Melaka_%28211112%29.jpg
+https://creativecommons.org/licenses/by-sa/4.0/

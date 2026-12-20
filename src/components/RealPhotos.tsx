@@ -8,7 +8,7 @@ interface Photo {
   licence: string
 }
 
-// Approved crowdsourced photos for a street. Empty state invites uploads.
+// Approved crowdsourced photos for a street.
 export function RealPhotos({ street }: { street: string }) {
   const [photos, setPhotos] = useState<Photo[] | null>(null)
   useEffect(() => {
@@ -17,34 +17,29 @@ export function RealPhotos({ street }: { street: string }) {
       .then((j: { photos?: Photo[] }) => setPhotos(j.photos || []))
       .catch(() => setPhotos([]))
   }, [street])
+  if (!photos?.length) return null
   return (
     <>
       <div className="sec">
-        Foto sebenar <span>dari orang ramai · disemak</span>
+        Foto komuniti <span>dari orang ramai · disemak</span>
       </div>
-      {photos === null ? (
-        <p className="note">Memuat…</p>
-      ) : photos.length === 0 ? (
-        <p className="note">Belum ada foto sebenar untuk jalan ini. Jadilah yang pertama.</p>
-      ) : (
-        <div className="rphotos">
-          {photos.map((p) => (
-            <figure key={p.key}>
-              <img
-                src={photoSrc(p.key, 640)}
-                srcSet={photoSrcSet(p.key)}
-                sizes="(max-width: 700px) 50vw, 240px"
-                alt={`Foto oleh ${p.credit || 'penyumbang'}`}
-                loading="lazy"
-              />
-              <figcaption>
-                <b>{p.credit || 'Penyumbang'}</b>
-                {p.year ? ` · ${p.year}` : ''} · {p.licence}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      )}
+      <div className="rphotos">
+        {photos.map((p) => (
+          <figure key={p.key}>
+            <img
+              src={photoSrc(p.key, 640)}
+              srcSet={photoSrcSet(p.key)}
+              sizes="(max-width: 700px) 50vw, 240px"
+              alt={`Foto oleh ${p.credit || 'penyumbang'}`}
+              loading="lazy"
+            />
+            <figcaption>
+              <b>{p.credit || 'Penyumbang'}</b>
+              {p.year ? ` · ${p.year}` : ''} · {p.licence}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </>
   )
 }

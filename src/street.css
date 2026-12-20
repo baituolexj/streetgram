@@ -1,0 +1,147 @@
+#view:has(> .street-page) { max-width: none }
+.street-page {
+  --accent: #923829;
+  --inset: 0px;
+  --scene: clamp(320px, 36vw, 434px);
+  --serif: 'Peta Serif', Georgia, serif;
+  color: #251e18;
+}
+.street-heading, .street-switch, .street-tools, .street-person, .street-history small,
+.street-posts summary, .street-heading a, .street-scene a, .street-tools button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.street-heading, .street-tools { justify-content: space-between }
+.street-heading { padding: 4px var(--inset) }
+.street-heading a, .street-posts summary {
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--accent);
+  text-decoration: none;
+}
+.street-page svg { flex-shrink: 0; font-size: 19px }
+.street-switch { gap: 0; padding: 3px; background: #eee5d1; border-radius: 30px }
+.street-switch button {
+  border: none;
+  background: transparent;
+  border-radius: 24px;
+  min-width: 75px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.street-switch [aria-pressed=true], .street-tools button { color: white; background: var(--accent) }
+.street-page h1, .street-page h2, .street-person b {
+  margin: 0;
+  font: 650 26px/1.06 var(--serif);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.street-page h1 { margin: 7px var(--inset) 20px; font-size: clamp(34px, 5vw, 57px) }
+.street-scene { touch-action: pan-y pinch-zoom }
+.street-scene figure, .street-scene iframe {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--scene);
+  margin: 0;
+  border: 0;
+  background: var(--paper);
+}
+.street-scene img { width: 100%; height: 100%; object-fit: cover }
+.street-scene a { font-size: 13px; font-weight: 600; text-underline-offset: 3px; min-height: 40px }
+.street-scene figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 34px 16px 4px;
+  color: white;
+  background: linear-gradient(transparent, #100b08db);
+}
+.street-scene figcaption a { width: fit-content; text-decoration: none; font-size: 12px }
+.street-tools { padding: 12px var(--inset); flex-wrap: wrap }
+.street-tools a { color: #433f39; text-decoration: none }
+.street-tools .panorama {
+  border: 0;
+  border-radius: 30px;
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 650;
+}
+.street-history {
+  min-height: calc(var(--scene) + 68px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  padding: clamp(22px, 5vw, 56px);
+  background: repeating-linear-gradient(0deg, transparent 0 30px, #86684513 30px 31px), #f0e5cb;
+  border-block: 4px double #a68356;
+  color: #482d1a;
+}
+.street-history > div { max-width: 55ch }
+.street-history img { position: absolute; inset: 0; z-index: -2 }
+.street-history:has(img) { color: white; align-items: end }
+.street-history:has(img)::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#130a0120, #130a01ef 80%) }
+.street-history small, .street-person small {
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  font: 700 11px/1.5 system-ui;
+}
+.street-history h2 { font-size: clamp(33px, 5vw, 58px); margin-top: 14px }
+.street-history p { margin: 16px 0; font: 450 clamp(18px, 2vw, 23px)/1.46 var(--serif) }
+.street-history a { width: fit-content }
+.street-person {
+  border-block: 1px solid #cdbfa2;
+  padding: 21px 0;
+  margin: 0 var(--inset);
+  gap: 16px;
+  text-decoration: none;
+}
+.street-person img { width: 68px; height: 68px; object-fit: cover; border-radius: 50% }
+.street-person small { color: var(--accent) }
+.street-person b { display: block; margin: 3px 0 6px }
+.street-person span { display: block; color: #524c43; font-size: 15px; line-height: 1.45 }
+.street-person svg { margin-left: auto; font-size: 24px }
+.street-posts { padding: 0 var(--inset) }
+.street-posts h2 { margin: 24px 0 14px }
+.street-posts h2:first-child { display: inline-block; margin-right: 12px }
+.street-posts details { display: inline }
+.street-posts summary { cursor: pointer; float: right; margin-top: 16px }
+.street-posts details[open] summary { text-decoration: underline }
+.street-posts details form, .street-posts .grid { clear: both }
+.street-posts .grid { gap: 6px }
+.street-posts .grid .gridlink { outline: none; border-radius: 4px }
+.street-posts .grid .gridlink:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px }
+.street-page a:hover, .street-posts summary:hover { text-decoration: underline }
+@media(max-width:700px) {
+  .street-page { --inset: 16px; --scene: clamp(300px, 84vw, 410px) }
+  .street-heading { padding-top: 12px }
+  .street-switch button { min-width: 60px }
+  .street-heading a { gap: 3px; font-size: 13px }
+  .street-page h1 { margin-block: 6px 15px; font-size: clamp(30px, 8.6vw, 44px) }
+  .street-person { padding: 16px 0; gap: 10px }
+  .street-person img { width: 50px; height: 50px }
+  .street-person b, .street-posts h2 { font-size: 22px }
+  .street-person span { font-size: 14px }
+  .street-posts .grid { gap: 4px }
+}
+.street-posts .street-episode {
+  grid-template-columns: clamp(110px, 26vw, 156px) 1fr;
+  align-items: center;
+  gap: clamp(14px, 4vw, 32px);
+}
+.street-episode .reel-poster.tall { grid-row: auto; aspect-ratio: 9/16; min-height: 0 }
+.street-episode h3 { font: 650 clamp(18px, 2.5vw, 27px)/1.15 var(--serif); margin: 0 }
+.street-episode p { font-size: clamp(14px, 1.6vw, 17px); margin: 9px 0 0; max-width: 52ch }
+.street-person img { flex-shrink: 0 }
+.street-person > div { flex: 1 }
+@media(max-width:360px) {
+  .street-heading { gap: 2px }
+  .street-heading a { font-size: 12px }
+  .street-switch button { min-width: 53px }
+}

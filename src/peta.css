@@ -1,10 +1,3 @@
-@font-face {
-  font-family: 'Peta Serif';
-  src: url('@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2') format('woff2');
-  font-weight: 200 900;
-  font-display: swap;
-}
-
 #view:has(> .sg-atlas) { max-width: none }
 .sg-atlas {
   --peta-paper: #f7f3e9;
