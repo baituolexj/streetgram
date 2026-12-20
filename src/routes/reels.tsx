@@ -1,3 +1,4 @@
+import { Tanya } from '../components/Tanya'
 import { useEffect, useRef, useState } from 'react'
 import { RiGridLine } from 'react-icons/ri'
 import { productById } from '../data/products'
@@ -18,6 +19,7 @@ function Reels() {
   return (
     <>
       <PilotReel />
+      <Tanya />
       <section className="sinfo" id="galeri">
         <div className="reels-heading">
           <h1>Reels</h1>

@@ -1,3 +1,4 @@
+import { Tanya } from '../components/Tanya'
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { useState } from 'react'
 import { StreetCarousel } from '../components/StreetStory'
@@ -126,6 +127,7 @@ function StreetPage() {
             <Link to="/reels"><RiMovieLine />{ms ? 'Tonton Reel' : 'Watch Reel'} · P. Ramlee</Link>
             <a href={mapsLink(s)} target="_blank" rel="noopener">Street View ↗</a>
           </div>
+          <Tanya />
         </>
       ) : <Cover s={s} />}
       <section className="sinfo">

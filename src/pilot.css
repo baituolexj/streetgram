@@ -140,3 +140,18 @@ body:has(.sg-dialog[open]) { overflow: hidden }
 @media (prefers-reduced-motion: reduce) {
   .sg *, .sg *::before, .sg *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
 }
+
+.tanya { padding: 6px 14px; font: 500 16px/1.4 var(--serif) }
+.tanya > button { background: none; border: 0; color: var(--red); display: flex; gap: 8px; align-items: center; padding: 0; min-height: 44px }
+.tanya .sg-dialog { width: min(94vw, 490px); font-size: 16px }
+.tanya .sg-row strong { font-size: 23px; letter-spacing: -.03em }
+.tanya p { margin: 0 0 12px }
+.tanya-demo { color: #6c5143; font-size: 14px }
+.tanya-options button { width: 100%; text-align: left; border-top: 1px solid var(--line); color: var(--red); padding: 8px 0 }
+.tanya form { margin-top: 12px; display: grid; gap: 6px }
+.tanya textarea { padding: 9px; border: 1px solid #90816f; border-radius: 6px; background: #fffdf7; resize: vertical; font: inherit }
+.tanya form button { background: var(--red); color: white; padding: 8px 20px; border-radius: 24px; justify-self: end }
+.tanya button:disabled { opacity: .55; cursor: default }
+.tanya [role=status]:not(:empty) { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px }
+.tanya [role=status] b { display: block; font-size: 14px; margin: 0 0 4px }
+.tanya [role=status] a { color: var(--red); font-size: 14px; text-decoration: underline }

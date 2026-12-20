@@ -16,6 +16,7 @@ import { Route as ReelsRouteImport } from './routes/reels'
 import { Route as ApiNpcMediaRouteImport } from './routes/api/npc-media'
 import { Route as ApiPhotosRouteImport } from './routes/api/photos'
 import { Route as ApiReelsRouteImport } from './routes/api/reels'
+import { Route as ApiTanyaRouteImport } from './routes/api/tanya'
 import { Route as ApiUploadsRouteImport } from './routes/api/uploads'
 import { Route as ApiVideoRouteImport } from './routes/api/video'
 import { Route as JalanIndexRouteImport } from './routes/jalan.index'
@@ -63,6 +64,11 @@ const ApiPhotosRoute = ApiPhotosRouteImport.update({
 const ApiReelsRoute = ApiReelsRouteImport.update({
   id: '/api/reels',
   path: '/api/reels',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTanyaRoute = ApiTanyaRouteImport.update({
+  id: '/api/tanya',
+  path: '/api/tanya',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiUploadsRoute = ApiUploadsRouteImport.update({
@@ -139,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/api/npc-media': typeof ApiNpcMediaRoute
   '/api/photos': typeof ApiPhotosRoute
   '/api/reels': typeof ApiReelsRoute
+  '/api/tanya': typeof ApiTanyaRoute
   '/api/uploads': typeof ApiUploadsRoute
   '/api/video': typeof ApiVideoRoute
   '/jalan/$slug': typeof JalanSlugRoute
@@ -161,6 +168,7 @@ export interface FileRoutesByTo {
   '/api/npc-media': typeof ApiNpcMediaRoute
   '/api/photos': typeof ApiPhotosRoute
   '/api/reels': typeof ApiReelsRoute
+  '/api/tanya': typeof ApiTanyaRoute
   '/api/uploads': typeof ApiUploadsRoute
   '/api/video': typeof ApiVideoRoute
   '/jalan/$slug': typeof JalanSlugRoute
@@ -184,6 +192,7 @@ export interface FileRoutesById {
   '/api/npc-media': typeof ApiNpcMediaRoute
   '/api/photos': typeof ApiPhotosRoute
   '/api/reels': typeof ApiReelsRoute
+  '/api/tanya': typeof ApiTanyaRoute
   '/api/uploads': typeof ApiUploadsRoute
   '/api/video': typeof ApiVideoRoute
   '/jalan/$slug': typeof JalanSlugRoute
@@ -208,6 +217,7 @@ export interface FileRouteTypes {
     | '/api/npc-media'
     | '/api/photos'
     | '/api/reels'
+    | '/api/tanya'
     | '/api/uploads'
     | '/api/video'
     | '/jalan/$slug'
@@ -230,6 +240,7 @@ export interface FileRouteTypes {
     | '/api/npc-media'
     | '/api/photos'
     | '/api/reels'
+    | '/api/tanya'
     | '/api/uploads'
     | '/api/video'
     | '/jalan/$slug'
@@ -252,6 +263,7 @@ export interface FileRouteTypes {
     | '/api/npc-media'
     | '/api/photos'
     | '/api/reels'
+    | '/api/tanya'
     | '/api/uploads'
     | '/api/video'
     | '/jalan/$slug'
@@ -275,6 +287,7 @@ export interface RootRouteChildren {
   ApiNpcMediaRoute: typeof ApiNpcMediaRoute
   ApiPhotosRoute: typeof ApiPhotosRoute
   ApiReelsRoute: typeof ApiReelsRoute
+  ApiTanyaRoute: typeof ApiTanyaRoute
   ApiUploadsRoute: typeof ApiUploadsRoute
   ApiVideoRoute: typeof ApiVideoRoute
   JalanSlugRoute: typeof JalanSlugRoute
@@ -339,6 +352,13 @@ declare module '@tanstack/react-router' {
       path: '/api/reels'
       fullPath: '/api/reels'
       preLoaderRoute: typeof ApiReelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/tanya': {
+      id: '/api/tanya'
+      path: '/api/tanya'
+      fullPath: '/api/tanya'
+      preLoaderRoute: typeof ApiTanyaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/uploads': {
@@ -443,6 +463,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiNpcMediaRoute: ApiNpcMediaRoute,
   ApiPhotosRoute: ApiPhotosRoute,
   ApiReelsRoute: ApiReelsRoute,
+  ApiTanyaRoute: ApiTanyaRoute,
   ApiUploadsRoute: ApiUploadsRoute,
   ApiVideoRoute: ApiVideoRoute,
   JalanSlugRoute: JalanSlugRoute,
