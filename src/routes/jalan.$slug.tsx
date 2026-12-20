@@ -1,5 +1,5 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
-import { useRef, useState } from 'react'
+import { Fragment, useRef, useState } from 'react'
 import { RiCompass3Line, RiArrowRightSLine, RiArrowRightUpLine, RiCameraLine, RiHistoryLine, RiImageLine, RiMapPinLine } from 'react-icons/ri'
 import streetCss from '../street.css?url'
 import { Plate, useUI } from '../components/ui'
@@ -9,6 +9,7 @@ import { UploadBox } from '../components/UploadBox'
 import { data } from '../data/episodes'
 import { coverPhoto, streetStories, locationLink, mapsLink, streetBySlug, streetViewEmbed, streetName, type Street } from '../data/streets'
 import { photoPosts, tokoh } from '../data/tokoh'
+import { seo, streetPage } from '../lib/seo'
 
 // Public Maps Embed API key. Restrict it to your domains in Google Cloud.
 const EMBED_KEY = import.meta.env.VITE_GMAPS_EMBED_KEY as string | undefined
@@ -21,15 +22,8 @@ export const Route = createFileRoute('/jalan/$slug')({
   head: ({ params }) => {
     const s = streetBySlug(params.slug)
     if (!s) return {}
-    const name = streetName(s)
-    return {
-      links: [{ rel: 'stylesheet', href: streetCss }],
-      meta: [
-        { title: `${name} · streetgram` },
-        { property: 'og:title', content: `${name}: siapa di sebalik nama jalan ini?` },
-        ...(s.tokoh ? [{ property: 'og:image', content: coverPhoto(streetStories[s.tokoh]) }] : []),
-      ],
-    }
+    const { meta, links } = seo(streetPage(s))
+    return { meta, links: [{ rel: 'stylesheet', href: streetCss }, ...links] }
   },
   component: StreetPage,
 })
@@ -146,7 +140,8 @@ function StreetPage() {
       </section>
     )
   const t = tokoh[s.tokoh]
-  const { contribution } = data.episodes.find(e => e.id === t.id)!
+  const episode = data.episodes.find(e => e.id === t.id)!
+  const { contribution } = episode
   const here = photoPosts.filter((p) => p.street === s.slug)
   return (
     <article className="street-page" key={s.slug}>
@@ -160,6 +155,23 @@ function StreetPage() {
         </div>
         <RiArrowRightSLine aria-hidden />
       </Link>
+      <section className="street-about">
+        <h2>{ms ? `Siapa ${t.name}?` : `Who was ${t.name}?`}</h2>
+        <ol>
+          {episode.timeline.map((e, i) => <li key={i}><b>{e.year}</b>{e[lang]}</li>)}
+        </ol>
+        <p>
+          {ms ? 'Sumber' : 'Sources'}:{' '}
+          {episode.sources.map((src, i) => (
+            <Fragment key={src.href}>{i > 0 && ' · '}<a href={src.href} target="_blank" rel="noopener">{src.label[lang]}</a></Fragment>
+          ))}
+        </p>
+        {t.reel.youtube && (
+          <a href={t.reel.youtube} target="_blank" rel="noopener">
+            {ms ? `Tonton kisah ${t.name} di YouTube Shorts` : `Watch ${t.name}'s story on YouTube Shorts`} <RiArrowRightUpLine aria-hidden />
+          </a>
+        )}
+      </section>
       <div className="street-posts">
         <h2>{ms ? 'Di jalan ini' : 'On this street'}</h2>
         <details>
