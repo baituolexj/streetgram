@@ -85,6 +85,7 @@ export const products: Product[] = [
     id: 'kita-buat-sendiri',
     kind: 'comic',
     title: 'Kita Buat Sendiri!',
+    tokoh: 'chansowlin',
     price: 'RM 7.99',
     url: 'https://baituolexj.gumroad.com/l/fqkwfc',
     image: '/img/kita-buat-sendiri.png',
@@ -115,6 +116,10 @@ export const products: Product[] = [
     alt: { ms: 'Contoh kad 01 dengan tiga petunjuk tentang jalan di KL', en: 'Sample card 01 with three clues about a KL street' },
   },
 ]
+
+// Only promote comics with a published listing. Checkout overrides still resolve in Kedai.
+export const publishedComic = (handle: string) =>
+  products.find((p) => p.kind === 'comic' && p.tokoh === handle && p.url)
 
 export const productIds = products.map((p) => p.id)
 export const productById = (id?: string) => products.find((p) => p.id === id)

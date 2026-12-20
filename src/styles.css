@@ -383,3 +383,22 @@ body:has(.reel-viewer[open]){overflow:hidden}
 .world-catalog summary { font-weight:600; cursor:pointer; }
 .world-catalog > div { margin-top:12px; padding-top:10px; border-top:1px solid #8bc6a8; }
 .world-catalog p { margin:5px 0; font-size:.84rem; line-height:1.5; }
+
+/* Matching comics on Reels, profiles and the selected shop shelf. */
+.comic-link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:#f3cf3f;color:var(--ink);border:2px solid var(--ink);border-radius:8px;text-decoration:none;font-weight:700}
+.comic-link:hover,.comic-link:focus-visible{text-decoration:underline}
+.reel-entry .comic-link{margin-top:6px}
+.reel-viewer:has(.comic-link){width:min(100%,max(280px,calc((100dvh - 100px) * 9 / 16)))}
+.reel-viewer:has(.comic-link) :is(video,.reel-error){max-height:calc(100dvh - 100px)}
+.reel-viewer .comic-link{border-radius:0}
+.comic-focus{display:grid;gap:12px;border-bottom:2px solid var(--ink);margin:8px 0 20px;padding-bottom:16px}
+.comic-focus img{display:block;width:100%;height:auto;border-radius:6px}
+.comic-focus h2{margin:0 0 6px;font:700 30px/1.1 "Barlow Condensed",sans-serif}
+.comic-focus p{margin:0}
+.comic-focus .kbuy{min-height:46px;margin-top:12px;font-size:16px}
+.comic-sample summary{padding:11px 6px;color:var(--navy);font-weight:700;text-align:center;cursor:pointer;border:1px solid var(--navy);border-radius:8px}
+.comic-sample [role=group]{display:flex;gap:8px;margin:10px 0}
+.comic-sample button{flex:1;min-height:44px;background:var(--card);border:2px solid var(--ink);border-radius:8px}
+.comic-sample button[aria-pressed=true]{color:white;background:var(--navy)}
+.comic-sample img+img{margin-top:10px}
+@media(min-width:600px){.comic-focus{grid-template-columns:1fr 1fr;align-items:center}.comic-focus>p,.comic-sample{grid-column:1/-1}}

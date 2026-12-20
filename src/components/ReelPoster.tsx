@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { tokohList, type Tokoh } from '../data/tokoh'
+import { ComicLink } from './ComicLink'
 import { useUI } from './ui'
 import { useSyncedReels } from '../lib/useReels'
 
@@ -105,6 +106,7 @@ function ReelViewer({ person, gallery, close }: { person: Tokoh; gallery: boolea
           onError={() => setFailed(true)}
         />
       )}
+      <ComicLink person={current} />
     </dialog>
   )
 }

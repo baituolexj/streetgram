@@ -81,7 +81,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   <b>{p.title}</b>
                   <small>{ui.lang === 'ms' ? p.short.ms : p.short.en}{p.kind === 'comic' ? ' · BM / 中文' : ''}</small>
                 </div>
-                <Link className="mini" to="/kedai" search={p.id === 'comic' ? {} : { product: p.id }}>
+                <Link className="mini" to="/kedai" search={{ product: p.id }}>
                   {ui.t.view}
                 </Link>
               </div>
