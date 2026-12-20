@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useRouter } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
-import { PostCard, ReelCard, StatusCard, StoryRow } from '../components/Feed'
-import { StreetStory } from '../components/StreetStory'
+import { PostCard, ProductCard, ReelCard, StatusCard, StoryRow } from '../components/Feed'
+import { WorldNow } from '../components/WorldNow'
 import { useUI } from '../components/ui'
 import { EpisodeSignup } from '../components/EpisodeSignup'
 import { tokoh } from '../data/tokoh'
@@ -10,7 +10,7 @@ import { feedAt, type FeedPhoto, type FeedStatus } from '../data/feed'
 import { loadNpcFeed } from '../lib/npc.functions'
 
 export const Route = createFileRoute('/')({
-  head: () => ({ meta: [{ property: 'og:image', content: '/img/ramlee-sign.jpg' }] }),
+  head: () => ({ meta: [{ property: 'og:image', content: '/img/yap-jalan.jpg' }] }),
   loader: () => loadNpcFeed(),
   component: Home,
 })
@@ -23,7 +23,7 @@ function Home() {
     const timer = setInterval(() => { if (document.visibilityState === 'visible') void router.invalidate() }, 60_000)
     return () => clearInterval(timer)
   }, [router])
-  const { serverNow, items } = Route.useLoaderData()
+  const { serverNow, items, world } = Route.useLoaderData()
   const feed = feedAt(new Date(serverNow), items)
   // Stories that drew a like or comment from another tokoh join the feed as cards, newest first,
   // among the agents' own photos. The fixed photos follow.
@@ -37,7 +37,11 @@ function Home() {
     p.kind === 'status' ? <StatusCard key={p.id} s={p} now={serverNow} /> : <PostCard key={p.id} p={p} showWhy={tab === 'untuk'} />
   return (
     <>
-      <StreetStory />
+      <div className="hero">
+        <h1>{ui.t.heroTitle}</h1>
+        <p>{ui.t.heroSub}</p>
+      </div>
+      {world && tab === 'untuk' && <WorldNow world={world} />}
       <StoryRow statuses={feed.statuses} now={serverNow} />
       <div className="ftabs" role="tablist">
         <button role="tab" aria-selected={tab === 'untuk'} onClick={() => setTab('untuk')}>
@@ -60,7 +64,9 @@ function Home() {
         <>
           {list.slice(0, 1).map(card)}
           {tab === 'untuk' && <ReelCard />}
-          {list.slice(1).map(card)}
+          {list.slice(1, 3).map(card)}
+          {tab === 'untuk' && <ProductCard />}
+          {list.slice(3).map(card)}
         </>
       )}
       <div className="signup-m">
