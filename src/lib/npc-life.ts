@@ -2,6 +2,7 @@ import type { Feed } from '../data/feed'
 import type { NpcItem, NpcStatus } from '../data/npc'
 import { isActiveTokoh } from '../data/personas'
 import { tokoh, type TokohId } from '../data/tokoh'
+import type { WorldSnapshot } from './world'
 import { HOUR, hourInKL, klDateTime, startOfKLHour } from './time'
 
 const DAY = 24 * HOUR
@@ -65,6 +66,7 @@ export interface Life {
   seen: string[]
   relationships: Partial<Record<TokohId, Bond>>
   history: Written[]
+  worldSeen?: string[]
   lastDecision?: 'react' | 'act' | 'wait'
 }
 
@@ -84,6 +86,7 @@ export interface Decision {
   goal?: Goal
   events: Event[]
   delivery: boolean
+  worldGoalId?: string
   pending: string[]
   mode: 'react' | 'act' | 'wait'
 }
@@ -111,6 +114,7 @@ export function decide(
   previous?: Life,
   delivery = false,
   queued: NpcStatus[] = [],
+  world?: WorldSnapshot | null,
 ): Decision {
   const time = now.getTime()
   const activity = activityAt(self, now)
@@ -179,19 +183,26 @@ export function decide(
     relationships,
     inbox,
     seen: [...seen].filter((id) => retained.has(id)),
+    worldSeen: previous?.worldSeen?.slice(-14),
     history: [...history.values()].sort((a, b) => a.publishAt - b.publishAt).slice(-100),
   }
   const events = inbox.slice(0, 4)
-  const goal = followUp?.slot === activity.key ? followUp : goals.find((g) => g.slot === activity.key)
+  const personal = followUp?.slot === activity.key ? followUp : goals.find((g) => g.slot === activity.key)
+  const worldGoalId = activity.active && world?.chapter.participants.includes(self) && !life.worldSeen?.includes(world.chapter.id)
+    ? world.chapter.id : undefined
+  // Preserve planned/personal goals; when a chapter is eligible, add context or
+  // allow one extra opportunity, never a new schedule or extra model budget.
+  const goal = worldGoalId ? { slot: activity.key, task: [personal?.task, world!.chapter.task].filter(Boolean).join(' ') } : personal
   const pending = queued.map((i) => i.caption)
   const mode = !activity.active ? 'wait' : delivery || events.length ? 'react' : goal ? 'act' : 'wait'
-  return { life, goal, events, delivery, pending, mode }
+  return { life, goal, events, delivery, pending, mode, worldGoalId }
 }
 
 export function finish(d: Decision, committed: NpcItem[], requested: boolean): Life {
   const considered = new Set(d.events.map((e) => e.id))
   return {
     ...d.life,
+    worldSeen: d.worldGoalId ? [...new Set([...(d.life.worldSeen ?? []), d.worldGoalId])].slice(-14) : d.life.worldSeen,
     lastDecision: committed.length || requested ? d.mode : 'wait',
     seen: [...d.life.seen, ...considered],
     inbox: d.life.inbox.filter((e) => !considered.has(e.id)),

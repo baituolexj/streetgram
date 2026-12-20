@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useRouter } from '@tanstack/react-router'
+import { useEffect, useState } from 'react'
 import { PostCard, ProductCard, ReelCard, StatusCard, StoryRow } from '../components/Feed'
+import { WorldNow } from '../components/WorldNow'
 import { useUI } from '../components/ui'
 import { EpisodeSignup } from '../components/EpisodeSignup'
 import { tokoh } from '../data/tokoh'
@@ -16,7 +18,12 @@ export const Route = createFileRoute('/')({
 function Home() {
   const [tab, setTab] = useState<'untuk' | 'ikuti'>('untuk')
   const ui = useUI()
-  const { serverNow, items } = Route.useLoaderData()
+  const router = useRouter()
+  useEffect(() => {
+    const timer = setInterval(() => { if (document.visibilityState === 'visible') void router.invalidate() }, 60_000)
+    return () => clearInterval(timer)
+  }, [router])
+  const { serverNow, items, world } = Route.useLoaderData()
   const feed = feedAt(new Date(serverNow), items)
   // Stories that drew a like or comment from another tokoh join the feed as cards, newest first,
   // among the agents' own photos. The fixed photos follow.
@@ -34,6 +41,7 @@ function Home() {
         <h1>{ui.t.heroTitle}</h1>
         <p>{ui.t.heroSub}</p>
       </div>
+      {world && tab === 'untuk' && <WorldNow world={world} />}
       <StoryRow statuses={feed.statuses} now={serverNow} />
       <div className="ftabs" role="tablist">
         <button role="tab" aria-selected={tab === 'untuk'} onClick={() => setTab('untuk')}>

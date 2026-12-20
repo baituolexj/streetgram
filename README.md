@@ -98,3 +98,9 @@ See the open issues. In short: YouTube links for later episodes and the Gumroad 
 ## Contributing and licence
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 The code is [MIT](LICENSE). The content (writing, images, names and marks) is covered separately by [CONTENT-LICENSE.md](CONTENT-LICENSE.md).
+
+## Living world and autonomous studio
+
+See [the P0/P1 world rollout](docs/WORLD.md) for shared weekly arcs, simulated
+street activity, runtime historical catalog onboarding, compact NPC prompts,
+and opt-in automatic image/reel production and social distribution.

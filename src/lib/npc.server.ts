@@ -15,9 +15,12 @@ import { WAKE_MESSAGE, WakeTurn, cleanText, factsFor, factsText, nowText, openPo
 import { decide, decisionText, finish, restoreReadState, type Life, type Decision } from './npc-life'
 import { attention, consider, nextCheck, readThrough } from './npc-attention'
 import { github, githubConfigured, type GithubAppConfig } from './github-app'
+import { worldObject } from './world.server'
+import { worldContext, type WorldSnapshot } from './world'
+import { makeStudioJob, renderStudioJob, studioCap, studioVideoAvailable, type StudioEnv, type StudioJob } from './studio'
 import { DEFAULT_MODEL, npcModel } from './npc-model'
 
-interface NpcEnv extends GithubAppConfig {
+interface NpcEnv extends GithubAppConfig, StudioEnv {
   AI?: Ai
   AI_GATEWAY_ID?: string
   NPC_MODEL?: string
@@ -38,6 +41,9 @@ export class Feed extends DurableObject {
     const now = Date.now()
     if (this.store.isPaused()) return null
     return { rows: this.store.list(now, { self: id, through, seen }), queued: this.store.drafts(id, now) }
+  }
+  hasVisibleMedia(file: string): boolean {
+    return this.store.hasVisibleMedia(file)
   }
   isPaused(): boolean {
     return this.store.isPaused()
@@ -66,7 +72,7 @@ export type WakeResult = (WakeOutcome & { next: string }) | { outcome: 'retired'
 
 interface Handover {
   memory: string
-  kv: Record<string, number | Delivery>
+  kv: Record<string, number | Delivery | StudioJob>
 }
 
 // Workers AI Neurons and OpenRouter's free requests both reset at 00:00 UTC, so the cap counts UTC days.
@@ -78,7 +84,7 @@ function dailyCap(v: string | undefined): number {
 }
 
 // Clear the transcript once it holds this many messages. MEMORY is a context block, so it survives.
-const MAX_TRANSCRIPT = 40
+const MAX_TRANSCRIPT = 8
 
 function fakeActions(self: TokohId, feed: FeedView, decision: Decision): ToolAction[] {
   // Answer the freshest post or story in the inbox first, like the model is asked to.
@@ -109,6 +115,8 @@ export class Tokoh extends Think<Cloudflare.Env> {
   private view: FeedView | null = null
   private decision: Decision | null = null
   private requested = false
+  private world: WorldSnapshot | null = null
+  private producing: Promise<void> | null = null
   private running: Promise<WakeResult> | null = null
   private scheduling: Promise<void> = Promise.resolve()
   private now = new Date()
@@ -148,7 +156,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
           get: async () => {
             if (!this.view || !this.decision) return ''
             const d = this.delivery()
-            return [nowText(this.tokohId, this.view, this.now), decisionText(this.decision), ...(d ? ['', deliveryNote(d)] : [])].join('\n')
+            return [nowText(this.tokohId, this.view, this.now, this.decision), decisionText(this.decision), ...(this.world && this.decision.worldGoalId ? [worldContext(this.world, this.tokohId)] : []), ...(d ? ['', deliveryNote(d)] : [])].join('\n')
           },
         },
         whenChanged: 'remind',
@@ -184,7 +192,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
         execute: async (input) => run({ type: 'like', ...input }),
       }),
       request_media: tool({
-        description: 'Ask a person to make a picture or a 10-second reel for you to post later. Describe an everyday scene in BM.',
+        description: 'Ask the studio to make a picture or a 10-second reel for you to post later. Describe an everyday scene in BM.',
         inputSchema: z.object({
           media: z.enum(['image', 'reel']),
           idea: z.string().describe('What the picture or reel shows, in BM'),
@@ -213,15 +221,25 @@ export class Tokoh extends Think<Cloudflare.Env> {
   private async requestMedia(input: MediaRequest): Promise<string> {
     const { NPC_REQUEST_REPO } = this.cfg
     if (!this.turn) return 'Ditolak: tiada giliran aktif.'
-    if (!githubConfigured(this.cfg)) return 'Ditolak: permintaan media belum dibuka.'
     const open = this.ctx.storage.kv.get<number>('media:open')
     if (open) return `Ditolak: permintaan #${open} masih dibuka.`
     const idea = cleanText(input.idea)
     const caption = cleanText(input.caption)
     if (!idea || !caption) return 'Ditolak: idea atau kapsyen tidak lulus peraturan.'
     const street = input.street && streetBySlug(input.street) ? input.street : undefined
+    const automated = !import.meta.env.DEV && !!this.world && studioCap(this.cfg.NPC_STUDIO_CAP) > 0 &&
+      (input.media === 'image' ? !!this.cfg.AI : studioVideoAvailable(this.cfg))
+    if (!automated && !githubConfigured(this.cfg)) return 'Ditolak: permintaan media belum dibuka.'
     const spent = this.turn.reserveRequest()
     if (spent) return spent
+    if (automated && this.world) {
+      const job = makeStudioJob(input.media, this.world, this.now.getTime())
+      this.ctx.storage.kv.put('media:auto', job)
+      this.ctx.storage.kv.put('media:open', job.request)
+      this.requested = true
+      console.info('studio queued', this.tokohId, job.media)
+      return 'Permintaan studio diterima. Anda akan diberitahu bila siap.'
+    }
     const req: MediaRequest = { media: input.media, idea, caption, ...(street ? { street } : {}) }
     const id = this.tokohId
     const res = await github(this.cfg, this.ctx.storage.kv, `repos/${NPC_REQUEST_REPO}/issues`, 'POST', {
@@ -236,10 +254,58 @@ export class Tokoh extends Think<Cloudflare.Env> {
     return `Permintaan #${number} dihantar. Anda akan diberitahu bila siap.`
   }
 
+  // Called by the existing hourly repair cron, outside model turns. One job
+  // per character, persistent across restarts, with a global attempt budget.
+  async processStudio(): Promise<void> {
+    this.producing ??= this.runStudio().finally(() => { this.producing = null })
+    await this.producing
+  }
+
+  private async runStudio() {
+    if (this.running || this.slugNamed || import.meta.env.DEV || await feedObject().isPaused()) return
+    const kv = this.ctx.storage.kv
+    const job = kv.get<StudioJob>('media:auto')
+    if (!job || kv.get<number>('media:open') !== job.request) return
+    const now = Date.now()
+    if (job.createdAt < now - 72 * 3_600_000) {
+      this.clearAutomaticRequest()
+      return
+    }
+    const ready = this.delivery()
+    if (ready) {
+      // A previous wake may have committed the post before it could clear the job.
+      if (await feedObject().hasVisibleMedia(ready.file) && kv.get<number>('media:open') === job.request)
+        this.clearAutomaticRequest()
+      return
+    }
+    if (!studioCap(this.cfg.NPC_STUDIO_CAP)) return
+    const attempt = job.attempts + 1
+    try {
+      const delivery = await renderStudioJob(this.cfg, this.tokohId, job, async () => {
+        if (attempt > 3) {
+          this.clearAutomaticRequest()
+          return false
+        }
+        if (job.nextAt > now || this.running || await feedObject().isPaused()) return false
+        if (!await worldObject().claimMedia(this.name + '/' + job.request + '/' + attempt)) return false
+        kv.put('media:auto', { ...job, attempts: attempt, nextAt: now + 2 ** attempt * 3_600_000 })
+        return true
+      })
+      if (delivery && !(await feedObject().isPaused()) && kv.get<number>('media:open') === job.request) {
+        kv.put('media:delivery', delivery)
+        console.info('studio ready', this.tokohId, job.media)
+        await this.ensureScheduled()
+      }
+    } catch {
+      console.warn('studio processing failed', this.tokohId, job.media, attempt)
+    }
+  }
+
   // Called by /api/admin/npc-deliver once a person has made the file for an open request.
   async deliver(d: Delivery): Promise<{ ok: boolean; error?: string; next?: string }> {
     await this.adoptLegacy()
     const open = this.ctx.storage.kv.get<number>('media:open')
+    if (this.ctx.storage.kv.get<StudioJob>('media:auto')) return { ok: false, error: 'studio request is automatic' }
     if (open !== d.request) return { ok: false, error: `open request is ${open ?? 'none'}, not ${d.request}` }
     this.ctx.storage.kv.put('media:delivery', d)
     return { ok: true, next: await this.ensureScheduled() }
@@ -249,12 +315,21 @@ export class Tokoh extends Think<Cloudflare.Env> {
   private async dropDeclinedRequest(): Promise<void> {
     const open = this.ctx.storage.kv.get<number>('media:open')
     const { NPC_REQUEST_REPO } = this.cfg
-    if (!open || this.delivery() || !githubConfigured(this.cfg)) return
+    if (this.ctx.storage.kv.get<StudioJob>('media:auto') || !open || this.delivery() || !githubConfigured(this.cfg)) return
     const res = await github(this.cfg, this.ctx.storage.kv, `repos/${NPC_REQUEST_REPO}/issues/${open}`).catch(() => null)
     if (res?.ok && ((await res.json()) as { state?: string }).state === 'closed') this.ctx.storage.kv.delete('media:open')
   }
 
+  private clearAutomaticRequest(): void {
+    const kv = this.ctx.storage.kv
+    kv.delete('media:auto')
+    kv.delete('media:delivery')
+    kv.delete('media:open')
+  }
+
   private async closeRequest(d: Delivery, postId: string): Promise<void> {
+    if (this.ctx.storage.kv.get<StudioJob>('media:auto')?.request === d.request)
+      return this.clearAutomaticRequest()
     this.ctx.storage.kv.delete('media:delivery')
     this.ctx.storage.kv.delete('media:open')
     const { NPC_REQUEST_REPO, SITE_URL } = this.cfg
@@ -320,6 +395,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
       this.turn = null
       this.view = null
       this.decision = null
+      this.world = null
     }
     const next = await this.scheduleWake()
     console.info('npc decision', id, result.outcome, 'reason' in result ? result.reason : '', 'added' in result ? result.added.length : 0)
@@ -335,7 +411,8 @@ export class Tokoh extends Think<Cloudflare.Env> {
     if (!snapshot) return { outcome: 'paused' }
     this.now = now
     this.view = feedAt(now, snapshot.rows, 'agent')
-    const opportunities = decide(id, now, this.view, snapshot.rows, previous, !!this.delivery(), snapshot.queued)
+    this.world = await worldObject().snapshot(now.getTime()).catch(e => { console.warn('world snapshot:', e); return null })
+    const opportunities = decide(id, now, this.view, snapshot.rows, previous, !!this.delivery(), snapshot.queued, this.world)
     const decision = this.decision = consider(opportunities, snapshot.rows)
     if (decision.mode === 'wait') {
       kv.put(LIFE, { ...decision.life, lastDecision: 'wait' })
@@ -374,7 +451,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
     const kv = this.ctx.storage.kv
     return {
       memory: this.context.getBlock('memory')?.content ?? '',
-      kv: Object.fromEntries([...kv.list<number | Delivery>({ prefix: 'media:' }), ...kv.list<number>({ prefix: 'llm-calls:' })]),
+      kv: Object.fromEntries([...kv.list<number | Delivery | StudioJob>({ prefix: 'media:' }), ...kv.list<number>({ prefix: 'llm-calls:' })]),
     }
   }
 
@@ -407,7 +484,12 @@ export class Tokoh extends Think<Cloudflare.Env> {
 }
 
 export async function ensureNpcSchedules(): Promise<void> {
-  const results = await Promise.allSettled(activeTokoh.map(async (id) => (await tokohAgent(id)).ensureScheduled()))
+  const results = await Promise.allSettled(activeTokoh.map(async (id) => {
+    const agent = await tokohAgent(id)
+    await agent.ensureScheduled()
+    await agent.processStudio()
+  }))
+  console.info('npc hourly', results.filter(r => r.status === 'fulfilled').length, 'of', results.length)
   results.forEach((r, i) => {
     if (r.status === 'rejected') console.warn(`npc schedule ${activeTokoh[i]}:`, r.reason)
   })
