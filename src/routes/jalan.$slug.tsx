@@ -7,7 +7,7 @@ import { ReelPoster } from '../components/ReelPoster'
 import { RealPhotos } from '../components/RealPhotos'
 import { UploadBox } from '../components/UploadBox'
 import { data } from '../data/episodes'
-import { coverPhoto, streetStories, mapsLink, streetBySlug, streetViewEmbed, streetName, type Street } from '../data/streets'
+import { coverPhoto, streetStories, locationLink, mapsLink, streetBySlug, streetViewEmbed, streetName, type Street } from '../data/streets'
 import { photoPosts, tokoh } from '../data/tokoh'
 
 // Public Maps Embed API key. Restrict it to your domains in Google Cloud.
@@ -42,9 +42,6 @@ function Cover({ s }: { s: Street }) {
   const story = streetStories[s.tokoh!]
   const old = side === 'old'
   const camera = s.view && EMBED_KEY ? streetViewEmbed(s.view, EMBED_KEY) : null
-  const external = <a href={mapsLink(s)} target="_blank" rel="noopener">
-    {camera ? 'Google Maps' : 'Street View'} <RiArrowRightUpLine aria-hidden />
-  </a>
   return (
     <>
       <div className="street-heading">
@@ -101,11 +98,15 @@ function Cover({ s }: { s: Street }) {
               </figure>
             )}
             <div className="street-tools">
-              {camera && <button className="panorama" aria-pressed={side === 'pano'}
+              {camera ? <button className="panorama" aria-pressed={side === 'pano'}
                 onClick={() => setSide(side === 'pano' ? 'now' : 'pano')}>
                 {side === 'pano' ? <><RiImageLine aria-hidden />{ms ? 'Lihat foto' : 'Show photo'}</> : <><RiCompass3Line aria-hidden />Street View</>}
-              </button>}
-              {external}
+              </button> : (
+                <a className="panorama" href={mapsLink(s)} target="_blank" rel="noopener">
+                  Street View <RiArrowRightUpLine aria-hidden />
+                </a>
+              )}
+              <a href={locationLink(s)} target="_blank" rel="noopener">Google Maps <RiArrowRightUpLine aria-hidden /></a>
             </div>
           </>
         )}

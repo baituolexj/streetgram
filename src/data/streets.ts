@@ -167,6 +167,13 @@ export function streetViewEmbed(v: StreetView, key: string): string {
   return `https://www.google.com/maps/embed/v1/streetview?${q}`
 }
 
+// The separate map action must stay usable even when Google has no imagery.
+export function locationLink(s: Street): string {
+  const v = s.view ?? s.pin
+  const q = new URLSearchParams({ api: '1', query: `${v.lat},${v.lng}` })
+  return `https://www.google.com/maps/search/?${q}`
+}
+
 export function mapsLink(s: Street): string {
   const v = s.view ?? s.pin
   const q = new URLSearchParams({ api: '1', map_action: 'pano', viewpoint: `${v.lat},${v.lng}`, ...camera(v) })

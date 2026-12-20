@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { coverPhoto, mapsLink, streets, streetViewEmbed, streetStories } from '../src/data/streets'
+import { coverPhoto, locationLink, mapsLink, streets, streetViewEmbed, streetStories } from '../src/data/streets'
 
 const credits = readFileSync('public/img/CREDITS.txt', 'utf8')
 
@@ -14,6 +14,10 @@ describe.each(streets.filter(s => !s.soon))('$slug', s => {
     expect(embed.searchParams.get('location')).toBe(url.searchParams.get('viewpoint'))
     expect(embed.searchParams.get('location')).toBe(`${s.view!.lat},${s.view!.lng}`)
     expect(embed.searchParams.get('source')).toBe('outdoor')
+    const location = new URL(locationLink(s))
+    expect(location.pathname).toBe('/maps/search/')
+    expect(location.searchParams.get('query')).toEqual(url.searchParams.get('viewpoint'))
+    expect(location.searchParams.has('map_action')).toBe(false)
   })
   it('has a credited Kini photograph and independent sourced Dulu content', () => {
     const story = streetStories[s.tokoh!]

@@ -62,7 +62,7 @@
 .street-scene figcaption a { width: fit-content; text-decoration: none; font-size: 12px }
 .street-tools { padding: 12px var(--inset); flex-wrap: wrap }
 .street-tools a { color: #433f39; text-decoration: none }
-.street-tools button, .street-tools > a:only-child {
+.street-tools .panorama {
   border: 0;
   border-radius: 30px;
   min-height: 44px;
