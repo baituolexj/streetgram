@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as KedaiRouteImport } from './routes/kedai'
+import { Route as KopitiamRouteImport } from './routes/kopitiam'
 import { Route as ReelsRouteImport } from './routes/reels'
 import { Route as ApiNpcMediaRouteImport } from './routes/api/npc-media'
 import { Route as ApiPhotosRouteImport } from './routes/api/photos'
@@ -44,6 +45,11 @@ const AdminRoute = AdminRouteImport.update({
 const KedaiRoute = KedaiRouteImport.update({
   id: '/kedai',
   path: '/kedai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KopitiamRoute = KopitiamRouteImport.update({
+  id: '/kopitiam',
+  path: '/kopitiam',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReelsRoute = ReelsRouteImport.update({
@@ -141,6 +147,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/kedai': typeof KedaiRoute
+  '/kopitiam': typeof KopitiamRoute
   '/reels': typeof ReelsRoute
   '/api/npc-media': typeof ApiNpcMediaRoute
   '/api/photos': typeof ApiPhotosRoute
@@ -164,6 +171,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/kedai': typeof KedaiRoute
+  '/kopitiam': typeof KopitiamRoute
   '/reels': typeof ReelsRoute
   '/api/npc-media': typeof ApiNpcMediaRoute
   '/api/photos': typeof ApiPhotosRoute
@@ -188,6 +196,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/kedai': typeof KedaiRoute
+  '/kopitiam': typeof KopitiamRoute
   '/reels': typeof ReelsRoute
   '/api/npc-media': typeof ApiNpcMediaRoute
   '/api/photos': typeof ApiPhotosRoute
@@ -213,6 +222,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/kedai'
+    | '/kopitiam'
     | '/reels'
     | '/api/npc-media'
     | '/api/photos'
@@ -236,6 +246,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/kedai'
+    | '/kopitiam'
     | '/reels'
     | '/api/npc-media'
     | '/api/photos'
@@ -259,6 +270,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/kedai'
+    | '/kopitiam'
     | '/reels'
     | '/api/npc-media'
     | '/api/photos'
@@ -283,6 +295,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   KedaiRoute: typeof KedaiRoute
+  KopitiamRoute: typeof KopitiamRoute
   ReelsRoute: typeof ReelsRoute
   ApiNpcMediaRoute: typeof ApiNpcMediaRoute
   ApiPhotosRoute: typeof ApiPhotosRoute
@@ -324,6 +337,13 @@ declare module '@tanstack/react-router' {
       path: '/kedai'
       fullPath: '/kedai'
       preLoaderRoute: typeof KedaiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kopitiam': {
+      id: '/kopitiam'
+      path: '/kopitiam'
+      fullPath: '/kopitiam'
+      preLoaderRoute: typeof KopitiamRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reels': {
@@ -459,6 +479,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   KedaiRoute: KedaiRoute,
+  KopitiamRoute: KopitiamRoute,
   ReelsRoute: ReelsRoute,
   ApiNpcMediaRoute: ApiNpcMediaRoute,
   ApiPhotosRoute: ApiPhotosRoute,
