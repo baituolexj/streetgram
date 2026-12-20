@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync } from 'node:fs'
 import { checkoutLinks, applyLinks, validGumroad } from '../src/lib/links'
-import { products } from '../src/data/products'
+import { products, publishedComic } from '../src/data/products'
 import { tokohList } from '../src/data/tokoh'
 
 describe('shop catalogue', () => {
@@ -12,6 +12,26 @@ describe('shop catalogue', () => {
     expect(l['suara-siapa']).toBe('https://baituolexj.gumroad.com/l/hxubkm')
     expect(l['tanah-ni-untuk-siapa']).toBe('https://baituolexj.gumroad.com/l/bbramh')
     expect(l['kita-buat-sendiri']).toBe('https://baituolexj.gumroad.com/l/fqkwfc')
+  })
+
+  it('maps only published comics to their own tokoh and keeps all other profiles unlinked', () => {
+    const expected: Record<string, string> = {
+      yapahloy: 'comic',
+      'p.ramlee': 'suara-siapa',
+      tunrazak: 'tanah-ni-untuk-siapa',
+      chansowlin: 'kita-buat-sendiri',
+    }
+    for (const { handle } of tokohList) {
+      const comic = publishedComic(handle)
+      expect(comic?.id, handle).toBe(expected[handle])
+      if (comic) expect(comic.price).toBe('RM 7.99')
+    }
+    expect(publishedComic('')).toBeUndefined()
+  })
+
+  it('ships the two public Yap sample pages in both editions', () => {
+    for (const lang of ['bm', 'zh']) for (const page of [2, 3])
+      expect(existsSync(`public/img/ada-kerja-tak-${lang}-${page}.jpg`)).toBe(true)
   })
 
   it('lets the publisher activate or override a checkout from Terbit', () => {

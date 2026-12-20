@@ -1,3 +1,4 @@
+import { ComicLink } from '../components/ComicLink'
 import { Tanya } from '../components/Tanya'
 import { useEffect, useRef, useState } from 'react'
 import { RiGridLine } from 'react-icons/ri'
@@ -29,7 +30,12 @@ function Reels() {
         </div>
         <p className="note">{lang === 'ms' ? 'Filem pendek dengan visual dan suara AI.' : 'Short films with AI visuals and voices.'}</p>
         <div className="rgrid">
-          {tokohList.map((person) => <ReelPoster key={person.id} person={person} layout="gallery" />)}
+          {tokohList.map((person) => (
+            <div key={person.id} className="reel-entry">
+              <ReelPoster person={person} layout="gallery" />
+              <ComicLink person={person} />
+            </div>
+          ))}
           {upcoming[0] && (
             <div className="rc soon">
               <b>{upcoming[0]}</b>
