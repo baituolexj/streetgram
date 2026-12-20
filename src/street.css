@@ -72,28 +72,38 @@
   font-size: 15px;
   font-weight: 650;
 }
-.street-history {
-  min-height: calc(var(--scene) + 68px);
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: center;
-  padding: clamp(22px, 5vw, 56px);
-  background: repeating-linear-gradient(0deg, transparent 0 30px, #86684513 30px 31px), #f0e5cb;
-  border-block: 4px double #a68356;
+.street-history > div {
+  padding: clamp(20px, 4vw, 36px);
+  background: #f0e5cb;
+  border-top: 3px double #bca684;
   color: #482d1a;
 }
-.street-history > div { max-width: 55ch }
-.street-history img { position: absolute; inset: 0; z-index: -2 }
-.street-history:has(img) { color: white; align-items: end }
-.street-history:has(img)::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#130a0120, #130a01ef 80%) }
+.street-history figure { height: auto; background: transparent }
+.street-history img {
+  display: block;
+  height: auto;
+  max-height: min(62svh, 580px);
+  object-fit: contain;
+  background: #201c18;
+}
+.street-history figcaption {
+  position: static;
+  padding: 12px var(--inset) 6px;
+  color: inherit;
+  font: 500 16px/1.45 var(--serif);
+  background: transparent;
+}
+.street-history figcaption b { color: var(--accent) }
+.street-credit { display: flex; align-items: center; flex-wrap: wrap; column-gap: 16px }
+.street-credit a { font-family: system-ui; color: #66473b; text-decoration: underline }
+.street-credit a svg { font-size: 15px }
 .street-history small, .street-person small {
   text-transform: uppercase;
   letter-spacing: .13em;
   font: 700 11px/1.5 system-ui;
 }
-.street-history h2 { font-size: clamp(33px, 5vw, 58px); margin-top: 14px }
-.street-history p { margin: 16px 0; font: 450 clamp(18px, 2vw, 23px)/1.46 var(--serif) }
+.street-history h2 { font-size: clamp(28px, 4vw, 42px); margin-top: 8px }
+.street-history p { max-width: 57ch; margin: 10px 0 4px; font: 450 clamp(18px, 2vw, 23px)/1.46 var(--serif) }
 .street-history a { width: fit-content }
 .street-person {
   border-block: 1px solid #cdbfa2;

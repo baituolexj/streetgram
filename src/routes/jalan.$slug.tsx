@@ -77,13 +77,24 @@ function Cover({ s }: { s: Street }) {
         }}>
         {old ? (
           <div className="street-history">
-            {s.old && <img src={s.old.src} alt={story.title} />}
+            {s.old && (
+              <figure>
+                <img src={s.old.src} alt={s.old.caption[lang]} />
+                <figcaption>
+                  <b>{ms ? s.old.year.replace('c. ', 'Sekitar ') : s.old.year}</b> · {s.old.caption[lang]}
+                  <div className="street-credit">
+                    <a href={s.old.href} target="_blank" rel="noopener">{s.old.credit} <RiArrowRightUpLine aria-hidden /></a>
+                    <a href={s.old.licenceUrl} target="_blank" rel="noopener">{s.old.licence}</a>
+                    <a href="/img/CREDITS.txt" target="_blank" rel="noopener">{ms ? 'Kredit penuh' : 'Full credits'}</a>
+                  </div>
+                </figcaption>
+              </figure>
+            )}
             <div>
               <small><RiHistoryLine aria-hidden />{s.oldName ? (ms ? 'Nama dahulu' : 'Former name') : (ms ? 'Catatan sejarah' : 'History')}</small>
               <h2>{story.title}</h2>
               <p>{story.note[lang]}</p>
               <a href={story.source.href} target="_blank" rel="noopener">{ms ? 'Sumber' : 'Source'} · {story.source.site} <RiArrowRightUpLine aria-hidden /></a>
-              {s.old && <a href={s.old.href} target="_blank" rel="noopener">{s.old.credit} · {s.old.licence} <RiArrowRightUpLine aria-hidden /></a>}
             </div>
           </div>
         ) : (

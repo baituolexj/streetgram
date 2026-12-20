@@ -21,17 +21,29 @@ describe.each(streets.filter(s => !s.soon))('$slug', s => {
   })
   it('has a credited Kini photograph and independent sourced Dulu content', () => {
     const story = streetStories[s.tokoh!]
-    expect(story.photo).toMatch(/^\/img\/(street-|ipoh\.|ramlee-sign\.)/)
+    expect(story.photo).toMatch(/^\/img\/(street-|ipoh\.)/)
     expect(existsSync('public' + story.photo)).toBe(true)
     expect(existsSync('public' + coverPhoto(story))).toBe(true)
     expect(credits).toContain(story.photo.slice(5))
     expect(story.note.ms).toBeTruthy()
     expect(story.note.en).toBeTruthy()
     expect(new URL(story.source.href).protocol).toBe('https:')
-    if (s.old) {
-      expect(s.old.src).not.toEqual(story.photo)
-      expect(existsSync('public' + s.old.src)).toBe(true)
-      expect(s.old.href).toBeTruthy()
-    }
+  })
+  it('shows a dated, bilingual Dulu photo with its own source and rights', () => {
+    const story = streetStories[s.tokoh!]
+    const old = s.old
+    if (!old) throw new Error('Missing Dulu photo. Check the streetgram-dulu workflow before releasing this street.')
+    expect(old.src).not.toEqual(story.photo)
+    expect(existsSync('public' + old.src)).toBe(true)
+    expect(old.year).toMatch(/^(c[.] )?[0-9]{4}$/)
+    expect(old.caption.ms).toBeTruthy()
+    expect(old.caption.en).toBeTruthy()
+    expect(old.credit).toBeTruthy()
+    expect(old.licence).toBeTruthy()
+    expect(new URL(old.licenceUrl).protocol).toBe('https:')
+    expect(new URL(old.href).protocol).toBe('https:')
+    const entry = credits.split(/\n\n/).find(block => block.includes(old.src.slice(5)))
+    expect(entry).toContain(old.href)
+    expect(entry).toContain(old.licenceUrl.split('#')[0])
   })
 })
