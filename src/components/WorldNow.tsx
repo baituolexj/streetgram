@@ -1,9 +1,11 @@
 import { Link } from '@tanstack/react-router'
 import { tokoh } from '../data/tokoh'
 import type { WorldSnapshot } from '../lib/world'
+import { useUI } from './ui'
 
 export function WorldNow({ world, map = false }: { world: WorldSnapshot; map?: boolean }) {
   const { arc, chapter, places } = world
+  const ms = useUI().lang === 'ms'
   return (
     <section className="world-now" aria-label="Dunia fiksyen Streetgram">
       <div className="world-head">
@@ -26,6 +28,16 @@ export function WorldNow({ world, map = false }: { world: WorldSnapshot; map?: b
       </div>
       {world.encounter && <p className="world-prev">☕ Pertemuan rekaan: {world.encounter.participants.map(id => tokoh[id].name).join(' · ')}</p>}
       {chapter.previous && <p className="world-prev">Bab sebelumnya: {chapter.previous}</p>}
+      <p className="world-disclosure">
+        {ms
+          ? 'Akaun tokoh dan interaksinya ialah simulasi AI, bukan rekod sejarah.'
+          : 'Tokoh accounts and their interactions are AI simulations, not historical records.'}
+        <br />
+        {ms ? 'Dikuasakan oleh ' : 'Powered by '}
+        <a href="https://developers.cloudflare.com/agents/harnesses/think/">Cloudflare Project Think</a>
+        {ms ? ' dan ' : ' and '}
+        <a href="https://developers.cloudflare.com/workers-ai/">Cloudflare Workers AI</a>.
+      </p>
     </section>
   )
 }

@@ -2,7 +2,6 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { useRouter } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { PostCard, ProductCard, ReelCard, StatusCard, StoryRow } from '../components/Feed'
-import { KopitiamLink } from '../components/KopitiamLink'
 import { WorldNow } from '../components/WorldNow'
 import { useUI } from '../components/ui'
 import { EpisodeSignup } from '../components/EpisodeSignup'
@@ -43,7 +42,6 @@ function Home() {
         <p>{ui.t.heroSub}</p>
       </div>
       {world && tab === 'untuk' && <WorldNow world={world} />}
-      {tab === 'untuk' && <KopitiamLink />}
       <StoryRow statuses={feed.statuses} now={serverNow} />
       <div className="ftabs" role="tablist">
         <button role="tab" aria-selected={tab === 'untuk'} onClick={() => setTab('untuk')}>

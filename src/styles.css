@@ -383,25 +383,5 @@ body:has(.reel-viewer[open]){overflow:hidden}
 .world-catalog summary { font-weight:600; cursor:pointer; }
 .world-catalog > div { margin-top:12px; padding-top:10px; border-top:1px solid #8bc6a8; }
 .world-catalog p { margin:5px 0; font-size:.84rem; line-height:1.5; }
-
-.kopitiam-entry {
-  display: flex; align-items: center; gap: 12px; justify-content: space-between;
-  margin: 12px 14px; padding: 9px 13px; border: 1px solid var(--line);
-  border-radius: 10px; background: var(--card); text-decoration: none; min-height: 52px;
-}
-.kopitiam-entry small, .kopitiam-entry strong { display: block }
-.kopitiam-entry small { color: var(--mute) }
-.kopitiam-entry > span:last-child { color: var(--navy); white-space: nowrap; font-weight: 700 }
-.kopitiam-entry:hover strong, .kopitiam-entry:focus-visible strong { text-decoration: underline }
-.kopitiam-story {
-  margin: 16px 14px; padding: clamp(20px, 5vw, 36px);
-  border: 1px solid var(--line); border-radius: 12px; background: var(--card);
-}
-.kopitiam-story header { border-bottom: 1px solid var(--line); padding-bottom: 16px }
-.kopitiam-story h1 { font: 700 clamp(32px, 7vw, 46px)/1.05 Georgia, serif; margin: 8px 0 }
-.kopitiam-kicker, .kopitiam-place { margin: 0; color: var(--mute); font-size: 13px }
-.kopitiam-kicker { font-weight: 700 }
-.kopitiam-prose { font: 19px/1.6 Georgia, serif; max-width: 58ch }
-.kopitiam-story footer { border-top: 1px solid var(--line); font-size: 14px }
-.kopitiam-story footer p { color: var(--mute) }
-.kopitiam-story footer a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--navy) }
+.world-disclosure{margin:10px 0 0;font-size:.78rem;line-height:1.45;color:var(--ink)}
+.world-disclosure a{text-decoration:underline;text-underline-offset:2px}
