@@ -1,0 +1,4 @@
+interface:
+  display_name: "Streetgram Dulu"
+  short_description: "Source and verify dated Streetgram street photos"
+  default_prompt: "Use $streetgram-dulu to find and verify reusable photos for Streetgram Dulu and Kini."
