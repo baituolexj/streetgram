@@ -9,6 +9,15 @@ const nav = [
   { to: '/reels', key: 'navReels', ico: '▶' },
 ] as const
 
+function MamakLink({ rail = false }: { rail?: boolean }) {
+  return (
+    <a className={rail ? 'nav' : undefined} href="/mamak" aria-label="Mamak Hujan">
+      <span className="ico" aria-hidden="true">☕</span>
+      <span className={rail ? 'lbl' : undefined}>Mamak</span>
+    </a>
+  )
+}
+
 export function Shell({ children }: { children: ReactNode }) {
   const ui = useUI()
   return (
@@ -42,6 +51,7 @@ export function Shell({ children }: { children: ReactNode }) {
               <span className="lbl">{ui.t[n.key]}</span>
             </Link>
           ))}
+          <MamakLink rail />
           <Link className="shopbtn" aria-label={ui.t.navShop} to="/kedai">
             🛍 <span>{ui.t.navShop}</span>
           </Link>
@@ -68,6 +78,7 @@ export function Shell({ children }: { children: ReactNode }) {
             {ui.t[n.key]}
           </Link>
         ))}
+        <MamakLink />
         <Link to="/kedai">
           <span className="ico">🛍</span>
           {ui.t.navShop}
