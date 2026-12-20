@@ -1,6 +1,9 @@
+import { Tanya } from '../components/Tanya'
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { useState } from 'react'
-import { Plate } from '../components/ui'
+import { StreetCarousel } from '../components/StreetStory'
+import { RiMovieLine } from 'react-icons/ri'
+import { Plate, useUI } from '../components/ui'
 import { ReelPoster } from '../components/ReelPoster'
 import { RealPhotos } from '../components/RealPhotos'
 import { UploadBox } from '../components/UploadBox'
@@ -96,6 +99,7 @@ function Cover({ s }: { s: Street }) {
 }
 
 function StreetPage() {
+  const ms = useUI().lang === 'ms'
   const { slug } = Route.useParams()
   const s = streetBySlug(slug)!
   if (s.soon || !s.tokoh)
@@ -116,7 +120,16 @@ function StreetPage() {
   const here = photoPosts.filter((p) => p.street === s.slug)
   return (
     <>
-      <Cover s={s} />
+      {t.id === 'ramlee' ? (
+        <>
+          <StreetCarousel />
+          <div className="sg-street-links">
+            <Link to="/reels"><RiMovieLine />{ms ? 'Tonton Reel' : 'Watch Reel'} · P. Ramlee</Link>
+            <a href={mapsLink(s)} target="_blank" rel="noopener">Street View ↗</a>
+          </div>
+          <Tanya />
+        </>
+      ) : <Cover s={s} />}
       <section className="sinfo">
         <h1>{streetName(s)}</h1>
         <div className="note">

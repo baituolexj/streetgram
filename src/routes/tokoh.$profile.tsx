@@ -1,3 +1,4 @@
+import { ComicLink } from '../components/ComicLink'
 import { ReelPoster } from '../components/ReelPoster'
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { Plate, useKLHour, useUI } from '../components/ui'
@@ -60,6 +61,7 @@ function Profile() {
         <button className="shopbtn" aria-pressed={f} onClick={() => ui.toggleFollow(t.uuid)}>
           {f ? 'Diikuti ✓' : 'Ikuti'}
         </button>
+        <ComicLink person={t} />
       </div>
       <div className="ptabs">
         <span className="on">▦ HANTARAN</span>

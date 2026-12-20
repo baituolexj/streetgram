@@ -1,83 +1,96 @@
-import { useNavigate } from '@tanstack/react-router'
-import { useEffect, useRef, useState } from 'react'
-import type { Street } from '../data/streets'
-import type { WorldSnapshot } from '../lib/world'
-import { type Tokoh, tokoh } from '../data/tokoh'
+import { Link } from '@tanstack/react-router'
+import { useEffect, useRef } from 'react'
+import { RiArrowRightSLine } from 'react-icons/ri'
+import { streets, streetName, type Street } from '../data/streets'
+import { tokoh } from '../data/tokoh'
+import { useUI } from './ui'
 
-const TILES = {
-  url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+export const cityOf = (s: Street) => s.city ?? 'Kuala Lumpur'
+const streetPhotos: Record<string, string> = {
+  ramlee: '/img/ramlee-sign.jpg',
+  yap: '/img/street-yap.jpg',
+  chan: '/img/street-chan.jpg',
+  razak: '/img/street-razak.jpg',
+  sambanthan: '/img/street-sambanthan.jpg',
 }
+const pinImage = (s: Street) => streetPhotos[s.tokoh!] ?? tokoh[s.tokoh!].avatar
 
-// Leaflet touches window on import, so it loads in the browser only.
-export function JalanMap({ streets, world }: { streets: Street[]; world?: WorldSnapshot | null }) {
+export function JalanMap({ selected, choose }: { selected: Street; choose: (s: Street) => void }) {
+  const ms = useUI().lang === 'ms'
+  const city = cityOf(selected)
   const box = useRef<HTMLDivElement>(null)
   const markers = useRef(new Map<string, import('leaflet').Marker>())
-  const latestWorld = useRef(world)
-  latestWorld.current = world
-  function updateMarkers(snapshot: WorldSnapshot | null | undefined) {
+  const latest = useRef({ selected, choose })
+  function highlight(street: Street) {
     for (const [slug, marker] of markers.current) {
-      const active = snapshot?.places.filter(p => p.street === slug) ?? []
-      const el = marker.getElement()
-      el?.classList.toggle('world-active', active.some(p => p.active))
-      el?.classList.toggle('world-featured', active.some(p => p.featured))
-      if (el) el.title = marker.options.title + (active.length ? ' · Fiksyen: ' + active.map(p => tokoh[p.tokoh].name + ' ' + p.activity).join(' · ') : '')
+      const active = slug === street.slug
+      marker.getElement()?.setAttribute('aria-pressed', String(active))
+      marker.setZIndexOffset(active ? 1000 : 0)
     }
   }
-  useEffect(() => { updateMarkers(world) }, [world])
-  const navigate = useNavigate()
-  // The reel card lives outside Leaflet so the map box never clips it; it sits on the side away from the pin.
-  const [preview, setPreview] = useState<{ t: Tokoh; side: 'left' | 'right' } | null>(null)
+  useEffect(() => {
+    latest.current = { selected, choose }
+    highlight(selected)
+  }, [selected, choose])
   useEffect(() => {
     let map: import('leaflet').Map | undefined
+    let resize: ResizeObserver | undefined
     let gone = false
-    import('leaflet').then((L) => {
+    import('leaflet').then(L => {
       if (gone || !box.current) return
-      map = L.map(box.current, { scrollWheelZoom: false, zoomControl: true, attributionControl: true })
-      L.tileLayer(TILES.url, { attribution: TILES.attribution, maxZoom: 19 }).addTo(map)
-      for (const s of streets) {
-        const icon = L.divIcon({
-          className: s.soon ? 'mdot' : 'mpin',
-          html: s.soon ? `<i></i><span>${s.plate}</span>` : `<span class="plate"><span>${s.plate}</span></span>`,
-          iconSize: [0, 0],
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+      const local = streets.filter(s => s.tokoh && cityOf(s) === city)
+      const m = map = L.map(box.current, {
+        trackResize: false, scrollWheelZoom: false, zoomControl: false, zoomSnap: 0.1,
+        // A rapid street selection can unmount the map during a pending zoom.
+        zoomAnimation: false, fadeAnimation: !reduced, markerZoomAnimation: false,
+      })
+      m.attributionControl.setPrefix(false)
+      L.control.zoom({ position: 'topright' }).addTo(m)
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19,
+      }).addTo(m)
+      const fit = () => {
+        if (gone) return
+        m.invalidateSize({ pan: false })
+        m.fitBounds(L.latLngBounds(local.map(s => s.pin)), {
+          paddingTopLeft: [43, 150], paddingBottomRight: [55, 165], maxZoom: 16, animate: false,
         })
-        const marker = L.marker([s.pin.lat, s.pin.lng], { icon, title: s.plate, riseOnHover: true, zIndexOffset: s.soon ? 0 : 1000 })
-          .on('click', () => navigate({ to: '/jalan/$slug', params: { slug: s.slug } }))
-          .addTo(map)
-        markers.current.set(s.slug, marker)
-        const t = s.tokoh && tokoh[s.tokoh]
-        if (t && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-          marker
-            .on('mouseover', () => {
-              const x = map!.latLngToContainerPoint(marker.getLatLng()).x
-              setPreview({ t, side: x < map!.getSize().x / 2 ? 'right' : 'left' })
-            })
-            .on('mouseout', () => setPreview(null))
       }
-      const m = map
-      const labels = () => m.getContainer().classList.toggle('far', m.getZoom() < 14)
-      m.on('zoomend', labels)
-      // Open on KL. Streets in other towns are still pinned, a zoom-out away.
-      const kl = streets.filter((s) => !s.city)
-      m.fitBounds(L.latLngBounds((kl.length ? kl : streets).map((s) => [s.pin.lat, s.pin.lng])), { padding: [48, 48] })
-      labels()
-      updateMarkers(latestWorld.current)
+      fit()
+      for (const s of local) {
+        const pin = document.createElement('img')
+        pin.src = pinImage(s)
+        pin.alt = ''
+        const icon = L.divIcon({ className: 'sg-pin', html: pin, iconSize: [48, 60], iconAnchor: [24, 60] })
+        const marker = L.marker(s.pin, { icon, title: streetName(s) }).addTo(m)
+        const el = marker.getElement()!
+        el.setAttribute('aria-label', streetName(s))
+        el.addEventListener('keydown', e => {
+          if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); latest.current.choose(s) }
+        })
+        marker.on('click', () => latest.current.choose(s))
+        markers.current.set(s.slug, marker)
+      }
+      resize = new ResizeObserver(fit)
+      resize.observe(box.current)
+      highlight(latest.current.selected)
     })
     return () => {
       gone = true
+      resize?.disconnect()
       map?.remove()
       markers.current.clear()
     }
-  }, [streets, navigate])
+  }, [city])
   return (
-    <div className="jmapwrap">
-      <div className="jmap" ref={box} role="region" aria-label="Peta jalan di Kuala Lumpur" />
-      {preview && (
-        <figure className={`mreel ${preview.side}`} aria-hidden>
-          <video src={`/api/video?file=${preview.t.reel.file}`} poster={preview.t.reel.poster} muted loop playsInline autoPlay />
-          <figcaption>{preview.t.name}</figcaption>
-        </figure>
-      )}
-    </div>
+    <>
+      <div className="sg-map" ref={box} role="region" aria-label={(ms ? 'Peta ' : 'Map of ') + city} />
+      <Link className="sg-preview" to="/jalan/$slug" params={{ slug: selected.slug }}>
+        <img src={pinImage(selected)} alt="" />
+        <span aria-live="polite"><strong>{streetName(selected)}</strong><u>{ms ? 'Buka cerita' : 'Open story'}</u></span>
+        <RiArrowRightSLine />
+      </Link>
+    </>
   )
 }

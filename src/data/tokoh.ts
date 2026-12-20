@@ -48,7 +48,7 @@ export const tokoh: Record<TokohId, Tokoh> = {
     handle: 'p.ramlee',
     name: 'P. Ramlee',
     avatar: '/img/av-ramlee.jpg',
-    avatarCredit: 'The Straits Times, 26 Mei 1950 · Wikimedia Commons',
+    avatarCredit: 'Dunia Film, 15 Mei 1954, hlm. 20 · Wikimedia Commons',
     bio: 'Masih di set penggambaran',
     street: 'jalan-p-ramlee',
     reel: { poster: '/img/reel-ramlee.jpg', file: 'ramlee-fa274e26.mp4', youtube: 'https://www.youtube.com/shorts/nGfuc29DNhs' },
