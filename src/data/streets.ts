@@ -14,8 +14,10 @@ export interface OldPhoto {
   src: string
   credit: string
   licence: string
-  year?: string
-  href?: string
+  year: string
+  caption: Text
+  href: string
+  licenceUrl: string
 }
 
 export interface LatLng {
@@ -54,8 +56,10 @@ export const streets: Street[] = [
     view: { lat: 3.14689, lng: 101.6969 },
     old: {
       src: '/img/old-yap-1884.jpg',
-      credit: 'Kuala Lumpur, G.R. Lambert & Co.',
-      licence: 'Domain awam',
+      caption: { ms: 'Panorama Kuala Lumpur', en: 'Kuala Lumpur panorama' },
+      credit: 'G.R. Lambert & Co.',
+      licence: 'Public domain',
+      licenceUrl: 'https://commons.wikimedia.org/wiki/File:Panorama_of_Kuala_Lumpur_ca._1884.jpg#Licensing',
       year: 'c. 1884',
       href: 'https://commons.wikimedia.org/wiki/File:Panorama_of_Kuala_Lumpur_ca._1884.jpg',
     },
@@ -69,6 +73,15 @@ export const streets: Street[] = [
     line: 'Seniman Agung. Dahulu jalan ini dikenali sebagai Jalan Parry.',
     oldName: 'JALAN PARRY',
     view: { lat: 3.15528, lng: 101.70882 },
+    old: {
+      src: '/img/ramlee-sign.jpg',
+      year: '2008',
+      caption: { ms: 'Papan tanda Jalan P. Ramlee, Kuala Lumpur', en: 'Jalan P. Ramlee street sign, Kuala Lumpur' },
+      credit: 'Victor Pogadaev',
+      href: 'https://commons.wikimedia.org/wiki/File:Jl_P.Ramlee.jpg',
+      licence: 'CC0 1.0',
+      licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    },
     near: ['jalan-raja-chulan', 'jalan-tun-razak'],
   },
   {
@@ -78,6 +91,15 @@ export const streets: Street[] = [
     tokoh: 'razak',
     line: 'Perdana Menteri Malaysia kedua, dikenali sebagai Bapa Pembangunan.',
     view: { lat: 3.16376, lng: 101.71628 },
+    old: {
+      src: '/img/old-razak-2004.jpg',
+      year: '2004',
+      caption: { ms: 'Persimpangan Jalan Ampang dan Jalan Tun Razak', en: 'The junction of Jalan Ampang and Jalan Tun Razak' },
+      credit: 'Azreey',
+      href: 'https://commons.wikimedia.org/wiki/File:JalanAmpang-JalanTunRazak.JPG',
+      licence: 'CC BY-SA 3.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
     near: ['jalan-p-ramlee'],
   },
   {
@@ -87,6 +109,15 @@ export const streets: Street[] = [
     tokoh: 'chan',
     line: 'Pembuka kilang besi Chop Mee Lee. Jalan ini kini terkenal dengan bengkel besi.',
     view: { lat: 3.12351, lng: 101.71320 },
+    old: {
+      src: '/img/old-chan-2007.jpg',
+      year: '2007',
+      caption: { ms: 'Bahagian luar Stesen LRT Chan Sow Lin, Kuala Lumpur', en: 'Exterior of Chan Sow Lin LRT station, Kuala Lumpur' },
+      credit: 'Two hundred percent',
+      href: 'https://commons.wikimedia.org/wiki/File:Chan_Sow_Lin_station_(Star_Line)_(exterior),_Kuala_Lumpur.jpg',
+      licence: 'CC BY-SA 2.5',
+      licenceUrl: 'https://creativecommons.org/licenses/by-sa/2.5/',
+    },
     near: ['jalan-tun-razak'],
   },
   {
@@ -97,6 +128,15 @@ export const streets: Street[] = [
     line: 'Pengasas bersama koperasi tanah pekerja ladang. Dahulu Jalan Brickfields.',
     oldName: 'JALAN BRICKFIELDS',
     view: { lat: 3.13397, lng: 101.68881 },
+    old: {
+      src: '/img/old-sambanthan-2013.jpg',
+      year: '2013',
+      caption: { ms: 'Jalan Tun Sambanthan di Little India, Brickfields', en: 'Jalan Tun Sambanthan in Little India, Brickfields' },
+      credit: 'Yun Huang Yong',
+      href: 'https://commons.wikimedia.org/wiki/File:Little_India,_Brickfields,_Kuala_Lumpur.jpg',
+      licence: 'CC BY 2.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by/2.0/',
+    },
     near: [],
   },
   {
@@ -107,6 +147,15 @@ export const streets: Street[] = [
     tokoh: 'wu',
     line: 'Doktor wabak dari Pulau Pinang, di Ipoh. Papan tandanya pernah dilaporkan dieja Wu Lean Teh.',
     view: { lat: 4.61118, lng: 101.11996 },
+    old: {
+      src: '/img/old-wu-ca1928.jpg',
+      year: 'c. 1928',
+      caption: { ms: 'Dr Wu Lien-teh bersama dua orang lain di Tanjung Priok, Batavia (kini Jakarta)', en: 'Dr Wu Lien-teh with two others in Tanjung Priok, Batavia (now Jakarta)' },
+      credit: 'Collectie Wereldmuseum · TM 60010953',
+      href: 'https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Groepsfoto_van_de_heren_Jan_van_L._dr._Wu_Lien_Teh_en_professor_De_Langen_Tandjong_Priok_Batavia._TMnr_60010953.jpg',
+      licence: 'CC BY-SA 3.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
     near: [],
   },
   {
@@ -118,6 +167,15 @@ export const streets: Street[] = [
     line: 'Pegawai Rejimen Melayu dari Kajang. Dahulu Locke Road, Seremban.',
     oldName: 'LOCKE ROAD',
     view: { lat: 2.72979, lng: 101.94186 },
+    old: {
+      src: '/img/old-adnan-ca1910.jpg',
+      year: 'c. 1910',
+      caption: { ms: 'Panorama bandar Seremban', en: 'Panorama of Seremban' },
+      credit: 'C. J. Kleingrothe · KITLV 79932',
+      href: 'https://commons.wikimedia.org/wiki/File:KITLV_-_79932_-_Kleingrothe,_C.J._-_Medan_-_Seremban_-_circa_1910.tif',
+      licence: 'Public Domain Mark',
+      licenceUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+    },
     near: [],
   },
   {
@@ -128,6 +186,15 @@ export const streets: Street[] = [
     tokoh: 'munshi',
     line: 'Guru bahasa dan penulis Hikayat Abdullah, dari Melaka.',
     view: { lat: 2.20021, lng: 102.25143 },
+    old: {
+      src: '/img/old-munshi-1985.jpg',
+      year: '1985',
+      caption: { ms: 'Sungai Melaka dari Jambatan Chan Koon Cheng. Hotel Emperor di Jalan Munshi Abdullah kelihatan di sebelah kanan.', en: 'Melaka River from Chan Koon Cheng Bridge. The Emperor Hotel on Jalan Munshi Abdullah is visible on the right.' },
+      credit: 'Spielvogel',
+      href: 'https://commons.wikimedia.org/wiki/File:1985_Melaka_river._Spielvogel_archive.jpg',
+      licence: 'CC BY-SA 3.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
     near: [],
   },
   {
@@ -139,6 +206,15 @@ export const streets: Street[] = [
     tokoh: 'lim',
     line: 'Ketua Menteri Pulau Pinang. Lebuh raya ini melalui zon perindustrian Bayan Lepas.',
     view: { lat: 5.34803, lng: 100.30957 },
+    old: {
+      src: '/img/old-lim-2020.jpg',
+      year: '2020',
+      caption: { ms: 'Lebuhraya Tun Dr Lim Chong Eu berhampiran Queensbay Mall', en: 'Tun Dr Lim Chong Eu Expressway near Queensbay Mall' },
+      credit: 'Wenjay Tew',
+      href: 'https://commons.wikimedia.org/wiki/File:MCO_covid19_Penang_Malaysia_(49687038551).jpg',
+      licence: 'CC BY-SA 2.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+    },
     near: [],
   },
   { slug: 'jalan-tun-h-s-lee', pin: { lat: 3.14475, lng: 101.69665 }, plate: 'TUN H. S. LEE', oldName: 'HIGH STREET', near: ['jalan-yap-ah-loy'], soon: true },
@@ -181,7 +257,7 @@ export function mapsLink(s: Street): string {
 }
 
 interface StreetStory {
-  photo: `/img/street-${string}.jpg` | '/img/ramlee-sign.jpg' | '/img/ipoh.jpg'
+  photo: `/img/street-${string}.jpg` | '/img/ipoh.jpg'
   caption: Text
   title: string
   note: Text
@@ -206,8 +282,8 @@ export const streetStories: Record<TokohId, StreetStory> = {
     ...episodeNote('yap', 0, 'pam.org.my'),
   },
   ramlee: {
-    photo: '/img/ramlee-sign.jpg',
-    caption: { ms: 'Papan tanda · 2008', en: 'Street sign · 2008' },
+    photo: '/img/street-ramlee.jpg',
+    caption: { ms: 'Papan tanda · 2025', en: 'Street sign · 2025' },
     title: 'Jalan Parry',
     ...episodeNote('ramlee', 1, 'biblioasia.nlb.gov.sg'),
   },
