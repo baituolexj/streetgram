@@ -15,7 +15,7 @@ for (const [handle, name, uuid] of profiles) {
   check(`feed links ${handle} by UUID`, await link.getAttribute('href') === `/tokoh/${uuid}`)
   await link.click()
   await page.getByRole('heading', { name, exact: true }).waitFor()
-  check(`profile title for ${handle}`, (await page.title()).includes(`${name} (@${handle})`))
+  check(`profile title for ${handle}`, (await page.title()).startsWith(`Siapa ${name}?`))
   await s.capture(handle)
   await s.go(`/tokoh/${handle}`)
   check(`old bookmark for ${handle}`, await page.getByRole('heading', { name, exact: true }).isVisible())

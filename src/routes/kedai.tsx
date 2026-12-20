@@ -4,11 +4,18 @@ import { useUI } from '../components/ui'
 import { useShopLinks } from '../lib/useReels'
 import { checkoutLinks } from '../lib/links'
 import { type Product, productById, products } from '../data/products'
+import { seo } from '../lib/seo'
 
 export const Route = createFileRoute('/kedai')({
   validateSearch: (search): { product?: string } =>
     typeof search.product === 'string' && search.product !== 'comic' && productById(search.product) ? { product: search.product } : {},
-  head: () => ({ meta: [{ title: 'Kedai Jalan Malaysia · streetgram' }] }),
+  head: () =>
+    seo({
+      title: 'Kedai Jalan Malaysia: Komik dan Kad Kuiz Sejarah',
+      description: 'Komik dan kad kuiz PDF tentang tokoh di sebalik nama jalan di Malaysia, dibayar dan dimuat turun melalui Gumroad.',
+      path: '/kedai',
+      image: products[0].image,
+    }),
   component: Shop,
 })
 

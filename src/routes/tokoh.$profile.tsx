@@ -6,6 +6,7 @@ import { byHandle, byUuid, tokoh } from '../data/tokoh'
 import { profileFeed } from '../data/feed'
 import { loadNpcFeed } from '../lib/npc.functions'
 import { moodAt } from '../lib/time'
+import { seo, tokohPage } from '../lib/seo'
 
 export const Route = createFileRoute('/tokoh/$profile')({
   loader: async ({ params }) => {
@@ -14,18 +15,7 @@ export const Route = createFileRoute('/tokoh/$profile')({
     const { serverNow, items } = await loadNpcFeed()
     return { id, ...profileFeed(new Date(serverNow), items, id) }
   },
-  head: ({ loaderData }) => {
-    const t = loaderData && tokoh[loaderData.id]
-    return {
-      meta: t
-        ? [
-            { title: `${t.name} (@${t.handle}) · streetgram` },
-            { property: 'og:title', content: `${t.name} · akaun fiksyen` },
-            { property: 'og:image', content: t.reel.poster },
-          ]
-        : [],
-    }
-  },
+  head: ({ loaderData }) => (loaderData ? seo(tokohPage(tokoh[loaderData.id])) : {}),
   component: Profile,
 })
 

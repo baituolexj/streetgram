@@ -2,9 +2,16 @@ import { ReelPoster } from '../components/ReelPoster'
 import { useUI } from '../components/ui'
 import { createFileRoute } from '@tanstack/react-router'
 import { tokohList, upcoming } from '../data/tokoh'
+import { seo } from '../lib/seo'
 
 export const Route = createFileRoute('/reels')({
-  head: () => ({ meta: [{ title: 'Reels · streetgram' }] }),
+  head: () =>
+    seo({
+      title: 'Reels Jalan Malaysia: Filem Pendek Sejarah Nama Jalan',
+      description: 'Filem pendek tentang tokoh di sebalik nama jalan di Malaysia, dengan visual dan suara AI. Tonton juga di YouTube Shorts.',
+      path: '/reels',
+      image: tokohList[0].reel.poster,
+    }),
   component: Reels,
 })
 
