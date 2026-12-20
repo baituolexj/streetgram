@@ -18,6 +18,17 @@ describe('Mamak public page', () => {
     expect(html).toContain('Buku pertemuan disimpan dalam pelayar sahaja')
   })
 
+  it('keeps Streetgram navigation and a readable alternative to the canvas', () => {
+    const html = renderMamakPage()
+    expect(html).not.toMatch(/__NAV__|__ICON_|__MAMAK_ROSTER__/)
+    expect(html).toContain('href="/mamak" aria-current="page"')
+    for (const route of ['/', '/jalan', '/reels', '/kedai']) expect(html).toContain(`href="${route}"`)
+    expect(html).toContain('id="roster-open"')
+    expect(html).toContain('id="latest"')
+    expect(html).toContain('Demo berskrip')
+    expect(html).not.toMatch(/(?:src|href)="https?:/)
+  })
+
   it('preserves a roster label as data without letting it break out of the script tag', () => {
     const name = '</script><script src="https://example.test/oops"></script>'
     const html = renderMamakPage([{ ...mamakCast[0]!, name }])

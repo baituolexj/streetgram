@@ -1,15 +1,86 @@
-<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#192b25"><title>Mamak Hujan · Streetgram</title><link rel="stylesheet" href="/mamak-v1/app.css"></head><body><main>
-<a class="back" href="/">Kembali ke Streetgram</a>
-<header><div><span class="eyebrow">STREETGRAM / DUNIA PIKSEL FIKSYEN</span><h1>Mamak Hujan</h1></div><div class="local"><span>KUALA LUMPUR</span><time id="clock"></time></div></header>
-<div class="controls"><div class="time-switch" role="group" aria-label="Waktu kedai"><button type="button" data-mode="live" aria-pressed="true">Sekarang</button><button type="button" data-mode="morning" aria-pressed="false">Pagi</button><button type="button" data-mode="night" aria-pressed="false">Lepas kerja</button></div><button type="button" id="roster-open">Cari tokoh</button></div>
-<div class="scene-shell"><canvas width="288" height="272" role="img" aria-label="Peta mamak piksel. Pilih watak pada peta atau guna Cari tokoh."></canvas><div class="sign">MAMAK HUJAN</div><div id="hits"></div></div>
-<div class="caption" id="caption"></div>
-<section id="person-panel" hidden aria-labelledby="person-name">
-<div class="person-head"><div><small>TOKOH / BUKU PERTEMUAN</small><h2 id="person-name"></h2><div id="where"></div></div><div class="actions"><button id="take"></button><button id="hide-person" aria-label="Tutup panel watak">×</button></div></div>
-<p id="manual" hidden>Ketik lantai atau guna kekunci anak panah. Watak lain terus bergerak.</p>
-<h3>Pertemuan terkini</h3><div id="events"></div><p><a id="profile">Profil Streetgram</a></p>
-</section>
-<footer>Watak dan rutin diambil daripada Streetgram. Kehadiran, adegan dan dialog mamak ialah simulasi setempat, bukan lokasi sebenar atau rekod sejarah. Buku pertemuan disimpan dalam pelayar sahaja. Tanya Tokoh di sini ialah demo berskrip. Mod pratonton mempercepat masa.</footer></main>
-<dialog id="roster-sheet" aria-labelledby="roster-title"><button class="dismiss" data-close="roster-sheet" aria-label="Tutup senarai tokoh">×</button><small>DALAM DUNIA PIKSEL</small><h2 id="roster-title">Di mana tokoh?</h2><div id="roster"></div></dialog>
-<dialog id="meeting" aria-labelledby="topic"><button class="dismiss" data-close="meeting" aria-label="Tutup pertemuan">×</button><small id="stamp"></small><h2 id="topic"></h2><div id="transcript"></div><button id="ask">Tanya Tokoh</button><section id="tanya" hidden><small>TANYA TOKOH · DEMO BERSKRIP</small><p id="prompt"></p><button id="question"></button><p id="answer" aria-live="polite"></p></section></dialog>
-<script type="application/json" id="mamak-roster">__MAMAK_ROSTER__</script><script src="/mamak-v1/world.js"></script><script src="/mamak-v1/app.js"></script></body></html>
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fdf8e8">
+  <title>Mamak Hujan · Streetgram</title>
+  <link rel="icon" href="/img/mark.png">
+  <link rel="stylesheet" href="/mamak-v1/app.css?v=2">
+</head>
+<body>
+<a class="skip" href="/">Kembali ke Streetgram</a>
+<div class="shell">
+  <header>
+    <a class="brand" href="/"><img src="/img/mark.png" alt="Jalan Malaysia"><b>streetgram</b></a>
+    <nav aria-label="Utama">
+      __NAV__
+      <a href="/mamak" aria-current="page">__ICON_active__<span>Mamak</span></a>
+      <a href="/kedai" class="shop">__ICON_shop__<span>Kedai</span></a>
+    </nav>
+    <a class="shop mobile" href="/kedai">__ICON_shop__ Kedai</a>
+  </header>
+  <main>
+    <div class="heading">
+      <div><h1>Mamak Hujan</h1><span class="sub">Kuala Lumpur <span aria-hidden="true">·</span> <span id="phase">Sekarang</span></span></div>
+      <div class="local">__ICON_clock__<time id="clock"></time></div>
+    </div>
+    <div class="layout">
+      <div class="venue">
+        <div class="scene-shell">
+          <canvas width="288" height="272" role="img" aria-label="Mamak Hujan. Pilih watak atau buka Cari tokoh."></canvas>
+          <div class="sign" aria-hidden="true">MAMAK HUJAN</div>
+          <div id="hits"></div>
+        </div>
+        <div class="time-switch" role="group" aria-label="Waktu kedai">
+          <button data-mode="live" aria-pressed="true">Sekarang</button>
+          <button data-mode="morning" aria-pressed="false">Pagi</button>
+          <button data-mode="night" aria-pressed="false">Lepas kerja</button>
+        </div>
+      </div>
+      <div class="side">
+        <div class="row"><h2 id="caption"></h2><button id="roster-open">__ICON_search__ Cari tokoh</button></div>
+        <div id="guests"></div>
+        <section id="lounge">
+          <p id="hint"></p>
+          <button id="preview" hidden>Lihat suasana lepas kerja __ICON_next__</button>
+          <div class="stories" hidden>
+            <h3>__ICON_chat__ <span id="conversation-label"></span></h3>
+            <button id="latest"><strong id="teaser"></strong><span id="speakers"></span><span class="read">Baca perbualan __ICON_next__</span></button>
+          </div>
+        </section>
+        <section id="person-panel" hidden aria-labelledby="person-name">
+          <div class="person-head">
+            <div><h2 id="person-name" tabindex="-1"></h2><div id="where"></div></div>
+            <button id="hide-person" aria-label="Tutup panel watak">×</button>
+          </div>
+          <div class="actions"><button id="take"></button><a id="profile">Lihat profil __ICON_next__</a></div>
+          <p id="manual" hidden>Ketik lantai atau gunakan kekunci anak panah untuk berjalan.</p>
+          <h3>Pertemuan terkini</h3><div id="events"></div>
+        </section>
+        <details>
+          <summary>Tentang simulasi fiksyen ini</summary>
+          <p>Watak mengikut rutin Streetgram. Kehadiran dan perbualan di kedai ialah rekaan. Buku pertemuan disimpan dalam pelayar sahaja.</p>
+          <p>“Sekarang” ikut waktu Kuala Lumpur. Dalam pratonton pagi dan lepas kerja, masa bergerak lebih pantas.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog id="roster-sheet" aria-labelledby="roster-title">
+  <button class="dismiss" data-close="roster-sheet" aria-label="Tutup senarai tokoh">×</button>
+  <small>__ICON_cup__ Mamak Hujan · Fiksyen</small><h2 id="roster-title">Di mana mereka?</h2><div id="roster"></div>
+</dialog>
+<dialog id="meeting" aria-labelledby="topic">
+  <button class="dismiss" data-close="meeting" aria-label="Tutup pertemuan">×</button>
+  <small id="stamp"></small><h2 id="topic"></h2><div id="transcript"></div>
+  <button id="ask">Tanya Tokoh</button>
+  <section id="tanya" hidden>
+    <small>Tanya Tokoh · Demo berskrip</small><p id="prompt"></p><button id="question"></button><p id="answer" aria-live="polite"></p>
+  </section>
+</dialog>
+<script type="application/json" id="mamak-roster">__MAMAK_ROSTER__</script>
+<script src="/mamak-v1/world.js"></script>
+<script src="/mamak-v1/app.js?v=2"></script>
+</body>
+</html>
