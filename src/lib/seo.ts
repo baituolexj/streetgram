@@ -1,9 +1,9 @@
 import type { JSX } from 'react'
 import { data } from '../data/episodes'
-import { coverPhoto, streetBySlug, streetName, streets, streetStories, type Street } from '../data/streets'
-import { tokoh, tokohList, type Tokoh } from '../data/tokoh'
+import { coverPhoto, streetBySlug, streetName, streetStories, type Street } from '../data/streets'
+import { tokoh, type Tokoh } from '../data/tokoh'
+import { siteOrigin } from './sitemap'
 
-export const SITE_URL = 'https://streetgram.liongkj.com'
 export const SITE_NAME = 'streetgram × Jalan Malaysia'
 const DEFAULT_IMAGE = '/img/yap-jalan.jpg'
 const TITLE_MAX = 60
@@ -23,7 +23,7 @@ export interface Page {
   jsonLd?: JsonLd[]
 }
 
-export const absolute = (path: string) => new URL(path, SITE_URL).href
+export const absolute = (path: string) => new URL(path, siteOrigin).href
 
 // react-router types meta entries as <meta> props, but HeadContent renders this one as a JSON-LD script.
 function ldJson(j: JsonLd) {
@@ -139,7 +139,7 @@ export function streetPage(s: Street): Page {
 
 export function tokohPage(t: Tokoh): Page {
   const s = streetBySlug(t.street)!
-  const path = `/tokoh/${t.handle}` as const
+  const path = `/tokoh/${t.uuid}` as const
   const title = fitTitle([`Siapa ${t.name}? Tokoh di Sebalik ${streetName(s)}`, `Siapa ${t.name}? Tokoh di Sebalik Nama Jalan`])
   const description = summarise([role(s), ...facts(t)], 'Akaun fiksyen, fakta bersumber.')
   return {
@@ -159,21 +159,3 @@ export function tokohPage(t: Tokoh): Page {
     ],
   }
 }
-
-export function sitemapUrls(): string[] {
-  return [
-    '/',
-    '/jalan',
-    '/reels',
-    '/kedai',
-    ...streets.filter((s) => !s.soon && s.tokoh).map((s) => `/jalan/${s.slug}`),
-    ...tokohList.map((t) => `/tokoh/${t.handle}`),
-  ].map(absolute)
-}
-
-export const sitemapXml = () =>
-  `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapUrls().map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}
-</urlset>
-`

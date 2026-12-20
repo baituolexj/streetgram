@@ -25,7 +25,7 @@ check('static photo caption', await post().getByText('Dulu orang sebut Jalan Par
 check('static photo handle', await post().getByRole('link', { name: 'p.ramlee', exact: true }).isVisible())
 check('static photo comment', await post().getByText('Batu-bata kami kekal lama, tapi lagu tuan lagi ramai orang hafal.').isVisible())
 check('photo title', (await page.title()).startsWith('P. Ramlee (@p.ramlee): “Dulu orang sebut Jalan Parry.'), await page.title())
-check('photo og:image is the photo', (await meta('og:image')) === '/img/ramlee-jalan.jpg', await meta('og:image'))
+check('photo og:image is the photo', (await meta('og:image')) === 'https://streetgram.liongkj.com/img/ramlee-jalan.jpg', await meta('og:image'))
 check('photo og:description is the caption', (await meta('og:description'))?.startsWith('Dulu orang sebut Jalan Parry.'))
 await s.capture('photo-static')
 
@@ -34,7 +34,7 @@ check('static status caption', await post().getByText('Take ke-14. Sekali lagi, 
 check('static status mood', await post().getByText('🎬 Di set').isVisible())
 check('static status handle', await post().getByRole('link', { name: 'p.ramlee', exact: true }).isVisible())
 check('static status fact box', await post().getByText('SEBENARNYA').isVisible())
-check('status og:image is the reel poster', (await meta('og:image')) === '/img/reel-ramlee.jpg', await meta('og:image'))
+check('status og:image is the reel poster', (await meta('og:image')) === 'https://streetgram.liongkj.com/img/reel-ramlee.jpg', await meta('og:image'))
 await s.capture('status-static')
 
 check('unknown id answers 404', (await fetch(`${URL_}/p/does-not-exist`)).status === 404)
