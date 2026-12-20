@@ -55,12 +55,9 @@ export function PostCard({ p, showWhy }: { p: FeedPhoto; showWhy: boolean }) {
         <button aria-pressed={liked} aria-label="Suka" onClick={() => setLiked(!liked)}>
           {liked ? '♥' : '♡'}
         </button>
-        <button aria-label="Komen">💬</button>
         <button aria-label="Kongsi" onClick={() => share(p)}>
           ↗
         </button>
-        <span className="sp" />
-        <button aria-label="Simpan">🔖</button>
       </div>
       <Likes likedBy={p.likedBy} />
       <div className="cap">
