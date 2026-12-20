@@ -2,17 +2,12 @@ import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { useUI } from './ui'
 import { EpisodeSignup } from './EpisodeSignup'
-
-const nav = [
-  { to: '/', key: 'navHome', ico: '⌂' },
-  { to: '/jalan', key: 'navJalan', ico: '⚑' },
-  { to: '/reels', key: 'navReels', ico: '▶' },
-] as const
+import { MamakIcon, nav, ShopIcon } from './navigation'
 
 function MamakLink({ rail = false }: { rail?: boolean }) {
   return (
     <a className={rail ? 'nav' : undefined} href="/mamak" aria-label="Mamak Hujan">
-      <span className="ico" aria-hidden="true">☕</span>
+      <span className="ico" aria-hidden="true"><MamakIcon /></span>
       <span className={rail ? 'lbl' : undefined}>Mamak</span>
     </a>
   )
@@ -35,7 +30,7 @@ export function Shell({ children }: { children: ReactNode }) {
             {ui.t.langLabel}
           </button>
           <Link className="shopbtn" aria-label={ui.t.navShop} to="/kedai">
-            🛍 {ui.t.navShop}
+            <ShopIcon aria-hidden /> {ui.t.navShop}
           </Link>
         </div>
       </header>
@@ -47,13 +42,13 @@ export function Shell({ children }: { children: ReactNode }) {
           </Link>
           {nav.map((n) => (
             <Link key={n.to} className="nav" aria-label={ui.t[n.key]} to={n.to} activeOptions={{ exact: n.to === '/' }} activeProps={{ 'aria-current': 'page' }}>
-              <span className="ico">{n.ico}</span>
+              <span className="ico"><n.Icon aria-hidden /></span>
               <span className="lbl">{ui.t[n.key]}</span>
             </Link>
           ))}
           <MamakLink rail />
           <Link className="shopbtn" aria-label={ui.t.navShop} to="/kedai">
-            🛍 <span>{ui.t.navShop}</span>
+            <ShopIcon aria-hidden /> <span>{ui.t.navShop}</span>
           </Link>
           <button className="mini lbl" onClick={ui.toggleLang} style={{ alignSelf: 'flex-start', marginTop: 6 }}>
             🌐 {ui.t.langLabel}
@@ -74,13 +69,13 @@ export function Shell({ children }: { children: ReactNode }) {
       <nav className="tabbar" aria-label="Utama">
         {nav.map((n) => (
           <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === '/' }} activeProps={{ 'aria-current': 'page' }}>
-            <span className="ico">{n.ico}</span>
+            <span className="ico"><n.Icon aria-hidden /></span>
             {ui.t[n.key]}
           </Link>
         ))}
         <MamakLink />
         <Link to="/kedai">
-          <span className="ico">🛍</span>
+          <span className="ico"><ShopIcon aria-hidden /></span>
           {ui.t.navShop}
         </Link>
       </nav>
