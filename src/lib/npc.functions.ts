@@ -1,13 +1,25 @@
 import { createServerFn } from '@tanstack/react-start'
 import type { NpcItem } from '../data/npc'
+import { worldObject } from './world.server'
+import type { WorldSnapshot } from './world'
+import { seedCatalog, type Catalog } from './catalog'
 import { feedObject } from './npc.server'
 
-export const loadNpcFeed = createServerFn({ method: 'GET' }).handler(async (): Promise<{ serverNow: number; items: NpcItem[] }> => {
+export const loadNpcFeed = createServerFn({ method: 'GET' }).handler(async (): Promise<{ serverNow: number; items: NpcItem[]; world: WorldSnapshot | null }> => {
   const serverNow = Date.now()
   try {
-    return { serverNow, items: await feedObject().list() }
+    const feed = feedObject()
+    const [items, paused] = await Promise.all([feed.list(), feed.isPaused()])
+    const world = paused ? null : await worldObject().snapshot(serverNow).catch(() => null)
+    return { serverNow, items, world }
   } catch (e) {
     console.warn('npc feed:', e)
-    return { serverNow, items: [] }
+    return { serverNow, items: [], world: null }
   }
+})
+
+export const loadWorldMap = createServerFn({ method: 'GET' }).handler(async (): Promise<{ catalog: Catalog; world: WorldSnapshot | null }> => {
+  const paused = await feedObject().isPaused().catch(() => true)
+  const catalog = await worldObject().catalog().catch(() => seedCatalog())
+  return { catalog, world: paused ? null : await worldObject().snapshot(Date.now()).catch(() => null) }
 })

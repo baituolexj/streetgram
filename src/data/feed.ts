@@ -71,10 +71,17 @@ export function feedAt(now: Date, items: NpcItem[], audience: Audience = 'visito
       publishAt: i.publishAt,
     }))
   const staticPhotos = posts.filter((p): p is PhotoPost => p.kind === 'photo')
+  const interactions = new Map<string, Array<Extract<NpcItem, { kind: 'like' | 'comment' }>>>()
+  for (const item of live) {
+    if (item.kind !== 'like' && item.kind !== 'comment') continue
+    const group = interactions.get(item.on) ?? []
+    group.push(item)
+    interactions.set(item.on, group)
+  }
   const engage = (p: { id: string; tokoh: TokohId; likedBy?: TokohId[]; comments?: Comment[] }) => {
     const likedBy = [...(p.likedBy ?? [])]
     const comments: SourcedComment[] = (p.comments ?? []).map((c) => ({ ...c, npc: false }))
-    for (const i of live) {
+    for (const i of interactions.get(p.id) ?? []) {
       if (i.kind === 'like' && i.on === p.id && !likedBy.includes(i.tokoh) && i.tokoh !== p.tokoh) likedBy.push(i.tokoh)
       if (i.kind === 'comment' && i.on === p.id)
         comments.push({ id: i.id, by: i.tokoh, text: i.text, npc: true, ...(i.replyTo ? { replyTo: i.replyTo } : {}) })

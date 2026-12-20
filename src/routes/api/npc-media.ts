@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { npcMediaType } from '../../lib/npc-media'
 import { cfEnv } from '../../lib/photos.server'
+import { feedObject } from '../../lib/npc.server'
 import { byteRange } from '../../lib/video'
 
 async function media({ request }: { request: Request }) {
@@ -9,12 +10,14 @@ async function media({ request }: { request: Request }) {
   const bucket = cfEnv.UPLOADS
   if (!type || !bucket) return new Response(null, { status: 404 })
 
+  const automatic = key.includes('/auto-')
+  if (automatic && !(await feedObject().hasVisibleMedia(key))) return new Response(null, { status: 404 })
   const meta = await bucket.head(key)
   if (!meta) return new Response(null, { status: 404 })
   const headers = new Headers({
     'Content-Type': type,
     'Accept-Ranges': 'bytes',
-    'Cache-Control': 'public, max-age=31536000, immutable',
+    'Cache-Control': automatic ? 'public, max-age=60' : 'public, max-age=31536000, immutable',
     'X-Content-Type-Options': 'nosniff',
     ETag: meta.httpEtag,
   })

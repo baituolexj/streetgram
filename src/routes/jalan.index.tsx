@@ -1,5 +1,8 @@
-import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
+import { Link, createFileRoute, useNavigate, useRouter } from '@tanstack/react-router'
+import { useEffect } from 'react'
 import type { MouseEvent, PointerEvent } from 'react'
+import { loadWorldMap } from '../lib/npc.functions'
+import { WorldNow } from '../components/WorldNow'
 import { JalanMap } from '../components/JalanMap'
 import { Plate, zoomThrough } from '../components/ui'
 import leafletCss from 'leaflet/dist/leaflet.css?url'
@@ -8,11 +11,18 @@ import { tokoh } from '../data/tokoh'
 
 export const Route = createFileRoute('/jalan/')({
   head: () => ({ meta: [{ title: 'Jalan · streetgram' }], links: [{ rel: 'stylesheet', href: leafletCss }] }),
+  loader: () => loadWorldMap(),
   component: JalanIndex,
 })
 
 function JalanIndex() {
   const navigate = useNavigate()
+  const router = useRouter()
+  useEffect(() => {
+    const timer = setInterval(() => { if (document.visibilityState === 'visible') void router.invalidate() }, 60_000)
+    return () => clearInterval(timer)
+  }, [router])
+  const { world, catalog } = Route.useLoaderData()
   const open = streets.filter((s) => !s.soon)
   const soon = streets.filter((s) => s.soon)
   const go = (slug: string) => (e: MouseEvent<HTMLAnchorElement>) => {
@@ -32,7 +42,16 @@ function JalanIndex() {
     <section className="sinfo">
       <h1>Jalan</h1>
       <p className="jsub">Setiap papan tanda ada orangnya. Ketik jalan untuk kenal siapa.</p>
-      <JalanMap streets={streets} />
+      {world && <WorldNow world={world} map />}
+      <JalanMap streets={streets} world={world} />
+      <details className="world-catalog">
+        <summary>Khazanah sejarah · {catalog.entries.length} tokoh</summary>
+        {catalog.entries.map(entry => <div key={entry.id}>
+          <Link to="/tokoh/$profile" params={{ profile: tokoh[entry.id].uuid }}>{entry.name}</Link>
+          {entry.facts.map((fact, i) => <p key={i}>{fact.text} {fact.editorial && <small>· Sumber tambahan</small>} <a href={fact.source} target="_blank" rel="noopener noreferrer">Sumber</a></p>)}
+        </div>)}
+        <p className="note">{catalog.candidates.length} jalan dalam senarai penyelidikan.</p>
+      </details>
       <div className="wall">
         {open.map((s) => {
           const t = s.tokoh && tokoh[s.tokoh]

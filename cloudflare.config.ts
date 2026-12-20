@@ -16,6 +16,7 @@ export default defineConfig({
 		exports: {
 			Feed: exports.durableObject({ storage: "sqlite" }),
 			Tokoh: exports.durableObject({ storage: "sqlite" }),
+			World: exports.durableObject({ storage: "sqlite" }),
 		},
 		env: {
 			// The YouTube channel to sync Shorts from (the UC… id). Public, not a secret.
@@ -31,6 +32,12 @@ export default defineConfig({
 			AI_GATEWAY_ID: bindings.text("streetgram-npc"),
 			NPC_MODEL: bindings.text("@cf/google/gemma-4-26b-a4b-it"),
 			NPC_DAILY_LLM_CAP: bindings.text("2"),
+			// One automatic media generation attempt per UTC day across the cast. Set 0 to stop.
+			NPC_STUDIO_CAP: bindings.text("1"),
+			NPC_VIDEO_ENDPOINT: bindings.text(""),
+			NPC_VIDEO_TOKEN: bindings.secret(),
+			SOCIAL_WEBHOOK_URL: bindings.text(""),
+			SOCIAL_WEBHOOK_TOKEN: bindings.secret(),
 			// Where tokoh media requests open as GitHub issues. A private repo, so the briefs stay out of the public code repo.
 			// Opened by the streetgram-npc GitHub App, installed on this repo only with Issues: read and write.
 			NPC_REQUEST_REPO: bindings.text("baituolexj/streetgram-requests"),

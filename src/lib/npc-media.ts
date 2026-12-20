@@ -18,6 +18,8 @@ export function parseMediaKey(key: string): { tokoh: TokohId; request: number; m
 
 // Published posts and pending deliveries keep the original R2 key across the upgrade.
 export function npcMediaType(key: string) {
+  const auto = /^npc\/([0-9a-f-]{36})\/auto-\d{13}\.(jpg|mp4)$/.exec(key)
+  if (auto && byUuid(auto[1]!)) return TYPES[auto[2]!]!
   const m = KEY.exec(key)
   return m && tokohByUuidOrSlug(m[1]!) ? TYPES[m[3]!]! : null
 }

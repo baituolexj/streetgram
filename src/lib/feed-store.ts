@@ -25,6 +25,7 @@ const SCHEMA = [
   )`,
   `CREATE UNIQUE INDEX IF NOT EXISTS one_like_per_post ON items (tokoh, on_post) WHERE kind = 'like'`,
   `CREATE INDEX IF NOT EXISTS by_publish_at ON items (publish_at)`,
+  `CREATE INDEX IF NOT EXISTS by_post_target ON items (on_post, publish_at)`,
   `CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS media_posts (
     id TEXT PRIMARY KEY,
@@ -38,6 +39,8 @@ const SCHEMA = [
     hidden INTEGER NOT NULL DEFAULT 0,
     created_at INTEGER NOT NULL
   )`,
+  `CREATE INDEX IF NOT EXISTS media_by_publish_at ON media_posts (publish_at)`,
+  `CREATE INDEX IF NOT EXISTS media_by_file ON media_posts (file)`,
 ]
 
 const LIST_WINDOW = 14 * 24 * HOUR
@@ -169,6 +172,10 @@ export class FeedStore {
       this.sql.exec('SELECT tokoh FROM media_posts WHERE id = ?', post)[0] ??
       this.sql.exec(`SELECT tokoh FROM items WHERE id = ? AND kind = 'status'`, post)[0]
     return owner.get(post) ?? byUuid(str(row?.tokoh ?? null) ?? '')
+  }
+
+  hasVisibleMedia(file: string, now = Date.now()): boolean {
+    return !this.isPaused() && this.sql.exec('SELECT id FROM media_posts WHERE file = ? AND hidden = 0 AND publish_at <= ? LIMIT 1', file, now).length > 0
   }
 
   isPaused(): boolean {

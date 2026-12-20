@@ -1,6 +1,7 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import type { Street } from '../data/streets'
+import type { WorldSnapshot } from '../lib/world'
 import { type Tokoh, tokoh } from '../data/tokoh'
 
 const TILES = {
@@ -9,8 +10,21 @@ const TILES = {
 }
 
 // Leaflet touches window on import, so it loads in the browser only.
-export function JalanMap({ streets }: { streets: Street[] }) {
+export function JalanMap({ streets, world }: { streets: Street[]; world?: WorldSnapshot | null }) {
   const box = useRef<HTMLDivElement>(null)
+  const markers = useRef(new Map<string, import('leaflet').Marker>())
+  const latestWorld = useRef(world)
+  latestWorld.current = world
+  function updateMarkers(snapshot: WorldSnapshot | null | undefined) {
+    for (const [slug, marker] of markers.current) {
+      const active = snapshot?.places.filter(p => p.street === slug) ?? []
+      const el = marker.getElement()
+      el?.classList.toggle('world-active', active.some(p => p.active))
+      el?.classList.toggle('world-featured', active.some(p => p.featured))
+      if (el) el.title = marker.options.title + (active.length ? ' · Fiksyen: ' + active.map(p => tokoh[p.tokoh].name + ' ' + p.activity).join(' · ') : '')
+    }
+  }
+  useEffect(() => { updateMarkers(world) }, [world])
   const navigate = useNavigate()
   // The reel card lives outside Leaflet so the map box never clips it; it sits on the side away from the pin.
   const [preview, setPreview] = useState<{ t: Tokoh; side: 'left' | 'right' } | null>(null)
@@ -30,6 +44,7 @@ export function JalanMap({ streets }: { streets: Street[] }) {
         const marker = L.marker([s.pin.lat, s.pin.lng], { icon, title: s.plate, riseOnHover: true, zIndexOffset: s.soon ? 0 : 1000 })
           .on('click', () => navigate({ to: '/jalan/$slug', params: { slug: s.slug } }))
           .addTo(map)
+        markers.current.set(s.slug, marker)
         const t = s.tokoh && tokoh[s.tokoh]
         if (t && !matchMedia('(prefers-reduced-motion: reduce)').matches)
           marker
@@ -46,10 +61,12 @@ export function JalanMap({ streets }: { streets: Street[] }) {
       const kl = streets.filter((s) => !s.city)
       m.fitBounds(L.latLngBounds((kl.length ? kl : streets).map((s) => [s.pin.lat, s.pin.lng])), { padding: [48, 48] })
       labels()
+      updateMarkers(latestWorld.current)
     })
     return () => {
       gone = true
       map?.remove()
+      markers.current.clear()
     }
   }, [streets, navigate])
   return (
