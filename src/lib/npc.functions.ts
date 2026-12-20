@@ -2,7 +2,7 @@ import { createServerFn } from '@tanstack/react-start'
 import type { NpcItem } from '../data/npc'
 import { worldObject } from './world.server'
 import type { WorldSnapshot } from './world'
-import { seedCatalog, type Catalog } from './catalog'
+import { publicCatalog, seedCatalog } from './catalog'
 import { feedObject } from './npc.server'
 
 export const loadNpcFeed = createServerFn({ method: 'GET' }).handler(async (): Promise<{ serverNow: number; items: NpcItem[]; world: WorldSnapshot | null }> => {
@@ -18,8 +18,8 @@ export const loadNpcFeed = createServerFn({ method: 'GET' }).handler(async (): P
   }
 })
 
-export const loadWorldMap = createServerFn({ method: 'GET' }).handler(async (): Promise<{ catalog: Catalog; world: WorldSnapshot | null }> => {
+export const loadWorldMap = createServerFn({ method: 'GET' }).handler(async (): Promise<{ catalog: ReturnType<typeof publicCatalog>; world: WorldSnapshot | null }> => {
   const paused = await feedObject().isPaused().catch(() => true)
   const catalog = await worldObject().catalog().catch(() => seedCatalog())
-  return { catalog, world: paused ? null : await worldObject().snapshot(Date.now()).catch(() => null) }
+  return { catalog: publicCatalog(catalog), world: paused ? null : await worldObject().snapshot(Date.now()).catch(() => null) }
 })

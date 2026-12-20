@@ -3,11 +3,12 @@ import type { NpcItem } from '../data/npc'
 import { tokoh } from '../data/tokoh'
 import { activeTokoh } from '../data/personas'
 import { mergeCatalog, parseCatalogSupplements, parseResearchCandidates, seedCatalog, type CatalogSupplement, type ResearchCandidate } from './catalog'
+import { studioCap } from './studio'
 import { planWeek, weekOf, worldAt, type WorldArc } from './world'
 
 const RESEARCH_KEY = 'config/research-candidates.json'
 const HISTORY_KEY = 'config/history-catalog.json'
-interface WorldEnv { UPLOADS?: R2Bucket; SOCIAL_WEBHOOK_URL?: string; SOCIAL_WEBHOOK_TOKEN?: string }
+interface WorldEnv { NPC_STUDIO_CAP?: string; UPLOADS?: R2Bucket; SOCIAL_WEBHOOK_URL?: string; SOCIAL_WEBHOOK_TOKEN?: string }
 interface SocialAttempt { attempts: number; nextAt: number; sent: boolean }
 interface Budget { day: string; claimed: string[] }
 
@@ -91,7 +92,7 @@ export class World extends DurableObject {
       sync(RESEARCH_KEY, 'world:research', parseResearchCandidates),
       sync(HISTORY_KEY, 'world:history', parseCatalogSupplements),
     ])
-    for (const r of result) if (r.status === 'rejected') console.warn('catalog import:', r.reason)
+    for (const r of result) if (r.status === 'rejected') console.warn('catalog import failed, retaining last valid pack')
 
   }
 
@@ -103,22 +104,24 @@ export class World extends DurableObject {
     if (!candidate) return
     const key = 'research/drafts/' + candidate.slug + '.json'
     // Draft only: this never creates an active public persona or invents facts.
-    if (!(await bucket.head(key))) await bucket.put(key, JSON.stringify({
+    await bucket.put(key, JSON.stringify({
       status: 'research-needed', candidate,
       checklist: ['Identify the person behind the street and verify the name', 'Verify claims against primary or reliable historical sources',
         'Record exact claim-to-source mappings and licensing', 'Prepare a Malay persona, stable UUID, street pin and daily routine',
         'Run existing content and persona checks before activation'],
-    }), { httpMetadata: { contentType: 'application/json' } })
+    }), { onlyIf: { etagDoesNotMatch: '*' }, httpMetadata: { contentType: 'application/json' } })
     kv.put('onboard:' + candidate.slug, true)
   }
 
   // Global daily *attempt* limit. Failed generation does not refund the slot.
-  claimMedia(id: string, cap: number, now = Date.now()) {
+  claimMedia(id: string) {
+    const cap = studioCap((this.env as WorldEnv).NPC_STUDIO_CAP)
+    const now = Date.now()
     const day = new Date(now).toISOString().slice(0, 10)
     const kv = this.ctx.storage.kv
     const old = kv.get<Budget>('media:budget')
     const budget = old?.day === day ? old : { day, claimed: [] }
-    if (!Number.isInteger(cap) || cap <= 0 || cap > 20 || budget.claimed.length >= cap || budget.claimed.includes(id)) return false
+    if (budget.claimed.length >= cap || budget.claimed.includes(id)) return false
     budget.claimed.push(id)
     kv.put('media:budget', budget)
     return true

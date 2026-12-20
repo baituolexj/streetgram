@@ -6,7 +6,7 @@ import { streetBySlug } from '../src/data/streets'
 import { decide, finish } from '../src/lib/npc-life'
 import { nowText } from '../src/lib/npc'
 import { planWeek, studioScene, weekOf, worldAt } from '../src/lib/world'
-import { mergeCatalog, parseCatalogSupplements, parseResearchCandidates, seedCatalog } from '../src/lib/catalog'
+import { mergeCatalog, publicCatalog, parseCatalogSupplements, parseResearchCandidates, seedCatalog } from '../src/lib/catalog'
 import { makeStudioJob, renderStudioJob, studioCap, studioKey } from '../src/lib/studio'
 import { npcMediaType, parseMediaKey } from '../src/lib/npc-media'
 
@@ -70,6 +70,9 @@ describe('runtime catalog', () => {
   })
   it('rejects invalid or duplicated source packs and keeps candidates as drafts', () => {
     const candidate = { slug: 'jalan-baru', name: 'Jalan Baru', city: 'Ipoh', sources: ['https://example.org/source'] }
+    const catalog = mergeCatalog(seedCatalog(), parseResearchCandidates([candidate]), [])
+    expect(publicCatalog(catalog).candidateCount).toBe(catalog.candidates.length)
+    expect(JSON.stringify(publicCatalog(catalog))).not.toContain(candidate.sources[0])
     expect(parseResearchCandidates([candidate])[0]?.status).toBe('research-needed')
     expect(() => parseResearchCandidates([candidate, candidate])).toThrow()
     expect(() => parseResearchCandidates([{ ...candidate, sources: ['javascript:alert(1)'] }])).toThrow()
@@ -94,9 +97,14 @@ describe('autonomous studio', () => {
     const put = vi.fn(async () => { stored = true })
     const run = vi.fn(async () => ({ image: btoa(String.fromCharCode(255, 216, 255, 217)) }))
     const env = { AI: { run } as unknown as Ai, UPLOADS: { head, put } as unknown as R2Bucket }
-    const first = await renderStudioJob(env, 'yap', job)
-    expect(first.file).toBe(studioKey('yap', job))
-    expect(await renderStudioJob(env, 'yap', job)).toEqual(first)
+    let claims = 0
+    const reserve = async () => ++claims === 1
+    expect(await renderStudioJob(env, 'yap', job, async () => false)).toBeNull()
+    expect(run).not.toHaveBeenCalled()
+    const first = await renderStudioJob(env, 'yap', job, reserve)
+    expect(first?.file).toBe(studioKey('yap', job))
+    expect(await renderStudioJob(env, 'yap', job, reserve)).toEqual(first)
+    expect(claims).toBe(1)
     expect(run).toHaveBeenCalledTimes(1)
     expect(put).toHaveBeenCalledTimes(1)
   })
@@ -105,7 +113,7 @@ describe('autonomous studio', () => {
     await expect(renderStudioJob({
       AI: { run: async () => ({ image: btoa('bad') }) } as unknown as Ai,
       UPLOADS: { head: async () => null, put } as unknown as R2Bucket,
-    }, 'yap', makeStudioJob('image', world, now))).rejects.toThrow('Invalid JPEG')
+    }, 'yap', makeStudioJob('image', world, now), async () => true)).rejects.toThrow('Invalid JPEG')
     expect(put).not.toHaveBeenCalled()
   })
 })

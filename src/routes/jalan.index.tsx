@@ -50,7 +50,7 @@ function JalanIndex() {
           <Link to="/tokoh/$profile" params={{ profile: tokoh[entry.id].uuid }}>{entry.name}</Link>
           {entry.facts.map((fact, i) => <p key={i}>{fact.text} {fact.editorial && <small>· Sumber tambahan</small>} <a href={fact.source} target="_blank" rel="noopener noreferrer">Sumber</a></p>)}
         </div>)}
-        <p className="note">{catalog.candidates.length} jalan dalam senarai penyelidikan.</p>
+        <p className="note">{catalog.candidateCount} jalan dalam senarai penyelidikan.</p>
       </details>
       <div className="wall">
         {open.map((s) => {

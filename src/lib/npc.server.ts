@@ -156,7 +156,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
           get: async () => {
             if (!this.view || !this.decision) return ''
             const d = this.delivery()
-            return [nowText(this.tokohId, this.view, this.now, this.decision), decisionText(this.decision), ...(this.world?.chapter.participants.includes(this.tokohId) ? [worldContext(this.world, this.tokohId)] : []), ...(d ? ['', deliveryNote(d)] : [])].join('\n')
+            return [nowText(this.tokohId, this.view, this.now, this.decision), decisionText(this.decision), ...(this.world && this.decision.worldGoalId ? [worldContext(this.world, this.tokohId)] : []), ...(d ? ['', deliveryNote(d)] : [])].join('\n')
           },
         },
         whenChanged: 'remind',
@@ -237,6 +237,7 @@ export class Tokoh extends Think<Cloudflare.Env> {
       this.ctx.storage.kv.put('media:auto', job)
       this.ctx.storage.kv.put('media:open', job.request)
       this.requested = true
+      console.info('studio queued', this.tokohId, job.media)
       return 'Permintaan studio diterima. Anda akan diberitahu bila siap.'
     }
     const req: MediaRequest = { media: input.media, idea, caption, ...(street ? { street } : {}) }
@@ -267,26 +268,36 @@ export class Tokoh extends Think<Cloudflare.Env> {
     if (!job || kv.get<number>('media:open') !== job.request) return
     const now = Date.now()
     if (job.createdAt < now - 72 * 3_600_000) {
-      kv.delete('media:auto'); kv.delete('media:open'); kv.delete('media:delivery')
+      this.clearAutomaticRequest()
       return
     }
-    if (this.delivery() || job.nextAt > now) return
-    if (job.attempts >= 3) {
-      kv.delete('media:auto'); kv.delete('media:open')
+    const ready = this.delivery()
+    if (ready) {
+      // A previous wake may have committed the post before it could clear the job.
+      if (await feedObject().hasVisibleMedia(ready.file) && kv.get<number>('media:open') === job.request)
+        this.clearAutomaticRequest()
       return
     }
+    if (!studioCap(this.cfg.NPC_STUDIO_CAP)) return
     const attempt = job.attempts + 1
-    if (!await worldObject().claimMedia(this.name + '/' + job.request + '/' + attempt, studioCap(this.cfg.NPC_STUDIO_CAP), now)) return
-    // Persist attempt before I/O. If a restart occurs, the next cron can recover.
-    kv.put('media:auto', { ...job, attempts: attempt, nextAt: now + 2 ** attempt * 3_600_000 })
     try {
-      const delivery = await renderStudioJob(this.cfg, this.tokohId, job)
-      if (kv.get<number>('media:open') === job.request && !(await feedObject().isPaused())) {
+      const delivery = await renderStudioJob(this.cfg, this.tokohId, job, async () => {
+        if (attempt > 3) {
+          this.clearAutomaticRequest()
+          return false
+        }
+        if (job.nextAt > now || this.running || await feedObject().isPaused()) return false
+        if (!await worldObject().claimMedia(this.name + '/' + job.request + '/' + attempt)) return false
+        kv.put('media:auto', { ...job, attempts: attempt, nextAt: now + 2 ** attempt * 3_600_000 })
+        return true
+      })
+      if (delivery && !(await feedObject().isPaused()) && kv.get<number>('media:open') === job.request) {
         kv.put('media:delivery', delivery)
+        console.info('studio ready', this.tokohId, job.media)
         await this.ensureScheduled()
       }
-    } catch (e) {
-      console.warn('studio generation failed', this.name, job.request, attempt, e instanceof Error ? e.message : String(e))
+    } catch {
+      console.warn('studio processing failed', this.tokohId, job.media, attempt)
     }
   }
 
@@ -309,13 +320,18 @@ export class Tokoh extends Think<Cloudflare.Env> {
     if (res?.ok && ((await res.json()) as { state?: string }).state === 'closed') this.ctx.storage.kv.delete('media:open')
   }
 
+  private clearAutomaticRequest(): void {
+    const kv = this.ctx.storage.kv
+    kv.delete('media:auto')
+    kv.delete('media:delivery')
+    kv.delete('media:open')
+  }
+
   private async closeRequest(d: Delivery, postId: string): Promise<void> {
+    if (this.ctx.storage.kv.get<StudioJob>('media:auto')?.request === d.request)
+      return this.clearAutomaticRequest()
     this.ctx.storage.kv.delete('media:delivery')
     this.ctx.storage.kv.delete('media:open')
-    if (this.ctx.storage.kv.get<StudioJob>('media:auto')?.request === d.request) {
-      this.ctx.storage.kv.delete('media:auto')
-      return
-    }
     const { NPC_REQUEST_REPO, SITE_URL } = this.cfg
     if (!githubConfigured(this.cfg)) return
     const url = `${SITE_URL || 'https://streetgram.liongkj.com'}/p/${postId}`
@@ -473,6 +489,7 @@ export async function ensureNpcSchedules(): Promise<void> {
     await agent.ensureScheduled()
     await agent.processStudio()
   }))
+  console.info('npc hourly', results.filter(r => r.status === 'fulfilled').length, 'of', results.length)
   results.forEach((r, i) => {
     if (r.status === 'rejected') console.warn(`npc schedule ${activeTokoh[i]}:`, r.reason)
   })

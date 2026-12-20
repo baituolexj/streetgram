@@ -35,7 +35,7 @@ Jobs retry at most three times, back off exponentially and expire after
   `studio-renderer/` FastAPI service provides a silent animated still-life
   MP4, or the endpoint can be a compatible authorized video provider.
 - Without a configured automated path, the existing GitHub issue request
-  flow remains available. No production calls have been executed. The proposed cap permits one image attempt per day after approved deployment. Review image quality, model budget and provider settings before rollout; set cap to 0 if necessary.
+  flow remains available. The initial deployment leaves video and social endpoints empty. Check the gateway usage and studio logs before changing this configuration.
 
 ## Runtime catalog and onboarding
 
@@ -69,7 +69,7 @@ not the presence of a URL.
 
 At most one new private research brief per hourly cron is prepared at
 `research/drafts/<slug>.json`; processing is resumable and idempotent.
-Upcoming static streets are included automatically. The existing approved
+Only the draft count reaches the public map. Existing R2 drafts are never overwritten. Upcoming static streets are included automatically. The existing approved
 persona/episode registration still activates the real new agent: this phase
 does not generate unsupported historical claims or automatically deploy
 unknown characters.
@@ -95,8 +95,23 @@ memory survives. Feed engagement lookup is indexed in memory and additional
 SQLite indexes cover published media and post lookups. No cost-saving ratio
 is guaranteed without gateway telemetry.
 
-Run `npm test`, `npm run typecheck`, `npx cf deploy --dry-run`. Before
-production activation, use a staging Worker and the existing verification
-journeys to exercise the new world binding, pause, media upload/delivery,
-catalog update and the configured publisher under real bindings. Use caps of
-zero and disable the publisher for rollback; existing agents are not deleted.
+Run `npm test`, `npm run typecheck` and `npx cf deploy --dry-run`. Confirm
+the built Worker exports Feed, Tokoh and World with SQLite storage. Check
+the production deployment tag, unchanged Feed and Tokoh namespace IDs,
+the new World namespace, the matching chapter on both pages and the
+hourly `npc hourly` log. The studio logs `studio queued` and `studio ready`
+only when an eligible agent requests a file. Do not force a production wake
+to test the studio.
+
+## Rollback
+
+Pause the NPCs with the existing admin pause endpoint if needed. For a
+generation stop, deploy with `NPC_STUDIO_CAP` set to 0 and both endpoints
+empty through the production workflow. Ready deliveries may still post
+when unpaused. Keep Feed, Tokoh and World exports, the global object names,
+UUIDs and R2 bucket intact. For an application rollback across the World
+migration, use a forward fix retaining the three exports and automatic media
+reader, with new jobs disabled. A pre-World version may be ineligible for
+a platform rollback and cannot read automatic media. Do not remove an
+export or delete storage to force a downgrade. Verify the feed, private
+media gate, active schedules and version tag before resuming.

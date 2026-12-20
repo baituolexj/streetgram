@@ -12,6 +12,10 @@ export interface Catalog {
   entries: CatalogEntry[]
   candidates: { sources?: string[]; slug: string; name: string; city: string; status: 'research-needed' }[]
 }
+// Only the count is public. Candidate names, source URLs and briefs stay private.
+export function publicCatalog({ entries, candidates }: Catalog) {
+  return { entries, candidateCount: candidates.length }
+}
 export function seedCatalog(): Catalog {
   return {
     entries: tokohList.map(t => {

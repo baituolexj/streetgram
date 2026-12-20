@@ -124,3 +124,23 @@ describe('FeedStore tokoh ids', () => {
     expect(db.prepare(`SELECT tokoh FROM items WHERE id = 'dup'`).all()).toEqual([{ tokoh: 'yap' }])
   })
 })
+
+it('gates automatic media across restart, pause, replay and moderation', () => {
+  const db = new DatabaseSync(':memory:')
+  const file = 'npc/b9120274-a3c9-4210-8781-989fc7761407/auto-1800000000000.jpg'
+  const post: NpcItem = { kind: 'post', id: 'yap-media-1800000000000', tokoh: 'yap', media: 'image',
+    publishAt: 2000, request: 1800000000000, caption: 'Kopi.', alt: 'Kopi', file }
+  const first = open(db)
+  expect(first.hasVisibleMedia(file, 2000)).toBe(false)
+  expect(first.commit([post], 1000)).toEqual([post.id])
+  const next = open(db)
+  expect(next.commit([post], 2000)).toEqual([])
+  expect(next.hasVisibleMedia(file, 1999)).toBe(false)
+  expect(next.hasVisibleMedia(file, 2000)).toBe(true)
+  next.setPaused(true)
+  expect(next.hasVisibleMedia(file, 2000)).toBe(false)
+  next.setPaused(false)
+  next.hide(post.id)
+  expect(open(db).hasVisibleMedia(file, 2000)).toBe(false)
+  db.close()
+})

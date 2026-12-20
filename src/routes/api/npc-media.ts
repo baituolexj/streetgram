@@ -17,7 +17,7 @@ async function media({ request }: { request: Request }) {
   const headers = new Headers({
     'Content-Type': type,
     'Accept-Ranges': 'bytes',
-    'Cache-Control': automatic ? 'public, max-age=60' : 'public, max-age=31536000, immutable',
+    'Cache-Control': automatic ? 'private, no-store' : 'public, max-age=31536000, immutable',
     'X-Content-Type-Options': 'nosniff',
     ETag: meta.httpEtag,
   })

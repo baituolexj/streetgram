@@ -31,7 +31,10 @@ export const studioKey = (id: TokohId, job: StudioJob) => `npc/${tokoh[id].uuid}
 
 // The external video renderer is an owner-configured HTTPS endpoint, never a model-supplied URL.
 export function studioVideoAvailable(env: StudioEnv) {
-  try { return !!env.NPC_VIDEO_TOKEN && new URL(env.NPC_VIDEO_ENDPOINT ?? '').protocol === 'https:' } catch { return false }
+  try {
+    const url = new URL(env.NPC_VIDEO_ENDPOINT ?? '')
+    return !!env.NPC_VIDEO_TOKEN && url.protocol === 'https:' && !url.username && !url.password
+  } catch { return false }
 }
 const MAX_IMAGE = 8 * 1024 * 1024
 const MAX_VIDEO = 20 * 1024 * 1024
@@ -61,19 +64,25 @@ async function boundedBody(response: Response, limit: number): Promise<Uint8Arra
   return result
 }
 
-export async function renderStudioJob(env: StudioEnv, id: TokohId, job: StudioJob): Promise<Delivery> {
+export async function renderStudioJob(
+  env: StudioEnv, id: TokohId, job: StudioJob, reserve: () => Promise<boolean>,
+): Promise<Delivery | null> {
   const bucket = env.UPLOADS
   if (!bucket) throw new Error('R2 missing')
   const file = studioKey(id, job)
   const delivery = { request: job.request, media: job.media, file, alt: job.alt }
   // If a previous attempt uploaded successfully but crashed before delivering, reuse it.
   if (await bucket.head(file)) return delivery
+  // Recovery does not consume another generation slot, even after the last attempt.
+  if (!await reserve()) return null
   if (job.media === 'image') {
     if (!env.AI) throw new Error('AI binding missing')
     const response = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', { prompt: job.prompt, steps: 4 })
     if (!response || typeof response !== 'object' || !('image' in response) || typeof response.image !== 'string' || response.image.length > MAX_IMAGE * 1.4)
       throw new Error('Image response invalid')
-    const bytes = Uint8Array.from(atob(response.image), c => c.charCodeAt(0))
+    const raw = atob(response.image)
+    const bytes = new Uint8Array(raw.length)
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i)
     if (bytes.length > MAX_IMAGE || !validJpeg(bytes)) throw new Error('Invalid JPEG')
     await bucket.put(file, bytes, { httpMetadata: { contentType: 'image/jpeg' } })
   } else {
