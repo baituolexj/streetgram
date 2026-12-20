@@ -346,7 +346,7 @@ function StoryViewer({ slides, close }: { slides: Slide[]; close: () => void }) 
                 ))}
               </div>
               <span className="lbl2" role="status">
-                {pick === null ? '' : pick === QUIZ.answer ? 'Betul! Dinamakan semula pada 1982.' : 'Hampir. Jawapannya Jalan P. Ramlee, dinamakan semula pada 1982.'}
+                {pick === null ? '' : pick === QUIZ.answer ? 'Betul! Jalan P. Ramlee.' : 'Hampir. Jawapannya Jalan P. Ramlee.'}
               </span>
             </div>
           </>

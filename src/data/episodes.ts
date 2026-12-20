@@ -168,8 +168,8 @@ export const data: GameData = {
 					en: "In Chinta (1948) he played a minor villain. Yet the hero’s songs were sung in his voice, as playback for S. Roomai Noor.",
 				},
 				{
-					ms: "Nama jalan ini ditukar pada 1982. Dahulu ia dikenali sebagai Jalan Parry.",
-					en: "This street was renamed in 1982. It used to be Jalan Parry.",
+					ms: "Jalan ini dahulu dikenali sebagai Jalan Parry.",
+					en: "This street used to be Jalan Parry.",
 				},
 				{
 					ms: "Lahir di Pulau Pinang pada 1929. Dalam Anakku Sazali dia membawa dua watak, bapa dan anak.",
@@ -219,7 +219,7 @@ export const data: GameData = {
 				},
 				{ year: "1973", ms: "Meninggal dunia.", en: "Dies." },
 				{
-					year: "1982",
+					year: "",
 					ms: "Jalan Parry dinamakan semula Jalan P. Ramlee.",
 					en: "Jalan Parry is renamed Jalan P. Ramlee.",
 				},
