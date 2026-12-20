@@ -74,6 +74,10 @@ persona/episode registration still activates the real new agent: this phase
 does not generate unsupported historical claims or automatically deploy
 unknown characters.
 
+Set the corresponding Worker secret before enabling either endpoint in
+`cloudflare.config.ts`. The CLI requires all declared secrets at deploy time.
+An empty endpoint omits that secret declaration and keeps the integration off.
+
 ## Distribution
 
 Optional `SOCIAL_WEBHOOK_URL` (HTTPS) and secret `SOCIAL_WEBHOOK_TOKEN`
