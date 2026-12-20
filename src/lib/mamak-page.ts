@@ -1,8 +1,9 @@
-import { createElement } from 'react'
+import { createElement, Fragment } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { RiArrowRightSLine, RiSearchLine, RiCupFill, RiTimeLine, RiChat3Line } from 'react-icons/ri'
 import { MamakIcon, nav, ShopIcon } from '../components/navigation'
 import { dict } from './i18n'
+import { seo } from './seo'
 import { activeTokoh } from '../data/personas'
 import { tokoh, type Tokoh } from '../data/tokoh'
 import template from '../mamak/index.html?raw'
@@ -24,7 +25,18 @@ const links = nav.map(({ to, key }) =>
   `<a href="${to}">${icon(key)}<span>${dict.ms[key]}</span></a>`
 ).join('')
 
+const { meta, links: headLinks } = seo({
+  title: 'Mamak Hujan: Lepak Bersama Tokoh Nama Jalan KL',
+  description: 'Kedai mamak fiksyen di Kuala Lumpur. Lihat tokoh di sebalik nama jalan singgah ikut rutin harian mereka, dan baca perbualan rekaan mereka.',
+  path: '/mamak',
+})
+const head = renderToStaticMarkup(createElement(Fragment, null,
+  ...meta.map(m => 'title' in m ? createElement('title', null, m.title) : createElement('meta', m)),
+  ...headLinks.map(l => createElement('link', l)),
+))
+
 const page = template
+  .replace('__HEAD__', () => head)
   .replace('__NAV__', () => links)
   .replace(/__ICON_(\w+)__/g, (_, name) => icon(name))
 
