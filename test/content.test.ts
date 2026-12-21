@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { data } from '../src/data/episodes'
+import { faq } from '../src/data/faq'
 import { episodeText, posts, tokoh, upcoming, byHandle } from '../src/data/tokoh'
 import { streetBySlug, streets } from '../src/data/streets'
 import { checkUpload, validKey } from '../src/lib/upload'
@@ -50,6 +51,21 @@ describe('content', () => {
     expect(person?.name).toBe('Lim Chong Eu')
     expect(upcoming).not.toContain('Lim Chong Eu')
     expect(streetBySlug(person!.street)).toMatchObject({ tokoh: person!.id })
+  })
+  it('releases Sybil Kathigasu on her street', () => {
+    const person = byHandle('sybilkathigasu')
+    expect(person?.name).toBe('Sybil Kathigasu')
+    expect(upcoming).not.toContain('Sybil Kathigasu')
+    expect(streetBySlug(person!.street)).toMatchObject({ tokoh: person!.id })
+  })
+  it('every tokoh has questions, answered word for word from their own episode', () => {
+    for (const t of Object.values(tokoh)) {
+      expect(faq[t.id].length, t.id).toBeGreaterThanOrEqual(3)
+      for (const { a } of faq[t.id]) expect(episodeText(t.id).split('\n'), t.id).toContain(a.ms)
+    }
+  })
+  it('every source links to a page, not a home page', () => {
+    for (const e of data.episodes) for (const s of e.sources) expect(new URL(s.href).pathname, s.href).not.toBe('/')
   })
   it('every Sebenarnya fact is word for word from episodes.ts', () => {
     for (const p of posts) if (p.fact) expect(episodeText(p.tokoh), p.id).toContain(p.fact.text)
@@ -153,6 +169,9 @@ describe('reel links', () => {
   it('keeps the published films on the right profiles when sync is unavailable', () => {
     expect(tokoh.yap.reel.youtube).toBe('https://www.youtube.com/shorts/SsnvpohAlbI')
     expect(tokoh.ramlee.reel.youtube).toBe('https://www.youtube.com/shorts/nGfuc29DNhs')
+    expect(tokoh.adnan.reel.youtube).toBe('https://www.youtube.com/shorts/ecBk6V8FAPc')
+    expect(tokoh.lim.reel.youtube).toBe('https://www.youtube.com/shorts/9O795-5uT7s')
+    expect(tokoh.sybil.reel.youtube).toBe('https://www.youtube.com/shorts/3nnPjrkH7gU')
   })
   it('reads the video id from Shorts and youtu.be links', () => {
     expect(ytId('https://www.youtube.com/shorts/nGfuc29DNhs')).toBe('nGfuc29DNhs')

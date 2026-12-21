@@ -7,6 +7,7 @@ import { ReelPoster } from '../components/ReelPoster'
 import { RealPhotos } from '../components/RealPhotos'
 import { UploadBox } from '../components/UploadBox'
 import { data } from '../data/episodes'
+import { faq } from '../data/faq'
 import { coverPhoto, streetStories, locationLink, mapsLink, streetBySlug, streetViewEmbed, streetName, type Street } from '../data/streets'
 import { photoPosts, tokoh } from '../data/tokoh'
 import { seo, streetPage } from '../lib/seo'
@@ -157,9 +158,18 @@ function StreetPage() {
       </Link>
       <section className="street-about">
         <h2>{ms ? `Siapa ${t.name}?` : `Who was ${t.name}?`}</h2>
+        <p>{ms ? `${streetName(s)} dinamakan sempena ${t.name}. ${s.line}` : `${streetName(s)} is named after ${t.name}.`}</p>
+        <h3>{ms ? 'Sumbangan' : 'Contribution'}</h3>
+        <p>{contribution.body[lang]}</p>
+        <p>{contribution.also[lang]}</p>
+        <h3>{ms ? 'Garis masa' : 'Timeline'}</h3>
         <ol>
           {episode.timeline.map((e, i) => <li key={i}><b>{e.year}</b>{e[lang]}</li>)}
         </ol>
+        <h3>{ms ? 'Soalan lazim' : 'Common questions'}</h3>
+        <dl>
+          {faq[t.id].map(({ q, a }) => <Fragment key={q.ms}><dt>{q[lang]}</dt><dd>{a[lang]}</dd></Fragment>)}
+        </dl>
         <p>
           {ms ? 'Sumber' : 'Sources'}:{' '}
           {episode.sources.map((src, i) => (
@@ -182,7 +192,6 @@ function StreetPage() {
           <ReelPoster person={t} layout="grid" />
           {!here.length && <div>
             <h3>{contribution.title[lang]}</h3>
-            <p>{contribution.body[lang]}</p>
           </div>}
           {here.map(p => (
             <Link key={p.id} to="/p/$id" params={{ id: p.id }} className="gridlink" style={{ backgroundImage: `url(${p.image})` }} aria-label={p.alt} />
