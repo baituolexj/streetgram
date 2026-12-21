@@ -1,6 +1,7 @@
 import { data } from '../data/episodes'
+import { activeTokoh } from '../data/personas'
 import { streets, streetName } from '../data/streets'
-import { posts, tokohList, type TokohId } from '../data/tokoh'
+import { posts, tokoh, tokohList, type TokohId } from '../data/tokoh'
 
 export interface CatalogEntry {
   id: TokohId
@@ -18,7 +19,8 @@ export function publicCatalog({ entries, candidates }: Catalog) {
 }
 export function seedCatalog(): Catalog {
   return {
-    entries: tokohList.map(t => {
+    // A tokoh without a persona has a street page but takes no part in the NPC world.
+    entries: activeTokoh.map(id => tokoh[id]).map(t => {
       const ep = data.episodes.find(e => e.id === t.id)
       return { id: t.id, name: t.name, street: t.street, facts: ep ? [...new Map(posts.filter(p => p.tokoh === t.id && p.fact && ep.sources[p.fact.source]).map(p => {
         const f = p.fact!

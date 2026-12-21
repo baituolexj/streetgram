@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -147,7 +147,7 @@ export const tokoh: Record<TokohId, Tokoh> = {
     avatarCredit: 'Papan tanda · Jalan Malaysia',
     bio: 'Bangun sebelum subuh',
     street: 'jalan-leftenan-adnan',
-    reel: { poster: '/img/reel-adnan.jpg' },
+    reel: { poster: '/img/reel-adnan.jpg', youtube: 'https://www.youtube.com/shorts/ecBk6V8FAPc' },
     routine: [
       [0, '😴 Tidur', false],
       [6, '🏃 Latihan pagi', true],
@@ -188,7 +188,7 @@ export const tokoh: Record<TokohId, Tokoh> = {
     avatarCredit: 'Papan tanda · Jalan Malaysia',
     bio: 'Pulau Pinang, pagi-pagi lagi',
     street: 'lebuhraya-tun-dr-lim-chong-eu',
-    reel: { poster: '/img/reel-lim.jpg' },
+    reel: { poster: '/img/reel-lim.jpg', youtube: 'https://www.youtube.com/shorts/9O795-5uT7s' },
     routine: [
       [0, '😴 Tidur', false],
       [6, '🚶 Jalan pagi', true],
@@ -197,6 +197,25 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [14, '📐 Mesyuarat perancangan', true],
       [19, '📚 Membaca', true],
       [22, '😴 Tidur', false],
+    ],
+  },
+  sybil: {
+    id: 'sybil',
+    uuid: '5ac71bb3-7053-4fff-83aa-0161e275d3b6' as TokohUuid,
+    handle: 'sybilkathigasu',
+    name: 'Sybil Kathigasu',
+    avatar: '/img/av-sybil.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Jururawat dan bidan di Papan',
+    street: 'jalan-sybil-kathigasu',
+    reel: { poster: '/img/reel-sybil.jpg', youtube: 'https://www.youtube.com/shorts/3nnPjrkH7gU' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [7, '🩺 Di klinik', true],
+      [12, '☕ Rehat', true],
+      [14, '🏠 Ziarah rumah', true],
+      [18, '📖 Membaca', true],
+      [21, '😴 Tidur', false],
     ],
   },
 }
