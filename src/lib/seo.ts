@@ -140,8 +140,9 @@ export function streetPage(s: Street): Page {
 export function tokohPage(t: Tokoh): Page {
   const s = streetBySlug(t.street)!
   const path = `/tokoh/${t.uuid}` as const
-  const title = fitTitle([`Siapa ${t.name}? Tokoh di Sebalik ${streetName(s)}`, `Siapa ${t.name}? Tokoh di Sebalik Nama Jalan`])
-  const description = summarise([role(s), ...facts(t)], 'Akaun fiksyen, fakta bersumber.')
+  // The street page answers "Siapa X?". This page must not compete with it.
+  const title = `Diari Fiksyen ${t.name} (@${t.handle})`
+  const description = summarise([`Profil rekaan oleh Jalan Malaysia untuk memperkenalkan kisah ${t.name}.`, role(s)], 'Akaun fiksyen, fakta bersumber.')
   return {
     title,
     description,

@@ -13,7 +13,7 @@ describe('tokoh head', () => {
     const head = seo(tokohPage(tokoh.yap))
     expect(canonical(head)).toBe('https://streetgram.liongkj.com/tokoh/b9120274-a3c9-4210-8781-989fc7761407')
     expect(meta(head, 'og:url')).toEqual({ property: 'og:url', content: 'https://streetgram.liongkj.com/tokoh/b9120274-a3c9-4210-8781-989fc7761407' })
-    expect(head.meta[0]).toEqual({ title: 'Siapa Yap Ah Loy? Tokoh di Sebalik Jalan Yap Ah Loy' })
+    expect(head.meta[0]).toEqual({ title: 'Diari Fiksyen Yap Ah Loy (@yapahloy)' })
     expect(meta(head, 'og:image')).toEqual({ property: 'og:image', content: 'https://streetgram.liongkj.com/img/reel-yap.jpg' })
     expect(jsonLd(head)[0]).toEqual({
       '@context': 'https://schema.org',
@@ -22,6 +22,13 @@ describe('tokoh head', () => {
       inLanguage: 'ms',
       mainEntity: { '@type': 'Person', name: 'Yap Ah Loy', description: 'Kapitan Cina ketiga Kuala Lumpur, 1868.' },
     })
+  })
+  it('leaves the "Siapa X?" search to the street page', () => {
+    for (const t of Object.values(tokoh)) {
+      expect(tokohPage(t).title).not.toContain('Siapa')
+      expect(tokohPage(t).title.length).toBeLessThanOrEqual(60)
+      expect(streetPage(streetBySlug(t.street)!).title).toContain(`Siapa ${t.name}?`)
+    }
   })
   it('says the profile is fictional within the description length', () => {
     for (const t of Object.values(tokoh)) {
@@ -53,7 +60,7 @@ describe('street head', () => {
       'Jalan P. Ramlee dinamakan sempena P. Ramlee. Seniman Agung. Dahulu jalan ini dikenali sebagai Jalan Parry. Lahir di Pulau Pinang pada 1929.',
     )
     expect(tokohPage(tokoh.ramlee).description).toBe(
-      'Seniman Agung. Dalam filem pertama arahannya, Penarek Becha (1955), P. Ramlee menjadikan seorang penarik beca sebagai hero. Akaun fiksyen, fakta bersumber.',
+      'Profil rekaan oleh Jalan Malaysia untuk memperkenalkan kisah P. Ramlee. Seniman Agung. Akaun fiksyen, fakta bersumber.',
     )
   })
   it('keeps an upcoming street out of the index', () => {
