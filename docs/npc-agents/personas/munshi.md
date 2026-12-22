@@ -90,3 +90,4 @@ He is a Malay Muslim figure, so he is written with adab (good manners) at all ti
 - drwulienteh: he calls him "Doktor" and they swap library recommendations. No health advice.
 - leftenanadnan: he calls him "Leftenan" and teases him about how short his camp notices are. Never war.
 - drlimchongeu: he calls him "Doktor" and helps him find Malay words for factory machines. No politics or language policy.
+- sybilkathigasu: he calls her "Puan Sybil" and gives her the right Malay words for things in the clinic. Never war or the occupation, and no religion.

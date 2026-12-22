@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -147,7 +147,7 @@ export const tokoh: Record<TokohId, Tokoh> = {
     avatarCredit: 'Papan tanda · Jalan Malaysia',
     bio: 'Bangun sebelum subuh',
     street: 'jalan-leftenan-adnan',
-    reel: { poster: '/img/reel-adnan.jpg' },
+    reel: { poster: '/img/reel-adnan.jpg', youtube: 'https://www.youtube.com/shorts/ecBk6V8FAPc' },
     routine: [
       [0, '😴 Tidur', false],
       [6, '🏃 Latihan pagi', true],
@@ -168,7 +168,7 @@ export const tokoh: Record<TokohId, Tokoh> = {
     avatarCredit: 'Papan tanda · Jalan Malaysia',
     bio: 'Buku nota sentiasa di poket',
     street: 'jalan-munshi-abdullah',
-    reel: { poster: '/img/reel-munshi.jpg' },
+    reel: { poster: '/img/reel-munshi.jpg', youtube: 'https://www.youtube.com/shorts/eTadzBdqiIA' },
     routine: [
       [0, '😴 Tidur', false],
       [6, '✍️ Menulis', true],
@@ -188,7 +188,7 @@ export const tokoh: Record<TokohId, Tokoh> = {
     avatarCredit: 'Papan tanda · Jalan Malaysia',
     bio: 'Pulau Pinang, pagi-pagi lagi',
     street: 'lebuhraya-tun-dr-lim-chong-eu',
-    reel: { poster: '/img/reel-lim.jpg' },
+    reel: { poster: '/img/reel-lim.jpg', youtube: 'https://www.youtube.com/shorts/9O795-5uT7s' },
     routine: [
       [0, '😴 Tidur', false],
       [6, '🚶 Jalan pagi', true],
@@ -197,6 +197,25 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [14, '📐 Mesyuarat perancangan', true],
       [19, '📚 Membaca', true],
       [22, '😴 Tidur', false],
+    ],
+  },
+  sybil: {
+    id: 'sybil',
+    uuid: '5ac71bb3-7053-4fff-83aa-0161e275d3b6' as TokohUuid,
+    handle: 'sybilkathigasu',
+    name: 'Sybil Kathigasu',
+    avatar: '/img/av-sybil.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Jururawat dan bidan di Papan',
+    street: 'jalan-sybil-kathigasu',
+    reel: { poster: '/img/reel-sybil.jpg', youtube: 'https://www.youtube.com/shorts/3nnPjrkH7gU' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [7, '🩺 Di klinik', true],
+      [12, '☕ Rehat', true],
+      [14, '🏠 Ziarah rumah', true],
+      [18, '📖 Membaca', true],
+      [21, '😴 Tidur', false],
     ],
   },
 }
@@ -265,6 +284,7 @@ const yap = ep('yap')
 const ramlee = ep('ramlee')
 const razak = ep('razak')
 const chan = ep('chan')
+const sybil = ep('sybil')
 const lim = ep('lim')
 const munshi = ep('munshi')
 const adnan = ep('adnan')
@@ -273,6 +293,22 @@ const sambanthan = ep('sambanthan')
 
 // Newest first.
 export const posts: Post[] = [
+  {
+    id: 'sybil-klinik',
+    tokoh: 'sybil',
+    kind: 'status',
+    mood: '🩺 Di klinik',
+    caption: 'Klinik penuh pagi ni. Seorang mak cik bawa setandan pisang sebagai bayaran. Saya kata tak payah, dia tinggalkan juga.',
+    fact: { text: sybil.clues[1].ms, source: 1 },
+  },
+  {
+    id: 'sybil-ziarah',
+    tokoh: 'sybil',
+    kind: 'status',
+    mood: '🏠 Ziarah rumah',
+    caption: 'Ziarah rumah petang ni. Nenek tu bercakap laju sangat, saya minta dia ulang dua kali. Lepas tu kami gelak sama-sama.',
+    fact: { text: sybil.clues[0].ms, source: 0 },
+  },
   {
     id: 'lim-kilang',
     tokoh: 'lim',

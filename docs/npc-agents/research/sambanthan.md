@@ -35,7 +35,7 @@ Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/perso
 ## Community, family and rights
 - Community: Malaysian Indian (Tamil). Needs a Malaysian Tamil reader before going live (issue #21). No Tamil words in the persona until that reader checks a list.
 - Family: Toh Puan Uma Sambanthan (widow) spoke publicly in 2018. A daughter is publicly known. No endorsement may be implied.
-- Avatar and reel poster are street-plate graphics made for this site. The Short is not made yet, so the reel shows "akan datang".
+- Avatar and reel poster are street-plate graphics made for this site. The Short is episode 05.
 
 ## Open items
 - Malaysian Tamil community reader (#21), and a checked list of Tamil greetings if wanted.

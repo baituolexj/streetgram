@@ -48,6 +48,7 @@ export const data: GameData = {
 		munshi: { name: "Jalan Munshi Abdullah", plate: "MUNSHI ABDULLAH" },
 		adnan: { name: "Jalan Leftenan Adnan", plate: "LEFTENAN ADNAN" },
 		wu: { name: "Jalan Wu Lien Teh", plate: "WU LIEN TEH" },
+		sybil: { name: "Jalan Sybil Kathigasu", plate: "SYBIL KATHIGASU" },
 		sambanthan: { name: "Jalan Tun Sambanthan", plate: "TUN SAMBANTHAN" },
 		hslee: { name: "Jalan Tun H. S. Lee", plate: "TUN H. S. LEE" },
 		tcl: { name: "Jalan Tun Tan Cheng Lock", plate: "TUN TAN CHENG LOCK" },
@@ -579,6 +580,59 @@ export const data: GameData = {
 					label: same("Wikipedia · Tun Dr Lim Chong Eu Expressway"),
 					site: "en.wikipedia.org",
 					href: "https://en.wikipedia.org/wiki/Tun_Dr_Lim_Chong_Eu_Expressway",
+				},
+			],
+		},
+		{
+			id: "sybil",
+			hash: "sybil",
+			answer: "sybil",
+			person: "Sybil Kathigasu",
+			video: "",
+			poster: "/img/reel-sybil.jpg",
+			clues: [
+				{ ms: "Dia jururawat dan bidan terlatih, dan fasih berbahasa Kantonis.", en: "She was a trained nurse and midwife, and spoke Cantonese fluently." },
+				{ ms: "Di kliniknya di Papan, Perak, dia merawat orang miskin secara percuma.", en: "At her clinic in Papan, Perak, she treated the poor for free." },
+				{ ms: "Jalan namanya di Fair Park, Ipoh, dinamakan selepas merdeka.", en: "Her road in Fair Park, Ipoh, was named after independence." },
+			],
+			contribution: {
+				title: { ms: "Radio di bawah lantai.", en: "A radio under the floor." },
+				body: {
+					ms: "Semasa pendudukan Jepun, memiliki radio boleh dihukum mati. Sybil menyorok radio gelombang pendek di bawah lantai dan mendengar siaran BBC. Dia dan suaminya membekalkan ubat, rawatan dan maklumat kepada gerila anti-Jepun.",
+					en: "Under the Japanese occupation, owning a radio could mean death. Sybil hid a shortwave radio under the floor and listened to the BBC. She and her husband supplied medicine, treatment and information to the anti-Japanese guerrillas.",
+				},
+				also: {
+					ms: "Dia ditangkap Kempeitai dan diseksa. Menurut sumber, dia enggan menyebut nama orang yang dibantunya.",
+					en: "She was arrested by the Kempeitai and tortured. According to the sources, she refused to name the people she had helped.",
+				},
+			},
+			timeline: [
+				{ year: "1899", ms: "Sybil Kathigasu lahir di Medan pada 1899.", en: "Sybil Kathigasu was born in Medan in 1899." },
+				{ year: "1943", ms: "Dia ditangkap Kempeitai pada Ogos 1943.", en: "She was arrested by the Kempeitai in August 1943." },
+				{ year: "1947", ms: "Dia menerima Pingat George di London pada 1947.", en: "She received the George Medal in London in 1947." },
+				{ year: "1948", ms: "Dia meninggal dunia di Scotland pada 12 Jun 1948.", en: "She died in Scotland on 12 June 1948." },
+				{ year: "1949", ms: "Jenazahnya dikebumikan semula di Ipoh pada 1949.", en: "She was reburied in Ipoh in 1949." },
+			],
+			sources: [
+				{
+					label: same("Wikipedia · Sybil Kathigasu"),
+					site: "en.wikipedia.org",
+					href: "https://en.wikipedia.org/wiki/Sybil_Kathigasu",
+				},
+				{
+					label: same("ipohWorld · Sybil Kathigasu GM, Malaya's War Heroine From Ipoh"),
+					site: "db.ipohworld.org",
+					href: "https://db.ipohworld.org/view/id/685",
+				},
+				{
+					label: same("Museum Volunteers JMM · An Unbroken Mind: Sybil Kathigasu GM (2025)"),
+					site: "museumvolunteersjmm.com",
+					href: "https://museumvolunteersjmm.com/2025/05/14/an-unbroken-mind-sybil-kathigasu-gm/",
+				},
+				{
+					label: same("FIAMC · Sybil M. Kathigasu"),
+					site: "fiamc.org",
+					href: "https://www.fiamc.org/health-care/nurses/kathigasu-sybil-m/",
 				},
 			],
 		},

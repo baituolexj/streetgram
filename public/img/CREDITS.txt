@@ -31,6 +31,8 @@ av-munshi.jpg and reel-munshi.jpg • Street-plate graphics made by Jalan Malays
 
 av-lim.jpg and reel-lim.jpg • Street-plate graphics made by Jalan Malaysia for this site.
 
+av-sybil.jpg and reel-sybil.jpg • Street-plate graphics made by Jalan Malaysia for this site.
+
 Streetgram street and city photographs (resized, displayed cropped). Each retains its original licence.
 
 ramlee-sign.jpg • Jl P.Ramlee, Kuala Lumpur, 2008. В.А. Погадаев (Victor Pogadaev), CC0 1.0. Resized.
@@ -124,3 +126,13 @@ street-ramlee.jpg and wide/street-ramlee.jpg • Jalan P. Ramlee, Kuala Lumpur (
 BujangLapok05 • Released into the public domain by the photographer
 https://commons.wikimedia.org/wiki/File:Jalan_P._Ramlee,_Kuala_Lumpur_(2).jpg
 https://commons.wikimedia.org/wiki/File:Jalan_P._Ramlee,_Kuala_Lumpur_(2).jpg#Licensing
+
+street-sybil.jpg and wide/street-sybil.jpg • Sybil Kathigasu House 03.jpg • 2018
+Mzdannial • CC BY-SA 4.0 • Resized.
+https://commons.wikimedia.org/wiki/File:Sybil_Kathigasu_House_03.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+old-sybil-ca1910.jpg • KITLV - 79987 - Kleingrothe, C.J. - Medan - Station Road at Ipoh, Malaysia - circa 1910.tif • c. 1910
+C. J. Kleingrothe · KITLV 79987 · Royal Netherlands Institute of Southeast Asian and Caribbean Studies and Leiden University Library/Wikimedia Commons • Public Domain Mark • Resized.
+https://commons.wikimedia.org/wiki/File:KITLV_-_79987_-_Kleingrothe,_C.J._-_Medan_-_Station_Road_at_Ipoh,_Malaysia_-_circa_1910.tif
+https://creativecommons.org/publicdomain/mark/1.0/

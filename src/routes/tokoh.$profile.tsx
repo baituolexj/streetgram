@@ -42,9 +42,14 @@ function Profile() {
         {t.bio}. Profil rekaan oleh Jalan Malaysia untuk memperkenalkan kisah {t.name}.
       </p>
       {s && (
-        <p>
-          <Plate name={s.plate} kind={s.kind} to={s.slug} />
-        </p>
+        <>
+          <p>
+            <Link to="/jalan/$slug" params={{ slug: s.slug }}>Siapa {t.name}? Baca kisah dan sumbernya</Link>
+          </p>
+          <p>
+            <Plate name={s.plate} kind={s.kind} to={s.slug} />
+          </p>
+        </>
       )}
       <div className="btns">
         <button className="shopbtn" aria-pressed={f} onClick={() => ui.toggleFollow(t.uuid)}>
