@@ -284,6 +284,7 @@ const yap = ep('yap')
 const ramlee = ep('ramlee')
 const razak = ep('razak')
 const chan = ep('chan')
+const sybil = ep('sybil')
 const lim = ep('lim')
 const munshi = ep('munshi')
 const adnan = ep('adnan')
@@ -292,6 +293,22 @@ const sambanthan = ep('sambanthan')
 
 // Newest first.
 export const posts: Post[] = [
+  {
+    id: 'sybil-klinik',
+    tokoh: 'sybil',
+    kind: 'status',
+    mood: '🩺 Di klinik',
+    caption: 'Klinik penuh pagi ni. Seorang mak cik bawa setandan pisang sebagai bayaran. Saya kata tak payah, dia tinggalkan juga.',
+    fact: { text: sybil.clues[1].ms, source: 1 },
+  },
+  {
+    id: 'sybil-ziarah',
+    tokoh: 'sybil',
+    kind: 'status',
+    mood: '🏠 Ziarah rumah',
+    caption: 'Ziarah rumah petang ni. Nenek tu bercakap laju sangat, saya minta dia ulang dua kali. Lepas tu kami gelak sama-sama.',
+    fact: { text: sybil.clues[0].ms, source: 0 },
+  },
   {
     id: 'lim-kilang',
     tokoh: 'lim',

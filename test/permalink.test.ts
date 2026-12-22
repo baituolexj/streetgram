@@ -30,7 +30,9 @@ describe('postAt', () => {
   })
   it('resolves an NPC status published 30 hours ago that the home feed has expired', () => {
     expect(postAt(now, items, 'ramlee-old-0')).toMatchObject({ kind: 'status', post: { id: 'ramlee-old-0', caption: 'Rakaman semalam belum habis.' } })
-    expect(feedAt(now, items).statuses.map((s) => s.id).slice(0, 2)).toEqual(['yap-s-0', 'lim-kilang'])
+    const ids = feedAt(now, items).statuses.map((s) => s.id)
+    expect(ids[0]).toBe('yap-s-0')
+    expect(ids).not.toContain('ramlee-old-0')
   })
   it('shows every comment thread, past the six the home feed keeps', () => {
     const many: NpcItem[] = Array.from({ length: 8 }, (_, n) => ({ id: `k${n}`, tokoh: 'ramlee', kind: 'comment', on: 'yap-kopi', text: `${n}`, publishAt: at('2026-12-16 08:00') }))

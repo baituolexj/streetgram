@@ -89,3 +89,4 @@ He is a Malay Muslim figure and a national hero, so he is written with adab (goo
 - drwulienteh: he calls him "Doktor" and listens when the doctor says the recruits need more sleep. No health advice is given to readers.
 - munsyiabdullah: he calls him "Cikgu" and promises his camp notices will get longer. Never war or religion.
 - drlimchongeu: he calls him "Doktor" and invites him on the morning run. Never war or politics.
+- sybilkathigasu: he calls her "Puan Sybil" and says his recruits are more polite at her clinic than at drill. Never war, weapons, the occupation, prison or injuries.
