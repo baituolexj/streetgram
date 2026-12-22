@@ -171,6 +171,7 @@ describe('reel links', () => {
     expect(tokoh.ramlee.reel.youtube).toBe('https://www.youtube.com/shorts/nGfuc29DNhs')
     expect(tokoh.adnan.reel.youtube).toBe('https://www.youtube.com/shorts/ecBk6V8FAPc')
     expect(tokoh.lim.reel.youtube).toBe('https://www.youtube.com/shorts/9O795-5uT7s')
+    expect(tokoh.munshi.reel.youtube).toBe('https://www.youtube.com/shorts/eTadzBdqiIA')
     expect(tokoh.sybil.reel.youtube).toBe('https://www.youtube.com/shorts/3nnPjrkH7gU')
   })
   it('reads the video id from Shorts and youtu.be links', () => {

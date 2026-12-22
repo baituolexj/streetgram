@@ -168,7 +168,7 @@ export const tokoh: Record<TokohId, Tokoh> = {
     avatarCredit: 'Papan tanda · Jalan Malaysia',
     bio: 'Buku nota sentiasa di poket',
     street: 'jalan-munshi-abdullah',
-    reel: { poster: '/img/reel-munshi.jpg' },
+    reel: { poster: '/img/reel-munshi.jpg', youtube: 'https://www.youtube.com/shorts/eTadzBdqiIA' },
     routine: [
       [0, '😴 Tidur', false],
       [6, '✍️ Menulis', true],
