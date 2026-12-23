@@ -12,15 +12,15 @@ export const Route = createFileRoute('/tokoh/$profile')({
   loader: async ({ params }) => {
     const id = byUuid(params.profile) ?? byHandle(params.profile)?.id
     if (!id) throw notFound()
-    const { serverNow, items } = await loadNpcFeed()
-    return { id, ...profileFeed(new Date(serverNow), items, id) }
+    const { serverNow, items, active } = await loadNpcFeed()
+    return { id, active: active.includes(id), ...profileFeed(new Date(serverNow), items, id) }
   },
   head: ({ loaderData }) => (loaderData ? seo(tokohPage(tokoh[loaderData.id])) : {}),
   component: Profile,
 })
 
 function Profile() {
-  const { id, photos, statuses } = Route.useLoaderData()
+  const { id, active, photos, statuses } = Route.useLoaderData()
   const t = tokoh[id]
   const ui = useUI()
   const hour = useKLHour()
@@ -35,7 +35,7 @@ function Profile() {
           <div className="h">
             @{t.handle} <span className="fic">AKAUN FIKSYEN</span>
           </div>
-          <div className="note">{hour === null ? ' ' : `${moodAt(t, hour).label} · sekarang`}</div>
+          {active && <div className="note">{hour === null ? ' ' : `${moodAt(t, hour).label} · sekarang`}</div>}
         </div>
       </div>
       <p className="bio">
@@ -51,11 +51,13 @@ function Profile() {
           </p>
         </>
       )}
-      <div className="btns">
-        <button className="shopbtn" aria-pressed={f} onClick={() => ui.toggleFollow(t.uuid)}>
-          {f ? 'Diikuti ✓' : 'Ikuti'}
-        </button>
-      </div>
+      {active && (
+        <div className="btns">
+          <button className="shopbtn" aria-pressed={f} onClick={() => ui.toggleFollow(t.uuid)}>
+            {f ? 'Diikuti ✓' : 'Ikuti'}
+          </button>
+        </div>
+      )}
       <div className="ptabs">
         <span className="on">▦ HANTARAN</span>
         <Link to="/reels">▶ REELS</Link>
