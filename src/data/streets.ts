@@ -260,7 +260,7 @@ export const streets: Street[] = [
     plate: 'CHOW KIT',
     tokoh: 'loke',
     line: 'Saudagar dari Pulau Pinang yang merayu bantuan untuk wad pesakit miskin.',
-    view: { lat: 3.16641, lng: 101.69719 },
+    view: { lat: 3.16646, lng: 101.69692 },
     old: {
       src: '/img/old-loke-1908.jpg',
       year: 'c. 1908',
