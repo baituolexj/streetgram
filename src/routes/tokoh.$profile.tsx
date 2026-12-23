@@ -73,7 +73,7 @@ function Profile() {
           </Link>
         ))}
       </div>
-      {photos.length === 0 && <p className="note">Hantaran foto pertama menyusul.</p>}
+      {active && photos.length === 0 && <p className="note">Hantaran foto pertama menyusul.</p>}
       {statuses.length > 0 && (
         <>
           <div className="ptabs">
