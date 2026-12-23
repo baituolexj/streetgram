@@ -6,6 +6,17 @@ import { siteOrigin, sitemapPaths } from '../../../../src/lib/sitemap'
 import { feedUrl, matchTokoh, parseFeed, type Video } from '../../../../src/lib/youtube'
 import { ytId } from '../../../../src/lib/yt'
 
+const research = import.meta.glob<string>('/docs/npc-agents/research/*.md', { query: '?raw', import: 'default', eager: true })
+
+/** The `NPC decision:` line of each research file that has one. */
+export const npcDecisions = new Map(
+  Object.entries(research).flatMap(([path, text]) => {
+    const line = text.replace(/<!--[\s\S]*?-->/g, '').match(/^NPC decision: (yes|no) \((?:(\d) points?|[a-z ]+)\)$/m)
+    if (!line && /^NPC decision:/m.test(text)) throw new Error(`${path}: cannot read the "NPC decision:" line`)
+    return line ? [[path.slice(path.lastIndexOf('/') + 1, -3), { npc: line[1] === 'yes', points: line[2] ? Number(line[2]) : undefined }] as const] : []
+  }),
+)
+
 const CHANNEL = 'UCZP0cMiZar-BivZEi44_f-A'
 
 export type Work =
@@ -17,12 +28,15 @@ interface Site {
   reels: Record<TokohId, string | undefined>
   streets: ReadonlySet<TokohId>
   personas: ReadonlySet<TokohId>
+  /** Tokoh whose score says they get pages but no NPC. */
+  pagesOnly: ReadonlySet<TokohId>
 }
 
 const repo: Site = {
   reels: Object.fromEntries(tokohList.map((t) => [t.id, t.reel.youtube])) as Site['reels'],
   streets: new Set(streets.flatMap((s) => (s.tokoh && !s.soon ? [s.tokoh] : []))),
   personas: new Set(activeTokoh),
+  pagesOnly: new Set(tokohList.map((t) => t.id).filter((id) => npcDecisions.get(id)?.npc === false)),
 }
 
 /** Released episodes, oldest first, each with what the site still lacks for it. */
@@ -33,7 +47,7 @@ export function shortsQueue(videos: Video[], site: Site = repo): Short[] {
       tokohList.find((t) => t.handle === matchTokoh(v.title, tokohList))?.id
     if (!id) return { state: 'unlinked' }
     if (!site.streets.has(id)) return { state: 'no-street', tokoh: id }
-    return { state: site.personas.has(id) ? 'done' : 'no-persona', tokoh: id }
+    return { state: site.personas.has(id) || site.pagesOnly.has(id) ? 'done' : 'no-persona', tokoh: id }
   }
   return videos
     .flatMap((v) => {

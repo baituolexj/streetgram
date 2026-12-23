@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { checkPage, missingLinks, notRequested, shortsQueue } from '../.agents/skills/streetgram-daily/scripts/report'
+import { checkPage, missingLinks, notRequested, npcDecisions, shortsQueue } from '../.agents/skills/streetgram-daily/scripts/report'
+import { activeTokoh, isActiveTokoh } from '../src/data/personas'
 import { tokohList, type TokohId } from '../src/data/tokoh'
 
 const video = (id: string, title: string) => ({ id, title, published: '2026-12-22T12:00:00+00:00' })
@@ -8,6 +9,7 @@ const site = {
   reels: Object.fromEntries(tokohList.map((t) => [t.id, links[t.id as keyof typeof links]])) as Record<TokohId, string | undefined>,
   streets: new Set<TokohId>(['yap', 'munshi']),
   personas: new Set<TokohId>(['yap']),
+  pagesOnly: new Set<TokohId>(),
 }
 
 describe('daily queue', () => {
@@ -30,6 +32,11 @@ describe('daily queue', () => {
     ])
   })
 
+  it('counts a tokoh scored out of being an NPC as finished', () => {
+    const [short] = shortsQueue([video('bbbbbbbbbbb', 'B | Jalan Malaysia 10')], { ...site, pagesOnly: new Set<TokohId>(['munshi']) })
+    expect(short.work).toEqual({ state: 'done', tokoh: 'munshi' })
+  })
+
   it('asks for a street link only once the street page is live', () => {
     const queue = shortsQueue([video('aaaaaaaaaaa', 'A | Jalan Malaysia 01'), video('bbbbbbbbbbb', 'B | Jalan Malaysia 10')], site)
     const yap = 'https://streetgram.liongkj.com/jalan/jalan-yap-ah-loy'
@@ -41,6 +48,20 @@ describe('daily queue', () => {
 
   it('leaves out pages already sent for indexing', () => {
     expect(notRequested(['https://a.test/', 'https://a.test/b'], '2026-12-21 https://a.test/\n')).toEqual(['https://a.test/b'])
+  })
+})
+
+describe('NPC threshold', () => {
+  it('has a recorded decision for every NPC added since the threshold', () => {
+    const earlier = ['adnan', 'chan', 'lim', 'munshi', 'ramlee', 'razak', 'sambanthan', 'sybil', 'wu', 'yap']
+    expect(activeTokoh.filter((id) => !earlier.includes(id) && !npcDecisions.has(id))).toEqual([])
+  })
+
+  it('switches on only tokoh who score 3 or less', () => {
+    for (const [id, { npc, points }] of npcDecisions) {
+      expect(npc, `${id}: ${points} points`).toBe(points !== undefined && points <= 3)
+      expect(isActiveTokoh(id), `${id} persona file`).toBe(npc)
+    }
   })
 })
 

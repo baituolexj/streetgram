@@ -7,6 +7,9 @@ Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/perso
 ## Dated facts the site already uses (`episodes.ts`)
 - <year>: <fact, exactly as in episodes.ts>
 
+<!-- Score the person with the table in .agents/skills/streetgram-daily/SKILL.md, then give the reason for each point under the line. -->
+NPC decision: yes (0 points)
+
 ## Background used in the persona (undated in the persona file)
 | Point | Source | Confidence |
 |---|---|---|

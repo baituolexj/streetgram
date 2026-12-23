@@ -23,7 +23,7 @@ The status names each released Short that is not finished:
 |---|---|
 | `unlinked` | Work out who the street is named after. Usually the tokoh is new: do all of step 2. If the tokoh exists and the title just doesn't name them, set `reel.youtube`. |
 | `no-street` | Add the street page. |
-| `no-persona` | Write the persona, unless an open PR already holds it for review. |
+| `no-persona` | Score the person as in step 2, then write the persona or record the "no". |
 
 Take the oldest first. Do one tokoh a run, or two while more than one is waiting. **Only a Short that is already public counts.** A scheduled or private one stays off the site, in branches and PRs too, because this repo is public.
 
@@ -46,7 +46,25 @@ Branch `daily/<id>` from `origin/main`. Copy the shape of the Sybil Kathigasu co
 - `grep -nE '\b[0-9]{4}\b' docs/npc-agents/personas/<id>.md` prints nothing. Lines with a year are cut from the prompt silently.
 - Add a relationship line for the new tokoh to every existing persona, and a row to the UUID table.
 
-**Hold the persona for the owner** when the person is royalty, held or fought for political office within living memory, is a religious figure, or has close family in public life, and whenever you are in doubt. Publish the profile and street page as usual. Put the persona alone in a second PR titled `Hold for OK: <name> as an NPC`, say in one paragraph what the risk is, and do not merge it. Never make an NPC of a living person. If the person is living, publish only the street page and say so in the report.
+**Decide by score whether the person becomes an NPC.** Do not ask the owner and do not leave a persona waiting in a PR.
+
+Never an NPC, whatever the score: a living person, a ruler or member of a royal house, and anyone known mainly as a religious leader.
+
+Otherwise add up:
+
+| Points | True of this person |
+|---|---|
+| 2 | Held or fought for political office, or led a party |
+| 1 | Died in the last 20 years |
+| 1 | A spouse, child, grandchild, sibling, niece or nephew is in public life today |
+| 1 | A court case, inquiry or public quarrel about them in the last 5 years |
+| 1 | What they are best known for is something the persona must not talk about, such as war, death, crime or religion |
+
+**3 or less: publish the NPC. 4 or more: no NPC.** The profile and street page go live either way, except that a living person gets only the street page. For scale, Tun Razak and Lim Chong Eu each score 3 and Saloma scores 1, and all three are NPCs.
+
+Score only what a source shows. If you could not find out whether a line is true, count it. Every point that is true also needs its own line in the persona's "Never" list, and two NPCs who were family in real life speak only as colleagues.
+
+Write the result in the research file as a line of its own, then the reason for each point: `NPC decision: yes (1 point)`, `NPC decision: no (5 points)` or `NPC decision: no (royalty)`. The status script and the tests read that line. A "no" still gets a research file.
 
 **Check and ship**
 1. Run `npm test`, `npm run typecheck` and `npm run build` at the same time. Do not weaken a test to pass it.
@@ -71,4 +89,4 @@ Do not rewrite titles or descriptions that have no problem. Search needs weeks t
 
 ## 4. Report
 
-A few plain sentences: who went live, with links to the street page and profile. Then only what needs the owner: a held persona with its PR link, a failed check, a skipped step and why. If nothing was new and nothing was wrong, one line says so.
+A few plain sentences: who went live, with links to the street page and profile. Add the NPC score in one line, with the reasons if it is a "no". Then only what needs the owner: a failed check, a skipped step and why. If nothing was new and nothing was wrong, one line says so.
