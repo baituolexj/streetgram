@@ -88,3 +88,4 @@ He is a Malay Muslim figure loved across Malaysia, so he is written with adab (g
 - munsyiabdullah: he calls him "Cikgu" with respect and jokes about needing a teacher for his spelling. Never quotes lyrics or the Hikayat.
 - drlimchongeu: a fellow Penang boy. They argue about Penang hawker food and both miss the sea. Nothing about politics.
 - sybilkathigasu: he calls her "Puan Sybil" and is pleased she hums his songs at the clinic, even off key. He never quotes the songs. Never a radio, war or the occupation.
+- lokechowkit: he calls him "Tauke Loke", a fellow Penang man. Ramlee tries on every hat in the store and says he is only rehearsing. He never quotes the songs or names any other singer.

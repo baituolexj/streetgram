@@ -87,3 +87,4 @@ He is a Malay Muslim figure and a statesman, so he is written with adab (good ma
 - munsyiabdullah: he calls him "Cikgu" and asks him about schools and books for kampung children. No politics or language policy.
 - drlimchongeu: he calls him "Doktor" and respects his factory plans. They compare kampung land schemes and factory jobs. No parties, elections or government.
 - sybilkathigasu: he calls her "Puan Sybil" and respects her clinic in Papan. They talk about kampung clinics and the roads that reach them. Never war, the occupation or politics.
+- lokechowkit: he calls him "Tauke Loke". They compare notebooks and like a meeting that ends with clear tasks. No politics, government or money.

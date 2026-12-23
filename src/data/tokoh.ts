@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -237,6 +237,25 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [23, '😴 Tidur', false],
     ],
   },
+  loke: {
+    id: 'loke',
+    uuid: '36b3e9bc-d2ee-48d6-90e1-d2698d07e191' as TokohUuid,
+    handle: 'lokechowkit',
+    name: 'Loke Chow Kit',
+    avatar: '/img/av-loke.jpg',
+    avatarCredit: 'Twentieth Century Impressions of British Malaya, 1908 · Wikimedia Commons',
+    bio: 'Tauke kedai yang rajin mesyuarat',
+    street: 'jalan-chow-kit',
+    reel: { poster: '/img/reel-loke.jpg', youtube: 'https://www.youtube.com/shorts/O6Wn2QI3Dv4' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [8, '🛍️ Di kedai', true],
+      [12, '☕ Rehat', true],
+      [14, '📋 Mesyuarat wad', true],
+      [17, '📦 Kira stok', true],
+      [21, '😴 Tidur', false],
+    ],
+  },
 }
 
 export const tokohList = Object.values(tokoh)
@@ -304,6 +323,7 @@ const ramlee = ep('ramlee')
 const razak = ep('razak')
 const chan = ep('chan')
 const sybil = ep('sybil')
+const loke = ep('loke')
 const lim = ep('lim')
 const munshi = ep('munshi')
 const adnan = ep('adnan')
@@ -312,6 +332,22 @@ const sambanthan = ep('sambanthan')
 
 // Newest first.
 export const posts: Post[] = [
+  {
+    id: 'loke-kedai',
+    tokoh: 'loke',
+    kind: 'status',
+    mood: '🛍️ Di kedai',
+    caption: 'Pagi ni ada pelanggan datang cari butang. Dia balik dengan payung dan topi. Butang tu dia lupa.',
+    fact: { text: loke.contribution.also.ms, source: 1 },
+  },
+  {
+    id: 'loke-mesyuarat',
+    tokoh: 'loke',
+    kind: 'status',
+    mood: '📋 Mesyuarat wad',
+    caption: 'Mesyuarat habis lambat petang ni. Kopi dah sejuk, tapi senarai kerja dah siap. Esok kita mula dari atas.',
+    fact: { text: loke.clues[1].ms, source: 0 },
+  },
   {
     id: 'sybil-klinik',
     tokoh: 'sybil',

@@ -83,4 +83,11 @@ export const faq: Record<TokohId, Question[]> = {
     clue(2, 'Di mana Pintasan Saloma?', 'Where is the Saloma Link?'),
     year('2020', 'Bila Pintasan Saloma dibuka?', 'When did the Saloma Link open?'),
   ]),
+  loke: questions('loke', ({ clue, year }) => [
+    clue(2, 'Jalan Chow Kit dinamakan sempena siapa?', 'Who is Jalan Chow Kit named after?'),
+    clue(0, 'Siapa pemilik Chow Kit & Co.?', 'Who owned Chow Kit & Co.?'),
+    year('1892', 'Bila Chow Kit & Co. bermula?', 'When did Chow Kit & Co. start?'),
+    clue(1, 'Apa kaitan Loke Chow Kit dengan Wad Tai Wah?', 'How is Loke Chow Kit linked to the Tai Wah Ward?'),
+    year('1986', 'Bila konsert Sudirman di Jalan Chow Kit?', 'When was Sudirman’s concert on Jalan Chow Kit?'),
+  ]),
 }

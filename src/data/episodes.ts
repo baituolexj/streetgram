@@ -50,6 +50,7 @@ export const data: GameData = {
 		wu: { name: "Jalan Wu Lien Teh", plate: "WU LIEN TEH" },
 		sybil: { name: "Jalan Sybil Kathigasu", plate: "SYBIL KATHIGASU" },
 		saloma: { name: "Jalan Saloma", plate: "SALOMA" },
+		loke: { name: "Jalan Chow Kit", plate: "CHOW KIT" },
 		sambanthan: { name: "Jalan Tun Sambanthan", plate: "TUN SAMBANTHAN" },
 		hslee: { name: "Jalan Tun H. S. Lee", plate: "TUN H. S. LEE" },
 		tcl: { name: "Jalan Tun Tan Cheng Lock", plate: "TUN TAN CHENG LOCK" },
@@ -686,6 +687,64 @@ export const data: GameData = {
 					label: same("Jabatan Wilayah Persekutuan · Pintasan Saloma"),
 					site: "jwp.gov.my",
 					href: "https://www.jwp.gov.my/a/2685",
+				},
+			],
+		},
+		{
+			id: "loke",
+			hash: "loke",
+			answer: "loke",
+			person: "Loke Chow Kit",
+			video: "",
+			poster: "/img/reel-loke.jpg",
+			clues: [
+				{ ms: "Loke Chow Kit salah seorang pemilik Chow Kit & Co., kedai besar di Kuala Lumpur.", en: "Loke Chow Kit was one of the owners of Chow Kit & Co., a large store in Kuala Lumpur." },
+				{ ms: "Dia ahli jawatankuasa Wad Tai Wah, yang menjaga pesakit Cina yang uzur dan miskin.", en: "He sat on the committee of the Tai Wah Ward, which cared for frail and poor Chinese patients." },
+				{ ms: "Dia saudagar dari Pulau Pinang, dan Jalan Chow Kit di Kuala Lumpur dinamakan sempena namanya.", en: "He was a businessman from Penang, and Jalan Chow Kit in Kuala Lumpur is named after him." },
+			],
+			contribution: {
+				title: { ms: "Dua orang tauke, satu rayuan untuk pesakit.", en: "Two businessmen, one appeal for the patients." },
+				body: {
+					ms: "Wad Tai Wah dijangka kekurangan dana untuk tahun 1917. Dalam mesyuarat pada 17 November 1916, Loke Chow Kit dan Low Leong Gan mendesak pihak British menampungnya. Tanpa bantuan, wad itu mungkin terpaksa mengurangkan jumlah pesakit.",
+					en: "The Tai Wah Ward expected to run short of money for 1917. At a meeting on 17 November 1916, Loke Chow Kit and Low Leong Gan pressed the British to cover the gap. Without help, the ward might have had to take fewer patients.",
+				},
+				also: {
+					ms: "Chow Kit & Co. bermula sebagai kedai kecil dengan enam orang pekerja. Menjelang 1908, cawangan-cawangannya menggaji kira-kira seratus orang.",
+					en: "Chow Kit & Co. began as a small store with a staff of six. By 1908 its branches employed about a hundred people.",
+				},
+			},
+			timeline: [
+				{ year: "1892", ms: "Chow Kit & Co. bermula sebagai kedai kecil pada 1892.", en: "Chow Kit & Co. began as a small store in 1892." },
+				{ year: "1905", ms: "Pada September 1905, Chow Kit & Co. dibuka di bangunan besar di sudut Holland Road dan Clarke Street.", en: "In September 1905, Chow Kit & Co. opened in a large building at the corner of Holland Road and Clarke Street." },
+				{ year: "1916", ms: "Dia dan Low Leong Gan mendesak pihak British membantu Wad Tai Wah pada November 1916.", en: "He and Low Leong Gan pressed the British to help the Tai Wah Ward in November 1916." },
+				{ year: "1918", ms: "Dia meninggal dunia pada Ogos 1918.", en: "He died in August 1918." },
+				{ year: "1986", ms: "Sudirman mengadakan konsert percuma di Jalan Chow Kit pada 1986.", en: "Sudirman gave a free concert on Jalan Chow Kit in 1986." },
+			],
+			sources: [
+				{
+					label: same("Jurnal Sejarah, Universiti Malaya · Wad Tai Wah, 1894–1940 (2019)"),
+					site: "ejournal.um.edu.my",
+					href: "https://ejournal.um.edu.my/index.php/SEJARAH/article/download/37560/14626/91494",
+				},
+				{
+					label: same("Heritage Buildings of Malaysia · Formerly Chow Kit & Co. Department Store (2016)"),
+					site: "myheritagebuilding.wordpress.com",
+					href: "https://myheritagebuilding.wordpress.com/2016/01/23/formerly-chow-kit-co-department-store-the-first-ever-department-store-in-kuala-lumpur/",
+				},
+				{
+					label: same("Malay Mail · In the hustle bustle of Chow Kit (2017)"),
+					site: "malaymail.com",
+					href: "https://www.malaymail.com/news/eat/drink/2017/06/05/in-the-hustle-bustle/1392297",
+				},
+				{
+					label: same("Arkib Negara Malaysia · Datuk (Allahyarham) Sudirman Haji Arshad"),
+					site: "pustakailmu.arkib.gov.my",
+					href: "https://pustakailmu.arkib.gov.my/index.php/ms/pustaka-ilmu/kenali-tokoh/datuk-allahyarham-sudirman-haji-arshad",
+				},
+				{
+					label: same("Wikipedia · Loke Chow Kit"),
+					site: "en.wikipedia.org",
+					href: "https://en.wikipedia.org/wiki/Loke_Chow_Kit",
 				},
 			],
 		},
