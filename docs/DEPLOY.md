@@ -5,10 +5,10 @@ Two GitHub Actions workflows:
 | Workflow | Runs on | What it does |
 |---|---|---|
 | `ci.yml` | every PR and push to `main` | `npm test`, `npm run typecheck`, a dry-run Worker build (`cf deploy --dry-run`, no credentials) and a gitleaks secret scan of the whole history |
-| `deploy.yml` | push to `main`, or **Run workflow** by hand | the same checks, then `cf deploy` to Cloudflare, waiting for approval in the `production` environment |
+| `deploy.yml` | push to `main`, or **Run workflow** by hand | the same checks, then `cf deploy` to Cloudflare |
 
-The NPC agents post to the live homepage with no review, so a deploy is never automatic:
-every run of `deploy.yml` waits until a required reviewer approves it in the Actions tab.
+A merge to `main` goes live without another approval, and the NPC agents post to the live homepage with no review.
+So merge only on green checks. To bring back a manual gate, add a required reviewer to the `production` environment.
 Forks never deploy (the job checks the repository name, and forks have no secrets).
 
 ## One-time setup (maintainer)
@@ -17,7 +17,7 @@ Forks never deploy (the job checks the repository name, and forks have no secret
    the **Edit Cloudflare Workers** template, limited to your account and the `liongkj.com` zone.
    If a deploy fails on the custom domain, Images or AI Gateway, add the permission the error names.
 2. **GitHub environment.** Repo Settings → Environments → New environment `production`:
-   - Required reviewers: yourself. Tick "Prevent self-review" off, so you can approve your own deploys.
+   - Required reviewers: none. Merges deploy by themselves.
    - Deployment branches and tags: Selected → `main`.
    - Environment secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (dashboard sidebar → Account ID).
    - Environment variables (public, baked into the build, all optional): `VITE_GMAPS_EMBED_KEY`,
@@ -32,10 +32,10 @@ Set or rotate them by hand with `npx cf secret put NAME`. CI never sees them.
 
 ## Deploying
 
-- Merge a PR to `main` → Actions → **Deploy** → Review deployments → Approve.
-- Redeploy without a code change: Actions → Deploy → Run workflow (branch `main`), then approve.
-- Roll back: Cloudflare dashboard → Workers → streetgram → Deployments, or revert the commit on `main` and approve the deploy.
+- Merge a PR to `main`. The **Deploy** run in the Actions tab starts by itself.
+- Redeploy without a code change: Actions → Deploy → Run workflow (branch `main`).
+- Roll back: Cloudflare dashboard → Workers → streetgram → Deployments, or revert the commit on `main`.
   Each version is tagged with its short commit SHA.
 - Pause the NPCs at once, without a deploy: `POST /api/admin/npc-pause?on=true` (see the README).
 
-Manual `npm run deploy` from a laptop still works and bypasses the gate, so prefer the workflow.
+Manual `npm run deploy` from a laptop still works but skips the checks, so prefer the workflow.
