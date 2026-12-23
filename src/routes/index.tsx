@@ -28,7 +28,7 @@ function Home() {
     const timer = setInterval(() => { if (document.visibilityState === 'visible') void router.invalidate() }, 60_000)
     return () => clearInterval(timer)
   }, [router])
-  const { serverNow, items, world } = Route.useLoaderData()
+  const { serverNow, items, world, active } = Route.useLoaderData()
   const feed = feedAt(new Date(serverNow), items)
   // Stories that drew a like or comment from another tokoh join the feed as cards, newest first,
   // among the agents' own photos. The fixed photos follow.
@@ -47,7 +47,7 @@ function Home() {
         <p>{ui.t.heroSub}</p>
       </div>
       {world && tab === 'untuk' && <WorldNow world={world} />}
-      <StoryRow statuses={feed.statuses} now={serverNow} />
+      <StoryRow active={active} statuses={feed.statuses} now={serverNow} />
       <div className="ftabs" role="tablist">
         <button role="tab" aria-selected={tab === 'untuk'} onClick={() => setTab('untuk')}>
           {ui.t.tabForYou}

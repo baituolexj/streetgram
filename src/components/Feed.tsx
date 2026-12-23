@@ -3,6 +3,7 @@ import { useSyncedReels } from '../lib/useReels'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { streetBySlug, streetName } from '../data/streets'
+import { optionsOf, quizOfTheDay } from '../data/quiz'
 import { sourceHref, sourceLabel, tokoh, tokohList, upcoming, type Fact, type TokohId } from '../data/tokoh'
 import type { FeedPhoto, FeedStatus } from '../data/feed'
 import { ageLabel, moodAt } from '../lib/time'
@@ -214,9 +215,9 @@ export function ProductCard() {
 
 type Slide =
   | { kind: 'status'; t: TokohId; label: string; big: string; fact?: string; ago?: string; id?: string }
-  | { kind: 'quiz' }
+  | ({ kind: 'quiz' } & ReturnType<typeof quizOfTheDay>)
 
-export function StoryRow({ statuses, now }: { statuses: FeedStatus[]; now: number }) {
+export function StoryRow({ active, statuses, now }: { active: TokohId[]; statuses: FeedStatus[]; now: number }) {
   const hour = useKLHour()
   const [open, setOpen] = useState<Slide[] | null>(null)
   const forTokoh = (id: TokohId): Slide[] => {
@@ -239,7 +240,7 @@ export function StoryRow({ statuses, now }: { statuses: FeedStatus[]; now: numbe
   return (
     <>
       <div className="stories">
-        {tokohList.map((t) => {
+        {tokohList.filter((t) => active.includes(t.id)).map((t) => {
           const m = hour === null ? null : moodAt(t, hour)
           return (
             <button className="st" key={t.id} onClick={() => setOpen(forTokoh(t.id))}>
@@ -252,7 +253,7 @@ export function StoryRow({ statuses, now }: { statuses: FeedStatus[]; now: numbe
             </button>
           )
         })}
-        <button className="st" onClick={() => setOpen([{ kind: 'quiz' }])}>
+        <button className="st" onClick={() => setOpen([{ kind: 'quiz', ...quizOfTheDay(now) }])}>
           <div className="ring">
             <span className="q">
               TEKA
@@ -282,12 +283,10 @@ export function StoryRow({ statuses, now }: { statuses: FeedStatus[]; now: numbe
   )
 }
 
-const QUIZ = { q: 'Jalan ini dahulu dikenali sebagai Jalan Parry. Sekarang namanya?', options: ['Jalan Raja Chulan', 'Jalan P. Ramlee', 'Jalan Tun Perak'], answer: 1 }
-
 function StoryViewer({ slides, close }: { slides: Slide[]; close: () => void }) {
   const ui = useUI()
   const [i, setI] = useState(0)
-  const [pick, setPick] = useState<number | null>(null)
+  const [pick, setPick] = useState<string | null>(null)
   const s = slides[i]!
   const step = (d: number) => {
     const n = i + d
@@ -328,23 +327,34 @@ function StoryViewer({ slides, close }: { slides: Slide[]; close: () => void }) 
                 ×
               </button>
             </div>
-            <div className="sbody" style={{ background: 'var(--navy)' }}>
+            <div className="sbody quiz" style={{ background: 'var(--navy)' }}>
               <span className="lbl2">JALAN SIAPA? · KUIZ HARI INI</span>
-              <div className="big">{QUIZ.q}</div>
+              <div className="big">{s.question.q[ui.lang]}</div>
               <div className="poll">
-                {QUIZ.options.map((o, j) => (
+                {optionsOf(s.question).map((o) => (
                   <button
-                    key={o}
-                    onClick={() => setPick(j)}
-                    className={pick === null ? '' : j === QUIZ.answer ? 'ok' : j === pick ? 'no' : ''}
+                    key={o.ms}
+                    onClick={() => setPick(pick ?? o.ms)}
+                    className={pick === null ? '' : o.ms === s.question.right.ms ? 'ok' : o.ms === pick ? 'no' : ''}
                   >
-                    {o}
+                    {o[ui.lang]}
                   </button>
                 ))}
               </div>
-              <span className="lbl2" role="status">
-                {pick === null ? '' : pick === QUIZ.answer ? 'Betul! Jalan P. Ramlee.' : 'Hampir. Jawapannya Jalan P. Ramlee.'}
-              </span>
+              <div role="status">
+                {pick !== null && (
+                  <div className="factcard">
+                    <b>{ui.t.factHeading}</b>
+                    <br />
+                    {s.question.fact[ui.lang]}
+                  </div>
+                )}
+              </div>
+              {pick !== null && (
+                <Link className="shopbtn" to="/tokoh/$profile" params={{ profile: tokoh[s.id].uuid }} hash="kuiz">
+                  {ui.lang === 'ms' ? `Kuiz penuh ${tokoh[s.id].name}` : `Full ${tokoh[s.id].name} quiz`}
+                </Link>
+              )}
             </div>
           </>
         ) : (

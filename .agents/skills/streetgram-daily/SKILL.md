@@ -38,6 +38,7 @@ Branch `daily/<id>` from `origin/main`. Copy the shape of the Sybil Kathigasu co
 - `src/data/tokoh.ts`: id, new v4 UUID, handle, routine from hour 0, `reel.youtube`, and at least one static post whose `fact` is word for word from the episode.
 - `src/data/streets.ts`: the street and its `streetStories` entry. Turn an existing `soon` placeholder into the real street. Check the pin against a map.
 - `src/data/faq.ts`: at least three questions people would type into Google, answered only from the episode's text.
+- `src/data/quiz.ts`: three questions for an NPC, each with one right answer, two answers that are certainly wrong, and a fact from the episode. Nothing about how the person died. `null` for anyone who is not an NPC.
 - `public/img/`: photographs through the `streetgram-dulu` skill, public domain, CC BY or CC BY-SA only, each with a `CREDITS.txt` entry. No Google Maps or Street View imagery, saved or generated from. Look at every image before you use it.
 - Avatar and poster: a licensed portrait if there is one. Otherwise draw both with `uv run .agents/skills/streetgram-daily/scripts/plates.py <id> "<NAME>" <INITIALS> <episode>`, and look at the result.
 

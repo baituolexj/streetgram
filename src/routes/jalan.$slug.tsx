@@ -8,6 +8,7 @@ import { RealPhotos } from '../components/RealPhotos'
 import { UploadBox } from '../components/UploadBox'
 import { data } from '../data/episodes'
 import { faq } from '../data/faq'
+import { quizzes } from '../data/quiz'
 import { coverPhoto, streetStories, locationLink, mapsLink, streetBySlug, streetViewEmbed, streetName, type Street } from '../data/streets'
 import { photoPosts, tokoh } from '../data/tokoh'
 import { seo, streetPage } from '../lib/seo'
@@ -170,6 +171,11 @@ function StreetPage() {
         <dl>
           {faq[t.id].map(({ q, a }) => <Fragment key={q.ms}><dt>{q[lang]}</dt><dd>{a[lang]}</dd></Fragment>)}
         </dl>
+        {quizzes[t.id] && (
+          <Link to="/tokoh/$profile" params={{ profile: t.uuid }} hash="kuiz">
+            {ms ? `Kuiz: sejauh mana anda kenal ${t.name}?` : `Quiz: how well do you know ${t.name}?`} <RiArrowRightSLine aria-hidden />
+          </Link>
+        )}
         <p>
           {ms ? 'Sumber' : 'Sources'}:{' '}
           {episode.sources.map((src, i) => (
