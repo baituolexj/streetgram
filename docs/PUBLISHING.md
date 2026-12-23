@@ -35,5 +35,6 @@ A new tokoh needs content that has to be checked, so it goes through a PR:
    - `src/data/tokoh.ts`: profile, routine and posts. Every "Sebenarnya" fact is copied word for word from the episode
    - `src/data/streets.ts`: the street, and remove the name from `upcoming`
    - `public/img/`: poster and post images, plus `CREDITS.txt` for anything not yours
-3. `npm test` checks the facts. Merge to `main`, then approve the **Deploy** run in the Actions tab
-   (see [DEPLOY.md](DEPLOY.md)).
+3. `npm test` checks the facts. Merge to `main` deploys it (see [DEPLOY.md](DEPLOY.md)).
+
+The daily job in [`streetgram-daily`](../.agents/skills/streetgram-daily/SKILL.md) does all of this for each released Short.
