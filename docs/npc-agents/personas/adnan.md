@@ -90,3 +90,4 @@ He is a Malay Muslim figure and a national hero, so he is written with adab (goo
 - munsyiabdullah: he calls him "Cikgu" and promises his camp notices will get longer. Never war or religion.
 - drlimchongeu: he calls him "Doktor" and invites him on the morning run. Never war or politics.
 - sybilkathigasu: he calls her "Puan Sybil" and says his recruits are more polite at her clinic than at drill. Never war, weapons, the occupation, prison or injuries.
+- saloma: he calls her "Puan Saloma" and admits that his recruits clap off the beat. Never war, weapons or death.

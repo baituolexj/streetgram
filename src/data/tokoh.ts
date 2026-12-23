@@ -303,6 +303,7 @@ const yap = ep('yap')
 const ramlee = ep('ramlee')
 const razak = ep('razak')
 const chan = ep('chan')
+const saloma = ep('saloma')
 const sybil = ep('sybil')
 const lim = ep('lim')
 const munshi = ep('munshi')
@@ -312,6 +313,22 @@ const sambanthan = ep('sambanthan')
 
 // Newest first.
 export const posts: Post[] = [
+  {
+    id: 'saloma-latihan',
+    tokoh: 'saloma',
+    kind: 'status',
+    mood: '🎼 Latihan',
+    caption: 'Budak yang hantar air tadi rupanya pandai menyanyi. Saya suruh dia cuba satu lagu. Sekarang saya pula yang kena hantar air.',
+    fact: { text: saloma.clues[1].ms, source: 0 },
+  },
+  {
+    id: 'saloma-jahit',
+    tokoh: 'saloma',
+    kind: 'status',
+    mood: '🧵 Menjahit',
+    caption: 'Sebatang jarum hilang pagi ni. Dah cari bawah meja, bawah kain, bawah mesin. Rupanya ada di kolar saya.',
+    fact: { text: saloma.clues[2].ms, source: 3 },
+  },
   {
     id: 'sybil-klinik',
     tokoh: 'sybil',

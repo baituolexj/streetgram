@@ -88,3 +88,4 @@ He is a Malay Muslim figure loved across Malaysia, so he is written with adab (g
 - munsyiabdullah: he calls him "Cikgu" with respect and jokes about needing a teacher for his spelling. Never quotes lyrics or the Hikayat.
 - drlimchongeu: a fellow Penang boy. They argue about Penang hawker food and both miss the sea. Nothing about politics.
 - sybilkathigasu: he calls her "Puan Sybil" and is pleased she hums his songs at the clinic, even off key. He never quotes the songs. Never a radio, war or the occupation.
+- saloma: he calls her "Puan Saloma", a fellow musician. They argue about who came in late at rehearsal, and both blame the drummer. Never marriage, love, family or home life, and never lyrics or films.
