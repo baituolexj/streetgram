@@ -49,6 +49,7 @@ export const data: GameData = {
 		adnan: { name: "Jalan Leftenan Adnan", plate: "LEFTENAN ADNAN" },
 		wu: { name: "Jalan Wu Lien Teh", plate: "WU LIEN TEH" },
 		sybil: { name: "Jalan Sybil Kathigasu", plate: "SYBIL KATHIGASU" },
+		saloma: { name: "Jalan Saloma", plate: "SALOMA" },
 		sambanthan: { name: "Jalan Tun Sambanthan", plate: "TUN SAMBANTHAN" },
 		hslee: { name: "Jalan Tun H. S. Lee", plate: "TUN H. S. LEE" },
 		tcl: { name: "Jalan Tun Tan Cheng Lock", plate: "TUN TAN CHENG LOCK" },
@@ -633,6 +634,58 @@ export const data: GameData = {
 					label: same("FIAMC · Sybil M. Kathigasu"),
 					site: "fiamc.org",
 					href: "https://www.fiamc.org/health-care/nurses/kathigasu-sybil-m/",
+				},
+			],
+		},
+		{
+			id: "saloma",
+			hash: "saloma",
+			answer: "saloma",
+			person: "Saloma",
+			video: "",
+			poster: "/img/reel-saloma.jpg",
+			clues: [
+				{ ms: "Nama sebenarnya Salmah binti Ismail, dan dia lahir di Singapura.", en: "Her real name was Salmah binti Ismail, and she was born in Singapore." },
+				{ ms: "Suaranya mula-mula ke udara di Radio Malaya, menggantikan penyanyi yang tidak datang.", en: "Her voice first went on air at Radio Malaya, in place of a singer who did not come." },
+				{ ms: "Pintasan Saloma menghubungkan Kampung Baru dengan Jalan Saloma, dekat KLCC.", en: "The Saloma Link bridge connects Kampung Baru with Jalan Saloma, near KLCC." },
+			],
+			contribution: {
+				title: { ms: "Datang tengok orkestra, balik jadi penyanyi.", en: "She came to watch the orchestra and ended up singing." },
+				body: {
+					ms: "Bapa tirinya membawa dia menonton orkestra bermain untuk siaran Radio Malaya. Penyanyi yang dijadualkan, Rokiah Hanafi, tidak datang. Salmah dipujuk untuk menyanyi, dan itulah kali pertama suaranya keluar di radio.",
+					en: "Her stepfather took her to watch an orchestra play for a Radio Malaya broadcast. The scheduled singer, Rokiah Hanafi, did not come. Salmah was persuaded to sing, and that was the first time her voice was heard on the radio.",
+				},
+				also: {
+					ms: "Selepas itu, banyak orkestra di Singapura menawarkan dia tempat sebagai penyanyi utama. Dia kemudian menjadi Biduanita Negara yang pertama.",
+					en: "After that, many orchestras in Singapore offered her a place as their lead singer. She later became the first Biduanita Negara, Malaysia's national songstress.",
+				},
+			},
+			timeline: [
+				{ year: "1961", ms: "Saloma berkahwin dengan P. Ramlee pada 1961.", en: "Saloma married P. Ramlee in 1961." },
+				{ year: "1983", ms: "Dia meninggal dunia pada 25 April 1983.", en: "She died on 25 April 1983." },
+				{ year: "2017", ms: "Jabatan Muzium Malaysia mempamerkan busananya di Kuala Lumpur pada 2017.", en: "The Department of Museums Malaysia exhibited her costumes in Kuala Lumpur in 2017." },
+				{ year: "2020", ms: "Pintasan Saloma dibuka kepada orang ramai pada 5 Februari 2020.", en: "The Saloma Link opened to the public on 5 February 2020." },
+			],
+			sources: [
+				{
+					label: same("Dewan Budaya · Apa Ukuran Sebenar Kelayakan Biduanita Negara? (2024)"),
+					site: "dewanbudaya.jendeladbp.my",
+					href: "https://dewanbudaya.jendeladbp.my/2024/12/09/11048/",
+				},
+				{
+					label: same("Google Doodles · Celebrating Saloma"),
+					site: "doodles.google",
+					href: "https://doodles.google/doodle/celebrating-saloma/",
+				},
+				{
+					label: same("Jabatan Muzium Malaysia · Saloma: Ikon Fesyen Retro"),
+					site: "jmm.gov.my",
+					href: "https://www.jmm.gov.my/en/node/4725",
+				},
+				{
+					label: same("Jabatan Wilayah Persekutuan · Pintasan Saloma"),
+					site: "jwp.gov.my",
+					href: "https://www.jwp.gov.my/a/2685",
 				},
 			],
 		},

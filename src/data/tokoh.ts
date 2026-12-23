@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -216,6 +216,25 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [14, '🏠 Ziarah rumah', true],
       [18, '📖 Membaca', true],
       [21, '😴 Tidur', false],
+    ],
+  },
+  saloma: {
+    id: 'saloma',
+    uuid: '7a0bc53e-3d84-44f8-89bb-03de4ff02bdc' as TokohUuid,
+    handle: 'saloma',
+    name: 'Saloma',
+    avatar: '/img/av-saloma.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Penyanyi yang menjahit bajunya sendiri',
+    street: 'jalan-saloma',
+    reel: { poster: '/img/reel-saloma.jpg', youtube: 'https://www.youtube.com/shorts/y57uI3piSn8' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [8, '🧵 Menjahit', true],
+      [12, '☕ Rehat', true],
+      [14, '🎼 Latihan', true],
+      [20, '🎤 Persembahan', false],
+      [23, '😴 Tidur', false],
     ],
   },
 }

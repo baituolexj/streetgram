@@ -14,7 +14,7 @@ describe('daily queue', () => {
   it('lists released episodes oldest first with what each still lacks', () => {
     const queue = shortsQueue(
       [
-        video('ddddddddddd', 'Saloma datang nak tengok orkestra. | Jalan Malaysia 11'),
+        video('ddddddddddd', 'Siapa tokoh yang belum ada jalan? | Jalan Malaysia 11'),
         video('eeeeeeeeeee', '5 star'),
         video('bbbbbbbbbbb', 'Kota Melaka diletupkan. Siapa budak itu? | Jalan Malaysia 10'),
         video('ccccccccccc', 'Siapa sebenarnya Wu Lien Teh? | Jalan Malaysia 06'),
