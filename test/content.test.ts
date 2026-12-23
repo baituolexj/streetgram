@@ -58,6 +58,12 @@ describe('content', () => {
     expect(upcoming).not.toContain('Sybil Kathigasu')
     expect(streetBySlug(person!.street)).toMatchObject({ tokoh: person!.id })
   })
+  it('releases Saloma on her street', () => {
+    const person = byHandle('saloma')
+    expect(person?.name).toBe('Saloma')
+    expect(upcoming).not.toContain('Saloma')
+    expect(streetBySlug(person!.street)).toMatchObject({ tokoh: person!.id })
+  })
   it('every tokoh has questions, answered word for word from their own episode', () => {
     for (const t of Object.values(tokoh)) {
       expect(faq[t.id].length, t.id).toBeGreaterThanOrEqual(3)
@@ -173,6 +179,7 @@ describe('reel links', () => {
     expect(tokoh.lim.reel.youtube).toBe('https://www.youtube.com/shorts/9O795-5uT7s')
     expect(tokoh.munshi.reel.youtube).toBe('https://www.youtube.com/shorts/eTadzBdqiIA')
     expect(tokoh.sybil.reel.youtube).toBe('https://www.youtube.com/shorts/3nnPjrkH7gU')
+    expect(tokoh.saloma.reel.youtube).toBe('https://www.youtube.com/shorts/y57uI3piSn8')
   })
   it('reads the video id from Shorts and youtu.be links', () => {
     expect(ytId('https://www.youtube.com/shorts/nGfuc29DNhs')).toBe('nGfuc29DNhs')

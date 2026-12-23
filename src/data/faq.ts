@@ -76,4 +76,11 @@ export const faq: Record<TokohId, Question[]> = {
     year('1947', 'Apakah pingat yang diterima Sybil Kathigasu?', 'Which medal did Sybil Kathigasu receive?'),
     clue(2, 'Di mana Jalan Sybil Kathigasu?', 'Where is Jalan Sybil Kathigasu?'),
   ]),
+  saloma: questions('saloma', ({ clue, year }) => [
+    clue(0, 'Siapa nama sebenar Saloma?', 'What was Saloma’s real name?'),
+    clue(1, 'Macam mana Saloma mula menyanyi di radio?', 'How did Saloma start singing on the radio?'),
+    year('1961', 'Bila Saloma berkahwin dengan P. Ramlee?', 'When did Saloma marry P. Ramlee?'),
+    clue(2, 'Di mana Pintasan Saloma?', 'Where is the Saloma Link?'),
+    year('2020', 'Bila Pintasan Saloma dibuka?', 'When did the Saloma Link open?'),
+  ]),
 }
