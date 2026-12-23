@@ -1,7 +1,7 @@
 name: Deploy
 # Deploys main to Cloudflare Workers (streetgram.liongkj.com).
-# Gate: the "production" environment. Add yourself as a required reviewer there,
-# so every deploy waits for a click in the Actions tab. NPC agents post live once deployed.
+# A merge to main goes live without another approval, and NPC agents post live once deployed.
+# For a manual gate, add a required reviewer to the "production" environment.
 on:
   push:
     branches: [main]
