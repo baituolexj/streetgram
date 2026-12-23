@@ -1,8 +1,8 @@
 import { activeTokoh } from '../data/personas'
 import { streets } from '../data/streets'
 import { tokoh } from '../data/tokoh'
+import { siteOrigin } from './site'
 
-export const siteOrigin = 'https://streetgram.liongkj.com'
 const detail = (section: string, slug: string) => '/' + section + '/' + encodeURIComponent(slug)
 
 export function sitemapPaths() {

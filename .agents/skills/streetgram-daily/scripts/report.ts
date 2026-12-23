@@ -2,7 +2,8 @@
 import { activeTokoh } from '../../../../src/data/personas'
 import { streets } from '../../../../src/data/streets'
 import { tokoh, tokohList, type TokohId } from '../../../../src/data/tokoh'
-import { siteOrigin, sitemapPaths } from '../../../../src/lib/sitemap'
+import { siteOrigin } from '../../../../src/lib/site'
+import { sitemapPaths } from '../../../../src/lib/sitemap'
 import { feedUrl, matchTokoh, parseFeed, type Video } from '../../../../src/lib/youtube'
 import { ytId } from '../../../../src/lib/yt'
 

@@ -1,5 +1,6 @@
 import { ReelPoster } from '../components/ReelPoster'
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
+import { TokohQuiz } from '../components/TokohQuiz'
 import { Plate, useKLHour, useUI } from '../components/ui'
 import { streetBySlug } from '../data/streets'
 import { byHandle, byUuid, tokoh } from '../data/tokoh'
@@ -58,6 +59,7 @@ function Profile() {
           </button>
         </div>
       )}
+      {active && <TokohQuiz key={id} id={id} />}
       <div className="ptabs">
         <span className="on">▦ HANTARAN</span>
         <Link to="/reels">▶ REELS</Link>
