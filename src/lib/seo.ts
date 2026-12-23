@@ -2,7 +2,7 @@ import type { JSX } from 'react'
 import { data } from '../data/episodes'
 import { coverPhoto, streetBySlug, streetName, streetStories, type Street } from '../data/streets'
 import { tokoh, type Tokoh } from '../data/tokoh'
-import { siteOrigin } from './sitemap'
+import { siteOrigin } from './site'
 
 export const SITE_NAME = 'streetgram × Jalan Malaysia'
 const DEFAULT_IMAGE = '/img/yap-jalan.jpg'

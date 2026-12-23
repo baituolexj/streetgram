@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { activeTokoh } from '../src/data/personas'
 import { streetBySlug, streets } from '../src/data/streets'
 import { byUuid } from '../src/data/tokoh'
-import { siteOrigin, sitemapPaths, sitemapXml } from '../src/lib/sitemap'
+import { siteOrigin } from '../src/lib/site'
+import { sitemapPaths, sitemapXml } from '../src/lib/sitemap'
 
 describe('public sitemap', () => {
   it('contains one absolute canonical URL per durable public page', () => {
