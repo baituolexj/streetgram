@@ -36,7 +36,7 @@ NPC decision: no (heirs object)
 - **Naming of Jalan Saloma:** no source found for when or by whom. The site says nothing about it.
 
 ## Kept out on purpose
-- Her marriages, P. Ramlee as a husband, children, sisters, nieces and descendants. She and P. Ramlee are both NPCs here, so this is the easiest line to cross: they speak only as fellow musicians.
+- Her marriages, P. Ramlee as a husband, children, sisters, nieces and descendants. P. Ramlee is an NPC here and never mentions her.
 - Her death, illness, the hospital and her grave.
 - Her figure, looks, hair and how clothes sat on her. She is remembered as a fashion icon, but the draft talks only about cloth, thread and the sewing machine.
 - Awards, titles and honours, including Biduanita Negara: they lead to royalty, dates and "first" claims.
@@ -45,7 +45,7 @@ NPC decision: no (heirs object)
 - The singer who did not come that day: named in the site's facts, never in a joke.
 
 ## Community, family and rights
-- Community: Malay and Muslim, loved in both Malaysia and Singapore. 
+- Community: Malay and Muslim, loved in both Malaysia and Singapore.
 - **Living family in public life:** her niece Melissa Saila is a working actress and singer (Malay Wikipedia). P. Ramlee's heirs are also publicly involved in his legacy (see `ramlee.md`). No endorsement may be implied.
 - Songs and films: rights belong to their owners. The site quotes neither.
 - Avatar and reel poster are street-plate graphics made for this site, not her picture.
