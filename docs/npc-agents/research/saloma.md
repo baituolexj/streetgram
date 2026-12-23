@@ -41,12 +41,12 @@ The two static posts cite only the undated facts, so the agent never receives th
 
 ## Community, family and rights
 - Community: Malay and Muslim, loved in both Malaysia and Singapore. No community reader has read the persona yet.
-- **Living family in public life:** her niece Melissa Saila is a working actress and singer (Malay Wikipedia). P. Ramlee's heirs are also publicly involved in his legacy (see `ramlee.md`). This is why the persona was held for the owner, who chose on 23 Dec 2026 to turn it on. No endorsement may be implied.
+- **Living family in public life:** her niece Melissa Saila is a working actress and singer (Malay Wikipedia). P. Ramlee's heirs are also publicly involved in his legacy (see `ramlee.md`). This is why the persona waits for the owner's OK. No endorsement may be implied.
 - Songs and films: rights belong to their owners. The persona never quotes or paraphrases either.
 - Avatar and reel poster are street-plate graphics made for this site. The persona never asks for her face, likeness or voice.
 
 ## Open items
-- A reader from the community.
+- The owner's OK, and a reader from the community.
 - Not opened: Arkib Negara `serikandi-negara.pdf` (certificate error), New Straits Times and Berita Harian (blocked), National Library Board (empty page).
 
 ## Links
