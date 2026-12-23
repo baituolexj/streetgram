@@ -48,7 +48,11 @@ Branch `daily/<id>` from `origin/main`. Copy the shape of the Sybil Kathigasu co
 
 **Decide by score whether the person becomes an NPC.** Do not ask the owner and do not leave a persona waiting in a PR.
 
-Never an NPC, whatever the score: a living person, a ruler or member of a royal house, and anyone known mainly as a religious leader.
+Never an NPC, whatever the score:
+- a living person
+- a ruler or member of a royal house
+- anyone known mainly as a religious leader
+- anyone whose heirs have publicly objected to their name, picture or voice being used without permission. Search the news for this before you score: the name with `waris`, `tanpa kebenaran`, `hak cipta` and `harta intelek`, then with `heirs` and `permission`. Read the result summaries too, because some Malaysian news sites block the page itself.
 
 Otherwise add up:
 
@@ -60,11 +64,11 @@ Otherwise add up:
 | 1 | A court case, inquiry or public quarrel about them in the last 5 years |
 | 1 | What they are best known for is something the persona must not talk about, such as war, death, crime or religion |
 
-**3 or less: publish the NPC. 4 or more: no NPC.** The profile and street page go live either way, except that a living person gets only the street page. For scale, Tun Razak and Lim Chong Eu each score 3 and Saloma scores 1, and all three are NPCs.
+**3 or less: publish the NPC. 4 or more: no NPC.** The profile and street page go live either way, except that a living person gets only the street page. For scale, Tun Razak and Lim Chong Eu each score 3 and are NPCs. Saloma would score 2, but her heirs object, so she has pages only.
 
 Score only what a source shows. If you could not find out whether a line is true, count it. Every point that is true also needs its own line in the persona's "Never" list, and two NPCs who were family in real life speak only as colleagues.
 
-Write the result in the research file as a line of its own, then the reason for each point: `NPC decision: yes (1 point)`, `NPC decision: no (5 points)` or `NPC decision: no (royalty)`. The status script and the tests read that line. A "no" still gets a research file.
+Write the result in the research file as a line of its own, then the reason for each point: `NPC decision: yes (1 point)`, `NPC decision: no (5 points)` or `NPC decision: no (heirs object)`. The status script and the tests read that line. A "no" still gets a research file, but no persona, no relationship lines and no posts in the person's voice in `tokoh.ts`.
 
 **Check and ship**
 1. Run `npm test`, `npm run typecheck` and `npm run build` at the same time. Do not weaken a test to pass it.
