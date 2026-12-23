@@ -64,6 +64,12 @@ describe('content', () => {
     expect(upcoming).not.toContain('Saloma')
     expect(streetBySlug(person!.street)).toMatchObject({ tokoh: person!.id })
   })
+  it('releases Loke Chow Kit on his street', () => {
+    const person = byHandle('lokechowkit')
+    expect(person?.name).toBe('Loke Chow Kit')
+    expect(upcoming).not.toContain('Loke Chow Kit')
+    expect(streetBySlug(person!.street)).toMatchObject({ slug: 'jalan-chow-kit', tokoh: person!.id })
+  })
   it('every tokoh has questions, answered word for word from their own episode', () => {
     for (const t of Object.values(tokoh)) {
       expect(faq[t.id].length, t.id).toBeGreaterThanOrEqual(3)
@@ -180,6 +186,7 @@ describe('reel links', () => {
     expect(tokoh.munshi.reel.youtube).toBe('https://www.youtube.com/shorts/eTadzBdqiIA')
     expect(tokoh.sybil.reel.youtube).toBe('https://www.youtube.com/shorts/3nnPjrkH7gU')
     expect(tokoh.saloma.reel.youtube).toBe('https://www.youtube.com/shorts/y57uI3piSn8')
+    expect(tokoh.loke.reel.youtube).toBe('https://www.youtube.com/shorts/O6Wn2QI3Dv4')
   })
   it('reads the video id from Shorts and youtu.be links', () => {
     expect(ytId('https://www.youtube.com/shorts/nGfuc29DNhs')).toBe('nGfuc29DNhs')

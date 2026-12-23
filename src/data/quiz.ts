@@ -86,6 +86,11 @@ export const quizzes: Record<TokohId, Quiz | null> = {
     ask(['Di mana Sybil Kathigasu merawat orang miskin secara percuma?', 'Where did Sybil Kathigasu treat the poor for free?'], 'Papan, Perak', ['Melaka', 'Kuching, Sarawak'], clues[1]),
     ask(['Apakah pingat yang diterima Sybil Kathigasu di London?', 'Which medal did Sybil Kathigasu receive in London?'], ['Pingat George', 'George Medal'], [['Salib Victoria', 'Victoria Cross'], ['Hadiah Nobel', 'Nobel Prize']], year('1947')),
   ]),
+  loke: quizOf('loke', 'Bagus! Singgah kedai, saya simpankan topi yang elok.', ({ clues, contribution }) => [
+    ask(['Jalan Chow Kit dinamakan sempena siapa?', 'Who is Jalan Chow Kit named after?'], 'Loke Chow Kit', ['Yap Ah Loy', 'Chan Sow Lin'], clues[2]),
+    ask(['Berapa orang pekerja Chow Kit & Co. semasa ia bermula?', 'How many staff did Chow Kit & Co. start with?'], ['Enam', 'Six'], [['Lima puluh', 'Fifty'], ['Dua ratus', 'Two hundred']], contribution.also),
+    ask(['Siapa yang dijaga di Wad Tai Wah?', 'Who was cared for at the Tai Wah Ward?'], ['Pesakit yang uzur dan miskin', 'Frail and poor patients'], [['Pelancong', 'Tourists'], ['Pelumba kuda', 'Jockeys']], clues[1]),
+  ]),
   // Pages only: her heirs object to more. See docs/npc-agents/research/saloma.md.
   saloma: null,
 }

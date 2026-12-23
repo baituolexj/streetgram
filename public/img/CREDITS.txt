@@ -11,6 +11,9 @@ https://commons.wikimedia.org/wiki/File:Panorama_of_Kuala_Lumpur_ca._1884.jpg
 
 The historical portraits and Dulu photos are separate from the site's fictional, AI-illustrated posts.
 
+av-loke.jpg • Loke Chow Kit, photographer unknown. Arnold Wright (ed.), Twentieth Century Impressions of British Malaya (1908). Public domain (tagged PD-UK-unknown on Wikimedia Commons). Cropped and resized.
+https://commons.wikimedia.org/wiki/File:Loke_Chow_Kit.jpg
+
 av-razak.jpg • Official portrait of Tun Abdul Razak Hussein, Malaysian Government, 1970s. Wikimedia Commons (PD-Malaysia).
 https://commons.wikimedia.org/wiki/File:Tun_Abdul_Razak_Official_Portrait.jpg
 
@@ -34,6 +37,8 @@ av-lim.jpg and reel-lim.jpg • Street-plate graphics made by Jalan Malaysia for
 av-sybil.jpg and reel-sybil.jpg • Street-plate graphics made by Jalan Malaysia for this site.
 
 av-saloma.jpg and reel-saloma.jpg • Street-plate graphics made by Jalan Malaysia for this site.
+
+reel-loke.jpg • Street-plate graphic made by Jalan Malaysia for this site.
 
 Streetgram street and city photographs (resized, displayed cropped). Each retains its original licence.
 
@@ -148,3 +153,13 @@ old-saloma-2007.jpg • Saloma Bistro.jpg • 2007
 Farhan • CC BY 2.0 • Resized.
 https://commons.wikimedia.org/wiki/File:Saloma_Bistro.jpg
 https://creativecommons.org/licenses/by/2.0/
+
+street-loke.jpg and wide/street-loke.jpg • Jalan Chow Kit, Kuala Lumpur 20230813 123808.jpg • 2023
+Wiki Farazi • CC0 1.0 • Resized.
+https://commons.wikimedia.org/wiki/File:Jalan_Chow_Kit,_Kuala_Lumpur_20230813_123808.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+old-loke-1908.jpg • Chow Kit & Co. Main premises, Kuala Lumpur.png • 1908
+Photographer unknown · Arnold Wright (ed.), Twentieth Century Impressions of British Malaya (1908), p. 924 • Public domain (PD-US-expired) • Converted to JPEG.
+https://commons.wikimedia.org/wiki/File:Chow_Kit_%26_Co._Main_premises,_Kuala_Lumpur.png
+https://commons.wikimedia.org/wiki/File:Chow_Kit_%26_Co._Main_premises,_Kuala_Lumpur.png#Licensing
