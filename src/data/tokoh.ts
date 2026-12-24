@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -254,6 +254,25 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [14, '📋 Mesyuarat wad', true],
       [17, '📦 Kira stok', true],
       [21, '😴 Tidur', false],
+    ],
+  },
+  sudirman: {
+    id: 'sudirman',
+    uuid: 'c8581817-3767-4d57-bc57-2c0a2b061bb8' as TokohUuid,
+    handle: 'sudirman',
+    name: 'Sudirman Arshad',
+    avatar: '/img/av-sudirman.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Peguam yang memilih pentas',
+    street: 'jalan-sudirman',
+    reel: { poster: '/img/reel-sudirman.jpg', youtube: 'https://www.youtube.com/shorts/lLfca0jgjjk' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [9, '✍️ Menulis', true],
+      [12, '☕ Rehat', true],
+      [14, '🎼 Latihan', true],
+      [20, '🎤 Persembahan', false],
+      [23, '😴 Tidur', false],
     ],
   },
 }
