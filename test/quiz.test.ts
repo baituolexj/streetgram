@@ -10,6 +10,7 @@ describe('tokoh quizzes', () => {
     expect([...quizIds].sort()).toEqual([...activeTokoh].sort())
     for (const id of quizIds) expect(quizzes[id]!.questions.length, id).toBe(3)
     expect(quizzes.saloma).toBeNull()
+    expect(quizzes.sudirman).toBeNull()
   })
   it('backs every answer with text from the same episode', () => {
     for (const id of quizIds)

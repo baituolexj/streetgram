@@ -50,6 +50,7 @@ export const data: GameData = {
 		wu: { name: "Jalan Wu Lien Teh", plate: "WU LIEN TEH" },
 		sybil: { name: "Jalan Sybil Kathigasu", plate: "SYBIL KATHIGASU" },
 		saloma: { name: "Jalan Saloma", plate: "SALOMA" },
+		sudirman: { name: "Jalan Sudirman", plate: "SUDIRMAN" },
 		loke: { name: "Jalan Chow Kit", plate: "CHOW KIT" },
 		sambanthan: { name: "Jalan Tun Sambanthan", plate: "TUN SAMBANTHAN" },
 		hslee: { name: "Jalan Tun H. S. Lee", plate: "TUN H. S. LEE" },
@@ -745,6 +746,59 @@ export const data: GameData = {
 					label: same("Wikipedia · Loke Chow Kit"),
 					site: "en.wikipedia.org",
 					href: "https://en.wikipedia.org/wiki/Loke_Chow_Kit",
+				},
+			],
+		},
+		{
+			id: "sudirman",
+			hash: "sudirman",
+			answer: "sudirman",
+			person: "Sudirman Arshad",
+			video: "",
+			poster: "/img/reel-sudirman.jpg",
+			clues: [
+				{ ms: "Selain lagu Melayu, dia juga menyanyikan lagu dalam bahasa Cina dan Tamil.", en: "Besides Malay songs, he also sang in Chinese and Tamil." },
+				{ ms: "Pada 1986, dia mengadakan konsert jalanan percuma di Chow Kit, Kuala Lumpur.", en: "In 1986 he gave a free street concert in Chow Kit, Kuala Lumpur." },
+				{ ms: "Dia lahir di Temerloh, Pahang, dan Jalan Sudirman di sana dinamakan sempena namanya.", en: "He was born in Temerloh, Pahang, and Jalan Sudirman there is named after him." },
+			],
+			contribution: {
+				title: { ms: "Konsert percuma, enam jam untuk bersiap.", en: "A free concert, with six hours to set up." },
+				body: {
+					ms: "Sudirman mahu menghargai peminat yang menyokongnya, jadi konsertnya di Chow Kit dibuat percuma. Jalan perlu ditutup, dan pasukannya hanya ada enam jam untuk menyiapkan semuanya.",
+					en: "Sudirman wanted to thank the fans who supported him, so his Chow Kit concert was free. The road had to be closed, and his team had only six hours to get everything ready.",
+				},
+				also: {
+					ms: "Dalam konsert di Ayer Keroh, Melaka, dia menyanyikan lagu Tamil Puthiya Vaanam. Katanya, lagu itu khas untuk semua rakyat Malaysia.",
+					en: "At a concert in Ayer Keroh, Melaka, he sang the Tamil song Puthiya Vaanam. He said the song was for all Malaysians.",
+				},
+			},
+			timeline: [
+				{ year: "1954", ms: "Sudirman lahir di Temerloh, Pahang, pada 25 Mei 1954.", en: "Sudirman was born in Temerloh, Pahang, on 25 May 1954." },
+				{ year: "1976", ms: "Dia menjadi Juara Bintang RTM pada 1976.", en: "He won the Bintang RTM singing contest in 1976." },
+				{ year: "1986", ms: "Dia mengadakan konsert percuma di Chow Kit, Kuala Lumpur, pada 1986.", en: "He gave a free concert in Chow Kit, Kuala Lumpur, in 1986." },
+				{ year: "1989", ms: "Dia menang anugerah Penghibur No. 1 Asia di Royal Albert Hall, London, pada 1989.", en: "He won the Asia's No. 1 Performer award at the Royal Albert Hall, London, in 1989." },
+				{ year: "2019", ms: "Google menerbitkan doodle sempena ulang tahun kelahirannya yang ke-65 pada 2019.", en: "Google ran a doodle for his 65th birthday in 2019." },
+			],
+			sources: [
+				{
+					label: same("Jurnal Pengajian Melayu, Universiti Malaya · Jilid 33(2), ms. 12–18 (2022)"),
+					site: "juku.um.edu.my",
+					href: "https://juku.um.edu.my/index.php/JOMAS/article/download/39750/15014/97619",
+				},
+				{
+					label: same("The Vibes · Remembering Sudirman and the glory of Chow Kit Road (2022)"),
+					site: "thevibes.com",
+					href: "https://www.thevibes.com/articles/lifestyles/58640/remembering-sudirman-and-the-glory-of-chow-kit-road/",
+				},
+				{
+					label: same("FMT · Malam Sudirman menempa sejarah di Jalan Chow Kit (2021)"),
+					site: "freemalaysiatoday.com",
+					href: "https://www.freemalaysiatoday.com/category/bahasa/tempatan/2021/08/31/malam-sudirman-menempa-sejarah-di-jalan-chow-kit",
+				},
+				{
+					label: same("Majlis Perbandaran Temerloh · Terminal Utama Jalan Sudirman"),
+					site: "mpt.gov.my",
+					href: "https://www.mpt.gov.my/ms/perniagaan/tender-sebutharga/sebutharga/menaiktaraf-tandas-awam-terminal-utama-jalan-sudirman",
 				},
 			],
 		},

@@ -38,6 +38,8 @@ av-sybil.jpg and reel-sybil.jpg • Street-plate graphics made by Jalan Malaysia
 
 av-saloma.jpg and reel-saloma.jpg • Street-plate graphics made by Jalan Malaysia for this site.
 
+av-sudirman.jpg and reel-sudirman.jpg • Street-plate graphics made by Jalan Malaysia for this site.
+
 reel-loke.jpg • Street-plate graphic made by Jalan Malaysia for this site.
 
 Streetgram street and city photographs (resized, displayed cropped). Each retains its original licence.
@@ -163,3 +165,13 @@ old-loke-1908.jpg • Chow Kit & Co. Main premises, Kuala Lumpur.png • 1908
 Photographer unknown · Arnold Wright (ed.), Twentieth Century Impressions of British Malaya (1908), p. 924 • Public domain (PD-US-expired) • Converted to JPEG.
 https://commons.wikimedia.org/wiki/File:Chow_Kit_%26_Co._Main_premises,_Kuala_Lumpur.png
 https://commons.wikimedia.org/wiki/File:Chow_Kit_%26_Co._Main_premises,_Kuala_Lumpur.png#Licensing
+
+street-sudirman.jpg and wide/street-sudirman.jpg • Temerloh 1.jpg • 2025
+Slleong • CC0 1.0 • Cropped and resized.
+https://commons.wikimedia.org/wiki/File:Temerloh_1.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+old-sudirman-2007.jpg • Old Temerloh bridge damaged in 1972 flood.JPG • 2007
+Tabdulla • CC BY-SA 3.0 • Resized.
+https://commons.wikimedia.org/wiki/File:Old_Temerloh_bridge_damaged_in_1972_flood.JPG
+https://creativecommons.org/licenses/by-sa/3.0/

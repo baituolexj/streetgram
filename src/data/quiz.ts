@@ -93,6 +93,8 @@ export const quizzes: Record<TokohId, Quiz | null> = {
   ]),
   // Pages only: her heirs object to more. See docs/npc-agents/research/saloma.md.
   saloma: null,
+  // Pages only: his family objects to more. See docs/npc-agents/research/sudirman.md.
+  sudirman: null,
 }
 
 export const quizIds = (Object.keys(tokoh) as TokohId[]).filter((id) => quizzes[id])

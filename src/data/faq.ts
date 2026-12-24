@@ -90,4 +90,11 @@ export const faq: Record<TokohId, Question[]> = {
     clue(1, 'Apa kaitan Loke Chow Kit dengan Wad Tai Wah?', 'How is Loke Chow Kit linked to the Tai Wah Ward?'),
     year('1986', 'Bila konsert Sudirman di Jalan Chow Kit?', 'When was Sudirman’s concert on Jalan Chow Kit?'),
   ]),
+  sudirman: questions('sudirman', ({ clue, year }) => [
+    clue(2, 'Di mana Jalan Sudirman?', 'Where is Jalan Sudirman?'),
+    year('1954', 'Bila Sudirman Arshad dilahirkan?', 'When was Sudirman Arshad born?'),
+    year('1986', 'Bila konsert Sudirman di Chow Kit?', 'When was Sudirman’s Chow Kit concert?'),
+    clue(0, 'Sudirman menyanyi dalam bahasa apa?', 'Which languages did Sudirman sing in?'),
+    year('1989', 'Apakah anugerah yang dimenangi Sudirman di London?', 'Which award did Sudirman win in London?'),
+  ]),
 }
