@@ -23,7 +23,7 @@ function named(text: Text, name: string, street: string): Text {
       [/^Lahir\b/, `${name} lahir`],
       [/\bjalan ini\b/i, street],
       [/\b(jalan) namanya\b/i, `$1 sempena nama ${name}`],
-      [/\b(nama sebenar|nama|suara|arahan)nya\b/i, `$1 ${name}`],
+      [/\b(nama sebenar|nama pentas|nama Cina|nama|suara|arahan|memoir)nya\b/i, `$1 ${name}`],
       [/\b(dia|beliau)\b/i, name],
     ]),
     en: put(text.en, [
@@ -40,12 +40,13 @@ function answers(id: TokohId) {
   const { name } = tokoh[id]
   const street = streetName(streets.find((s) => s.tokoh === id)!)
   const clue = (i: 0 | 1 | 2, ms: string, en: string): Question => ({ q: { ms, en }, a: named(episode.clues[i], name, street) })
+  const contribution = (ms: string, en: string): Question => ({ q: { ms, en }, a: named(episode.contribution.body, name, street) })
   const year = (y: string, ms: string, en: string): Question => {
     const entry = episode.timeline.find((t) => t.year === y)
     if (!entry) throw new Error(`No ${y} in the ${id} timeline`)
     return { q: { ms, en }, a: named(entry, name, street) }
   }
-  return { clue, year }
+  return { clue, contribution, year }
 }
 
 function questions(id: TokohId, build: (from: ReturnType<typeof answers>) => Question[]) {
@@ -53,57 +54,72 @@ function questions(id: TokohId, build: (from: ReturnType<typeof answers>) => Que
 }
 
 export const faq: Record<TokohId, Question[]> = {
-  yap: questions('yap', ({ clue }) => [
+  yap: questions('yap', ({ clue, contribution, year }) => [
+    contribution('Apa sumbangan Yap Ah Loy kepada Kuala Lumpur?', 'What did Yap Ah Loy do for Kuala Lumpur?'),
     clue(2, 'Bila Yap Ah Loy menjadi Kapitan Cina Kuala Lumpur?', 'When did Yap Ah Loy become Kapitan Cina of Kuala Lumpur?'),
     clue(1, 'Bila Yap Ah Loy tiba di Melaka?', 'When did Yap Ah Loy reach Melaka?'),
     clue(0, 'Apa jadi di Kuala Lumpur pada 1881?', 'What happened in Kuala Lumpur in 1881?'),
+    year('2024', 'Adakah nama Jalan Yap Ah Loy ditukar?', 'Has Jalan Yap Ah Loy been renamed?'),
   ]),
   ramlee: questions('ramlee', ({ clue, year }) => [
     clue(2, 'Di mana P. Ramlee dilahirkan?', 'Where was P. Ramlee born?'),
+    year('1929', 'Apa maksud huruf P dalam nama P. Ramlee?', 'What does the P in P. Ramlee stand for?'),
     clue(1, 'Apakah nama lama Jalan P. Ramlee?', 'What was Jalan P. Ramlee called before?'),
     year('1955', 'Apakah filem pertama arahan P. Ramlee?', 'What was the first film P. Ramlee directed?'),
+    year('1957', 'Apakah anugerah yang dimenangi P. Ramlee di Tokyo?', 'Which award did P. Ramlee win in Tokyo?'),
   ]),
-  razak: questions('razak', ({ clue }) => [
+  razak: questions('razak', ({ clue, contribution, year }) => [
     clue(1, 'Tun Razak Perdana Menteri ke berapa?', 'Which prime minister was Tun Razak?'),
     clue(0, 'Tun Razak digelar bapa apa?', 'What was Tun Razak known as the father of?'),
+    contribution('Apa yang diutamakan Tun Razak dalam pembangunan?', 'What did Tun Razak put first in development?'),
     clue(2, 'Apa itu Penyata Razak?', 'What was the Razak Report?'),
+    year('1983', 'Apakah nama lama Jalan Tun Razak?', 'What was Jalan Tun Razak called before?'),
   ]),
-  chan: questions('chan', ({ clue }) => [
+  chan: questions('chan', ({ clue, contribution }) => [
+    contribution('Apa sumbangan Chan Sow Lin?', 'What is Chan Sow Lin remembered for?'),
     clue(0, 'Apakah kilang besi milik Chan Sow Lin?', 'Which iron foundry did Chan Sow Lin own?'),
     clue(1, 'Di mana Chan Sow Lin dilahirkan?', 'Where was Chan Sow Lin born?'),
     clue(2, 'Apa kaitan Chan Sow Lin dengan stesen LRT?', 'How is Chan Sow Lin linked to the LRT station?'),
   ]),
-  sambanthan: questions('sambanthan', ({ clue }) => [
+  sambanthan: questions('sambanthan', ({ clue, year }) => [
     clue(0, 'Apakah koperasi yang ditubuhkan Tun Sambanthan?', 'What cooperative did Tun Sambanthan set up?'),
     clue(1, 'Di mana Tun Sambanthan dilahirkan?', 'Where was Tun Sambanthan born?'),
+    year('1960', 'Bila koperasi NLFCS ditubuhkan?', 'When was the NLFCS cooperative founded?'),
     clue(2, 'Apakah ladang pertama koperasi itu?', 'What was the cooperative\'s first estate?'),
+    year('1982', 'Apakah nama lama Jalan Tun Sambanthan?', 'What was Jalan Tun Sambanthan called before?'),
   ]),
-  wu: questions('wu', ({ clue, year }) => [
+  wu: questions('wu', ({ clue, contribution, year }) => [
+    contribution('Kenapa Wu Lien Teh terkenal?', 'Why is Wu Lien Teh famous?'),
     clue(0, 'Apa kaitan Wu Lien Teh dengan pelitup muka?', 'How is Wu Lien Teh linked to face masks?'),
-    clue(1, 'Di mana Wu Lien Teh dilahirkan?', 'Where was Wu Lien Teh born?'),
+    year('1879', 'Apakah nama Cina Wu Lien Teh?', 'What is Wu Lien Teh’s Chinese name?'),
     year('1935', 'Apa kaitan Wu Lien Teh dengan Hadiah Nobel?', 'How is Wu Lien Teh linked to the Nobel Prize?'),
     clue(2, 'Bagaimana papan tanda jalannya di Ipoh dieja?', 'How was his street sign in Ipoh spelled?'),
   ]),
   adnan: questions('adnan', ({ clue, year }) => [
     clue(0, 'Bila Leftenan Adnan menyertai Rejimen Melayu?', 'When did Lieutenant Adnan join the Malay Regiment?'),
+    year('1933', 'Bila Rejimen Melayu bermula?', 'When did the Malay Regiment start?'),
     clue(1, 'Di mana Leftenan Adnan dilahirkan?', 'Where was Lieutenant Adnan born?'),
     year('1942', 'Bila Leftenan Adnan gugur?', 'When did Lieutenant Adnan fall?'),
     clue(2, 'Apakah nama lama Jalan Leftenan Adnan?', 'What was Jalan Leftenan Adnan called before?'),
   ]),
-  munshi: questions('munshi', ({ clue }) => [
+  munshi: questions('munshi', ({ clue, contribution }) => [
+    contribution('Kenapa Munsyi Abdullah digelar munsyi?', 'Why was Abdullah called Munsyi?'),
     clue(0, 'Apa yang ditulis Munsyi Abdullah?', 'What did Munsyi Abdullah write?'),
     clue(1, 'Di mana Munsyi Abdullah dilahirkan?', 'Where was Munsyi Abdullah born?'),
     clue(2, 'Apa yang Munsyi Abdullah saksikan semasa kecil?', 'What did Munsyi Abdullah witness as a boy?'),
   ]),
-  lim: questions('lim', ({ clue }) => [
+  lim: questions('lim', ({ clue, year }) => [
+    year('1969', 'Bila Lim Chong Eu menjadi Ketua Menteri Pulau Pinang?', 'When did Lim Chong Eu become Chief Minister of Penang?'),
     clue(0, 'Bila Zon Perdagangan Bebas Bayan Lepas dibuka?', 'When did the Bayan Lepas Free Trade Zone open?'),
     clue(1, 'Di mana Lim Chong Eu dilahirkan?', 'Where was Lim Chong Eu born?'),
-    clue(2, 'Apakah jalan yang dinamakan sempena Lim Chong Eu?', 'Which road is named after Lim Chong Eu?'),
+    year('2010', 'Apakah nama lama Lebuhraya Tun Dr Lim Chong Eu?', 'What was the Tun Dr Lim Chong Eu Expressway called before?'),
   ]),
-  sybil: questions('sybil', ({ clue, year }) => [
+  sybil: questions('sybil', ({ clue, contribution, year }) => [
+    contribution('Apa sumbangan Sybil Kathigasu?', 'What did Sybil Kathigasu do in the war?'),
     clue(0, 'Apa pekerjaan Sybil Kathigasu?', 'What was Sybil Kathigasu’s job?'),
     clue(1, 'Di mana klinik Sybil Kathigasu?', 'Where was Sybil Kathigasu’s clinic?'),
     year('1947', 'Apakah pingat yang diterima Sybil Kathigasu?', 'Which medal did Sybil Kathigasu receive?'),
+    year('1954', 'Apakah buku yang ditulis Sybil Kathigasu?', 'Which book did Sybil Kathigasu write?'),
     clue(2, 'Di mana Jalan Sybil Kathigasu?', 'Where is Jalan Sybil Kathigasu?'),
   ]),
   saloma: questions('saloma', ({ clue, year }) => [
@@ -117,12 +133,14 @@ export const faq: Record<TokohId, Question[]> = {
     clue(2, 'Jalan Chow Kit dinamakan sempena siapa?', 'Who is Jalan Chow Kit named after?'),
     clue(0, 'Siapa pemilik Chow Kit & Co.?', 'Who owned Chow Kit & Co.?'),
     year('1892', 'Bila Chow Kit & Co. bermula?', 'When did Chow Kit & Co. start?'),
+    year('1905', 'Di mana bangunan Chow Kit & Co.?', 'Where was the Chow Kit & Co. building?'),
     clue(1, 'Apa kaitan Loke Chow Kit dengan Wad Tai Wah?', 'How is Loke Chow Kit linked to the Tai Wah Ward?'),
     year('1986', 'Bila konsert Sudirman di Jalan Chow Kit?', 'When was Sudirman’s concert on Jalan Chow Kit?'),
   ]),
   sudirman: questions('sudirman', ({ clue, year }) => [
-    clue(2, 'Di mana Jalan Sudirman?', 'Where is Jalan Sudirman?'),
+    clue(2, 'Jalan Sudirman di Temerloh dinamakan sempena siapa?', 'Who is Jalan Sudirman in Temerloh named after?'),
     year('1954', 'Bila Sudirman Arshad dilahirkan?', 'When was Sudirman Arshad born?'),
+    year('1976', 'Bila Sudirman menjadi Juara Bintang RTM?', 'When did Sudirman win Bintang RTM?'),
     year('1986', 'Bila konsert Sudirman di Chow Kit?', 'When was Sudirman’s Chow Kit concert?'),
     clue(0, 'Sudirman menyanyi dalam bahasa apa?', 'Which languages did Sudirman sing in?'),
     year('1989', 'Apakah anugerah yang dimenangi Sudirman di London?', 'Which award did Sudirman win in London?'),

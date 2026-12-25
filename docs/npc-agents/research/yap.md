@@ -2,6 +2,14 @@
 
 Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/personas/*.md`. This file is for people who edit the persona. Compiled 15 Dec 2026 from web search summaries; most primary pages (Wikipedia, Malay Mail, the temple site) are blocked from the cloud sandbox, so re-check anything marked *unverified* before it goes into `episodes.ts`.
 
+## What people ask
+From Google and YouTube suggestions and a web search for each question, 25 Dec 2026.
+
+- Spelling people type: Yap Ah Loy, Kapitan Yap Ah Loy, Jalan Yap Ah Loy
+- Questions the page answers: What did he do for Kuala Lumpur (contribution); when did he become Kapitan Cina (1868); when did he reach Melaka (1854); what happened in 1881 (clue 1); has the street been renamed (2024).
+- What the answers out there miss or get wrong: Many call him the founder of Kuala Lumpur. The first Kapitan was Hiu Siew, so the page says "third Kapitan Cina" and shows the rebuilding instead. Posts from August 2024 still say his street was renamed. DBKL denied it on 26 August 2024 (Malay Mail).
+- Asked but left out: Grave and descendants (death and living family). Secret societies (violence). Which road did become Jalan Palestin (live politics).
+
 ## Dated facts the site already uses (`episodes.ts`)
 - Arrives in Melaka in 1854, aged 17, and works in tin mining.
 - Becomes the third Kapitan Cina of KL in 1868.
@@ -9,6 +17,7 @@ Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/perso
 - 1881: fire in January, flood in December. His brickworks help supply the rebuild.
 - 1884: 234 new brick-and-tile buildings in KL, a collective effort.
 - Dies 1885.
+- 2024: DBKL denied a rumour that Jalan Yap Ah Loy had been renamed.
 
 ## Background used in the persona (undated in the persona file)
 | Point | Source | Confidence |
@@ -42,3 +51,4 @@ Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/perso
 - Malay Mail, R. S. Malhi 2017: https://www.malaymail.com/news/what-you-think/2017/04/27/on-the-founder-of-kuala-lumpur-ranjit-singh-malhi/1365477
 - Cambridge archive record: https://archivesearch.lib.cam.ac.uk/agents/people/2382
 - MBRAS reprint 9 (Middlebrook): https://mbras.org.my/reprint9.html
+- Malay Mail, DBKL on the name Jalan Yap Ah Loy (26 Aug 2024): https://www.malaymail.com/news/malaysia/2024/08/26/dbkl-no-jln-yap-ah-loy-isnt-being-renamed-as-jln-palestin-jln-raja-laut-1-already-called-that-since-2020/148280

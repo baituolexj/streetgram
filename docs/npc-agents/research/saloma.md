@@ -2,6 +2,14 @@
 
 Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/personas/*.md`. Compiled 23 Dec 2026 by Claude from the episode 11 sources and a fresh check of each page below. Every page under "Links" was opened that day unless it is marked "Not opened". Only the NPC decision rests on pages that did not open.
 
+## What people ask
+From Google and YouTube suggestions and a web search for each question, 25 Dec 2026.
+
+- Spelling people type: Saloma, Pintasan Saloma, Saloma Bridge
+- Questions the page answers: Her real name (clue); how she began on radio (clue); when she married P. Ramlee (1961); where the bridge is (clue); when it opened (2020).
+- What the answers out there miss or get wrong: They say the bridge is named after the singer, who is buried nearby, but give no official reason. The page says where it is and when it opened, and nothing about why.
+- Asked but left out: Why the bridge carries her name (no official reason found; the government page is silent). Divorce, children and death (family and heirs).
+
 ## Dated facts the site already uses (`episodes.ts`)
 - 1961: Saloma berkahwin dengan P. Ramlee pada 1961.
 - 1983: Dia meninggal dunia pada 25 April 1983.

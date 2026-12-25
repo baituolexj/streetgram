@@ -2,11 +2,19 @@
 
 Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/personas/*.md`. Compiled 16 Dec 2026 by Claude from the Lebuhraya Lim Chong Eu storyboard's fact table (MIDA, Penang Monthly, ISEAS chapter, Intel history page, Wikipedia). Wikipedia pages could not be opened from the cloud sandbox.
 
+## What people ask
+From Google and YouTube suggestions and a web search for each question, 25 Dec 2026.
+
+- Spelling people type: Lim Chong Eu, Lim Chong Eu Expressway, Lim Chong Eu Highway
+- Questions the page answers: When did he become Chief Minister (1969); when did the Free Trade Zone open (1972); where was he born (clue); what was the expressway called before (2010).
+- What the answers out there miss or get wrong: The page never named the roads the expressway replaced, the Jelutong and Bayan Lepas expressways. The renaming day differs (26 November or 7 December 2010), so the page gives only the year.
+- Asked but left out: Family (living relatives). Accidents and traffic on the highway (not about him).
+
 ## Dated facts the site already uses (`episodes.ts`)
 - 1919: Lim Chong Eu lahir di George Town pada 1919.
 - 1969: Dia menjadi Ketua Menteri Pulau Pinang pada 1969.
 - 1972: Zon Perdagangan Bebas Bayan Lepas dibuka pada 1972 (Malaysia's first).
-- 2010: The coastal expressway renamed Lebuhraya Tun Dr Lim Chong Eu.
+- 2010: The Jelutong and Bayan Lepas expressways renamed Lebuhraya Tun Dr Lim Chong Eu.
 - Undated: trained as a medical doctor; after George Town lost its free-port status many lost work; he chose factories on land beside the Bayan Lepas airport; many young people found work in the electronics factories.
 
 ## Background used in the persona (undated in the persona file)

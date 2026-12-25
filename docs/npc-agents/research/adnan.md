@@ -2,6 +2,14 @@
 
 Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/personas/*.md`. Compiled 16 Dec 2026 by Claude from the Leftenan Adnan storyboard's fact table (NLB Infopedia, Roots.gov.sg, SG101, Pacific War Museum). roots.gov.sg and Wikipedia could not be opened from the cloud sandbox.
 
+## What people ask
+From Google and YouTube suggestions and a web search for each question, 25 Dec 2026.
+
+- Spelling people type: Leftenan Adnan, Jalan Leftenan Adnan Seremban
+- Questions the page answers: When did he join the regiment (1933); when did the regiment start (1933); where was he born (clue); when did he fall (1942); what was the street called before (clue).
+- What the answers out there miss or get wrong: Search answers found nothing on Jalan Leftenan Adnan. The one in Seremban was Locke Road.
+- Asked but left out: How he died and who killed him (violence). His wife (family). The 2000 film and the 2008 novel by Abdul Latip Talib (not part of the episode).
+
 ## Dated facts the site already uses (`episodes.ts`)
 - 1915: Adnan Saidi lahir pada 1915.
 - 1933: Rejimen Melayu bermula di Port Dickson pada 1933; he joined the regiment that year.

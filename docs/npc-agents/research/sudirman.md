@@ -2,6 +2,14 @@
 
 Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/personas/*.md`. Compiled 24 Dec 2026 by Claude from the episode 13 sources and a fresh check of each page below. Every page under "Links" was opened that day unless it is marked "Not opened".
 
+## What people ask
+From Google and YouTube suggestions and a web search for each question, 25 Dec 2026.
+
+- Spelling people type: Sudirman, Jalan Sudirman Temerloh
+- Questions the page answers: Who is Jalan Sudirman in Temerloh named after (clue); when was he born (1954); Bintang RTM (1976); the Chow Kit concert (1986); which languages he sang in (contribution); the London award (1989).
+- What the answers out there miss or get wrong: Many results for "Jalan Sudirman" are about General Sudirman and roads in Indonesia. The first answer now names Temerloh and the singer.
+- Asked but left out: Wife, illness and death (family objects, see below). Songs and lyrics (copyright).
+
 ## Dated facts the site already uses (`episodes.ts`)
 - 1954: Sudirman lahir di Temerloh, Pahang, pada 25 Mei 1954.
 - 1976: Dia menjadi Juara Bintang RTM pada 1976.

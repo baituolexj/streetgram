@@ -2,8 +2,16 @@
 
 Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/personas/*.md`. This file is for people who edit the persona. Compiled 15 Dec 2026 from web search summaries; most primary pages (Wikipedia, roots.gov.sg, BiblioAsia) are blocked from the cloud sandbox, so re-check anything before it goes into `episodes.ts`.
 
+## What people ask
+From Google and YouTube suggestions and a web search for each question, 25 Dec 2026.
+
+- Spelling people type: P. Ramlee, P Ramlee, Jalan P. Ramlee
+- Questions the page answers: What does the P stand for (1929); where was he born (clue 2); what was the street called before (1982); first film he directed (contribution); the Tokyo award (timeline).
+- What the answers out there miss or get wrong: Search answers did not name Penarek Becha (1955) as the first film he directed. Some read the P as "pujaan"; it stands for his father, Teuku Nyak Puteh (BiblioAsia). BiblioAsia also dates the Kuala Lumpur rename to 1982. The Penang street, once Caunter Hall Road, is a different one, renamed in 1983.
+- Asked but left out: Wives, children, divorce, rivals and death (family, and the late-life rule below).
+
 ## Dated facts the site already uses (`episodes.ts`)
-- Born in Penang, 1929.
+- Born in Penang, 1929, as Teuku Zakaria. The P stands for his father, Teuku Nyak Puteh.
 - Chinta (1948): minor villain, sings for the hero played by S. Roomai Noor.
 - Bakti (1950): lead role, sings in his own voice.
 - Penarek Becha (1955): first film as director.

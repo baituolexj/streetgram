@@ -2,10 +2,19 @@
 
 Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/personas/*.md`. Compiled 16 Dec 2026 by Claude from the storyboard's fact table (IKMA, NLFCS, Menon & Leggett 1996) and search summaries. Wikipedia and NewspaperSG could not be opened from the cloud sandbox.
 
+## What people ask
+From Google and YouTube suggestions and a web search for each question, 25 Dec 2026.
+
+- Spelling people type: Tun Sambanthan, Tun VT Sambanthan, Jalan Tun Sambanthan
+- Questions the page answers: What cooperative did he set up (clue 1); where was he born (clue); when was NLFCS founded (1960); its first estate (clue); what was the road called before (1982).
+- What the answers out there miss or get wrong: Search answers could not date the cooperative. IKMA gives 1960. Malaysiakini (2009 and 2019) gives Jalan Brickfields as the road's name until 1982. The page states the old name as a dated fact; it stays out of the persona.
+- Asked but left out: His daughter (living family). Monorail station and scholarship questions (not about him). Share prices of the cooperative (financial advice).
+
 ## Dated facts the site already uses (`episodes.ts`)
 - 1919: V. T. Sambanthan lahir di Sungai Siput, Perak, pada 1919.
-- 1960: Koperasi itu ditubuhkan pada 1960.
+- 1960: Koperasi NLFCS ditubuhkan pada 1960.
 - 1979: V. T. Sambanthan meninggal dunia pada 1979.
+- 1982: Jalan Brickfields ditukar nama kepada Jalan Tun Sambanthan pada 1982.
 - Undated: he and the MIC set up the cooperative (NLFCS) so estate workers could buy estates; first estate Bukit Sidim, Kedah; a $100 share paid at $10 a month; estates sold off in small lots after Merdeka.
 
 ## Background used in the persona (undated in the persona file)
@@ -49,3 +58,4 @@ Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/perso
 - Menon & Leggett (1996): https://researchonline.jcu.edu.au/17225/1/17225_Menon_%26_Leggett_1996.pdf
 - Wikipedia: https://en.wikipedia.org/wiki/V._T._Sambanthan
 - FMT, In conversation with the widow of Tun Sambanthan (2018): https://www.freemalaysiatoday.com/category/nation/2018/09/03/in-conversation-with-the-widow-of-tun-sambanthan
+- Malaysiakini, on the name Jalan Tun Sambanthan (2019): https://www.malaysiakini.com/news/477385

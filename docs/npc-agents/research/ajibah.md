@@ -2,6 +2,14 @@
 
 Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/personas/*.md`. Compiled 25 Dec 2026 by Claude from the episode 14 sources and a fresh check of each page below. Every page under "Links" was opened that day unless it is marked "Not opened".
 
+## What people ask
+From Google and YouTube suggestions and a web search for each question, 25 Dec 2026.
+
+- Spelling people type: Ajibah Abol, Jalan Datuk Ajibah Abol Kuching
+- Questions the page answers: Where is the road (clue); when did she open her kindergarten (1950s); who were the classes for (clue); why did she resign (1947); who was the first woman minister (1969).
+- What the answers out there miss or get wrong: Results lead with the minister. The free kindergarten under her house, which is the episode's story, is the gap.
+- Asked but left out: nothing.
+
 ## Dated facts the site already uses (`episodes.ts`)
 - 1947: Dia meletak jawatan sebagai guru pada 1947 kerana membantah penyerahan Sarawak kepada Britain.
 - 1950s: Pada 1950-an, dia membuka tadika percuma di bawah rumahnya di Kampung Masjid, Kuching.
