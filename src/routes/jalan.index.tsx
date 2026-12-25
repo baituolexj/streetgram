@@ -1,5 +1,5 @@
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
-import { useRef } from 'react'
+import { Fragment, useRef } from 'react'
 import { RiCloseLine, RiListUnordered } from 'react-icons/ri'
 import { loadWorldMap } from '../lib/npc.functions'
 import { cityOf, JalanMap } from '../components/JalanMap'
@@ -39,7 +39,7 @@ function JalanIndex() {
   const list = useRef<HTMLDialogElement>(null)
   const ms = useUI().lang === 'ms'
   const label = ms ? 'Senarai jalan' : 'Street list'
-  return (
+  return <>
     <section className="sg-atlas" aria-labelledby="peta-title">
       <h1 className="peta-sr-only" id="peta-title">{ms ? 'Peta Jalan' : 'Street Map'}</h1>
       <div className="sg-picker">
@@ -65,5 +65,17 @@ function JalanIndex() {
         </details>
       </dialog>
     </section>
-  )
+    <section className="peta-names">
+      <h2>{ms ? 'Nama jalan ini sempena siapa?' : 'Who are these streets named after?'}</h2>
+      {cities.map(name => <Fragment key={name}>
+        <h3>{name}</h3>
+        <ul>
+          {open.filter(s => cityOf(s) === name).map(s => <li key={s.slug}>
+            <Link to="/jalan/$slug" params={{ slug: s.slug }}>{streetName(s)}</Link>
+            <span><b>{tokoh[s.tokoh!].name}</b>{ms && `. ${s.line}`}</span>
+          </li>)}
+        </ul>
+      </Fragment>)}
+    </section>
+  </>
 }

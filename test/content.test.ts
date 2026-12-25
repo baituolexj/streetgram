@@ -76,10 +76,42 @@ describe('content', () => {
     expect(upcoming).not.toContain('Sudirman Arshad')
     expect(streetBySlug(person!.street)).toMatchObject({ slug: 'jalan-sudirman', city: 'Temerloh', tokoh: person!.id })
   })
-  it('every tokoh has questions, answered word for word from their own episode', () => {
+  it('every tokoh has questions, answered from their own episode with only the name put back', () => {
     for (const t of Object.values(tokoh)) {
       expect(faq[t.id].length, t.id).toBeGreaterThanOrEqual(3)
-      for (const { a } of faq[t.id]) expect(episodeText(t.id).split('\n'), t.id).toContain(a.ms)
+      const lines = episodeText(t.id).toLowerCase().split('\n')
+      for (const { a } of faq[t.id]) {
+        const kept = a.ms.replace('sempena nama ' + t.name, 'nama' + t.name).toLowerCase().split(t.name.toLowerCase()).map((part) => part.trim())
+        expect(lines.some((line) => kept.every((part) => line.includes(part))), `${t.id}: ${a.ms}`).toBe(true)
+      }
+    }
+  })
+  it('an answer names the person before any pronoun for them', () => {
+    const answer = (id: keyof typeof faq, q: string) => faq[id].find((x) => x.q.ms === q)!.a
+    expect(answer('loke', 'Jalan Chow Kit dinamakan sempena siapa?')).toMatchObject({
+      ms: 'Loke Chow Kit saudagar dari Pulau Pinang, dan Jalan Chow Kit di Kuala Lumpur dinamakan sempena namanya.',
+      en: 'Loke Chow Kit was a businessman from Penang, and Jalan Chow Kit in Kuala Lumpur is named after him.',
+    })
+    expect(answer('yap', 'Bila Yap Ah Loy menjadi Kapitan Cina Kuala Lumpur?').ms).toBe('Pada 1868 Yap Ah Loy menjadi Kapitan Cina ketiga Kuala Lumpur.')
+    expect(answer('ramlee', 'Di mana P. Ramlee dilahirkan?').en).toMatch(/^P\. Ramlee was born in Penang in 1929\./)
+    expect(answer('ramlee', 'Apakah nama lama Jalan P. Ramlee?')).toEqual({
+      ms: 'Jalan P. Ramlee dahulu dikenali sebagai Jalan Parry.',
+      en: 'Jalan P. Ramlee used to be Jalan Parry.',
+    })
+    expect(answer('saloma', 'Siapa nama sebenar Saloma?')).toEqual({
+      ms: 'Nama sebenar Saloma ialah Salmah binti Ismail, dan dia lahir di Singapura.',
+      en: 'Saloma’s real name was Salmah binti Ismail, and she was born in Singapore.',
+    })
+    for (const t of Object.values(tokoh)) for (const { a } of faq[t.id]) {
+      const pronoun = [a.ms.search(/\b(dia|beliau|namanya|suaranya|jalan ini)\b/i), a.en.search(/\b(he|she|his|her|him|this street)\b/i)]
+      const name = [a.ms.indexOf(t.name), a.en.indexOf(t.name)]
+      for (const i of [0, 1]) if (pronoun[i] >= 0) expect(name[i] >= 0 && name[i] < pronoun[i], `${t.id}: ${i ? a.en : a.ms}`).toBe(true)
+    }
+  })
+  it('episode dates are real days, and a change never comes before the release', () => {
+    for (const { id, published, updated } of data.episodes) {
+      for (const d of [published, updated ?? published]) expect(new Date(d).toISOString().slice(0, 10), id).toBe(d)
+      expect((updated ?? published) >= published, id).toBe(true)
     }
   })
   it('every source links to a page, not a home page', () => {

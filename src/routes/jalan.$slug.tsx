@@ -122,6 +122,9 @@ function Cover({ s }: { s: Street }) {
   )
 }
 
+const day = (iso: string, lang: 'ms' | 'en') =>
+  new Date(iso).toLocaleDateString(lang === 'ms' ? 'ms-MY' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' })
+
 function StreetPage() {
   const { lang } = useUI()
   const ms = lang === 'ms'
@@ -143,7 +146,7 @@ function StreetPage() {
     )
   const t = tokoh[s.tokoh]
   const episode = data.episodes.find(e => e.id === t.id)!
-  const { contribution } = episode
+  const { contribution, published, updated } = episode
   const here = photoPosts.filter((p) => p.street === s.slug)
   return (
     <article className="street-page" key={s.slug}>
@@ -181,6 +184,11 @@ function StreetPage() {
           {episode.sources.map((src, i) => (
             <Fragment key={src.href}>{i > 0 && ' · '}<a href={src.href} target="_blank" rel="noopener">{src.label[lang]}</a></Fragment>
           ))}
+        </p>
+        <p>
+          {ms ? 'Diterbitkan' : 'Published'} <time dateTime={published}>{day(published, lang)}</time>
+          {updated && <> · {ms ? 'Dikemas kini' : 'Updated'} <time dateTime={updated}>{day(updated, lang)}</time></>}
+          {' · '}<Link to="/tentang">{ms ? 'Cara kami menulis' : 'How we write'}</Link>
         </p>
         {t.reel.youtube && (
           <a href={t.reel.youtube} target="_blank" rel="noopener">

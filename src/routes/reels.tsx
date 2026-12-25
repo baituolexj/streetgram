@@ -3,6 +3,7 @@ import { useUI } from '../components/ui'
 import { createFileRoute } from '@tanstack/react-router'
 import { tokohList, upcoming } from '../data/tokoh'
 import { seo } from '../lib/seo'
+import { youtubeChannel } from '../lib/site'
 
 export const Route = createFileRoute('/reels')({
   head: () =>
@@ -21,7 +22,7 @@ function Reels() {
     <section className="sinfo">
       <div className="reels-heading">
         <h1>Reels</h1>
-        <a className="shorts-link" href="https://www.youtube.com/@liongkhaijiet5014/shorts" target="_blank" rel="noopener">
+        <a className="shorts-link" href={`${youtubeChannel}/shorts`} target="_blank" rel="noopener">
           <span aria-hidden="true">▶</span>{lang === 'ms' ? 'Ikuti di YouTube' : 'Follow on YouTube'} ↗
         </a>
       </div>

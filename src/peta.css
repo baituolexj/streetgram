@@ -66,3 +66,9 @@ body:has(.sg-atlas .sg-dialog[open]) { overflow: hidden }
   display: block; border-top: 1px solid var(--peta-line); padding: 12px 0; text-decoration: none;
 }
 .sg-atlas .sg-dialog > a:hover, .sg-atlas .sg-dialog > a:focus-visible { text-decoration: underline }
+.peta-names { max-width: 760px; margin: 0 auto; padding: 28px 16px 8px; color: #15130f; font: 450 16px/1.45 'Peta Serif', Georgia, serif }
+.peta-names h2 { margin: 0; font-size: 24px; line-height: 1.15 }
+.peta-names h3 { margin: 22px 0 0; color: #781217; font-size: 15px }
+.peta-names ul { margin: 0; padding: 0; list-style: none }
+.peta-names li { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid #d3cdc1 }
+.peta-names a { color: inherit; font-size: 18px; font-weight: 650; text-underline-offset: 3px }

@@ -63,6 +63,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </main>
           <footer className="episode-footer">
             <EpisodeSignup />
+            <Link className="about-link" to="/tentang">{ui.t.navAbout}</Link>
           </footer>
         </div>
       </div>

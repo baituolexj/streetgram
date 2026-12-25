@@ -1,19 +1,49 @@
 // Questions people type into search about each tokoh. An answer can only point at sourced episode text.
+// Clues hide who they are about, so an answer puts the name back at the first word that stands for them.
 import { data, type Text } from './episodes'
-import type { TokohId } from './tokoh'
+import { streetName, streets } from './streets'
+import { tokoh, type TokohId } from './tokoh'
 
 export interface Question {
   q: Text
   a: Text
 }
 
+type Rule = [find: RegExp, put: string]
+
+function firstMatch(text: string, rules: Rule[]) {
+  const [rule] = rules.filter(([find]) => find.test(text)).sort(([a], [b]) => text.search(a) - text.search(b))
+  return rule ? text.replace(...rule) : text
+}
+
+function named(text: Text, name: string, street: string): Text {
+  const put = (s: string, rules: Rule[]) => (s.includes(name) ? s : firstMatch(s, rules))
+  return {
+    ms: put(text.ms, [
+      [/^Lahir\b/, `${name} lahir`],
+      [/\bjalan ini\b/i, street],
+      [/\b(jalan) namanya\b/i, `$1 sempena nama ${name}`],
+      [/\b(nama sebenar|nama|suara|arahan)nya\b/i, `$1 ${name}`],
+      [/\b(dia|beliau)\b/i, name],
+    ]),
+    en: put(text.en, [
+      [/^Born\b/, `${name} was born`],
+      [/\bthis street\b/i, street],
+      [/\b(his|her)\b/i, `${name}’s`],
+      [/\b(he|she)\b/i, name],
+    ]),
+  }
+}
+
 function answers(id: TokohId) {
   const episode = data.episodes.find((e) => e.id === id)!
-  const clue = (i: 0 | 1 | 2, ms: string, en: string): Question => ({ q: { ms, en }, a: episode.clues[i] })
+  const { name } = tokoh[id]
+  const street = streetName(streets.find((s) => s.tokoh === id)!)
+  const clue = (i: 0 | 1 | 2, ms: string, en: string): Question => ({ q: { ms, en }, a: named(episode.clues[i], name, street) })
   const year = (y: string, ms: string, en: string): Question => {
     const entry = episode.timeline.find((t) => t.year === y)
     if (!entry) throw new Error(`No ${y} in the ${id} timeline`)
-    return { q: { ms, en }, a: entry }
+    return { q: { ms, en }, a: named(entry, name, street) }
   }
   return { clue, year }
 }
