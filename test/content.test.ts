@@ -76,6 +76,12 @@ describe('content', () => {
     expect(upcoming).not.toContain('Sudirman Arshad')
     expect(streetBySlug(person!.street)).toMatchObject({ slug: 'jalan-sudirman', city: 'Temerloh', tokoh: person!.id })
   })
+  it('releases Ajibah Abol on her street', () => {
+    const person = byHandle('ajibahabol')
+    expect(person?.name).toBe('Ajibah Abol')
+    expect(upcoming).not.toContain('Ajibah Abol')
+    expect(streetBySlug(person!.street)).toMatchObject({ slug: 'jalan-datuk-ajibah-abol', city: 'Kuching', tokoh: person!.id })
+  })
   it('every tokoh has questions, answered from their own episode with only the name put back', () => {
     for (const t of Object.values(tokoh)) {
       expect(faq[t.id].length, t.id).toBeGreaterThanOrEqual(3)
@@ -226,6 +232,7 @@ describe('reel links', () => {
     expect(tokoh.saloma.reel.youtube).toBe('https://www.youtube.com/shorts/y57uI3piSn8')
     expect(tokoh.loke.reel.youtube).toBe('https://www.youtube.com/shorts/O6Wn2QI3Dv4')
     expect(tokoh.sudirman.reel.youtube).toBe('https://www.youtube.com/shorts/lLfca0jgjjk')
+    expect(tokoh.ajibah.reel.youtube).toBe('https://www.youtube.com/shorts/3X8pjp73ALQ')
   })
   it('reads the video id from Shorts and youtu.be links', () => {
     expect(ytId('https://www.youtube.com/shorts/nGfuc29DNhs')).toBe('nGfuc29DNhs')

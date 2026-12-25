@@ -91,6 +91,11 @@ export const quizzes: Record<TokohId, Quiz | null> = {
     ask(['Berapa orang pekerja Chow Kit & Co. semasa ia bermula?', 'How many staff did Chow Kit & Co. start with?'], ['Enam', 'Six'], [['Lima puluh', 'Fifty'], ['Dua ratus', 'Two hundred']], contribution.also),
     ask(['Siapa yang dijaga di Wad Tai Wah?', 'Who was cared for at the Tai Wah Ward?'], ['Pesakit yang uzur dan miskin', 'Frail and poor patients'], [['Pelancong', 'Tourists'], ['Pelumba kuda', 'Jockeys']], clues[1]),
   ]),
+  ajibah: quizOf('ajibah', 'Pandai! Esok datang awal, tolong saya susun kerusi.', ({ clues, contribution }) => [
+    ask(['Di mana Ajibah Abol membuka tadikanya?', 'Where did Ajibah Abol open her kindergarten?'], ['Di bawah rumahnya', 'Under her house'], [['Di stesen bas', 'At a bus station'], ['Di pejabat pos', 'At a post office']], clues[0]),
+    ask(['Apakah gelaran Ajibah Abol di kampungnya?', 'What was Ajibah Abol known as in her village?'], 'Cikgu Patung', ['Cikgu Buku', 'Cikgu Loceng'], contribution.body),
+    ask(['Di bandar mana jalan yang membawa nama Ajibah Abol?', 'Which city has a road named after Ajibah Abol?'], 'Kuching', ['Miri', 'Sibu'], clues[2]),
+  ]),
   // Pages only: her heirs object to more. See docs/npc-agents/research/saloma.md.
   saloma: null,
   // Pages only: his family objects to more. See docs/npc-agents/research/sudirman.md.

@@ -154,7 +154,8 @@ for (const [size, width, height] of [['short desktop', 1280, 700], ['phone', 390
   check('places: the sign has its full name and headcount', await sign(page, 'pustaka').getAttribute('aria-label') === `Pejabat & Pustaka, ${inside.length} orang`)
   await shot(page, 'place')
   await tap(page, 5 * 16 + 8, 48 * 16 + 4)
-  check('places: tapping its empty floor lists everyone again', await sign(page, 'pustaka').getAttribute('aria-pressed') === 'false' && await page.locator('.guest').count() === 11)
+  const everyone = (await people(page)).length, listed = await page.locator('.guest').count(), pressed = await sign(page, 'pustaka').getAttribute('aria-pressed')
+  check('places: tapping its empty floor lists everyone again', pressed === 'false' && everyone > inside.length && listed === everyone, `${listed} of ${everyone}, sign pressed ${pressed}`)
 }
 
 {
@@ -318,12 +319,12 @@ for (const [size, width, height] of [['short desktop', 1280, 700], ['phone', 390
     await page.keyboard.press('Tab')
   }
   check('keyboard: Tab and Enter reach every sign', reached.join() === 'studio,kebun,tapak,mamak,pustaka,pekan,klinik', reached.join(' '))
-  const names = new Set()
-  for (let i = 0; i < 11; i++) {
+  const names = new Set(), everyone = (await people(page)).length
+  for (let i = 0; i < everyone; i++) {
     names.add(await page.evaluate(() => document.activeElement.className === 'sprite' && document.activeElement.textContent))
-    if (i < 10) await page.keyboard.press('Tab')
+    if (i < everyone - 1) await page.keyboard.press('Tab')
   }
-  check('keyboard: Tab then goes through all eleven people', names.size === 11 && !names.has(false))
+  check('keyboard: Tab then goes through everyone', names.size === everyone && !names.has(false), `${names.size} of ${everyone}`)
   const last = [...names].at(-1)
   await page.keyboard.press('Enter')
   check('keyboard: Enter opens that person', await card(page) === last && await page.evaluate(() => document.activeElement.id) === 'person-name', last)

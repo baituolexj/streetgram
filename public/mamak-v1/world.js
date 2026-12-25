@@ -17,7 +17,7 @@ const Scenes=[
  {id:'kebun',labels:['Di kebun','Turun padang','Di ladang','Ziarah rumah pekerja','Latihan pagi','Di kem','Latih rekrut','Sukan petang']},
  {id:'tapak',labels:['Di lombong','Tapak binaan','Di kongsi','Di bengkel','Ajar perantis','Lawat lombong','Lawat kilang']},
  {id:'mamak',labels:[]},
- {id:'pustaka',labels:['Mesyuarat','Mesyuarat koperasi','Mesyuarat perancangan','Mesyuarat wad','Semak buku akaun','Perpustakaan','Di perpustakaan','Membaca','Menulis','Mengajar bahasa']},
+ {id:'pustaka',labels:['Mesyuarat','Mesyuarat koperasi','Mesyuarat perancangan','Mesyuarat wad','Semak buku akaun','Perpustakaan','Di perpustakaan','Membaca','Menulis','Mengajar bahasa','Di tadika','Kelas petang']},
  {id:'pekan',labels:['Di kedai','Kira stok','Ziarah rumah','Jalan pagi','Jalan-jalan di bandar']},
  {id:'klinik',labels:['Di klinik','Makmal']},
 ];
