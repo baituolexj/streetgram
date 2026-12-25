@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { mamakCast } from '../src/lib/mamak-page'
 
 type Cast = typeof mamakCast
-type Visit = { id: string; status: string; scene: string | null; way?: number }
+type Visit = { id: string; status: string; scene: string | null; way?: number; visiting?: true }
+type Tile = [number, number]
 type Encounter = { id: string; t: number; people: string[] }
 function load(file: string) {
   const scope = { module: { exports: {} } }
@@ -22,9 +23,15 @@ const { minuteAt, wall, phase, plan, collect, Break, Scenes, placeOf, spots } = 
   placeOf: (routine: string) => string | undefined
   spots: (ids: string[], count: number, t: number) => Map<string, number>
 }
-const { lots, walkable } = load('scenes.js') as {
-  lots: Record<string, { w: number; spots: [number, number][] }>
-  walkable: (id: string, x: number, y: number) => boolean
+const { lots, counters, exits, lotAt, outside, walkable, route, nearestFloor } = load('scenes.js') as {
+  lots: Record<string, { x: number; y: number; door: Tile; spots: Tile[] }>
+  counters: Tile[]
+  exits: Tile[]
+  lotAt: (x: number, y: number) => string | undefined
+  outside: (x: number, y: number) => boolean
+  walkable: (x: number, y: number) => boolean
+  route: (start: Tile, goals: Tile[]) => Tile[]
+  nearestFloor: (x: number, y: number) => Tile
 }
 const sceneIds = Scenes.map(s => s.id)
 const day = minuteAt(Date.parse('2026-12-20T00:05:00Z'))
@@ -96,44 +103,89 @@ describe('Mamak local world', () => {
     expect([...seen].sort()).toEqual([...sceneIds].sort())
   })
 
-  it('walks travellers toward the mamak without jumping back', () => {
-    const middle = sceneIds.indexOf('mamak')
+  it('moves travellers steadily from their workplace to the mamak', () => {
     const left = new Map<string, number>()
     let steps = 0
-    for (const { rows } of week) for (const { id, status, scene, way } of rows) {
+    for (const { rows } of week) for (const { id, status, way } of rows) {
       if (status !== 'Dalam perjalanan') { left.delete(id); continue }
       expect(way).toBeGreaterThanOrEqual(0)
       expect(way).toBeLessThan(1)
-      const distance = Math.abs(middle - sceneIds.indexOf(scene!)) - way!
-      if (left.has(id)) { expect(distance).toBeLessThan(left.get(id)!); steps++ }
-      left.set(id, distance)
+      if (left.has(id)) { expect(way).toBeGreaterThan(left.get(id)!); steps++ }
+      left.set(id, way!)
     }
     expect(steps).toBeGreaterThan(100)
   })
 
+  it('sends one or two workers at a time to another lot for six minutes, then back', () => {
+    const wrong: string[] = []
+    const lengths = new Set<number>()
+    const hosts = new Set<string>()
+    let busiest = 0
+    for (const actor of mamakCast) {
+      let since = -1
+      const days = week.map(({ rows }) => rows.find(r => r.id === actor.id)!)
+      days.forEach((row, i) => {
+        if (row.visiting && since < 0) since = i
+        if (row.visiting) {
+          hosts.add(row.scene!)
+          if (row.status !== 'Sedang bekerja' || row.scene === 'mamak') wrong.push(`${actor.id} visits ${row.scene} while ${row.status}`)
+        } else if (since >= 0) {
+          const [before, during] = [days[since - 1]!, days[since]!]
+          lengths.add(i - since)
+          for (const r of [before, row]) if (r.status !== 'Sedang bekerja' || r.scene !== before.scene) wrong.push(`${actor.id} at ${i} does not come back to work`)
+          if (during.scene === before.scene) wrong.push(`${actor.id} at ${i} visits their own workplace`)
+          since = -1
+        }
+      })
+    }
+    for (const { rows } of week) busiest = Math.max(busiest, rows.filter(r => r.visiting).length)
+    expect(wrong).toEqual([])
+    expect([...lengths]).toEqual([6])
+    expect(busiest).toBe(2)
+    expect([...hosts].sort()).toEqual(['kebun', 'klinik', 'pekan', 'pustaka', 'studio', 'tapak'])
+  })
+
   it('keeps someone on a break or on OT at their latest workplace', () => {
     const crew = (...routine: unknown[]) => Array.from({ length: 5 }, (_, i) => ({ ...mamakCast[0]!, id: 'crew-' + i, routine })) as unknown as Cast
-    const scenes = (cast: Cast, t: number, status: string) => [...new Set(plan(cast, t).filter(x => x.status === status).map(x => x.scene))]
+    const scenes = (cast: Cast, t: number, status: string) => [...new Set(plan(cast, t).filter(x => x.status === status && !x.visiting).map(x => x.scene))]
     const lunch = wall(day, 13, 30)
     expect(scenes(crew([8, 'Di klinik', true], [12, 'Rehat', true]), lunch, 'Sedang bekerja')).toEqual(['klinik'])
     expect(scenes(crew([8, 'Di lombong', true], [18, 'Tidur', false]), wall(day, 18, 0), 'Masih OT')).toEqual(['tapak'])
     expect(scenes(crew([0, 'Lepak', true]), lunch, 'Sedang bekerja')).toEqual(['pekan'])
   })
 
-  it('has a free, reachable spot for everyone in a lot', () => {
-    for (const id of sceneIds) {
-      const { w, spots: places } = lots[id]!
-      const door = id === 'mamak' ? [8, 15] : [0, 15]
-      const reached = new Set([door.join()])
-      const queue = [door as [number, number]]
-      for (const [x, y] of queue) for (const [a, b] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]] as [number, number][]) {
-        if (a < 0 || a * 16 >= w || reached.has(a + ',' + b) || !walkable(id, a, b)) continue
-        reached.add(a + ',' + b)
-        queue.push([a, b])
+  it('joins every lot to every other by floor that people can walk on', () => {
+    const doors = sceneIds.map(id => lots[id]!.door)
+    for (const from of doors) for (const to of doors) {
+      let at = from
+      for (const step of route(from, [to])) {
+        expect(Math.abs(step[0] - at[0]) + Math.abs(step[1] - at[1])).toBe(1)
+        expect(walkable(...step)).toBe(true)
+        at = step
       }
-      expect(places.filter(p => !reached.has(p.join()))).toEqual([])
-      expect(new Set(places.map(p => p.join())).size).toBe(places.length)
+      expect(at.join()).toBe(to.join())
     }
+    for (const id of sceneIds) {
+      const { door, spots: places } = lots[id]!
+      expect(new Set(places.map(p => p.join())).size).toBe(places.length)
+      for (const place of id === 'mamak' ? [...places, ...counters] : places) {
+        expect(lotAt(...place)).toBe(id)
+        expect(route(door, [place]).at(-1)!.join()).toBe(place.join())
+        expect(outside(...route(place, exits).at(-1)!)).toBe(true)
+      }
+    }
+  })
+
+  it('never puts anyone on the mine shaft, the forge or the hospital bed', () => {
+    const { tapak, klinik } = { tapak: lots.tapak!, klinik: lots.klinik! }
+    const shaft: Tile = [tapak.x + 2, tapak.y + 5], forge: Tile = [tapak.x + 7, tapak.y + 5], bed: Tile = [klinik.x + 2, klinik.y + 9]
+    for (const spot of [shaft, forge, bed]) {
+      expect(walkable(...spot)).toBe(false)
+      expect(walkable(...nearestFloor(...spot))).toBe(true)
+    }
+  })
+
+  it('has a spot of their own for everyone in a lot, visitors included', () => {
     for (const { t, rows } of week) for (const id of sceneIds) {
       if (id === 'mamak') continue
       const people = rows.filter(x => x.scene === id).map(x => x.id)
