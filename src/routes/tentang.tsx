@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useUI } from '../components/ui'
 import { seo } from '../lib/seo'
-import { youtubeChannel } from '../lib/site'
+import { instagramProfile, youtubeChannel } from '../lib/site'
 
 export const Route = createFileRoute('/tentang')({
   head: () =>
@@ -18,6 +18,7 @@ const text = {
     title: 'Tentang Jalan Malaysia',
     intro: 'Kami mencari siapa di sebalik nama jalan di Malaysia. Setiap kisah ada filem pendek dan halaman jalannya sendiri.',
     channel: 'Tonton di YouTube',
+    instagram: 'Ikuti di Instagram',
     facts: 'Fakta',
     factsBody: 'Setiap halaman jalan menyenaraikan sumbernya supaya anda boleh semak sendiri. Bahagian “Sebenarnya” pada hantaran memetik teks bersumber itu.',
     fiction: 'Fiksyen',
@@ -33,6 +34,7 @@ const text = {
     title: 'About Jalan Malaysia',
     intro: 'We find out who Malaysia’s streets are named after. Each story has a short film and a street page of its own.',
     channel: 'Watch on YouTube',
+    instagram: 'Follow on Instagram',
     facts: 'Facts',
     factsBody: 'Every street page lists its sources so you can check them yourself. The “Actually” part of a post quotes that sourced text.',
     fiction: 'Fiction',
@@ -51,7 +53,10 @@ function About() {
   return (
     <section className="sinfo about">
       <h1>{t.title}</h1>
-      <p>{t.intro} <a href={youtubeChannel} target="_blank" rel="noopener">{t.channel}</a></p>
+      <p>
+        {t.intro} <a href={youtubeChannel} target="_blank" rel="noopener">{t.channel}</a>{' · '}
+        <a href={instagramProfile} target="_blank" rel="noopener">{t.instagram}</a>
+      </p>
       <h2>{t.facts}</h2>
       <p>{t.factsBody}</p>
       <h2>{t.fiction}</h2>

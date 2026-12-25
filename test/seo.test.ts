@@ -55,6 +55,10 @@ describe('street head', () => {
       description: 'Pembuka kilang besi Chop Mee Lee.',
       sameAs: 'https://www.wikidata.org/wiki/Q97189166',
     })
+    expect(article.publisher.sameAs).toEqual([
+      'https://www.youtube.com/@liongkhaijiet5014',
+      'https://www.instagram.com/duluiwas/',
+    ])
     expect(article.datePublished).toBe('2026-12-16')
     expect(article.dateModified >= '2026-12-25').toBe(true)
     expect(article.citation.map((c: { url: string }) => c.url)).toEqual(data.episodes.find((e) => e.id === 'chan')!.sources.map((s) => s.href))
