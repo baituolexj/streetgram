@@ -9,7 +9,7 @@ export function ComicLink({ person }: { person: Tokoh }) {
   if (!comic) return null
   const label = lang === 'ms' ? 'Baca komik' : 'Read comic'
   return (
-    <Link className="comic-link" to="/kedai" search={{ product: comic.id }} aria-label={`${label} — ${comic.title}`}>
+    <Link className="comic-link" to="/kedai" search={{ product: comic.id }} resetScroll={false} aria-label={`${label} — ${comic.title}`}>
       {label} <span aria-hidden="true">→</span>
     </Link>
   )
