@@ -37,6 +37,7 @@ main{padding:18px 0 0;max-width:600px;width:100%;margin:0 auto;flex:1}
 .episode-footer .box h3{font:700 24px/1.2 'Peta Serif',Georgia,serif}
 .episode-footer .signup input{min-height:44px;min-width:130px}
 .episode-footer .signup-box .note{color:#655e53}
+.about-link{display:inline-block;padding:12px 0;font-size:14px}
 .rail{padding-right:18px}
 .top{display:none}
 .tabbar{display:none}
@@ -138,6 +139,8 @@ main{padding:18px 0 0;max-width:600px;width:100%;margin:0 auto;flex:1}
 /* street */
 .sinfo{padding:14px}
 .sinfo h1{font:700 30px/1.05 "Barlow Condensed";margin:0 0 4px}
+.about h2{margin:24px 0 0;font:650 20px/1.2 'Peta Serif',Georgia,serif}
+.about p{max-width:62ch;margin:8px 0 0;font:450 16px/1.5 'Peta Serif',Georgia,serif}
 .sec{font-size:13px;font-weight:700;margin:18px 0 8px;display:flex;justify-content:space-between}
 .sec span{font-weight:500;color:var(--mute)}
 .cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}

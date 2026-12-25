@@ -1,4 +1,5 @@
 export const siteOrigin = 'https://streetgram.liongkj.com'
+export const youtubeChannel = 'https://www.youtube.com/@liongkhaijiet5014'
 
 /** The https address for a plain http request to the live site, or null. Local dev stays on http. */
 export function httpsRedirect(requestUrl: string): string | null {

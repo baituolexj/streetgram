@@ -22,6 +22,7 @@ Start with a street name, an imagined diary entry and a source. Run `npm ci` and
 | `/tokoh/:uuid` | Profile with the reel pinned first. Handle links such as `/tokoh/yapahloy` also work. |
 | `/jalan` | Street map with a city selector, photo pins and a list |
 | `/jalan/:slug` | Street page: Kini / Dulu cover, who it's named after, crowdsourced photo upload, posts on the street, nearby plates |
+| `/tentang` | Where the facts come from, what is fiction, where AI is used, and how to send a correction |
 | `/reels` | Native films and an optional link to the YouTube Shorts channel |
 | `/kedai` | Comic cover and quiz card sample (`?product=cards`), with Gumroad checkout for published items |
 | `POST /api/uploads` | Crowdsourced photos go to R2 under `pending/` and are never shown until approved |

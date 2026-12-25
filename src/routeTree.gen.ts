@@ -16,6 +16,7 @@ import { Route as KopitiamRouteImport } from './routes/kopitiam'
 import { Route as MamakRouteImport } from './routes/mamak'
 import { Route as ReelsRouteImport } from './routes/reels'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TentangRouteImport } from './routes/tentang'
 import { Route as ApiNpcMediaRouteImport } from './routes/api/npc-media'
 import { Route as ApiPhotosRouteImport } from './routes/api/photos'
 import { Route as ApiReelsRouteImport } from './routes/api/reels'
@@ -67,6 +68,11 @@ const ReelsRoute = ReelsRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TentangRoute = TentangRouteImport.update({
+  id: '/tentang',
+  path: '/tentang',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiNpcMediaRoute = ApiNpcMediaRouteImport.update({
@@ -163,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/mamak': typeof MamakRoute
   '/reels': typeof ReelsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tentang': typeof TentangRoute
   '/api/npc-media': typeof ApiNpcMediaRoute
   '/api/photos': typeof ApiPhotosRoute
   '/api/reels': typeof ApiReelsRoute
@@ -189,6 +196,7 @@ export interface FileRoutesByTo {
   '/mamak': typeof MamakRoute
   '/reels': typeof ReelsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tentang': typeof TentangRoute
   '/api/npc-media': typeof ApiNpcMediaRoute
   '/api/photos': typeof ApiPhotosRoute
   '/api/reels': typeof ApiReelsRoute
@@ -216,6 +224,7 @@ export interface FileRoutesById {
   '/mamak': typeof MamakRoute
   '/reels': typeof ReelsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tentang': typeof TentangRoute
   '/api/npc-media': typeof ApiNpcMediaRoute
   '/api/photos': typeof ApiPhotosRoute
   '/api/reels': typeof ApiReelsRoute
@@ -244,6 +253,7 @@ export interface FileRouteTypes {
     | '/mamak'
     | '/reels'
     | '/sitemap.xml'
+    | '/tentang'
     | '/api/npc-media'
     | '/api/photos'
     | '/api/reels'
@@ -270,6 +280,7 @@ export interface FileRouteTypes {
     | '/mamak'
     | '/reels'
     | '/sitemap.xml'
+    | '/tentang'
     | '/api/npc-media'
     | '/api/photos'
     | '/api/reels'
@@ -296,6 +307,7 @@ export interface FileRouteTypes {
     | '/mamak'
     | '/reels'
     | '/sitemap.xml'
+    | '/tentang'
     | '/api/npc-media'
     | '/api/photos'
     | '/api/reels'
@@ -323,6 +335,7 @@ export interface RootRouteChildren {
   MamakRoute: typeof MamakRoute
   ReelsRoute: typeof ReelsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TentangRoute: typeof TentangRoute
   ApiNpcMediaRoute: typeof ApiNpcMediaRoute
   ApiPhotosRoute: typeof ApiPhotosRoute
   ApiReelsRoute: typeof ApiReelsRoute
@@ -391,6 +404,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tentang': {
+      id: '/tentang'
+      path: '/tentang'
+      fullPath: '/tentang'
+      preLoaderRoute: typeof TentangRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/npc-media': {
@@ -523,6 +543,7 @@ const rootRouteChildren: RootRouteChildren = {
   MamakRoute: MamakRoute,
   ReelsRoute: ReelsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TentangRoute: TentangRoute,
   ApiNpcMediaRoute: ApiNpcMediaRoute,
   ApiPhotosRoute: ApiPhotosRoute,
   ApiReelsRoute: ApiReelsRoute,

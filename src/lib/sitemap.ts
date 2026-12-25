@@ -1,22 +1,37 @@
+import { data } from '../data/episodes'
 import { activeTokoh } from '../data/personas'
 import { streets } from '../data/streets'
 import { tokoh } from '../data/tokoh'
 import { siteOrigin } from './site'
 
+interface Entry {
+  path: string
+  lastmod?: string
+}
+
 const detail = (section: string, slug: string) => '/' + section + '/' + encodeURIComponent(slug)
 
-export function sitemapPaths() {
+const changed = (id: string) => {
+  const { published, updated } = data.episodes.find(e => e.id === id)!
+  return updated ?? published
+}
+
+export function sitemapEntries(): Entry[] {
   // Skip redirects, filtered map URLs, street placeholders, handle aliases,
   // and every /p/ post: fictional captions are not what searchers look for.
+  // Only street pages have a known date. Google ignores lastmod on a site that guesses it.
   return [
-    '/', '/jalan', '/reels', '/kedai', '/mamak',
-    ...streets.filter(s => !s.soon && s.tokoh).map(s => detail('jalan', s.slug)),
-    ...activeTokoh.map(id => detail('tokoh', tokoh[id].uuid)),
+    ...['/', '/jalan', '/reels', '/kedai', '/mamak', '/tentang'].map(path => ({ path })),
+    ...streets.flatMap(s => (s.soon || !s.tokoh ? [] : [{ path: detail('jalan', s.slug), lastmod: changed(s.tokoh) }])),
+    ...activeTokoh.map(id => ({ path: detail('tokoh', tokoh[id].uuid) })),
   ]
 }
 
+export const sitemapPaths = () => sitemapEntries().map(e => e.path)
+
 export function sitemapXml() {
-  const locs = sitemapPaths().map(path => '  <url><loc>' + siteOrigin + path + '</loc></url>').join('\n')
+  const urls = sitemapEntries().map(({ path, lastmod }) =>
+    '  <url><loc>' + siteOrigin + path + '</loc>' + (lastmod ? '<lastmod>' + lastmod + '</lastmod>' : '') + '</url>').join('\n')
   return '<?xml version="1.0" encoding="UTF-8"?>\n' +
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + locs + '\n</urlset>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '\n</urlset>\n'
 }
