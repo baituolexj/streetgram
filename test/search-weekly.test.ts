@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { lastCompleteDay, noise, render, requests } from '../.agents/skills/streetgram-daily/scripts/search-weekly.ts'
+import { earliestDay, lastCompleteDay, noise, pacificToday, render, requests } from '../.agents/skills/streetgram-daily/scripts/search-weekly.ts'
 import { mcpCheck, toMcp } from '../.agents/skills/streetgram-daily/scripts/search-weekly.ts'
 
 const ok = (rows?: Row[]) => ({ status: 200, body: rows ? { rows } : {} })
@@ -8,8 +8,23 @@ const row = (key: string, impressions: number, clicks = 0, position = 10) => ({ 
 
 describe('weekly Search Console report', () => {
   it('ends on the last day Search Console calls complete, or three days back when it does not say', () => {
-    expect(lastCompleteDay({ metadata: { firstIncompleteDate: '2026-12-23' } }, '2026-12-28')).toBe('2026-12-22')
-    expect(lastCompleteDay({}, '2026-12-28')).toBe('2026-12-25')
+    expect(lastCompleteDay({ metadata: { firstIncompleteDate: '2026-12-23' } }, '2026-12-28')).toEqual({ day: '2026-12-22', confirmed: true })
+    expect(lastCompleteDay({}, '2026-12-28')).toEqual({ day: '2026-12-25', confirmed: false })
+    const md = render({ end: '2026-12-25', today: '2026-12-28', res: {}, ledger: [], confirmed: false })
+    expect(md).toContain('estimated as 2026-12-25 (Pacific today minus 3)')
+  })
+
+  it('uses the Pacific date, which is a day behind Kuala Lumpur on Monday morning', () => {
+    expect(pacificToday(Date.parse('2026-12-28T13:00:00Z'))).toBe('2026-12-28')
+    expect(pacificToday(Date.parse('2026-12-28T01:00:00Z'))).toBe('2026-12-27')
+  })
+
+  it('finds the earliest reported day whatever order zero-click rows come in', () => {
+    const rows = [row('2026-12-23', 6), row('2026-11-26', 0), row('2026-12-21', 5)]
+    expect(earliestDay(rows)).toBe('2026-11-26')
+    const md = render({ end: '2026-12-23', today: '2026-12-28', res: { 'date.56': ok(rows) }, ledger: [] })
+    expect(md).toContain('The earliest day Search Console reported in 2026-10-29 to 2026-12-23 is 2026-11-26. That is not proof of when the site was first indexed')
+    expect(md).not.toContain('is 2026-12-23. That')
   })
 
   it('compares back-to-back periods and asks the AI scope only for what it has', () => {
