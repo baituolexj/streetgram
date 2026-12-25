@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { lastCompleteDay, noise, render, requests } from '../.agents/skills/streetgram-daily/scripts/search-weekly.ts'
+import { mcpCheck, toMcp } from '../.agents/skills/streetgram-daily/scripts/search-weekly.ts'
 
 const ok = (rows?: Row[]) => ({ status: 200, body: rows ? { rows } : {} })
 type Row = { keys?: string[]; clicks: number; impressions: number; ctr: number; position?: number }
@@ -68,5 +69,29 @@ describe('weekly Search Console report', () => {
     expect(md.indexOf('/b: 9 impr')).toBeLessThan(md.indexOf('/a: 1 impr'))
     expect(md).toContain('/a: 1 impr (no row in the earlier period)')
     expect(md).toContain('/b: 9 impr (+6, within noise)')
+  })
+
+  it('repeats only when asked, and asks MCP for the same final data and scope as the API', () => {
+    expect(Object.keys(requests('2026-12-23')).some((k) => k.startsWith('mcp.'))).toBe(false)
+    const r = requests('2026-12-23', [], { mcp: true })
+    expect(r['mcp.ai.page.28']).toEqual({ mcp: { siteUrl: 'sc-domain:streetgram.liongkj.com', startDate: '2026-11-26', endDate: '2026-12-23', type: 'WEB', dataState: 'FINAL', rowLimit: 250, scope: 'GENERATIVE_AI', dimensions: ['PAGE'] } })
+    expect(toMcp(r['total.28'])).toMatchObject({ scope: 'OVERALL', dataState: 'FINAL' })
+    expect('dimensions' in toMcp(r['total.28'])).toBe(false)
+  })
+
+  it('reports MCP matches, differences and failures without counting them as report failures', () => {
+    const rows = [row('/a', 2, 0, 8), row('/b', 1, 0, 9)]
+    const res = {
+      'page.28': ok(rows), 'mcp.page.28': ok([...rows].reverse()),
+      'date.28': ok([row('2026-12-21', 5, 0, 7.2)]), 'mcp.date.28': ok([row('2026-12-21', 4, 0, 7.2)]),
+      'total.28': ok([{ clicks: 0, impressions: 24, ctr: 0, position: 14 }]), 'mcp.total.28': { status: 0, body: { error: { message: 'gone' } } },
+    }
+    const lines = mcpCheck(res)
+    expect(lines).toContain('- page.28: same 2 rows')
+    expect(lines.find((l) => l.startsWith('- date.28'))).toMatch(/differs/)
+    expect(lines).toContain('- total.28: MCP failed (0: gone); the report uses the API')
+    const md = render({ end: '2026-12-23', today: '2026-12-28', res, ledger: [] })
+    expect(md).not.toContain('## Requests that failed')
+    expect(md).toContain('## MCP cross-check (optional)')
   })
 })
