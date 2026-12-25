@@ -3,6 +3,7 @@ import { Fragment, useRef, useState } from 'react'
 import { RiCompass3Line, RiArrowRightSLine, RiArrowRightUpLine, RiCameraLine, RiHistoryLine, RiImageLine, RiMapPinLine } from 'react-icons/ri'
 import streetCss from '../street.css?url'
 import { Plate, useUI } from '../components/ui'
+import { ComicLink } from '../components/ComicLink'
 import { ReelPoster } from '../components/ReelPoster'
 import { RealPhotos } from '../components/RealPhotos'
 import { UploadBox } from '../components/UploadBox'
@@ -11,6 +12,7 @@ import { faq } from '../data/faq'
 import { quizzes } from '../data/quiz'
 import { coverPhoto, streetStories, locationLink, mapsLink, streetBySlug, streetViewEmbed, streetName, type Street } from '../data/streets'
 import { photoPosts, tokoh } from '../data/tokoh'
+import { publishedComic } from '../data/products'
 import { seo, streetPage } from '../lib/seo'
 
 // Public Maps Embed API key. Restrict it to your domains in Google Cloud.
@@ -195,6 +197,7 @@ function StreetPage() {
             {ms ? `Tonton kisah ${t.name} di YouTube Shorts` : `Watch ${t.name}'s story on YouTube Shorts`} <RiArrowRightUpLine aria-hidden />
           </a>
         )}
+        {publishedComic(t.handle) && <p><ComicLink person={t} /></p>}
       </section>
       <div className="street-posts">
         <h2>{ms ? 'Di jalan ini' : 'On this street'}</h2>

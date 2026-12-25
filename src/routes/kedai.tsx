@@ -8,7 +8,7 @@ import { seo } from '../lib/seo'
 
 export const Route = createFileRoute('/kedai')({
   validateSearch: (search): { product?: string } =>
-    typeof search.product === 'string' && search.product !== 'comic' && productById(search.product) ? { product: search.product } : {},
+    typeof search.product === 'string' && productById(search.product) ? { product: search.product } : {},
   head: () =>
     seo({
       title: 'Kedai Jalan Malaysia: Komik dan Kad Kuiz Sejarah',
