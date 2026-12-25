@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fdf8e8">
   __HEAD__
   <link rel="icon" href="/img/mark.png">
-  <link rel="stylesheet" href="/mamak-v1/app.css?v=3">
+  <link rel="stylesheet" href="/mamak-v1/app.css?v=4">
 </head>
 <body>
 <a class="skip" href="/">Kembali ke Streetgram</a>
@@ -26,62 +26,29 @@
       <div class="local">__ICON_clock__<time id="clock"></time></div>
     </div>
     <div class="layout">
-      <div class="venue">
-        <div id="places" role="group" aria-label="Pilih tempat">
-          <button data-scene="studio" aria-pressed="false"><b></b>Studio</button>
-          <button data-scene="kebun" aria-pressed="false"><b></b>Kebun</button>
-          <button data-scene="tapak" aria-pressed="false"><b></b>Tapak</button>
-          <button data-scene="mamak" aria-pressed="true"><b></b>Mamak</button>
-          <button data-scene="pustaka" aria-pressed="false"><b></b>Pejabat</button>
-          <button data-scene="pekan" aria-pressed="false"><b></b>Pekan</button>
-          <button data-scene="klinik" aria-pressed="false"><b></b>Klinik</button>
+      <div id="scene" role="group" aria-label="Peta kawasan mamak">
+        <canvas width="544" height="816" aria-hidden="true"></canvas>
+        <div id="signs">
+          <button data-scene="studio" data-name="Studio" aria-pressed="false"><span>Studio<b></b></span></button>
+          <button data-scene="kebun" data-name="Kebun &amp; Padang" aria-pressed="false"><span>Kebun<b></b></span></button>
+          <button data-scene="tapak" data-name="Tapak Kerja" aria-pressed="false"><span>Tapak<b></b></span></button>
+          <button data-scene="mamak" data-name="Mamak Hujan" aria-pressed="false"><span>Mamak Hujan<b></b></span></button>
+          <button data-scene="pustaka" data-name="Pejabat &amp; Pustaka" aria-pressed="false"><span>Pejabat<b></b></span></button>
+          <button data-scene="pekan" data-name="Pekan" aria-pressed="false"><span>Pekan<b></b></span></button>
+          <button data-scene="klinik" data-name="Klinik" aria-pressed="false"><span>Klinik<b></b></span></button>
         </div>
-        <div id="street" role="group" aria-label="Deretan tempat">
-          <div class="stage" data-scene="studio" role="group" aria-label="Studio">
-            <canvas width="160" height="272" aria-hidden="true"></canvas>
-            <div class="sign" aria-hidden="true">STUDIO</div>
-            <div class="hits"></div>
-          </div>
-          <div class="stage" data-scene="kebun" role="group" aria-label="Kebun &amp; Padang">
-            <canvas width="160" height="272" aria-hidden="true"></canvas>
-            <div class="sign" aria-hidden="true">KEBUN &amp; PADANG</div>
-            <div class="hits"></div>
-          </div>
-          <div class="stage" data-scene="tapak" role="group" aria-label="Tapak Kerja">
-            <canvas width="160" height="272" aria-hidden="true"></canvas>
-            <div class="sign" aria-hidden="true">TAPAK KERJA</div>
-            <div class="hits"></div>
-          </div>
-          <div class="stage" data-scene="mamak" role="group" aria-label="Mamak Hujan">
-            <canvas width="288" height="272" aria-hidden="true"></canvas>
-            <div class="sign" aria-hidden="true">MAMAK HUJAN</div>
-            <div class="hits"></div>
-          </div>
-          <div class="stage" data-scene="pustaka" role="group" aria-label="Pejabat &amp; Pustaka">
-            <canvas width="160" height="272" aria-hidden="true"></canvas>
-            <div class="sign" aria-hidden="true">PEJABAT &amp; PUSTAKA</div>
-            <div class="hits"></div>
-          </div>
-          <div class="stage" data-scene="pekan" role="group" aria-label="Pekan">
-            <canvas width="160" height="272" aria-hidden="true"></canvas>
-            <div class="sign" aria-hidden="true">PEKAN</div>
-            <div class="hits"></div>
-          </div>
-          <div class="stage" data-scene="klinik" role="group" aria-label="Klinik">
-            <canvas width="160" height="272" aria-hidden="true"></canvas>
-            <div class="sign" aria-hidden="true">KLINIK</div>
-            <div class="hits"></div>
-          </div>
-        </div>
-        <div class="time-switch" role="group" aria-label="Waktu kedai">
-          <button data-mode="live" aria-pressed="true">Sekarang</button>
-          <button data-mode="morning" aria-pressed="false">Pagi</button>
-          <button data-mode="night" aria-pressed="false">Lepas kerja</button>
-        </div>
+        <div id="people"></div>
+      </div>
+      <div class="time-switch" role="group" aria-label="Waktu kedai">
+        <button data-mode="live" aria-pressed="true">Sekarang</button>
+        <button data-mode="morning" aria-pressed="false">Pagi</button>
+        <button data-mode="night" aria-pressed="false">Lepas kerja</button>
       </div>
       <div class="side">
-        <div class="row"><h2 id="caption"></h2><button id="roster-open">__ICON_search__ Cari tokoh</button></div>
-        <div id="guests"></div>
+        <section id="crowd" aria-labelledby="caption">
+          <div class="row"><h2 id="caption"></h2><button id="roster-open">__ICON_search__ Cari tokoh</button><button id="everyone" aria-label="Tunjuk semua tempat" hidden>×</button></div>
+          <div id="guests"></div>
+        </section>
         <section id="lounge">
           <p id="hint"></p>
           <button id="preview" hidden>Lihat suasana lepas kerja __ICON_next__</button>
@@ -96,12 +63,12 @@
             <button id="hide-person" aria-label="Tutup panel watak">×</button>
           </div>
           <div class="actions"><button id="take"></button><a id="profile">Lihat profil __ICON_next__</a></div>
-          <p id="manual" hidden>Ketik lantai atau gunakan kekunci anak panah untuk berjalan.</p>
+          <p id="manual" hidden>Ketik mana-mana tempat atau guna kekunci anak panah untuk berjalan.</p>
           <h3>Pertemuan terkini</h3><div id="events"></div>
         </section>
         <details>
           <summary>Tentang simulasi fiksyen ini</summary>
-          <p>Watak mengikut rutin Streetgram. Yang tak lepak di mamak ada di tempat masing-masing. Yang dah balik rumah tak nampak di sini. Semua tempat, kehadiran dan perbualan ialah rekaan. Buku pertemuan disimpan dalam pelayar sahaja.</p>
+          <p>Watak mengikut rutin Streetgram. Yang tak lepak di mamak ada di tempat masing-masing, dan kadang-kadang singgah sekejap di tempat orang lain. Yang dah balik rumah tak nampak di sini. Semua tempat, kehadiran dan perbualan ialah rekaan. Buku pertemuan disimpan dalam pelayar sahaja.</p>
           <p>“Sekarang” ikut waktu Kuala Lumpur. Dalam pratonton pagi dan lepas kerja, masa bergerak lebih pantas.</p>
         </details>
       </div>
@@ -121,8 +88,8 @@
   </section>
 </dialog>
 <script type="application/json" id="mamak-roster">__MAMAK_ROSTER__</script>
-<script src="/mamak-v1/world.js?v=3"></script>
-<script src="/mamak-v1/scenes.js?v=3"></script>
-<script src="/mamak-v1/app.js?v=3"></script>
+<script src="/mamak-v1/world.js?v=4"></script>
+<script src="/mamak-v1/scenes.js?v=4"></script>
+<script src="/mamak-v1/app.js?v=4"></script>
 </body>
 </html>

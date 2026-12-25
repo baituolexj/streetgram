@@ -46,24 +46,20 @@ describe('Mamak public page', () => {
     expect(extractRoster(html)[0].name).toBe(name)
   })
 
-  it('lays the scenes out in the order of the model, with a tab, a name and a canvas each', () => {
+  it('draws one map with a named sign for every place in the model', () => {
     const scope = { module: { exports: {} as { Scenes: { id: string }[] } } }
     runInNewContext(readFileSync(new URL('../public/mamak-v1/world.js', import.meta.url), 'utf8'), scope)
-    const ids = scope.module.exports.Scenes.map(s => s.id)
     const html = renderMamakPage()
-    const all = (pattern: RegExp) => [...html.matchAll(pattern)].map(m => m[1])
-    expect(ids.indexOf('mamak')).toBe((ids.length - 1) / 2)
-    expect(all(/<button data-scene="(\w+)"/g)).toEqual([...ids])
-    expect(all(/<div class="stage" data-scene="(\w+)" role="group" aria-label="[^"]+">\s*<canvas /g)).toEqual([...ids])
-    expect(html).toMatch(/<button data-scene="mamak" aria-pressed="true">/)
+    expect(html.match(/<canvas /g)).toHaveLength(1)
+    expect([...html.matchAll(/<button data-scene="(\w+)" data-name="[^"]+"/g)].map(m => m[1])).toEqual([...scope.module.exports.Scenes.map(s => s.id)])
   })
 
   it('loads same-origin, versioned files and no inline script or style', () => {
     const html = renderMamakPage()
     expect([...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1])).toEqual([
-      '/mamak-v1/world.js?v=3', '/mamak-v1/scenes.js?v=3', '/mamak-v1/app.js?v=3',
+      '/mamak-v1/world.js?v=4', '/mamak-v1/scenes.js?v=4', '/mamak-v1/app.js?v=4',
     ])
-    expect(html).toContain('href="/mamak-v1/app.css?v=3"')
+    expect(html).toContain('href="/mamak-v1/app.css?v=4"')
     expect(html).not.toMatch(/<style|\sstyle=|\son\w+=/)
   })
 })

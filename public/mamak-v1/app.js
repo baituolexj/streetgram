@@ -1,84 +1,92 @@
 'use strict';
 const $=s=>document.querySelector(s), el=(s,t)=>{const n=document.createElement(s);if(t!=null)n.textContent=t;return n};
-const {DAY,In,OT,Travel,minuteAt,wall,format,phase,Break,label,Scenes,placeOf,plan,spots,topics,collect}=Mamak;
-const {on,rect,drawGuest,lots,walkable,backdrop,animate}=MamakArt;
-const stages=Scenes.map(({id},index)=>{
- const node=$('.stage[data-scene='+id+']'),canvas=node.querySelector('canvas'),back=el('canvas');
- back.width=canvas.width;back.height=canvas.height;
- return {id,index,node,canvas,back,name:node.getAttribute('aria-label'),w:lots[id].w,ctx:canvas.getContext('2d'),layer:node.querySelector('.hits'),tab:$('#places [data-scene='+id+']'),seen:true};
-});
-const stageOf=new Map(stages.map(s=>[s.id,s])),mamak=stageOf.get('mamak'),street=$('#street');
-function route(stage,start,to){const q=[[start,[]]],seen=new Set([start.join(',')]);for(let i=0;i<q.length;i++){const [[x,y],p]=q[i];if(x===to[0]&&y===to[1])return p;for(const [a,b] of [[x+1,y],[x-1,y],[x,y+1],[x,y-1]]){const k=a+','+b;if(walkable(stage.id,a,b)&&!seen.has(k)){seen.add(k);q.push([[a,b],[...p,[a,b]]])}}}return null}
-// Where people step on or off a lot: the mamak has one door, the others open onto the pavement on both sides.
-const edge=(stage,side)=>stage===mamak?[8,15]:[side<0?0:9,15];
+const {DAY,In,Home,OT,Travel,minuteAt,wall,format,phase,Break,label,Scenes,placeOf,plan,spots,topics,collect}=Mamak;
+const {on,rect,drawGuest,Depth,lots,counters,exits,lotAt,outside,walkable,route,nearestFloor,backdrop,animate}=MamakArt;
+const scene=$('#scene'),canvas=$('#scene canvas'),ctx=canvas.getContext('2d'),still=el('canvas');
+still.width=canvas.width;still.height=canvas.height;
+const signs=new Map(Scenes.map(({id})=>{
+ const button=$('#signs [data-scene='+id+']'),{x,y,cols}=lots[id];
+ place(button,x*16+cols*8,y*16+22);button.dataset.wide=cols>10;
+ button.onclick=()=>held?walkTo(held,[doorstep(id)]):choose(id);
+ return [id,button];
+}));
+const nameOf=id=>signs.get(id).dataset.name, doorstep=id=>[lots[id].door[0],lots[id].door[1]-1];
 const cast=JSON.parse($('#mamak-roster').textContent),by=new Map(cast.map(x=>[x.id,x])), key='mamak-hujan-v4';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'), startMinute=()=>minuteAt(Date.now());
 const pixels=p=>[p[0]*16+8,p[1]*16+13],same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+const centre=a=>[a.pos[0],a.pos[1]-9];
 let actual=null;
 try { const v=JSON.parse(localStorage.getItem(key));if(Number.isSafeInteger(v?.at)&&Array.isArray(v?.log))actual=v; } catch {}
 let mode='live',time=0,clockStart=0,scenarioStart=0,visited=[],present=[],visibleLog=[],convo=null;
-let picked=null, held=null, heldTarget=null,detailFocus=null, night=null, current=mamak;
+let picked=null, held=null, chosen=null, hovered=null, detailFocus=null, night=null;
 const agents=new Map(),sprites=new Map(), roster=$('#roster-sheet'), meeting=$('#meeting');
-const bubble=el('button');bubble.type='button';bubble.className='bubble';bubble.setAttribute('aria-label','Baca perbualan semasa');bubble.append(el('span','···'));bubble.hidden=true;mamak.layer.append(bubble);
+const bubble=el('button');bubble.type='button';bubble.className='bubble';bubble.setAttribute('aria-label','Baca perbualan semasa');bubble.append(el('span','···'));bubble.hidden=true;$('#people').append(bubble);
 bubble.onclick=()=>{if(convo)showMeeting(convo,picked&&convo.people.includes(picked)?picked:convo.people[0]);};
 let panelMark='',rosterMark='',guestMark='';
+const isOut=row=>row.status!==Home;
+// The lot someone is in right now, or nothing while they are out on the street.
+const lotOf=row=>row.id===held?lotAt(...agents.get(held).at):row.status===Travel||!isOut(row)?undefined:row.scene;
 function placeLine(row){
+ if(row.id===held)return 'Anda mengawal watak · di '+(lotOf(row)?nameOf(lotOf(row)):'jalan');
  if(row.status===Travel)return 'Dalam perjalanan ke mamak';
- if(!row.scene||row.status===In)return row.status;
- return (Break.test(row.routine)?'Rehat sekejap di ':row.status===OT?'Masih OT di ':'Di ')+stageOf.get(row.scene).name;
+ if(row.status===Home||row.status===In)return row.status;
+ return (row.visiting?'Singgah di ':Break.test(row.routine)?'Rehat sekejap di ':row.status===OT?'Masih OT di ':'Di ')+nameOf(row.scene);
 }
-const taskLine=row=>row.scene&&row.status!==In&&row.status!==Travel&&placeOf(row.routine)?row.status+' · '+label(row.routine):placeLine(row);
+const taskLine=row=>row.id!==held&&isOut(row)&&!row.visiting&&row.status!==In&&row.status!==Travel&&placeOf(row.routine)?row.status+' · '+label(row.routine):placeLine(row);
 function mark() {
  const dark=phase(time)==='night';
- if(dark!==night){night=dark;for(const stage of stages){on(stage.back.getContext('2d'));backdrop(stage.id,night)}}
+ if(dark!==night){night=dark;on(still.getContext('2d'));backdrop(night)}
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
  $('#clock').textContent=format(time)+' MYT';
  $('#phase').textContent=mode==='live'?'Fiksyen': 'Pratonton fiksyen';
 }
-function createAgent(id,goal,teleport){
- const at=(teleport?goal.tile:edge(goal.stage,Math.sign(goal.stage.index-mamak.index))).slice();
- const a={stage:null,at,pos:pixels(at),step:null,goal,leaving:false};
+function createAgent(id,at){
+ const a={at,pos:pixels(at),path:[],step:0,pace:0,leaving:false};
  agents.set(id,a);
  if(!sprites.has(id)){
   const button=el('button');button.type='button';button.className='sprite';button.setAttribute('aria-label','Lihat '+by.get(id).name);
-  button.append(el('span',by.get(id).name));button.onclick=()=>pick(id);sprites.set(id,button);
+  button.append(el('span',by.get(id).name));button.onclick=()=>pick(id);sprites.set(id,button);$('#people').append(button);
  }
- enterStage(id,a,goal.stage,at);return a;
+ return a;
 }
-function enterStage(id,a,stage,at){
- const button=sprites.get(id),focused=document.activeElement===button;
- a.stage=stage;a.at=at;a.pos=pixels(at);a.step=null;
- stage.layer.prepend(button);if(focused)button.focus({preventScroll:true});
+// Sends someone on foot to the nearest of `goals`. A long way is walked faster, so nobody is on the road for ages, least of all in a preview where a minute takes a second.
+function walkTo(id,goals,stroll=false){
+ const a=agents.get(id);
+ if(goals.some(goal=>same(goal,a.path.at(-1)||a.at)))return;
+ const [next]=a.path;
+ a.path=next?[next,...route(next,goals)]:route(a.at,goals);
+ a.pace=stroll&&a.path.length<8?300:Math.min(160,Math.max(80,(mode==='live'?9000:4500)/a.path.length));
+ wake();
 }
 function reconcile(initial=false){
  visited=plan(cast,time);present=visited.filter(x=>x.status===In);
  const presentIds=new Set(present.map(x=>x.id));
- if(held&&!presentIds.has(held)){held=null;heldTarget=null}
+ if(held&&visited.some(x=>x.id===held&&!isOut(x)))held=null;
  convo=visibleLog.find(e=>time-e.t<12&&e.people.every(id=>presentIds.has(id)&&id!==held))||null;
  const pair=convo?.people||[];
  const others=present.filter(r=>!pair.includes(r.id));
  const slot=Math.floor(Mamak.civilMinute(time)/5);
  const chore=others.length>1&&Mamak.civilMinute(time)%5<3?others[slot%others.length]?.id:null;
  const order=pair.concat(others.map(x=>x.id)), seats=lots.mamak.spots, goals=new Map();
- for(const {id} of present)goals.set(id,{stage:mamak,tile:id===chore?[[5,5],[9,5],[14,5]][slot%3]:seats[order.indexOf(id)%seats.length]});
+ for(const {id} of present)goals.set(id,id===chore?counters[slot%3]:seats[order.indexOf(id)%seats.length]);
  for(const row of visited)if(row.status===Travel){
-  const stage=stageOf.get(row.scene),along=Math.round(row.way*9);
-  goals.set(row.id,{stage,tile:[stage.index<mamak.index?along:9-along,15]});
+  const way=route(lots[row.scene].door,[lots.mamak.door]);
+  goals.set(row.id,way[Math.floor(row.way*way.length)]);
  }
- for(const stage of stages){
-  if(stage===mamak)continue;
-  const places=lots[stage.id].spots;
-  for(const [id,spot] of spots(visited.filter(x=>x.scene===stage.id&&x.status!==Travel).map(x=>x.id),places.length,time))goals.set(id,{stage,tile:places[spot]});
+ for(const {id} of Scenes){
+  if(id==='mamak')continue;
+  const places=lots[id].spots;
+  for(const [guest,spot] of spots(visited.filter(x=>x.scene===id&&x.status!==Travel).map(x=>x.id),places.length,time))goals.set(guest,places[spot]);
  }
  for(const [id,goal] of goals){
-  const a=agents.get(id)||createAgent(id,goal,initial);
-  a.goal=goal;a.leaving=false;sprites.get(id).hidden=false;
+  const a=agents.get(id)||createAgent(id,initial?goal:route(goal,exits).at(-1));
+  a.leaving=false;sprites.get(id).hidden=false;
+  if(id!==held)walkTo(id,[goal],visited.find(x=>x.id===id).status===Travel);
  }
- for(const [id,a] of agents)if(!goals.has(id)){
-  a.goal={stage:a.stage,tile:edge(a.stage,Math.sign(a.stage.index-mamak.index))};a.leaving=true;sprites.get(id).hidden=true;
- }
- updateLounge();updatePanel();updateRoster();
+ for(const [id,a] of agents)if(!goals.has(id)){a.leaving=true;sprites.get(id).hidden=true;walkTo(id,exits)}
+ refresh();
 }
+function refresh(){updateLounge();updatePanel();updateRoster();wake()}
 function portrait(id){
  const icon=el('canvas');
  icon.width=icon.height=18;
@@ -90,13 +98,13 @@ function portrait(id){
  return icon;
 }
 function updateLounge(){
- for(const stage of stages){
-  const count=visited.filter(row=>row.scene===stage.id).length;
-  stage.tab.querySelector('b').textContent=count;
-  stage.tab.setAttribute('aria-label',stage.name+', '+(count?count+' orang':'kosong'));
-  stage.tab.setAttribute('aria-pressed',String(stage===current));
+ for(const [id,sign] of signs){
+  const count=visited.filter(row=>lotOf(row)===id).length;
+  sign.querySelector('b').textContent=count;
+  sign.setAttribute('aria-label',nameOf(id)+', '+(count?count+' orang':'kosong'));
+  sign.setAttribute('aria-pressed',String(id===chosen));
  }
- const ids=visited.filter(row=>row.scene===current.id).map(row=>row.id), home=current===mamak;
+ const ids=visited.filter(row=>chosen?lotOf(row)===chosen:isOut(row)).map(row=>row.id), empty=!visited.some(row=>row.status===In);
  const mark=ids.join('/');
  const group=$('#guests');
  if(mark!==guestMark){
@@ -114,12 +122,16 @@ function updateLounge(){
   }
  }
  for(const b of group.children)b.setAttribute('aria-pressed',String(picked===b.dataset.id));
- $('#caption').textContent=ids.length?ids.length+' di '+(home?'mamak':current.name):home?'Kedai masih sunyi':current.name+' tengah kosong';
- $('#lounge').hidden=!!picked;
- $('#hint').textContent=visited.every(row=>!row.scene)?'Semua dah balik rumah.':home
-  ?ids.length?'Pilih watak untuk lihat siapa yang dia jumpa.':'Belum ada yang singgah. Jom tengok siapa yang datang lepas kerja.'
+ $('.side').dataset.open=picked?'person':chosen?'place':'';
+ $('#everyone').hidden=!chosen;
+ $('#caption').textContent=chosen
+  ?ids.length?ids.length+' di '+(chosen==='mamak'?'mamak':nameOf(chosen)):chosen==='mamak'?'Kedai masih sunyi':nameOf(chosen)+' tengah kosong'
+  :ids.length?ids.length+' tokoh di luar':'Kedai masih sunyi';
+ $('#hint').textContent=!visited.some(isOut)?'Semua dah balik rumah.'
+  :!chosen?'Ketik watak untuk kenal dia, atau papan tanda untuk tengok siapa di situ.'
+  :chosen==='mamak'?ids.length?'Pilih watak untuk lihat siapa yang dia jumpa.':'Belum ada yang singgah. Jom tengok siapa yang datang lepas kerja.'
   :ids.length?'Pilih watak untuk lihat apa yang dia tengah buat.':'Tak ada orang di sini sekarang. Cuba tengok tempat lain.';
- $('#preview').hidden=!home||ids.length>0;
+ $('#preview').hidden=!empty||!!chosen&&chosen!=='mamak';
  const recent=convo||visibleLog[0];
  $('.stories').hidden=!recent;
  if(recent){
@@ -129,34 +141,26 @@ function updateLounge(){
   $('#latest').onclick=()=>showMeeting(recent,recent.people[0]);
  }
 }
-$('#preview').onclick=()=>{$('[data-mode=night]').click();street.scrollIntoView({block:'center'})};
-// The end lots can't reach the middle of the row, so compare against the furthest it can scroll.
-const scrollFor=stage=>Math.max(0,Math.min(street.scrollWidth-street.clientWidth,stage.node.offsetLeft+stage.node.offsetWidth/2-street.clientWidth/2));
-function show(stage){if(stage!==current){current=stage;updateLounge()}}
-function goTo(stage,instant=reduce.matches){show(stage);street.scrollTo({left:scrollFor(stage),behavior:instant?'instant':'smooth'})}
-let settling;
-street.addEventListener('scroll',()=>{clearTimeout(settling);settling=setTimeout(()=>{
- const off=stage=>Math.abs(scrollFor(stage)-street.scrollLeft);
- show(stages.reduce((best,stage)=>off(stage)<off(best)-1?stage:best,current));
-},90)},{passive:true});
-new ResizeObserver(()=>goTo(current,true)).observe(street);
-const watcher=new IntersectionObserver(entries=>{
- for(const e of entries){const stage=stages.find(s=>s.node===e.target);stage.seen=e.isIntersecting;if(stage.seen)drawStage(stage,performance.now())}
-});
-for(const stage of stages){watcher.observe(stage.node);stage.tab.onclick=()=>goTo(stage)}
+$('#preview').onclick=()=>$('[data-mode=night]').click();
+const glide=()=>reduce.matches?'instant':'smooth';
+function choose(id){
+ chosen=id===chosen?null:id||null;picked=null;refresh();
+ if(chosen)signs.get(chosen).scrollIntoView({block:'nearest',behavior:glide()});
+}
+$('#everyone').onclick=()=>{choose(null);$('#roster-open').focus({preventScroll:true})};
 function enter(next){
  mode=next;
  panelMark='';
  clockStart=Date.now();
  const real=startMinute();
  scenarioStart=next==='morning'?wall(real,8,5):wall(real,18,42);
- agents.clear();for(const b of sprites.values())b.hidden=true;held=null;heldTarget=null;picked=null;convo=null;time=next==='live'?real:scenarioStart;
+ agents.clear();for(const b of sprites.values())b.hidden=true;held=picked=chosen=hovered=convo=null;time=next==='live'?real:scenarioStart;
  if(mode==='live'){
   const prior=actual?.at<=time?actual:null;
   visibleLog=collect(cast,prior?.log||[],prior?prior.at+1:time-2*DAY,time);
   actual={at:time,log:visibleLog};persist();
  }else visibleLog=collect(cast,[],time-2*DAY,time);
- mark();reconcile(true);draw(performance.now());
+ mark();reconcile(true);
 }
 function persist(){try{localStorage.setItem(key,JSON.stringify(actual));}catch{}}
 function onClock(){
@@ -167,74 +171,75 @@ function onClock(){
  if(mode==='live'){actual={at:time,log:visibleLog};persist()}
  mark();reconcile();
 }
-function positionButton(button,x,y,w){
- if(button.dataset.position===x+','+y)return;
- button.dataset.position=x+','+y;
- button.style.left=x/w*100+'%';
- button.style.top=y/272*100+'%';
+function place(node,x,y){
+ const at=x+','+y;
+ if(node.dataset.position===at)return;
+ node.dataset.position=at;
+ node.style.left=x/canvas.width*100+'%';
+ node.style.top=y/canvas.height*100+'%';
 }
-function moveActor(id,a,ms){
- if(reduce.matches&&a.stage!==a.goal.stage)enterStage(id,a,a.goal.stage,a.goal.tile);
- const side=Math.sign(a.goal.stage.index-a.stage.index);
- const target=side?edge(a.stage,side):id===held?heldTarget:a.goal.tile;
- if(reduce.matches){a.at=target.slice();a.pos=pixels(a.at);a.step=null;}
- else{
-  if(!a.step&&side&&same(target,a.at))return enterStage(id,a,a.goal.stage,edge(a.goal.stage,-side));
-  if(!a.step&&!same(target,a.at)){
-   const step=route(a.stage,a.at,target)?.[0];if(step)a.step={to:step,from:a.pos,start:ms};
-  }
-  if(a.step){const s=a.step, q=Math.min(1,(ms-s.start)/150),p=pixels(s.to);a.pos=s.from.map((v,i)=>v+(p[i]-v)*q);if(q===1){a.at=s.to;a.step=null;}}
- }
- if(a.leaving&&same(target,a.at)&&!a.step)agents.delete(id);
+function walk(id,a,elapsed){
+ for(a.step+=reduce.matches?Infinity:elapsed/a.pace;a.path.length&&a.step>=1;a.step--)a.at=a.path.shift();
+ if(!a.path.length)a.step=0;
+ const from=pixels(a.at),to=a.path.length?pixels(a.path[0]):from;
+ a.pos=from.map((v,i)=>Math.round(v+(to[i]-v)*a.step));
+ if(a.leaving&&!a.path.length)agents.delete(id);
 }
-function draw(ms){
- for(const [id,a] of agents){
-  moveActor(id,a,ms);
-  const button=sprites.get(id),x=Math.round(a.pos[0]),y=Math.round(a.pos[1]);
-  positionButton(button,x,y-8,a.stage.w);
-  const side=x<58?'left':x>a.stage.w-58?'right':'';
-  if(button.dataset.edge!==side)button.dataset.edge=side;
-  if(button.dataset.selected!==String(id===picked))button.dataset.selected=String(id===picked);
+// Walking needs a smooth 30 frames a second. The rain, steam and lamps only change every 120ms, and nothing is drawn while the scene is out of sight.
+let timer=0,last=0,drawn=-1,stale=true,inView=true,heldLot;
+function wake(){stale=true;clearTimeout(timer);timer=setTimeout(run)}
+function run(){
+ if(document.hidden||!inView)return;
+ const now=performance.now(),turn=reduce.matches?0:Math.floor(now/120),walkers=[...agents].filter(([,a])=>a.path.length);
+ if(walkers.length||stale||turn!==drawn){
+  for(const [id,a] of walkers)walk(id,a,Math.min(100,now-last));
+  draw(turn);drawn=turn;stale=false;
  }
- for(const stage of stages)if(stage.seen)drawStage(stage,ms);
- const active=convo?.people.map(id=>agents.get(id));
- const hideBubble=!active?.every(a=>a?.stage===mamak);
- if(bubble.hidden!==hideBubble)bubble.hidden=hideBubble;
- if(!bubble.hidden){
-  const [[x1,y1],[x2,y2]]=active.map(a=>a.pos);
-  positionButton(bubble,(x1+x2)/2,Math.min(y1,y2)-36,mamak.w);
- }
+ last=now;
+ timer=setTimeout(run,walkers.length?33:120);
+ if(held&&heldLot!==lotAt(...agents.get(held).at)){heldLot=lotAt(...agents.get(held).at);refresh()}
 }
-function drawStage(stage,ms){
- const turn=reduce.matches?0:Math.floor(ms/120);
- on(stage.ctx);stage.ctx.drawImage(stage.back,0,0);animate(stage.id,turn,night);
- const inScene=[...agents].filter(([,a])=>a.stage===stage).sort((a,b)=>a[1].pos[1]-b[1].pos[1]);
- for(const [id,a] of inScene){
-  const [x,y]=a.pos.map(Math.round);
+new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;wake()}).observe(canvas);
+function draw(turn){
+ on(ctx);ctx.drawImage(still,0,0);animate(turn,night);
+ if(chosen){
+  const {x,y,cols}=lots[chosen],w=cols*16,h=Depth*16;
+  for(const [a,b,c,d] of [[0,0,w,3],[0,h-3,w,3],[0,0,3,h],[w-3,0,3,h]])rect(x*16+a,y*16+b,c,d,'#ffe185');
+ }
+ for(const [id,a] of [...agents].sort((a,b)=>a[1].pos[1]-b[1].pos[1])){
+  const [x,y]=a.pos;
   if(picked===id&&!a.leaving)rect(x-8,y+3,17,2,id===held?'#fff18e':'#b4e0ba');
-  drawGuest(id,x,y,a.step?turn%2:0);
+  drawGuest(id,x,y,a.path.length?turn%2:0);
+  if(id===held&&a.path.length){
+   const [tx,ty]=pixels(a.path.at(-1));rect(tx-2,ty-3,5,1,'#ffe185');rect(tx-3,ty-2,1,4,'#ffe185');rect(tx+3,ty-2,1,4,'#ffe185');rect(tx-2,ty+2,5,1,'#ffe185');
+  }
+  // Moving a button costs a page layout, so only one that shows a name keeps up with every frame.
+  const button=sprites.get(id),named=id===picked||id===hovered;
+  if(turn===drawn&&!stale&&!named&&button!==document.activeElement)continue;
+  place(button,...centre(a));
+  button.dataset.edge=x<90?'left':x>canvas.width-90?'right':'';
+  button.dataset.low=y>canvas.height-50;
+  button.dataset.named=named;
  }
- if(stage===mamak&&held&&heldTarget&&agents.has(held)&&!same(heldTarget,agents.get(held).at)){
-  const [x,y]=pixels(heldTarget);rect(x-2,y-3,5,1,'#ffe185');rect(x-3,y-2,1,4,'#ffe185');rect(x+3,y-2,1,4,'#ffe185');rect(x-2,y+2,5,1,'#ffe185')
+ const pair=convo?.people.map(id=>agents.get(id));
+ bubble.hidden=!pair?.every(a=>a&&lotAt(...a.at)==='mamak');
+ if(!bubble.hidden){
+  const [[x1,y1],[x2,y2]]=pair.map(a=>a.pos);
+  place(bubble,Math.round((x1+x2)/2),Math.min(y1,y2)-36);
  }
 }
 function dismissPanel(){
  const previous=picked;
- picked=null;held=null;heldTarget=null;panelMark='';reconcile();
+ picked=held=null;reconcile();
  const target=sprites.get(previous);
  (target&&!target.hidden?target:$('#roster-open')).focus({preventScroll:true});
 }
 function pick(id){
  if(!by.has(id))return;
- if(picked!==id&&held){held=null;heldTarget=null}
+ if(picked!==id)held=null;
  picked=id;reconcile();
- const {scene}=visited.find(x=>x.id===id);if(scene)goTo(stageOf.get(scene));
+ if(agents.has(id))sprites.get(id).scrollIntoView({block:'nearest',behavior:glide()});
  $('#person-name').focus({preventScroll:true});
- if(!isInView($('#person-panel'))){
-  const delta=$('#person-panel').getBoundingClientRect().top+248-innerHeight;
-  if(delta>0)window.scrollBy({top:delta,behavior:reduce.matches?'instant':'smooth'});
-  else $('#person-panel').scrollIntoView({block:'center'});
- }
 }
 function updateRoster(){
  if(!roster.open)return;
@@ -255,17 +260,16 @@ function updateRoster(){
   if(row.id===focused)b.focus({preventScroll:true});
  }
 }
-function isInView(node){const r=node.getBoundingClientRect();return r.top>=70&&r.top<innerHeight-236}
 function updatePanel(){
  const section=$('#person-panel');section.hidden=!picked;
  if(!picked)return;
  const actor=by.get(picked),row=visited.find(x=>x.id===picked);
  const entries=visibleLog.filter(e=>e.people.includes(picked)).slice(0,5);
- const next=[picked,row.status,row.routine,row.scene,held,entries.map(e=>e.id)].join(':');
+ const next=[picked,taskLine(row),entries.map(e=>e.id)].join(':');
  if(next===panelMark)return;panelMark=next;
  $('#person-name').textContent=actor.name;
- $('#where').textContent=held===picked?'Anda mengawal watak':taskLine(row);
- $('#take').disabled=row.status!==In;$('#take').hidden=row.status!==In;$('#take').textContent=held===picked?'Lepas kawalan':'Kawal watak';
+ $('#where').textContent=taskLine(row);
+ $('#take').hidden=!isOut(row);$('#take').textContent=held===picked?'Lepas kawalan':'Kawal watak';
  $('#manual').hidden=held!==picked;
  $('#take').setAttribute('aria-pressed',String(held===picked));
  const profile=$('#profile');profile.href='/tokoh/'+encodeURIComponent(actor.uuid);profile.target='_blank';profile.rel='noopener noreferrer';
@@ -290,26 +294,46 @@ $('#ask').onclick=()=>{const {e,who}=detailFocus,t=topics[e.topic];$('#tanya').h
 $('#question').onclick=()=>{$('#answer').textContent=by.get(detailFocus.who).name+': '+topics[detailFocus.e.topic][4]};
 $('#roster-open').onclick=()=>{rosterMark='';roster.showModal();updateRoster()};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.close).close());
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{enter(b.dataset.mode);goTo(mamak)});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{enter(b.dataset.mode);scene.scrollIntoView({block:'nearest',behavior:glide()})});
 $('#hide-person').onclick=dismissPanel;
 $('#take').onclick=()=>{
- if(!picked||!agents.has(picked)||agents.get(picked).leaving)return;
- if(agents.get(picked).stage!==mamak)enterStage(picked,agents.get(picked),mamak,edge(mamak));
- held=held===picked?null:picked;heldTarget=held?agents.get(held).step?.to||agents.get(held).at:null;reconcile();
- if(held)goTo(mamak);
- if(held&&!isInView(mamak.canvas))mamak.canvas.scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'});
+ held=held===picked?null:picked;
+ if(held){agents.get(held).path.splice(1);heldLot=lotAt(...agents.get(held).at)}
+ reconcile();
+ sprites.get(picked).scrollIntoView({block:'nearest',behavior:glide()});
 };
-for(const stage of stages)stage.canvas.onclick=e=>{
- if(!held||stage!==mamak)return goTo(stage);
- const b=stage.canvas.getBoundingClientRect(),p=[Math.floor((e.clientX-b.left)*288/b.width/16),Math.floor((e.clientY-b.top)*272/b.height/16)];
- if(walkable('mamak',...p))heldTarget=p;
+const scale=()=>canvas.width/canvas.clientWidth;
+function pointAt(e){const box=canvas.getBoundingClientRect();return [(e.clientX-box.left)*scale(),(e.clientY-box.top)*scale()]}
+// People are only about 12px wide on a phone, so a tap goes to the nearest one within a fingertip.
+// Tapping again picks the other of two who stand on the same spot, and the speech bubble never covers a body.
+function targetAt([x,y]){
+ const near=[...agents].filter(([,a])=>!a.leaving).map(([id,a])=>({id,away:Math.hypot(centre(a)[0]-x,centre(a)[1]-y)}))
+  .filter(p=>p.away<22*scale()).sort((a,b)=>a.away-b.away);
+ if(!bubble.hidden&&!(near[0]?.away<10)){
+  const [bx,by]=bubble.dataset.position.split(',');
+  if(Math.abs(bx-x)<20*scale()&&Math.abs(by-y)<16*scale())return {talk:true};
+ }
+ return {id:near[1]&&near[0].id===picked&&near[1].away-near[0].away<8?near[1].id:near[0]?.id};
+}
+canvas.onclick=e=>{
+ const at=pointAt(e),tile=at.map(v=>Math.floor(v/16));
+ if(held)return walkTo(held,[nearestFloor(...tile)]);
+ const {talk,id}=targetAt(at);
+ if(talk)bubble.click();else if(id)pick(id);else choose(lotAt(...tile));
+};
+canvas.onpointermove=canvas.onpointerleave=e=>{
+ if(e.pointerType!=='mouse')return;
+ const {talk,id}=e.type==='pointerleave'||held?{}:targetAt(pointAt(e));
+ canvas.style.cursor=talk||id||held?'pointer':'';
+ if(hovered!==id){hovered=id;wake()}
 };
 const keys={ArrowUp:[0,-1],ArrowRight:[1,0],ArrowDown:[0,1],ArrowLeft:[-1,0]};
 window.addEventListener('keydown',e=>{
  if(!held||!keys[e.key]||roster.open||meeting.open)return;
- e.preventDefault();const a=agents.get(held);if(!a)return;
- if(current!==mamak)goTo(mamak);
- const base=a.step?.to||a.at, p=base.map((v,i)=>v+keys[e.key][i]);if(walkable('mamak',...p))heldTarget=p;
+ e.preventDefault();
+ const a=agents.get(held),base=a.path[0]||a.at,next=base.map((v,i)=>v+keys[e.key][i]);
+ if(walkable(...next)&&!outside(...next))walkTo(held,[next]);
+ sprites.get(held).scrollIntoView({block:'nearest',behavior:glide()});
 });
 for(const sheet of [roster,meeting]){
  sheet.addEventListener('click',e=>{
@@ -318,5 +342,6 @@ for(const sheet of [roster,meeting]){
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close();
  });
 }
-enter('live');setInterval(()=>{if(!document.hidden){onClock();draw(performance.now())}},58);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){onClock();draw(performance.now())}});
+enter('live');
+setInterval(()=>{if(!document.hidden)onClock()},250);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){onClock();wake()}});

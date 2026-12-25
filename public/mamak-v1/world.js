@@ -11,7 +11,7 @@ const format=t=>[Math.floor(civilMinute(t)/60),civilMinute(t)%60].map(x=>String(
 const phase=t=>civilMinute(t)>=1080||civilMinute(t)<360?'night':civilMinute(t)<660?'morning':'day';
 const Break=/kopi|rehat|lepak/i;
 const label=routine=>routine.replace(/^[^\p{L}]+/u,'');
-// The row from left to right, and the routine labels that put someone in each lot.
+// The lots in reading order, and the routine labels that put someone in each one.
 const Scenes=[
  {id:'studio',labels:['Di set','Studio rakaman','Persembahan']},
  {id:'kebun',labels:['Di kebun','Turun padang','Di ladang','Ziarah rumah pekerja','Latihan pagi','Di kem','Latih rekrut','Sukan petang']},
@@ -21,7 +21,6 @@ const Scenes=[
  {id:'pekan',labels:['Di kedai','Kira stok','Ziarah rumah','Jalan pagi','Jalan-jalan di bandar']},
  {id:'klinik',labels:['Di klinik','Makmal']},
 ];
-const row=Scenes.map(s=>s.id), middle=row.indexOf('mamak');
 const places=new Map(Scenes.flatMap(s=>s.labels.map(l=>[l,s.id])));
 const placeOf=routine=>places.get(label(routine));
 const activity=(actor,t)=>actor.routine.findLast(([h])=>h<=Math.floor(civilMinute(t)/60))||actor.routine[0];
@@ -34,17 +33,7 @@ function workplace(actor,t){
  }
  return 'pekan';
 }
-// `way` is how far across the lot a traveller has walked, from 0 on the far side to 1 on the mamak side.
-function whereabouts(actor,t,status,arrival){
- if(status===Home)return {scene:null};
- if(status===In)return {scene:'mamak'};
- const scene=workplace(actor,t);
- if(status!==Travel)return {scene};
- const from=row.indexOf(scene), lots=Math.abs(middle-from);
- const walked=(1-(arrival-civilMinute(t))/Walk)*lots, passed=Math.floor(walked);
- return {scene:row[from+Math.sign(middle-from)*passed],way:walked-passed};
-}
-function plan(cast, t){
+function shifts(cast, t){
  const m=civilMinute(t), day=civilDay(t);
  const order=cast.slice().sort((a,b)=>FNV(a.id+'/mamak/'+day)-FNV(b.id+'/mamak/'+day)||a.id.localeCompare(b.id));
  return order.map((actor,i)=>{
@@ -68,7 +57,34 @@ function plan(cast, t){
   }else status=Home;
   if(arrival!=null&&m>=arrival&&m<departure)status=In;
   if(arrival!=null&&m>=arrival-Walk&&m<arrival)status=Travel;
-  return {id:actor.id,status,routine,arrival,departure,rank:i,...whereabouts(actor,t,status,arrival)};
+  return {id:actor.id,status,routine,arrival,departure,rank:i};
+ });
+}
+// Two rotas of short visits run half a turn apart, so someone sets off every couple of minutes and at most two are away.
+const Turn=8, Stay=6;
+function visits(cast,t){
+ return new Map([0,1].flatMap(rota=>{
+  const into=((t+rota*Turn/2)%Turn+Turn)%Turn, start=t-into, end=start+Turn-1;
+  if(into>=Stay)return [];
+  // Every other status lasts longer than a turn, so being at work just before a turn and at the end of it means nothing comes between.
+  const [before,after]=[start-1,end].map(u=>new Set(shifts(cast,u).filter(x=>x.status===Work).map(x=>x.id)));
+  const order=x=>FNV(x.id+'/singgah/'+start);
+  const [guest]=cast.filter(x=>FNV(x.id+'/rota/'+civilDay(start))%2===rota&&before.has(x.id)&&after.has(x.id)&&workplace(x,start-1)===workplace(x,end))
+   .sort((a,b)=>order(a)-order(b)||a.id.localeCompare(b.id));
+  if(!guest)return [];
+  const others=Scenes.map(s=>s.id).filter(id=>id!=='mamak'&&id!==workplace(guest,t));
+  return [[guest.id,others[order(guest)%others.length]]];
+ }));
+}
+// Where everyone is. `visiting` marks a short stop at someone else's lot, and `way` is how much of the walk to the mamak is done, from 0 to 1.
+function plan(cast,t){
+ const away=visits(cast,t), by=new Map(cast.map(x=>[x.id,x]));
+ return shifts(cast,t).map(row=>{
+  if(row.status===Home)return {...row,scene:null};
+  if(row.status===In)return {...row,scene:'mamak'};
+  if(away.has(row.id))return {...row,scene:away.get(row.id),visiting:true};
+  const scene=workplace(by.get(row.id),t);
+  return row.status===Travel?{...row,scene,way:1-(row.arrival-civilMinute(t))/Walk}:{...row,scene};
  });
 }
 // Hands each person in a lot one of its `count` spots. They drift to another every four minutes, not all at once.
@@ -93,7 +109,7 @@ const topics=[
 function encounter(cast,t,controlled=null){
  const m=civilMinute(t),p=phase(t), day=civilDay(t), span=p==='night'?12:24;
  if(m%span!==0)return null;
- const peers=plan(cast,t).filter(x=>x.status===In&&x.id!==controlled&&x.arrival<m).map(x=>x.id);
+ const peers=shifts(cast,t).filter(x=>x.status===In&&x.id!==controlled&&x.arrival<m).map(x=>x.id);
  if(peers.length<2)return null;
  const first=(Math.floor(m/span)+FNV(day))%peers.length;
  const next=(first+1+Math.floor(m/(span*2))%(peers.length-1))%peers.length;

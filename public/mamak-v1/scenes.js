@@ -1,4 +1,4 @@
-/* Pixel art and floor plans for each lot in the row. Nothing here touches the DOM until it is given a canvas context. */
+/* Pixel art and floor plans for the block: seven lots in three rows, with streets between them. Nothing here touches the DOM until it is given a canvas context. */
 (function(exports){
 let c;
 const on=context=>{c=context};
@@ -85,25 +85,15 @@ function stool(x,y){
  rect(x-5,y,2,8,'#632931');rect(x+4,y,2,8,'#632931');
  rect(x-6,y-4,13,8,'#8a3224');rect(x-6,y-5,13,6,'#d75132');rect(x-4,y-5,9,1,'#f19358');
 }
-// Rain-slicked pavement and the painted curb. Every lot shares it, so the row reads as one street.
-function pavement(w,day){
- rect(0,0,w,272,day?'#618e88':'#243948');
- for(let i=0;i<220*w/288;i++){
-  const x=i*179%w,y=240+i*19%32;
-  rect(x,y,2+(i%13),1,[day?'#89b2a0':'#35596a','#73938f66','#10263833','#ffcc751f'][i%4]);
- }
- for(let x=0;x<w;x+=32)rect(x,267,18,1,'#e2ae5e');
-}
 function mamak(day){
- pavement(288,day);
  rect(0,0,288,240,'#3e302c');
  skyline(4,day);skyline(208,day);
  for(let x=0;x<288;x+=8){
   rect(x,0,8,7,x%16?'#c44330':'#ffcc80');
   rect(x+1,7,6,2,x%16?'#8e3227':'#d08a4c');
  }
- rect(84,10,120,27,'#331f28');rect(86,11,116,24,'#fbb757');rect(88,13,112,20,'#ab3924');
- for(let x=90;x<201;x+=9){rect(x,14,2,1,'#fff69a');rect(x,31,2,1,'#fff69a')}
+ rect(40,10,208,27,'#331f28');rect(42,11,204,24,'#fbb757');rect(44,13,200,20,'#ab3924');
+ for(let x=47;x<243;x+=9){rect(x,14,2,1,'#fff69a');rect(x,31,2,1,'#fff69a')}
  rect(0,44,288,6,'#825039');rect(0,45,288,1,'#f9be73');
  for(let j=3;j<15;j++)for(let i=1;i<17;i++){
   const x=i*16,y=j*16;
@@ -166,7 +156,7 @@ function mamak(day){
   rect(x,y,1,5,'#45252e');rect(x-1,y+3,3,3,'#ffeaa3');glow(x,y+5,8,'#ffb93485');
  }
 }
-// The six mini worlds are narrower lots, 10 tiles across, with the same 48px frontage and pavement.
+// The six mini worlds are narrower lots, 10 tiles across, with the same 48px frontage.
 const W=160;
 function sky(day){
  rect(0,0,W,48,day?'#a9d3c8':'#22355a');
@@ -195,8 +185,14 @@ const shadow=(x,y,w,h=3)=>rect(x,y,w,h,'#2b1f2a55');
 function crate(x,y){shadow(x+2,y+3,16,14);rect(x,y,16,14,'#7d4f30');rect(x+1,y+1,14,9,'#c08a52');for(const i of [4,9])rect(x+i,y+1,1,9,'#94613a');rect(x+1,y+11,14,1,'#a16b40')}
 function books(x,y,n){for(let i=0;i<n;i++){const h=8+i*5%4;rect(x+i*4,y+12-h,3,h,['#a03c32','#d99a3d','#3f7a63','#3d5f86','#e6d3a2','#7a4668'][i*5%6]);rect(x+i*4,y+14-h,3,1,'#fff0c266')}}
 
+function bicycle(x,y,frame){
+ shadow(x,y+23,42,1);
+ for(const dx of [0,26]){for(const dy of [8,20])rect(x+dx+3,y+dy,8,2,'#2c2733');for(const i of [1,11])rect(x+dx+i,y+10,2,10,'#2c2733');rect(x+dx+6,y+14,2,2,'#a9a4b1')}
+ rect(x+7,y+6,20,2,frame);for(let i=0;i<9;i++){rect(x+8+i,y+7+i,2,1,frame);rect(x+26-i,y+7+i,2,1,frame)}
+ rect(x+5,y+1,8,2,'#3b2a28');rect(x+9,y+3,1,4,frame);rect(x+26,y,2,14,'#8f8a98');rect(x+22,y-1,6,2,'#3b2a28');
+}
+
 function studio(day){
- pavement(W,day);
  for(let x=0;x<W;x+=8){rect(x,0,8,84,x%16?'#8e2f36':'#a83c3d');rect(x+6,0,2,84,'#6d2430')}
  rect(0,40,W,3,'#e2a94c');for(let x=0;x<W;x+=8)rect(x+2,43,4,3,'#c98b39');
  courses(84,40,12,'#4a2f35',day?['#a3714d','#99684a','#ad7a52']:['#7a4a42','#73463f','#815046']);
@@ -215,7 +211,7 @@ function studio(day){
  for(const x of [30,130]){rect(x-5,48,10,7,'#24202b');rect(x-3,55,6,2,'#fff4c4');glow(x,72,34,'#ffe39a66')}
 }
 function kebun(day){
- pavement(W,day);sky(day);
+ sky(day);
  for(let i=0;i<W;i+=4){const h=10+Math.round(Math.sin(i*.05)*5+Math.sin(i*.13)*2);rect(i,48-h,4,h,day?'#6fa384':'#1f4148')}
  for(const x of [4,20,132,148]){rect(x+4,34,3,16,'#5d4433');rect(x-2,24,15,12,day?'#3f7d55':'#1f4c44');rect(x,21,11,4,day?'#5b9a5f':'#2b5d4b')}
  speckle(day?'#86b564':'#3d6a4c',day?['#9cc673','#6f9f55','#b7d583','#79a95b']:['#4b7b56','#325a45','#5a8a5f','#38634a']);
@@ -236,7 +232,7 @@ function kebun(day){
  if(!day)dusk();
 }
 function tapak(day){
- pavement(W,day);sky(day);
+ sky(day);
  for(let i=0;i<W;i+=4){const h=8+Math.round(Math.abs(Math.sin(i*.04))*12);rect(i,48-h,4,h,day?'#c9a27a':'#4a3f52')}
  speckle(day?'#c98f5e':'#7d5146',day?['#dba673','#b47a4c','#e8bd8a','#a96f47']:['#8e5f4f','#6c443e','#a06d56','#633d39']);
  // Timber headframe over the shaft.
@@ -257,7 +253,7 @@ function tapak(day){
  glow(126,86,day?22:44,'#ff8a3a77');
 }
 function pustaka(day){
- pavement(W,day);rect(0,0,W,48,'#2f5a55');for(let x=0;x<W;x+=16)rect(x,0,1,48,'#264b48');rect(0,42,W,6,'#8b5a38');rect(0,42,W,1,'#dca568');
+ rect(0,0,W,48,'#2f5a55');for(let x=0;x<W;x+=16)rect(x,0,1,48,'#264b48');rect(0,42,W,6,'#8b5a38');rect(0,42,W,1,'#dca568');
  courses(48,32,8,'#5c3b30',day?['#cf9a66','#c48f5d','#d6a570']:['#8d5b48','#845444','#96634c']);
  shadow(10,90,84,5);rect(8,46,84,46,'#5d3a29');for(const y of [50,64,78]){rect(10,y,80,12,'#3c2720');books(12,y,19);rect(10,y+12,80,2,'#a86f45')}
  rect(98,54,52,30,'#a56c43');rect(100,56,48,26,'#2c5247');for(const [y,w] of [[61,20],[66,30],[71,14]])rect(104,y,w,1,'#dfe9d8');rect(108,82,12,2,'#efe6d0');
@@ -271,7 +267,6 @@ function pustaka(day){
  lamp(80,118,day?26:58);
 }
 function pekan(day){
- pavement(W,day);
  // Two shophouses: an open counter on the left, closed shutters on the right.
  for(const [x,wall,trim] of [[0,'#e6b45f','#a8552f'],[80,'#7fb2a5','#2f6a67']]){
   rect(x,4,80,88,wall);rect(x,0,80,6,trim);rect(x,42,80,6,trim);rect(x,42,80,1,'#fff0c2');
@@ -284,16 +279,14 @@ function pekan(day){
  for(let x=90;x<150;x+=20){rect(x,60,16,27,'#235250');for(let y=62;y<85;y+=3)rect(x+1,y,14,1,'#4d8a83')}
  crate(112,96);crate(130,96);crate(121,86);
  shadow(13,152,31,2);for(const [x,y] of [[21,126],[14,136],[28,136]]){rect(x,y+3,14,13,'#b99b66');rect(x+1,y+2,12,12,'#e4cf9e');rect(x+4,y,6,3,'#c7ab74');rect(x+4,y+7,6,3,'#b8483a')}
- // A parked bicycle.
- shadow(92,167,42,1);for(const x of [92,118]){for(const y of [152,164])rect(x+3,y,8,2,'#2c2733');for(const dx of [1,11])rect(x+dx,154,2,10,'#2c2733');rect(x+6,158,2,2,'#a9a4b1')}
- rect(99,150,20,2,'#b8483a');for(let i=0;i<9;i++){rect(100+i,151+i,2,1,'#b8483a');rect(118-i,151+i,2,1,'#b8483a')}rect(97,145,8,2,'#3b2a28');rect(101,147,1,4,'#b8483a');rect(118,144,2,14,'#8f8a98');rect(114,143,6,2,'#3b2a28');
+ bicycle(92,144,'#b8483a');
  board('#a5372a','#ffcf74');
  if(!day){dusk();glow(40,74,40,'#ffb74f77')}
  rect(54,146,2,44,'#30313d');rect(50,189,10,3,'#30313d');rect(49,140,12,8,'#30313d');rect(51,141,8,6,'#ffe9a0');glow(55,146,day?14:52,'#ffc65c88');
  step('#21554d');for(const x of [12,146])palm(x,232);
 }
 function klinik(day){
- pavement(W,day);rect(0,0,W,88,day?'#d8e8dc':'#8ba6a4');rect(0,74,W,14,day?'#a9cfc0':'#6f9691');rect(0,74,W,1,'#fdfaf0');
+ rect(0,0,W,88,day?'#d8e8dc':'#8ba6a4');rect(0,74,W,14,day?'#a9cfc0':'#6f9691');rect(0,74,W,1,'#fdfaf0');
  for(let j=0;j<10;j++)for(let i=0;i<10;i++){rect(i*16,86+j*16,16,16,day?'#b3c7bd':'#5f7279');rect(i*16,86+j*16,15,15,(i+j)%2?(day?'#cfe2d8':'#76898f'):(day?'#eef0e2':'#8d9aa0'))}
  rect(0,86,W,3,'#5f8f84');
  // Medicine cabinet, eye chart and window.
@@ -306,11 +299,77 @@ function klinik(day){
  shadow(104,151,46);rect(102,126,46,26,'#5f8f84');rect(102,126,46,18,'#eceadb');rect(102,126,46,1,'#ffffff');for(let i=0;i<3;i++)rect(105+i*15,146,11,5,'#7fb2a5');
  rect(108,124,3,12,'#39313c');rect(110,122,7,3,'#39313c');rect(114,125,4,6,'#565063');rect(106,136,12,3,'#39313c');
  for(const [x,k] of [[124,'#d98a34'],[134,'#4f8a6d']]){rect(x+2,124,3,5,'#d6ebe8');rect(x,129,7,8,'#d6ebe8');rect(x+1,132,5,4,k)}
- board('#2f7a68','#f6f3e6');for(const x of [20,136]){rect(x,14,4,14,'#fdfaf0');rect(x-5,19,14,4,'#fdfaf0')}
+ board('#2f7a68','#f6f3e6');for(const x of [14,137]){rect(x+3,16,3,9,'#fdfaf0');rect(x,19,9,3,'#fdfaf0')}
  posts('#8fb5a9','#c9ddd2');step('#2f7a68');
  if(!day)dusk();
  lamp(80,112,day?22:62);
  for(const x of [20,142])palm(x,226);
+}
+
+// Five-foot way paving, in the same half-offset courses all over the block so that the strips join up.
+function paving(x,y,w,h,day){
+ const [line,...shades]=day?['#97886d','#bfae90','#b6a586','#c7b799']:['#37313f','#575060','#514a5a','#5d5565'];
+ rect(x,y,w,h,line);
+ for(let top=y;top<y+h;top+=8)for(let i=0,left=x-(top/8%2)*8;left<x+w;left+=16,i++){
+  const from=Math.max(x,left),to=Math.min(x+w,left+15);
+  rect(from,top,to-from,7,shades[(left*7+top*3>>3)%3]);
+  if((left*5+top*11>>3)%9===0)rect(from+2,top+3,Math.min(5,to-from-2),1,line);
+ }
+}
+// The black and white kerb seen along KL roads.
+function kerb(x,y,w,h,day){
+ const across=w>h,size=across?w:h;
+ for(let i=0;i<size;i+=8){const k=i%16?(day?'#3d3843':'#1f1b28'):(day?'#f2ead6':'#a59dac'),n=Math.min(8,size-i);across?rect(x+i,y,n,h,k):rect(x,y+i,w,n,k)}
+}
+function tree(x,y,day){
+ rect(x-22,y-1,46,7,'#1f182844');rect(x-9,y-3,19,8,'#7d6a58');rect(x-9,y-3,19,2,'#b09a80');
+ rect(x-3,y-20,7,20,'#6b4a35');rect(x-3,y-20,2,20,'#8a6244');
+ const leaf=day?['#3c7a4b','#559a55','#7cba62']:['#1f4a40','#2c6149','#3f7a52'];
+ for(const [dx,dy,w,h] of [[-24,-38,48,20],[-18,-46,36,32],[-10,-51,22,40]])rect(x+dx,y+dy,w,h,leaf[0]);
+ for(const [dx,dy,w,h] of [[-21,-38,20,9],[-12,-47,22,12],[4,-36,17,9]])rect(x+dx,y+dy,w,h,leaf[1]);
+ for(let i=0;i<16;i++)rect(x-20+i*17%38,y-46+i*11%28,3,2,leaf[2]);
+}
+function streetlight(x,y,day){
+ rect(x-4,y-1,10,4,'#1f182855');rect(x-3,y-3,7,4,'#2b2a38');rect(x-1,y-48,3,46,'#3d3f50');rect(x-1,y-48,1,46,'#6f7285');
+ rect(x-6,y-50,13,3,'#2b2a38');rect(x-5,y-47,11,5,day?'#efe6cf':'#ffeb9a');
+ if(!day){glow(x,y-42,30,'#ffd27a77');glow(x,y-2,46,'#ffbe5c66')}
+}
+function motorbike(x,y,body){
+ shadow(x-1,y+15,36,2);
+ for(const dx of [0,24]){rect(x+dx+2,y+6,6,10,'#231f2b');rect(x+dx,y+8,10,6,'#231f2b');rect(x+dx+4,y+10,2,2,'#b9b4c2')}
+ rect(x+8,y+8,17,4,'#4a4654');rect(x+5,y+3,14,6,body);rect(x+5,y+3,14,1,'#ffffff55');rect(x+4,y,13,3,'#2c2733');
+ rect(x+22,y-1,5,10,body);rect(x+25,y+6,7,2,body);rect(x+21,y-5,2,6,'#8f8a98');rect(x+18,y-5,6,2,'#2c2733');rect(x+27,y,2,3,'#ffe9a0');
+}
+function streets(day){
+ for(const [x,y,w,h] of open)paving(x*16,y*16,w*16,h*16,day);
+ const shade='#1f182844';
+ for(const row of [0,17,34]){
+  const y=row*16;
+  for(const {x,y:top,cols} of Object.values(lots))if(top===row)rect(x*16,y+240,cols*16,4,shade);
+  if(row!==17)for(const x of [160,352])for(const dx of [0,29])rect(x+dx,y,3,240,shade);
+ }
+ for(const {x,y,cols} of Object.values(lots))if(y)kerb(x*16,y*16-3,cols*16,3,day);
+ kerb(0,813,544,3,day);
+ for(const x of [160,352])for(const y of [96,640]){rect(x+9,y,14,9,'#2f2b38');for(let i=0;i<4;i++)rect(x+11+i*3,y+2,1,5,'#77717f')}
+ for(const x of [125,416])rect(x,272,3,240,shade);
+
+ // Motorbike bay on the left of the mamak.
+ rect(12,348,84,106,day?'#77737a':'#34303f');
+ for(let i=0;i<70;i++)rect(14+i*37%79,350+i*23%102,2,1,day?['#87838a','#6a666e'][i%2]:['#403b4c','#2b2735'][i%2]);
+ for(const y of [354,386,418,450])rect(16,y,64,1,day?'#f4eedd':'#b5adbd');
+ kerb(12,345,84,3,day);kerb(12,454,84,3,day);kerb(96,345,3,112,day);
+ motorbike(30,365,'#b8483a');motorbike(26,397,'#3f7fa0');motorbike(32,429,'#4f8a5d');
+ tree(40,322,day);streetlight(110,326,day);
+
+ // Tables under a tree on the right.
+ tree(500,322,day);streetlight(434,326,day);
+ for(const [x,y,cloth] of [[486,376,'#c8463a'],[450,440,'#3f7f8c']]){
+  shadow(x-20,y+12,42,4);for(const dx of [-24,24])stool(x+dx,y+6);
+  rect(x-15,y+9,3,8,'#4a4654');rect(x+13,y+9,3,8,'#4a4654');rect(x-17,y-6,35,16,'#8f8578');rect(x-17,y-6,35,14,'#f3ead2');
+  for(let i=0;i<35;i+=6)rect(x-17+i,y-6,3,14,cloth);rect(x-17,y-6,35,1,'#ffffff88');cup(x-9,y-2);plate(x+7,y-1);
+ }
+ rect(516,412,16,26,'#8a2a22');rect(517,413,14,22,'#cf4636');rect(517,411,14,3,'#e8705a');rect(519,418,10,2,'#2b1a1f');rect(519,423,10,6,'#fff1c2');shadow(514,438,20,2);
+ bicycle(486,468,'#3f7fa0');
 }
 
 // Small moving touches over the still background. `n` counts up about eight times a second and stays 0 for reduced motion.
@@ -329,9 +388,9 @@ const touches={
  },
  tapak(n){
   for(let i=0;i<4;i++)rect(120+i*3,83-(n*2+i*5)%7,2,3,i%2?'#ffd876':'#ff8b3c');
-  for(let i=0;i<4;i++){const h=(n+i*7)%28;rect(139+Math.round(Math.sin(h*.3)*2),34-h,3,2,'#f3e6d488')}
  },
  mamak(n){
+  for(let i=0;i<34;i++){const x=i*31%288;if(x<39||x>248)rect(x,10+(i*3+n*3)%21,1,3,'#d6ffff6b')}
   for(let i=0;i<7;i++)rect(93+Math.round(Math.sin(n*.6+i)),44-i,2,1,'#fff4d577');
   rect(143,51,2,11,'#493c2b');rect(140,61,7,3,'#8b683e');
   if(n%2===0){rect(130,62,26,2,'#a88554');rect(143,57,2,13,'#b49360')}else for(let i=-7;i<=7;i++){rect(144+i,63+i,2,1,'#b49360');rect(143-i,63+i,2,1,'#9a794d')}
@@ -343,32 +402,75 @@ const touches={
  },
  klinik(n){for(let i=0;i<3;i++){const h=(n+i*6)%18;rect(126+(i+(h>>2))%3,122-h,2,2,'#5f8f8466')}},
 };
-function rain(w,n,night,window){
- for(let i=0;i<34*w/288;i++){
-  const x=(i*31-n%3+w)%w,y=247+(i*5+n*3)%22;
-  rect(x,y,1,3,night?'#96c8d485':'#dcffee80');
-  if(i%4===0)rect(x-1,y+2,4,1,'#ffd789');
-  if(window&&(x<75||x>215))rect(x,10+(i*3+n*3)%21,1,3,'#d6ffff6b');
- }
-}
 
-// Floor plans in 16px tiles. `solid` boxes are [x,y,w,h]; `spots` are where people stand.
-const lot=(paint,solid,spots)=>({w:W,paint,solid,spots,floor:(x,y)=>y===15?x>=0&&x<=9:y===14?x===4||x===5:x>=1&&x<=8&&y>=5&&y<=13});
+// Floor plans in 16px tiles, in one grid for the whole block. In a lot's own tiles, `solid` boxes are [x,y,w,h], `spots` are where people stand,
+// and `door` is the first and last tile of its opening onto the street, which is always 14 rows down.
+const COLS=34, ROWS=51, Depth=15;
+const lot=(x,y,cols,door,paint,touch,solid,spots)=>({
+ x,y,cols,paint,touch,
+ door:[x+door[0],y+Depth-1],
+ spots:spots.map(([a,b])=>[x+a,y+b]),
+ floor:(a,b)=>(b===Depth-1?a>=door[0]&&a<=door[1]:a>=1&&a<=cols-2&&b>=5)&&!within(solid,a,b),
+});
+const within=(boxes,x,y)=>boxes.some(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h);
+const mini=(x,y,...rest)=>lot(x,y,10,[4,5],...rest);
 const lots={
- studio:lot(studio,[[1,8,2,2],[6,9,3,1],[7,12,2,1]],[[4,5],[7,5],[1,5],[4,8],[1,12],[4,12],[7,11],[8,8]]),
- kebun:lot(kebun,[[2,6,3,1],[2,9,3,1],[7,11,2,1]],[[3,8],[1,6],[6,7],[3,11],[8,9],[1,13],[5,13],[8,13]]),
- tapak:lot(tapak,[[1,5,2,1],[5,6,1,1],[7,9,2,1],[1,9,3,2],[4,10,2,1]],[[7,6],[1,7],[4,6],[4,9],[1,12],[4,12],[7,13],[8,10]]),
- mamak:{
-  w:288,paint:mamak,solid:[[3,7,3,2],[12,7,3,2],[12,11,3,2]],
-  spots:[[6,8],[2,8],[11,8],[15,8],[11,12],[15,12],[6,11],[8,6],[8,11]],
-  floor:(x,y)=>x>=1&&x<=16&&y>=5&&y<=15&&(y!==15||x>=7&&x<=10),
- },
- pustaka:lot(pustaka,[[3,8,4,1],[6,11,3,2],[1,11,1,1]],[[2,6],[5,6],[8,6],[1,9],[4,10],[7,8],[5,13],[2,12]]),
- pekan:lot(pekan,[[1,5,3,1],[7,6,2,1],[1,8,2,2],[6,9,2,2],[3,9,1,3]],[[2,7],[5,6],[7,8],[4,9],[1,10],[8,12],[5,12],[2,13]]),
- klinik:lot(klinik,[[1,8,2,2],[6,8,3,1]],[[2,6],[5,6],[8,6],[4,9],[7,9],[2,12],[5,12],[8,12]]),
+ studio:mini(0,0,studio,touches.studio,[[1,8,2,2],[6,9,3,1],[7,12,2,1]],[[4,5],[7,5],[1,5],[4,8],[1,12],[4,12],[7,11],[8,8]]),
+ kebun:mini(12,0,kebun,touches.kebun,[[2,6,3,1],[2,9,3,1],[7,11,2,1]],[[3,8],[1,6],[6,7],[3,11],[8,9],[1,13],[5,13],[8,13]]),
+ tapak:mini(24,0,tapak,touches.tapak,[[1,5,2,1],[7,5,2,1],[5,6,1,1],[7,9,2,1],[1,9,3,2],[4,10,2,1]],[[7,6],[1,7],[4,6],[4,9],[1,12],[4,12],[7,13],[8,10]]),
+ mamak:lot(8,17,18,[7,10],mamak,touches.mamak,[[3,7,3,2],[12,7,3,2],[12,11,3,2]],[[6,8],[2,8],[11,8],[15,8],[11,12],[15,12],[6,11],[8,6],[8,11]]),
+ pustaka:mini(0,34,pustaka,touches.pustaka,[[3,8,4,1],[6,11,3,2],[1,11,1,1]],[[2,6],[5,6],[8,6],[1,9],[4,10],[7,8],[5,13],[2,12]]),
+ pekan:mini(12,34,pekan,touches.pekan,[[1,5,3,1],[7,6,2,1],[1,8,2,2],[6,9,2,2],[3,9,1,3]],[[2,7],[5,6],[7,8],[4,9],[1,10],[8,12],[5,12],[2,13]]),
+ klinik:mini(24,34,klinik,touches.klinik,[[1,8,2,2],[6,8,3,1]],[[2,6],[5,6],[8,6],[4,9],[7,9],[2,12],[5,12],[8,12]]),
 };
-const walkable=(id,x,y)=>lots[id].floor(x,y)&&!lots[id].solid.some(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h);
-function backdrop(id,night){lots[id].paint(!night)}
-function animate(id,n,night){rain(lots[id].w,n,night,id==='mamak');touches[id](n)}
-Object.assign(exports,{on,rect,drawGuest,lots,walkable,backdrop,animate});
+const counters=[[5,5],[9,5],[14,5]].map(([x,y])=>[lots.mamak.x+x,lots.mamak.y+y]);
+// Paved ground outside the lots, and what stands on it.
+const open=[[0,15,34,2],[0,32,34,2],[0,49,34,2],[10,0,2,15],[22,0,2,15],[10,34,2,15],[22,34,2,15],[0,17,8,15],[26,17,8,15]];
+const furniture=[[1,17,3,4],[6,18,1,3],[1,23,4,1],[1,25,4,1],[1,27,4,1],[29,17,4,4],[27,18,1,3],[28,23,5,1],[26,27,4,1],[32,26,2,2],[30,29,3,2]];
+const lotAt=(x,y)=>Object.keys(lots).find(id=>{const l=lots[id];return x>=l.x&&x<l.x+l.cols&&y>=l.y&&y<l.y+Depth});
+const outside=(x,y)=>x<0||x>=COLS||y<0||y>=ROWS;
+function walkable(x,y){
+ const id=lotAt(x,y);
+ return id?lots[id].floor(x-lots[id].x,y-lots[id].y):within(open,x,y)&&!within(furniture,x,y);
+}
+const floor=[],exits=[];
+for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(walkable(x,y)){
+ floor.push([x,y]);
+ if(y===0)exits.push([x,-1]);
+ if(x===0)exits.push([-1,y]);
+ if(x===COLS-1)exits.push([COLS,y]);
+}
+const ways=new Set([...floor,...exits].map(String));
+const around=(x,y)=>[[x+1,y],[x-1,y],[x,y+1],[x,y-1]].filter(p=>ways.has(String(p)));
+// The tiles to step on from `start` to the nearest of `goals`, turning as seldom as a shortest path allows.
+function route(start,goals){
+ const left=new Map(goals.map(g=>[String(g),0]));
+ for(const queue=goals.slice();queue.length&&!left.has(String(start));){
+  const p=queue.shift();
+  for(const n of around(...p))if(!left.has(String(n))){left.set(String(n),left.get(String(p))+1);queue.push(n)}
+ }
+ const path=[];
+ for(let at=start,ahead=null,steps=left.get(String(start));steps>0;steps--){
+  const next=around(...at).filter(n=>left.get(String(n))===steps-1);
+  const pick=next.find(([x,y])=>ahead&&x-at[0]===ahead[0]&&y-at[1]===ahead[1])||next[0];
+  ahead=[pick[0]-at[0],pick[1]-at[1]];at=pick;path.push(at);
+ }
+ return path;
+}
+const nearestFloor=(x,y)=>floor.reduce((best,p)=>Math.hypot(p[0]-x,p[1]-y)<Math.hypot(best[0]-x,best[1]-y)?p:best);
+
+const inLot=(l,draw)=>{c.save();c.translate(l.x*16,l.y*16);draw();c.restore()};
+function backdrop(night){
+ streets(!night);
+ for(const l of Object.values(lots))inLot(l,()=>{c.beginPath();c.rect(0,0,l.cols*16,(Depth+1)*16);c.clip();l.paint(!night)});
+}
+const wet=floor.filter(([x,y])=>!lotAt(x,y));
+function animate(n,night){
+ for(let i=0;i<48;i++){
+  const age=(n+i)%4,[tx,ty]=wet[(i*97+((n+i)>>2)*61)%wet.length],x=tx*16+i*7%15,y=ty*16+i*5%12;
+  if(age<3)rect(x,y-9+age*4,1,4,night?'#b9d3ea77':'#ffffff8c');else rect(x-1,y+3,3,1,night?'#cfdcec66':'#ffffff77');
+ }
+ for(const l of Object.values(lots))inLot(l,()=>l.touch(n));
+}
+Object.assign(exports,{on,rect,drawGuest,COLS,ROWS,Depth,lots,counters,exits,lotAt,outside,walkable,route,nearestFloor,backdrop,animate});
 })(typeof module==='undefined'?(globalThis.MamakArt={}):module.exports);
