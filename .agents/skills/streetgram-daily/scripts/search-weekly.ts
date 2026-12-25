@@ -1,6 +1,8 @@
-// node .agents/skills/streetgram-daily/scripts/search-weekly.ts --machine <host> --sa <service-account> --state <dir> [--today YYYY-MM-DD]
+// node .agents/skills/streetgram-daily/scripts/search-weekly.ts --machine <host> --sa <service-account> --state <dir> [--today YYYY-MM-DD] [--mcp-check]
 // The Monday Search Console report. Read-only: aggregate Search Analytics for this site only, nothing else.
 // The token is minted on <host> by gcloud impersonation and never leaves it; only API responses come back.
+// --mcp-check also asks Google's hosted Search Console MCP endpoint for the same final-data reports and compares them.
+// That endpoint is not documented as supported, so the report itself always comes from the API.
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -33,13 +35,14 @@ const pageFilter = (url: string) => ({ dimensionFilterGroups: [{ filters: [{ dim
 export const experimentWindows = (served: string) => ({ baseline: span(addDays(served, -1), 28), follow: span(addDays(served, 28), 28) })
 
 /** Every request the report needs, by name. AI scope requests ask for no query or position, which it does not have. */
-export function requests(end: string, ledger: Experiment[] = []) {
+export function requests(end: string, ledger: Experiment[] = [], { mcp = false } = {}) {
   const w28 = span(end, 28), p28 = before(w28), w7 = span(end, 7), p7 = before(w7)
   const r: Record<string, Body> = {
     'total.28': body(w28), 'total.prev28': body(p28), 'total.7': body(w7), 'total.prev7': body(p7),
     'query.28': body(w28, { dimensions: ['query'] }), 'query.prev28': body(p28, { dimensions: ['query'] }),
     'page.28': body(w28, { dimensions: ['page'] }), 'page.prev28': body(p28, { dimensions: ['page'] }),
     'date.56': body({ start: p28.start, end }, { dimensions: ['date'] }),
+    'date.28': body(w28, { dimensions: ['date'] }),
   }
   for (const dim of ['page', 'date', 'country']) {
     r[`ai.${dim}.28`] = body(w28, { scope: 'generativeAi', dimensions: [dim] })
@@ -51,7 +54,36 @@ export function requests(end: string, ledger: Experiment[] = []) {
     r[`exp.${e.id}.baseline`] = body(baseline, pageFilter(e.url))
     if (follow.end <= end) r[`exp.${e.id}.follow`] = body(follow, pageFilter(e.url))
   }
+  if (mcp) for (const k of MCP_CHECKED) r[`mcp.${k}`] = { mcp: toMcp(r[k]) }
   return r
+}
+
+/** API reports repeated through the MCP endpoint when --mcp-check is on. */
+export const MCP_CHECKED = ['total.28', 'page.28', 'date.28', 'ai.page.28', 'ai.date.28', 'ai.country.28']
+
+/** The MCP query tool takes the API's fields with upper-case enums. */
+export function toMcp(b: Body): Body {
+  const up = (v: unknown) => String(v).toUpperCase()
+  return {
+    siteUrl: PROPERTY, startDate: b.startDate, endDate: b.endDate, type: up(b.type), dataState: up(b.dataState), rowLimit: b.rowLimit,
+    scope: b.scope === 'generativeAi' ? 'GENERATIVE_AI' : 'OVERALL',
+    ...(b.dimensions ? { dimensions: (b.dimensions as string[]).map(up) } : {}),
+  }
+}
+
+const canon = (rows: Row[] = []) => rows.map((r) => JSON.stringify([r.keys ?? [], r.clicks, r.impressions, +r.ctr.toFixed(6), +(r.position ?? 0).toFixed(6)])).sort()
+
+/** One line per checked report: whether the MCP endpoint returned the same rows as the API. */
+export function mcpCheck(res: Responses) {
+  return MCP_CHECKED.filter((k) => res[`mcp.${k}`]).map((k) => {
+    const api = res[k], mcp = res[`mcp.${k}`]!
+    if (mcp.status !== 200) return `- ${k}: MCP failed (${mcp.status}: ${mcp.body?.error?.message ?? 'no message'}); the report uses the API`
+    if (!ok(api)) return `- ${k}: API failed, nothing to compare`
+    const a = canon(api.body.rows), m = canon(mcp.body.rows)
+    const onlyApi = a.filter((x) => !m.includes(x)), onlyMcp = m.filter((x) => !a.includes(x))
+    return !onlyApi.length && !onlyMcp.length ? `- ${k}: same ${a.length} rows`
+      : `- ${k}: differs. API only: ${onlyApi.slice(0, 3).join(' ') || 'none'}. MCP only: ${onlyMcp.slice(0, 3).join(' ') || 'none'}`
+  })
 }
 
 // Runs one shell on <host>: mint a token once, then POST each request. Prints one JSON line per request.
@@ -60,6 +92,12 @@ SA="$1"; SITE=$(jq -rn --arg v "$2" '$v|@uri'); REQS=$(echo "$3" | base64 --deco
 TOKEN=$(gcloud auth print-access-token --impersonate-service-account="$SA" --scopes=https://www.googleapis.com/auth/webmasters.readonly --verbosity=error) || { echo '{"name":"*","status":0,"body":{"error":{"message":"gcloud could not mint a token"}}}'; exit 0; }
 echo "$REQS" | jq -c '.[]' | while read -r R; do
   N=$(jq -r .name <<<"$R"); B=$(jq -c .body <<<"$R")
+  if jq -e .mcp <<<"$B" >/dev/null; then
+    RPC=$(jq -c '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"query",arguments:.mcp}}' <<<"$B")
+    OUT=$(curl -sS --max-time 40 -w '\\n%{http_code}' -H @- -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d "$RPC" https://searchconsole.googleapis.com/mcp <<<"Authorization: Bearer $TOKEN")
+    jq -cn --arg n "$N" --argjson s "$(tail -n1 <<<"$OUT")" --arg b "$(sed '$d' <<<"$OUT")" '($b|fromjson? // {error:{message:$b}}) as $j | if $s != 200 or $j.error then {name:$n,status:(if $s == 200 then 0 else $s end),body:{error:{message:($j.error.message // $b)}}} elif $j.result.isError then {name:$n,status:0,body:{error:{message:($j.result.content[0].text // "tool error")}}} else {name:$n,status:200,body:($j.result.structuredContent // {})} end'
+    continue
+  fi
   OUT=$(curl -sS --max-time 40 -w '\\n%{http_code}' -H @- -H 'Content-Type: application/json' -d "$B" "https://searchconsole.googleapis.com/webmasters/v3/sites/$SITE/searchAnalytics/query" <<<"Authorization: Bearer $TOKEN")
   jq -cn --arg n "$N" --argjson s "$(tail -n1 <<<"$OUT")" --arg b "$(sed '$d' <<<"$OUT")" '{name:$n,status:$s,body:($b|fromjson? // {error:{message:$b}})}'
 done`
@@ -138,7 +176,7 @@ export function render({ end, today, res, ledger }: { end: string; today: string
   const out = [`# Streetgram Search Console, week to ${end}`, '',
     `Property ${PROPERTY}. Final data only; the last complete day is ${end} (run ${today}).`,
     'Rows Search Console leaves out (anonymised queries, days or pages it has no data for) are not zeros, and a change between periods is not a cause.', '']
-  const errors = Object.values(res).filter((r): r is Response => !!r && r.status !== 200)
+  const errors = Object.entries(res).filter(([k, r]) => !k.startsWith('mcp.') && r && r.status !== 200).map(([, r]) => r!)
   if (errors.length) out.push('## Requests that failed', ...new Set(errors.map((e) => `- ${e.status}: ${e.body?.error?.message ?? JSON.stringify(e.body).slice(0, 200)}`)), '')
 
   out.push('## All search (web)',
@@ -159,6 +197,9 @@ export function render({ end, today, res, ledger }: { end: string; today: string
   out.push('## Candidates to look at', 'Pages on the first two result pages with impressions and almost no clicks. Read the page and the query before changing anything.')
   out.push(...(o.pages.length ? o.pages.map((r) => `- ${r.keys?.[0]}: ${r.impressions} impr, ${r.clicks} clicks, pos ${pos(r.position)}`) : ['- none in this period']))
   out.push(...o.queries.map((r) => `  - query "${r.keys?.[0]}": ${r.impressions} impr, pos ${pos(r.position)}`), '')
+
+  const checks = mcpCheck(res)
+  if (checks.length) out.push('## MCP cross-check (optional)', 'The same final-data reports from the hosted Search Console MCP endpoint, which Google has not documented as supported. This report uses the API either way.', ...checks, '')
 
   out.push('## Experiment ledger')
   if (!ledger.length) out.push('- no experiments yet')
@@ -183,7 +224,7 @@ export function readLedger(file: string): Experiment[] {
 if (import.meta.filename === process.argv[1]) {
   const arg = (k: string) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : undefined }
   const machine = arg('machine'), sa = arg('sa'), state = arg('state')
-  if (!machine || !sa || !state) { console.error('usage: search-weekly.ts --machine <host> --sa <service-account> --state <dir> [--today YYYY-MM-DD]'); process.exit(2) }
+  if (!machine || !sa || !state) { console.error('usage: search-weekly.ts --machine <host> --sa <service-account> --state <dir> [--today YYYY-MM-DD] [--mcp-check]'); process.exit(2) }
   const today = arg('today') ?? iso(Date.now())
   const fresh = fetchAll(machine, sa, { freshness: body(span(today, 10), { dimensions: ['date'], dataState: 'all' }) })
   const probe = fresh['*'] ?? fresh.freshness
@@ -193,7 +234,7 @@ if (import.meta.filename === process.argv[1]) {
   }
   const end = lastCompleteDay(probe.body, today)
   const ledger = readLedger(join(state, 'experiments.jsonl'))
-  const res = fetchAll(machine, sa, requests(end, ledger))
+  const res = fetchAll(machine, sa, requests(end, ledger, { mcp: process.argv.includes('--mcp-check') }))
   const md = render({ end, today, res, ledger })
   mkdirSync(join(state, 'weekly'), { recursive: true })
   writeFileSync(join(state, 'weekly', `${end}.json`), JSON.stringify({ end, today, res }, null, 1))
