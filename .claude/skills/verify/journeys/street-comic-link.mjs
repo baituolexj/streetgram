@@ -1,12 +1,22 @@
 import { session, check, finish } from '../bin/drive.mjs'
 
 // On a phone, each street page whose tokoh has a published comic links to exactly that comic in the Shop,
-// and the Shop shows that comic selected and on screen. A street without a comic shows no link.
+// and the Shop shows that comic selected and on screen.
 const streets = [
   ['jalan-yap-ah-loy', 'comic', 'Ada Kerja Tak?'],
   ['jalan-p-ramlee', 'suara-siapa', 'Suara Siapa?'],
   ['jalan-tun-razak', 'tanah-ni-untuk-siapa', 'Tanah Ni Untuk Siapa?'],
   ['jalan-chan-sow-lin', 'kita-buat-sendiri', 'Kita Buat Sendiri!'],
+  ['jalan-tun-sambanthan', 'sepuluh-ringgit-sebulan', 'Sepuluh Ringgit Sebulan?'],
+  ['jalan-wu-lien-teh', 'pakai-pelitup', 'Pakai Pelitup!'],
+  ['jalan-leftenan-adnan', 'siapa-di-bukit-chandu', 'Siapa di Bukit Chandu?'],
+  ['jalan-sybil-kathigasu', 'lampu-di-papan', 'Lampu di Papan'],
+  ['lebuhraya-tun-dr-lim-chong-eu', 'dari-jala-ke-cip', 'Dari Jala ke Cip'],
+  ['jalan-munshi-abdullah', 'siapa-catat-dentuman-itu', 'Siapa Catat Dentuman Itu?'],
+  ['jalan-saloma', 'siapa-nak-ganti', 'Siapa Nak Ganti?'],
+  ['jalan-chow-kit', 'secawan-air-di-wad-tai-wah', 'Secawan Air di Wad Tai Wah'],
+  ['jalan-sudirman', 'berapa-harga-tiket', 'Berapa Harga Tiket?'],
+  ['jalan-datuk-ajibah-abol', 'kasut-siapa-di-tangga', 'Kasut Siapa di Tangga?'],
 ]
 const s = await session('street-comic-link', { viewport: { width: 390, height: 844 } })
 const page = s.page
@@ -31,10 +41,6 @@ for (const [slug, id, title] of streets) {
   check(`${slug}: selected title is on screen`, await selected.locator('b').evaluate((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight }))
   await s.capture(`${slug}-shop`)
 }
-
-await s.go('/jalan/jalan-leftenan-adnan')
-check('jalan-leftenan-adnan: no comic link', (await page.getByRole('link', { name: /^Baca komik/ }).count()) === 0)
-await s.capture('jalan-leftenan-adnan-no-link', page.locator('.street-about'))
 
 await s.go('/kedai')
 check('/kedai without a parameter selects nothing', (await page.locator('.kshelf li.sel').count()) === 0)

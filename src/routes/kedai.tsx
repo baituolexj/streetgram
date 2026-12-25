@@ -39,7 +39,7 @@ function Shop() {
       <li key={p.id} id={`p-${p.id}`} className={p.id === picked ? 'sel' : undefined}>
         <div className="kgood">
           <span className={p.kind === 'comic' ? 'kcover' : 'kcover card'}>
-            <img src={p.image} alt={L(p.alt)} width={p.width} height={p.height} />
+            <img src={p.image} alt={L(p.alt)} width={p.width} height={p.height} loading="lazy" />
           </span>
           <span className="ktag">{p.price}</span>
         </div>

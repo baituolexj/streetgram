@@ -12,6 +12,16 @@ describe('shop catalogue', () => {
     expect(l['suara-siapa']).toBe('https://baituolexj.gumroad.com/l/hxubkm')
     expect(l['tanah-ni-untuk-siapa']).toBe('https://baituolexj.gumroad.com/l/bbramh')
     expect(l['kita-buat-sendiri']).toBe('https://baituolexj.gumroad.com/l/fqkwfc')
+    expect(l['sepuluh-ringgit-sebulan']).toBe('https://baituolexj.gumroad.com/l/ertmal')
+    expect(l['pakai-pelitup']).toBe('https://baituolexj.gumroad.com/l/wjlmpc')
+    expect(l['siapa-di-bukit-chandu']).toBe('https://baituolexj.gumroad.com/l/kwdlq')
+    expect(l['lampu-di-papan']).toBe('https://baituolexj.gumroad.com/l/vzople')
+    expect(l['dari-jala-ke-cip']).toBe('https://baituolexj.gumroad.com/l/wcwxyt')
+    expect(l['siapa-catat-dentuman-itu']).toBe('https://baituolexj.gumroad.com/l/zxpvda')
+    expect(l['siapa-nak-ganti']).toBe('https://baituolexj.gumroad.com/l/eegqfv')
+    expect(l['secawan-air-di-wad-tai-wah']).toBe('https://baituolexj.gumroad.com/l/bcjolh')
+    expect(l['berapa-harga-tiket']).toBe('https://baituolexj.gumroad.com/l/jhpend')
+    expect(l['kasut-siapa-di-tangga']).toBe('https://baituolexj.gumroad.com/l/aqqwvv')
   })
 
   it('maps only published comics to their own tokoh and keeps all other profiles unlinked', () => {
@@ -20,6 +30,16 @@ describe('shop catalogue', () => {
       'p.ramlee': 'suara-siapa',
       tunrazak: 'tanah-ni-untuk-siapa',
       chansowlin: 'kita-buat-sendiri',
+      tunsambanthan: 'sepuluh-ringgit-sebulan',
+      drwulienteh: 'pakai-pelitup',
+      leftenanadnan: 'siapa-di-bukit-chandu',
+      sybilkathigasu: 'lampu-di-papan',
+      drlimchongeu: 'dari-jala-ke-cip',
+      munsyiabdullah: 'siapa-catat-dentuman-itu',
+      saloma: 'siapa-nak-ganti',
+      lokechowkit: 'secawan-air-di-wad-tai-wah',
+      sudirman: 'berapa-harga-tiket',
+      ajibahabol: 'kasut-siapa-di-tangga',
     }
     for (const { handle } of tokohList) {
       const comic = publishedComic(handle)
