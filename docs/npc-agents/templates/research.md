@@ -4,6 +4,13 @@
 
 Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/personas/*.md`. Compiled <date> by <who>. Note which sources could not be opened.
 
+## What people ask
+<!-- Filled in before the page is written. See "Search and answer research" in .agents/skills/streetgram-daily/SKILL.md. No Search Console figures here. -->
+- Spelling people type: <name>, <street>
+- Questions the page answers: <question, and the clue or timeline entry that answers it>
+- What the answers out there miss or get wrong: <gap, and our source for it>
+- Asked but left out: <question, and why>
+
 ## Dated facts the site already uses (`episodes.ts`)
 - <year>: <fact, exactly as in episodes.ts>
 
