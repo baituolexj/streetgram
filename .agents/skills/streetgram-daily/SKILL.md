@@ -34,7 +34,7 @@ Branch `daily/<id>` from `origin/main`. Copy the shape of the Sybil Kathigasu co
 **Facts.** Start from the newest version of the episode's sources or evidence file, and check it against the Short's own description. Open every source you cite and confirm it says what you write. A fact you cannot open a source for stays out. Where sources disagree, use the claim both support, and record the conflict in the research file. Internal review notes and reach figures in the materials never go on the site.
 
 **Profile and street page**
-- `src/data/episodes.ts`: street and episode, with three clues, a timeline and sources that are never a home page. Malay and English both.
+- `src/data/episodes.ts`: street and episode, with three clues, a timeline and sources that are never a home page. Malay and English both. Set `published` to today, and `wikidata` to the person's id after opening the entry and checking the dates match. When you later change an episode's facts or questions, set `updated`. The street page, its structured data and the sitemap all show these dates.
 - `src/data/tokoh.ts`: id, new v4 UUID, handle, routine from hour 0, `reel.youtube`, and at least one static post whose `fact` is word for word from the episode.
 - `src/data/streets.ts`: the street and its `streetStories` entry. Turn an existing `soon` placeholder into the real street. Check the pin against a map.
 - `src/data/faq.ts`: at least three questions people would type into Google, answered only from the episode's text.
@@ -87,8 +87,9 @@ Work from the status output, after the deploy.
 - **Sitemap differs.** A page missing from the live sitemap after a finished deploy is a bug.
 - **Shorts without their street link.** For each: `uv run .agents/skills/streetgram-daily/scripts/google.py link --machine <host> <video-id> <street-url>`. It adds one line to the description and refuses to save if anything else changed. The feed can take a while to show the edit, and the script answers `already linked` on a repeat.
 - **Indexing not requested yet.** `uv run .agents/skills/streetgram-daily/scripts/google.py index --machine <host> --log <indexing-log> <url>...`. Google takes about ten a day, so send new street pages first, then profiles, then the rest. It stops at the limit and logs what went through. Each page takes up to two minutes, so run it in the background.
+- **Bing and the engines that use its index.** After the deploy, run `node .agents/skills/streetgram-daily/scripts/indexnow.mjs <url>...` with the pages this run added or changed. It needs no login. 200 or 202 means they took it.
 
-No browser window on that machine, or no access to the property, means skip these two and say so. They wait for the next run. Do not sign in, import cookies or change account settings.
+No browser window on that machine, or no access to the property, means skip the two Google steps and say so. They wait for the next run. Do not sign in, import cookies or change account settings.
 
 Do not rewrite titles or descriptions that have no problem. Search needs weeks to show an effect, and changes on top of each other hide it. On Mondays, compare the last 28 days in Search Console with the 28 before, if you have access. Propose at most one change, and only from a query with real impressions.
 

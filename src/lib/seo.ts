@@ -2,7 +2,7 @@ import type { JSX } from 'react'
 import { data } from '../data/episodes'
 import { coverPhoto, streetBySlug, streetName, streetStories, type Street } from '../data/streets'
 import { tokoh, type Tokoh } from '../data/tokoh'
-import { siteOrigin } from './site'
+import { siteOrigin, youtubeChannel } from './site'
 
 export const SITE_NAME = 'streetgram × Jalan Malaysia'
 const DEFAULT_IMAGE = '/img/yap-jalan.jpg'
@@ -74,7 +74,14 @@ const facts = (t: Tokoh) => {
   const e = episode(t)
   return [e.contribution.body.ms, ...e.clues.map((c) => c.ms)].flatMap(sentences)
 }
-const org = { '@type': 'Organization', name: 'Jalan Malaysia', url: absolute('/') }
+const org = {
+  '@type': 'Organization',
+  name: 'Jalan Malaysia',
+  url: absolute('/'),
+  logo: absolute('/img/mark.png'),
+  sameAs: [youtubeChannel],
+  publishingPrinciples: absolute('/tentang'),
+}
 
 function breadcrumbs(trail: Array<[string, string]>): JsonLd {
   return {
@@ -105,6 +112,7 @@ export function streetPage(s: Street): Page {
   ])
   const description = summarise([`${name} dinamakan sempena ${t.name}.`, ...sentences(period(s.line!)), ...facts(t)])
   const image = coverPhoto(streetStories[t.id])
+  const { published, updated, wikidata, sources } = episode(t)
   return {
     title,
     description,
@@ -120,8 +128,11 @@ export function streetPage(s: Street): Page {
         image: absolute(image),
         url: absolute(path),
         mainEntityOfPage: absolute(path),
+        datePublished: published,
+        dateModified: updated ?? published,
         author: org,
         publisher: org,
+        citation: sources.map((src) => ({ '@type': 'WebPage', name: src.label.ms, url: src.href })),
         about: [
           {
             '@type': 'Place',
@@ -129,7 +140,12 @@ export function streetPage(s: Street): Page {
             geo: { '@type': 'GeoCoordinates', latitude: s.pin.lat, longitude: s.pin.lng },
             containedInPlace: { '@type': 'City', name: s.city ?? 'Kuala Lumpur' },
           },
-          { '@type': 'Person', name: t.name, description: role(s) },
+          {
+            '@type': 'Person',
+            name: t.name,
+            description: role(s),
+            ...(wikidata && { sameAs: `https://www.wikidata.org/wiki/${wikidata}` }),
+          },
         ],
       },
       breadcrumbs([['Utama', '/'], ['Peta Jalan', '/jalan'], [name, path]]),

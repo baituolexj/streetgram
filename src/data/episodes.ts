@@ -17,6 +17,12 @@ export interface Source {
 
 export interface Episode {
 	id: string;
+	/** Day the street page went live, YYYY-MM-DD in Kuala Lumpur. */
+	published: string;
+	/** Day its facts or questions last changed. Leave out until they do. */
+	updated?: string;
+	/** The person's Wikidata id. It tells search engines which Sudirman this is. */
+	wikidata?: string;
 	hash: string;
 	answer: string;
 	person: string;
@@ -62,6 +68,9 @@ export const data: GameData = {
 	episodes: [
 		{
 			id: "yap",
+			published: "2026-12-15",
+			updated: "2026-12-25",
+			wikidata: "Q714236",
 			hash: "yap",
 			answer: "yap",
 			person: "Yap Ah Loy",
@@ -161,6 +170,9 @@ export const data: GameData = {
 		},
 		{
 			id: "ramlee",
+			published: "2026-12-15",
+			updated: "2026-12-25",
+			wikidata: "Q3058202",
 			hash: "ramlee",
 			answer: "ramlee",
 			person: "P. Ramlee",
@@ -246,6 +258,9 @@ export const data: GameData = {
 		},
 		{
 			id: "razak",
+			published: "2026-12-15",
+			updated: "2026-12-25",
+			wikidata: "Q264516",
 			hash: "razak",
 			answer: "razak",
 			person: "Tun Abdul Razak Hussein",
@@ -290,6 +305,9 @@ export const data: GameData = {
 		},
 		{
 			id: "chan",
+			published: "2026-12-16",
+			updated: "2026-12-25",
+			wikidata: "Q97189166",
 			hash: "chan",
 			answer: "chan",
 			person: "Chan Sow Lin",
@@ -339,6 +357,9 @@ export const data: GameData = {
 		},
 		{
 			id: "sambanthan",
+			published: "2026-12-16",
+			updated: "2026-12-25",
+			wikidata: "Q3524210",
 			hash: "sambanthan",
 			answer: "sambanthan",
 			person: "Tun V. T. Sambanthan",
@@ -386,6 +407,9 @@ export const data: GameData = {
 		},
 		{
 			id: "wu",
+			published: "2026-12-16",
+			updated: "2026-12-25",
+			wikidata: "Q1036871",
 			hash: "wu",
 			answer: "wu",
 			person: "Wu Lien-teh",
@@ -439,6 +463,9 @@ export const data: GameData = {
 		},
 		{
 			id: "adnan",
+			published: "2026-12-16",
+			updated: "2026-12-25",
+			wikidata: "Q4683942",
 			hash: "adnan",
 			answer: "adnan",
 			person: "Leftenan Adnan Saidi",
@@ -485,6 +512,9 @@ export const data: GameData = {
 		},
 		{
 			id: "munshi",
+			published: "2026-12-16",
+			updated: "2026-12-25",
+			wikidata: "Q317767",
 			hash: "munshi",
 			answer: "munshi",
 			person: "Munsyi Abdullah",
@@ -532,6 +562,9 @@ export const data: GameData = {
 		},
 		{
 			id: "lim",
+			published: "2026-12-16",
+			updated: "2026-12-25",
+			wikidata: "Q713971",
 			hash: "lim",
 			answer: "lim",
 			person: "Tun Dr Lim Chong Eu",
@@ -588,6 +621,9 @@ export const data: GameData = {
 		},
 		{
 			id: "sybil",
+			published: "2026-12-22",
+			updated: "2026-12-25",
+			wikidata: "Q3536352",
 			hash: "sybil",
 			answer: "sybil",
 			person: "Sybil Kathigasu",
@@ -641,6 +677,9 @@ export const data: GameData = {
 		},
 		{
 			id: "saloma",
+			published: "2026-12-23",
+			updated: "2026-12-25",
+			wikidata: "Q7405392",
 			hash: "saloma",
 			answer: "saloma",
 			person: "Saloma",
@@ -693,6 +732,9 @@ export const data: GameData = {
 		},
 		{
 			id: "loke",
+			published: "2026-12-23",
+			updated: "2026-12-25",
+			wikidata: "Q123110550",
 			hash: "loke",
 			answer: "loke",
 			person: "Loke Chow Kit",
@@ -751,6 +793,9 @@ export const data: GameData = {
 		},
 		{
 			id: "sudirman",
+			published: "2026-12-24",
+			updated: "2026-12-25",
+			wikidata: "Q7633880",
 			hash: "sudirman",
 			answer: "sudirman",
 			person: "Sudirman Arshad",

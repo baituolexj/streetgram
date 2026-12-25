@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { data } from '../src/data/episodes'
 import { tokoh } from '../src/data/tokoh'
 import { streetBySlug } from '../src/data/streets'
 import { seo, streetPage, tokohPage } from '../src/lib/seo'
@@ -48,7 +49,16 @@ describe('street head', () => {
     expect(meta(head, 'robots')).toBeUndefined()
     const [article, crumbs] = jsonLd(head) as Array<Record<string, any>>
     expect(article.about[0].geo).toEqual({ '@type': 'GeoCoordinates', latitude: 3.1283, longitude: 101.7153 })
-    expect(article.about[1]).toEqual({ '@type': 'Person', name: 'Chan Sow Lin', description: 'Pembuka kilang besi Chop Mee Lee.' })
+    expect(article.about[1]).toEqual({
+      '@type': 'Person',
+      name: 'Chan Sow Lin',
+      description: 'Pembuka kilang besi Chop Mee Lee.',
+      sameAs: 'https://www.wikidata.org/wiki/Q97189166',
+    })
+    expect(article.datePublished).toBe('2026-12-16')
+    expect(article.dateModified >= '2026-12-25').toBe(true)
+    expect(article.citation.map((c: { url: string }) => c.url)).toEqual(data.episodes.find((e) => e.id === 'chan')!.sources.map((s) => s.href))
+    expect(article.publisher.sameAs).toEqual(['https://www.youtube.com/@liongkhaijiet5014'])
     expect(crumbs.itemListElement.map((i: { item: string }) => i.item)).toEqual([
       'https://streetgram.liongkj.com/',
       'https://streetgram.liongkj.com/jalan',
