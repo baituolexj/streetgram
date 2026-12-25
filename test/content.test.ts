@@ -92,6 +92,12 @@ describe('content', () => {
       }
     }
   })
+  it('people can ask what a tokoh did and what their road used to be called', () => {
+    const answer = (id: keyof typeof faq, q: string) => faq[id].find((x) => x.q.ms === q)?.a.ms
+    expect(answer('yap', 'Apa sumbangan Yap Ah Loy kepada Kuala Lumpur?')).toMatch(/^Selepas Perang Saudara Selangor, Yap Ah Loy meminjam wang/)
+    expect(answer('wu', 'Apakah nama Cina Wu Lien Teh?')).toContain('Nama Cina Wu Lien Teh ditulis 伍連德.')
+    expect(answer('razak', 'Apakah nama lama Jalan Tun Razak?')).toBe('Jalan Pekeliling di Kuala Lumpur dinamakan semula Jalan Tun Razak pada 1983.')
+  })
   it('an answer names the person before any pronoun for them', () => {
     const answer = (id: keyof typeof faq, q: string) => faq[id].find((x) => x.q.ms === q)!.a
     expect(answer('loke', 'Jalan Chow Kit dinamakan sempena siapa?')).toMatchObject({
@@ -132,6 +138,14 @@ describe('content', () => {
       const e = data.episodes.find((x) => x.id === p.tokoh)!
       expect(e.sources[p.fact.source], p.id).toBeDefined()
     }
+  })
+  it('a new timeline entry or source does not move an older post to another fact', () => {
+    const cited = (id: string) => {
+      const p = posts.find((x) => x.id === id)!
+      return [p.fact!.text, data.episodes.find((e) => e.id === p.tokoh)!.sources[p.fact!.source]!.site]
+    }
+    expect(cited('yap-jalan')).toEqual(['Selepas kebakaran dan banjir pada 1881, kilang batanya turut membekalkan bahan untuk membina semula pekan.', 'pam.org.my'])
+    expect(cited('razak-jalan')[0]).toBe('Menjelang 1990, FELDA telah menempatkan 112,635 peneroka di 317 rancangan di seluruh negara.')
   })
   it('streets referenced by posts and neighbours exist', () => {
     for (const p of posts) if ('street' in p && p.street) expect(streetBySlug(p.street), p.id).toBeDefined()

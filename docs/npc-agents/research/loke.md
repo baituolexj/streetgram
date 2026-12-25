@@ -2,6 +2,14 @@
 
 Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/personas/*.md`. Compiled 23 Dec 2026 by Claude from the episode 12 sources and a fresh check of each page below. Every page under "Links" was opened that day unless it is marked "Not opened".
 
+## What people ask
+From Google and YouTube suggestions and a web search for each question, 25 Dec 2026.
+
+- Spelling people type: Loke Chow Kit, Loke Chow Kit and Co, Loke Chow Kit Mansion
+- Questions the page answers: Who is Jalan Chow Kit named after (clue); who owned Chow Kit & Co. (clue); when did it start (1892); where was its building (1905); the link to the Tai Wah Ward (clue); Sudirman's concert (1986).
+- What the answers out there miss or get wrong: Several answers say the company began in 1905. It began as a small store in 1892; 1905 is the year the large building opened. Some call it the first department store in Kuala Lumpur, with no source, so the page does not.
+- Asked but left out: Loke Chow Kit Mansion (sources conflict on dates and mix it up with other Loke houses). Descendants and grave (family and death).
+
 ## Dated facts the site already uses (`episodes.ts`)
 - 1892: Chow Kit & Co. bermula sebagai kedai kecil pada 1892.
 - 1905: Pada September 1905, Chow Kit & Co. dibuka di bangunan besar di sudut Holland Road dan Clarke Street.

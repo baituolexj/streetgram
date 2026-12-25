@@ -2,8 +2,16 @@
 
 Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/personas/*.md`. Compiled 16 Dec 2026 by Claude from the Wu Lien Teh storyboard's checked fact table (BiblioAsia, Protein & Cell, The Star 2015). Wikipedia could not be opened from the cloud sandbox.
 
+## What people ask
+From Google and YouTube suggestions and a web search for each question, 25 Dec 2026.
+
+- Spelling people type: Wu Lien Teh, Dr Wu Lien Teh, Jalan Dr Wu Lien Teh
+- Questions the page answers: Why is he famous (contribution); the link to face masks (clue 1); his Chinese name (1879); the Nobel nomination (1935); how the Ipoh sign is spelled (2015).
+- What the answers out there miss or get wrong: Search answers found no street named after him. There are two, in Ipoh and in Penang. BiblioAsia gives 伍連德, the birth name Ng Leen Tuck, and Gnoh Lean Tuck on his school record. The page gives only the written name.
+- Asked but left out: Wives, children and descendants (family rule below).
+
 ## Dated facts the site already uses (`episodes.ts`)
-- 1879: Wu Lien-teh lahir di Pulau Pinang pada 1879.
+- 1879: Wu Lien-teh lahir di Pulau Pinang pada 1879. Nama Cinanya ditulis 伍連德.
 - 1910: Dia tiba di Harbin pada Disember 1910.
 - 1935: Dicalonkan untuk Hadiah Nobel dalam Fisiologi atau Perubatan pada 1935.
 - 1960: Wu Lien-teh meninggal dunia pada 1960.

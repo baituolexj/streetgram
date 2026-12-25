@@ -89,7 +89,8 @@ export const streets: Street[] = [
     pin: { lat: 3.1577, lng: 101.72117 },
     plate: 'TUN RAZAK',
     tokoh: 'razak',
-    line: 'Perdana Menteri Malaysia kedua, dikenali sebagai Bapa Pembangunan.',
+    line: 'Perdana Menteri Malaysia kedua, dikenali sebagai Bapa Pembangunan. Dahulu Jalan Pekeliling.',
+    oldName: 'JALAN PEKELILING',
     view: { lat: 3.16376, lng: 101.71628 },
     old: {
       src: '/img/old-razak-2004.jpg',

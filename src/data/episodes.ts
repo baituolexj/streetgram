@@ -132,6 +132,11 @@ export const data: GameData = {
 					en: "The town gains 234 new buildings made of brick and tile.",
 				},
 				{ year: "1885", ms: "Meninggal dunia.", en: "Dies." },
+				{
+					year: "2024",
+					ms: "Pada Ogos 2024, DBKL menafikan khabar angin bahawa Jalan Yap Ah Loy ditukar nama.",
+					en: "In August 2024, Kuala Lumpur City Hall denied a rumour that Jalan Yap Ah Loy had been renamed.",
+				},
 			],
 			sources: [
 				{
@@ -166,6 +171,11 @@ export const data: GameData = {
 					label: same("Yen Ching-hwang · Modern Asian Studies (439–440)"),
 					site: "doi.org",
 					href: "https://doi.org/10.1017/S0026749X0000915X",
+				},
+				{
+					label: { ms: "Malay Mail, tentang nama Jalan Yap Ah Loy (2024)", en: "Malay Mail, on the name Jalan Yap Ah Loy (2024)" },
+					site: "malaymail.com",
+					href: "https://www.malaymail.com/news/malaysia/2024/08/26/dbkl-no-jln-yap-ah-loy-isnt-being-renamed-as-jln-palestin-jln-raja-laut-1-already-called-that-since-2020/148280",
 				},
 			],
 		},
@@ -208,7 +218,11 @@ export const data: GameData = {
 				},
 			},
 			timeline: [
-				{ year: "1929", ms: "Lahir di Pulau Pinang.", en: "Born in Penang." },
+				{
+					year: "1929",
+					ms: "Lahir di Pulau Pinang sebagai Teuku Zakaria. Huruf P dalam nama pentasnya merujuk kepada bapanya, Teuku Nyak Puteh.",
+					en: "Born in Penang as Teuku Zakaria. The P in his stage name stands for his father, Teuku Nyak Puteh.",
+				},
 				{
 					year: "1948",
 					ms: "Dalam Chinta, dia melakonkan watak penjahat dan menyanyi untuk hero lakonan S. Roomai Noor.",
@@ -236,7 +250,7 @@ export const data: GameData = {
 				},
 				{ year: "1973", ms: "Meninggal dunia.", en: "Dies." },
 				{
-					year: "",
+					year: "1982",
 					ms: "Jalan Parry dinamakan semula Jalan P. Ramlee.",
 					en: "Jalan Parry is renamed Jalan P. Ramlee.",
 				},
@@ -286,6 +300,11 @@ export const data: GameData = {
 			timeline: [
 				{ year: "1956", ms: "FELDA ditubuhkan pada 1 Julai 1956.", en: "FELDA was established on 1 July 1956." },
 				{
+					year: "1983",
+					ms: "Jalan Pekeliling di Kuala Lumpur dinamakan semula Jalan Tun Razak pada 1983.",
+					en: "Jalan Pekeliling in Kuala Lumpur was renamed Jalan Tun Razak in 1983.",
+				},
+				{
 					year: "1990",
 					ms: "Menjelang 1990, FELDA telah menempatkan 112,635 peneroka di 317 rancangan di seluruh negara.",
 					en: "By 1990, FELDA had settled 112,635 settlers in 317 schemes nationwide.",
@@ -301,6 +320,11 @@ export const data: GameData = {
 					label: same("Arkib Negara Malaysia · Tun Razak Penggerak Pembangunan Rakyat / Negara"),
 					site: "pustakailmu.arkib.gov.my",
 					href: "https://pustakailmu.arkib.gov.my/index.php/ms/pustaka-ilmu/jendela-sejarah/tun-razak-penggerak-pembangunan-rakyat-negara",
+				},
+				{
+					label: same("TRX · Jalan Tun Razak, A Drive Along KL’s Beltway"),
+					site: "city.trx.my",
+					href: "https://city.trx.my/jalan-tun-razak-drive-along-kls-beltway-0",
 				},
 			],
 		},
@@ -390,8 +414,9 @@ export const data: GameData = {
 			},
 			timeline: [
 				{ year: "1919", ms: "V. T. Sambanthan lahir di Sungai Siput, Perak, pada 1919.", en: "V. T. Sambanthan was born in Sungai Siput, Perak, in 1919." },
-				{ year: "1960", ms: "Koperasi itu ditubuhkan pada 1960.", en: "The cooperative was founded in 1960." },
+				{ year: "1960", ms: "Koperasi NLFCS ditubuhkan pada 1960.", en: "The NLFCS cooperative was founded in 1960." },
 				{ year: "1979", ms: "V. T. Sambanthan meninggal dunia pada 1979.", en: "V. T. Sambanthan died in 1979." },
+				{ year: "1982", ms: "Jalan Brickfields ditukar nama kepada Jalan Tun Sambanthan pada 1982.", en: "Jalan Brickfields was renamed Jalan Tun Sambanthan in 1982." },
 			],
 			sources: [
 				{
@@ -403,6 +428,11 @@ export const data: GameData = {
 					label: same("NLFCS · About us"),
 					site: "nlfcs.com.my",
 					href: "https://www.nlfcs.com.my/About_us.html",
+				},
+				{
+					label: { ms: "Malaysiakini, tentang nama Jalan Tun Sambanthan (2019)", en: "Malaysiakini, on the name Jalan Tun Sambanthan (2019)" },
+					site: "malaysiakini.com",
+					href: "https://www.malaysiakini.com/news/477385",
 				},
 			],
 		},
@@ -439,7 +469,7 @@ export const data: GameData = {
 				},
 			},
 			timeline: [
-				{ year: "1879", ms: "Wu Lien-teh lahir di Pulau Pinang pada 1879.", en: "Wu Lien-teh was born in Penang in 1879." },
+				{ year: "1879", ms: "Wu Lien-teh lahir di Pulau Pinang pada 1879. Nama Cinanya ditulis 伍連德.", en: "Wu Lien-teh was born in Penang in 1879. His Chinese name is written 伍連德." },
 				{ year: "1910", ms: "Dia tiba di Harbin pada Disember 1910.", en: "He reached Harbin in December 1910." },
 				{ year: "1935", ms: "Dia dicalonkan untuk Hadiah Nobel dalam Fisiologi atau Perubatan pada 1935.", en: "He was nominated for the Nobel Prize in Physiology or Medicine in 1935." },
 				{ year: "1960", ms: "Wu Lien-teh meninggal dunia pada 1960.", en: "Wu Lien-teh died in 1960." },
@@ -600,7 +630,7 @@ export const data: GameData = {
 				{ year: "1919", ms: "Lim Chong Eu lahir di George Town pada 1919.", en: "Lim Chong Eu was born in George Town in 1919." },
 				{ year: "1969", ms: "Dia menjadi Ketua Menteri Pulau Pinang pada 1969.", en: "He became Chief Minister of Penang in 1969." },
 				{ year: "1972", ms: "Zon Perdagangan Bebas Bayan Lepas dibuka pada 1972.", en: "The Bayan Lepas Free Trade Zone opened in 1972." },
-				{ year: "2010", ms: "Lebuh raya pesisir itu dinamakan Lebuhraya Tun Dr Lim Chong Eu pada 2010.", en: "The coastal expressway was renamed Lebuhraya Tun Dr Lim Chong Eu in 2010." },
+				{ year: "2010", ms: "Lebuhraya Jelutong dan Lebuhraya Bayan Lepas dinamakan semula Lebuhraya Tun Dr Lim Chong Eu pada 2010.", en: "The Jelutong and Bayan Lepas expressways were renamed Lebuhraya Tun Dr Lim Chong Eu in 2010." },
 			],
 			sources: [
 				{
@@ -652,6 +682,7 @@ export const data: GameData = {
 				{ year: "1947", ms: "Dia menerima Pingat George di London pada 1947.", en: "She received the George Medal in London in 1947." },
 				{ year: "1948", ms: "Dia meninggal dunia di Scotland pada 12 Jun 1948.", en: "She died in Scotland on 12 June 1948." },
 				{ year: "1949", ms: "Jenazahnya dikebumikan semula di Ipoh pada 1949.", en: "She was reburied in Ipoh in 1949." },
+				{ year: "1954", ms: "Memoirnya, No Dram of Mercy, diterbitkan di United Kingdom pada 1954.", en: "Her memoir, No Dram of Mercy, was published in the United Kingdom in 1954." },
 			],
 			sources: [
 				{

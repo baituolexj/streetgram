@@ -2,6 +2,14 @@
 
 Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/personas/*.md`. Compiled 16 Dec 2026 by Claude from the Munshi Abdullah storyboard's fact table (NLB Infopedia, NST 2018, Columbia and UPenn catalogues). The Hikayat text itself was not read for this note.
 
+## What people ask
+From Google and YouTube suggestions and a web search for each question, 25 Dec 2026.
+
+- Spelling people type: Munshi Abdullah, Abdullah Munsyi, Jalan Munshi Abdullah
+- Questions the page answers: Why was he called Munsyi (contribution); what did he write (clue 1); where was he born (clue); what did he see as a boy (1807).
+- What the answers out there miss or get wrong: The page never said what the title means: a teacher of language. BiblioAsia (vol. 11, issue 4) says soldiers he taught gave it to him.
+- Asked but left out: Where he died (Mecca or Jeddah, sources differ). Whether he is the father of modern Malay literature (the title is disputed).
+
 ## Dated facts the site already uses (`episodes.ts`)
 - 1807: Kubu Melaka dimusnahkan pada 1807; only the gateway survives. As a boy he watched it.
 - 1849: Hikayat Abdullah dicetak pada 1849 (first printed in Jawi).

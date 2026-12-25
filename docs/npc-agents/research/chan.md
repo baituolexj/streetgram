@@ -2,6 +2,14 @@
 
 Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/personas/*.md`. Compiled 16 Dec 2026 by Claude from the 04 storyboard's source table, the e-comic script and search summaries. Wright (1908) and the NewspaperSG obituary (1927) could not be opened from the cloud sandbox (archive.org and NLB are blocked), and neither could Wikipedia.
 
+## What people ask
+From Google and YouTube suggestions and a web search for each question, 25 Dec 2026.
+
+- Spelling people type: Chan Sow Lin, Jalan Chan Sow Lin, Chan Sow Lin LRT, Chan Sow Lin MRT
+- Questions the page answers: What is he remembered for (contribution); which foundry was his (clue 1); where was he born (clue 2); how is he linked to the station (clue 3).
+- What the answers out there miss or get wrong: Answers repeat that he was the first Chinese miner to use a tin dredge, with no source. The page leaves that out and tells the foundry story.
+- Asked but left out: Who named the road, and when (only Wikipedia says). The day he died in June 1927 (5 or 8, sources differ).
+
 ## Dated facts the site already uses (`episodes.ts`)
 - 1845: Chan Sow Lin lahir di Panyu, Guangdong, pada 1845.
 - 1927: Chan Sow Lin meninggal dunia pada 1927.

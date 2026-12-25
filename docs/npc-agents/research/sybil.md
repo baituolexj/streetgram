@@ -2,12 +2,21 @@
 
 Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/personas/*.md`. Compiled 18 Dec 2026 by Claude from the episode 08 notes (`08-Jalan-Sybil-Kathigasu-Notes.md`) and their claim-by-claim check. Those notes consulted Wikipedia, Museum Volunteers JMM, the New Straits Times, Ipoh Echo, ipohWorld record 685 and OpenStreetMap. Malay Mail and Malaysiakini failed to load. Her memoir, the London Gazette and photographs were not consulted.
 
+## What people ask
+From Google and YouTube suggestions and a web search for each question, 25 Dec 2026.
+
+- Spelling people type: Sybil Kathigasu
+- Questions the page answers: What did she do in the war (contribution); what was her job (clue); where was her clinic (clue); which medal did she receive (1947); which book did she write (1954); where is her road (clue).
+- What the answers out there miss or get wrong: Answers mix up Papan and Ipoh. The clinic was in Papan; the road is in Fair Park, Ipoh. No Dram of Mercy was finished in 1948 and first published in the United Kingdom in 1954. The Malay edition is Kenangan Luka (Gerakbudaya). The page names the book and quotes nothing from it.
+- Asked but left out: Her race and faith (not in the notes). What happened under arrest (violence). Dawn (a child). Gurchan Singh and the film (not part of the episode).
+
 ## Dated facts the site already uses (`episodes.ts`)
 - 1899: Sybil Kathigasu lahir di Medan pada 1899.
 - 1943: Dia ditangkap Kempeitai pada Ogos 1943.
 - 1947: Dia menerima Pingat George di London pada 1947.
 - 1948: Dia meninggal dunia di Scotland pada 12 Jun 1948.
 - 1949: Jenazahnya dikebumikan semula di Ipoh pada 1949.
+- 1954: Memoirnya, No Dram of Mercy, diterbitkan di United Kingdom pada 1954.
 - Undated: trained nurse and midwife, fluent in Cantonese; free care for the poor at her Papan clinic; a shortwave radio hidden under the floor, the BBC, and a death penalty for owning a radio; medicine, treatment and information for the anti-Japanese guerrillas with her husband; arrested by the Kempeitai and tortured, and per the sources refused to name those she helped; her road in Fair Park, Ipoh, named after independence.
 
 ## Background used in the persona (undated in the persona file)

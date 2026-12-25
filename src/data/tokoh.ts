@@ -524,7 +524,7 @@ export const posts: Post[] = [
     caption: 'Tadi lalu jalan ni, teringat keluarga peneroka di Lurah Bilut. Kalau atuk atau nenek anda peneroka FELDA, mereka dari rancangan mana?',
     street: 'jalan-tun-razak',
     why: 'Episod baharu · Jalan Tun Razak',
-    fact: { text: razak.timeline[1]!.ms, source: 0 },
+    fact: { text: razak.timeline[2]!.ms, source: 0 },
   },
   {
     id: 'razak-kebun',

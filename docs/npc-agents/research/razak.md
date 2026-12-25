@@ -2,9 +2,18 @@
 
 Not loaded by the site. `src/data/personas.ts` reads only `docs/npc-agents/personas/*.md`. Compiled 16 Dec 2026 by Claude from web search summaries and the 03 storyboard's source table. Wikipedia, Malay Mail and the Arkib Negara article pages could not be opened from the cloud sandbox, so the points below rest on search summaries; re-check before anything new goes into `episodes.ts`.
 
+## What people ask
+From Google and YouTube suggestions and a web search for each question, 25 Dec 2026.
+
+- Spelling people type: Tun Abdul Razak, Tun Razak, Jalan Tun Razak
+- Questions the page answers: Which prime minister was he (clue); father of what (clue); what did he put first (clue); what was the Razak Report (1956); what was the road called before (1983).
+- What the answers out there miss or get wrong: The page never gave the old road name, which people search for as "sejarah Jalan Tun Razak". TRX gives Circular Road, then Jalan Pekeliling, renamed in 1983. The exact day, 7 October 1983, is only on Penang Travel Tips, so the page gives the year.
+- Asked but left out: Why he was given the title Bapa Pembangunan (no official reason found). Death and children (see below).
+
 ## Dated facts the site already uses (`episodes.ts`)
 - 1956: FELDA ditubuhkan pada 1 Julai 1956.
 - 1990: Menjelang 1990, FELDA telah menempatkan 112,635 peneroka di 317 rancangan di seluruh negara.
+- 1983: Jalan Pekeliling dinamakan semula Jalan Tun Razak pada 1983.
 - 1956: Penyata Razak 1956 membawa cadangan pembaharuan pendidikan.
 - Undated clues: Bapa Pembangunan; Perdana Menteri Malaysia kedua; mengutamakan kehidupan penduduk kampung; turun padang untuk melihat sendiri kemajuan projek.
 
@@ -55,3 +64,4 @@ Punctuality and frugality anecdotes are widely repeated but I found no source fo
 - USM Kajian Malaysia vol. 32 no. 1 (2014): https://ejournal.usm.my/km/article/view/km_vol32-no-1-2014_6
 - NST, Remembering the father of development (2021): https://api.nst.com.my/news/nation/2021/01/657244/remembering-father-development
 - The Star, Land for the landless (2016): https://www.thestar.com.my/news/nation/2016/01/14/land-for-the-landless
+- TRX, Jalan Tun Razak, A Drive Along KL's Beltway: https://city.trx.my/jalan-tun-razak-drive-along-kls-beltway-0
