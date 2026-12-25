@@ -22,11 +22,18 @@ export const addDays = (date: string, n: number) => iso(Date.parse(date) + n * D
 const span = (end: string, days: number): Window => ({ start: addDays(end, 1 - days), end })
 const before = (w: Window) => span(addDays(w.start, -1), (Date.parse(w.end) - Date.parse(w.start)) / DAY + 1)
 
-/** The last day Search Console has final data for: the day before its first incomplete day. */
+/** Search Console counts days in Pacific time, so "today" is the Pacific date. */
+export const pacificToday = (now = Date.now()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(now)
+
+/** The day before Google's first incomplete day. Without that metadata, today minus 3 is only an estimate. */
 export function lastCompleteDay(freshness: Response['body'] | undefined, today: string) {
   const first = freshness?.metadata?.firstIncompleteDate
-  return first ? addDays(first, -1) : addDays(today, -3)
+  return first ? { day: addDays(first, -1), confirmed: true } : { day: addDays(today, -3), confirmed: false }
 }
+
+/** The earliest date among the rows. Search Analytics sorts by clicks and breaks ties arbitrarily, so row order says nothing. */
+export const earliestDay = (rows: Row[]) =>
+  rows.map((r) => r.keys?.[0]).filter((k): k is string => !!k && /^\d{4}-\d{2}-\d{2}$/.test(k)).sort()[0]
 
 const body = (w: Window, extra: Body = {}): Body => ({ startDate: w.start, endDate: w.end, type: 'web', dataState: 'final', rowLimit: 250, ...extra })
 const pageFilter = (url: string) => ({ dimensionFilterGroups: [{ filters: [{ dimension: 'page', operator: 'equals', expression: url }] }] })
@@ -166,15 +173,15 @@ export function opportunities(pages: Row[], queries: Row[]) {
   return { pages: top(pages, 3), queries: top(queries, 5) }
 }
 
-export function render({ end, today, res, ledger }: { end: string; today: string; res: Responses; ledger: Experiment[] }) {
+export function render({ end, today, res, ledger, confirmed = true }: { end: string; today: string; res: Responses; ledger: Experiment[]; confirmed?: boolean }) {
   const w28 = span(end, 28), p28 = before(w28), w7 = span(end, 7), p7 = before(w7)
   const rows = (k: string) => { const r = res[k]; return ok(r) ? r.body.rows ?? [] : [] }
   const tot = (k: string): [Total | null, Response | undefined] => [total(res[k]), res[k]]
   // Summed over page rows, so not a site total: a page Google left out is missing from the sum.
   const aiTotal = (k: string): [Total | null, Response | undefined] => [rows(k).length ? sum(rows(k)) : null, res[k]]
-  const firstDay = rows('date.56')[0]?.keys?.[0]
+  const firstDay = earliestDay(rows('date.56'))
   const out = [`# Streetgram Search Console, week to ${end}`, '',
-    `Property ${PROPERTY}. Final data only; the last complete day is ${end} (run ${today}).`,
+    `Property ${PROPERTY}. Final data only; ${confirmed ? `the last complete day is ${end}, from Google's first incomplete day` : `the last complete day is estimated as ${end} (Pacific today minus 3), because Google gave no first incomplete day`} (run ${today} Pacific).`,
     'Rows Search Console leaves out (anonymised queries, days or pages it has no data for) are not zeros, and a change between periods is not a cause.', '']
   const errors = Object.entries(res).filter(([k, r]) => !k.startsWith('mcp.') && r && r.status !== 200).map(([, r]) => r!)
   if (errors.length) out.push('## Requests that failed', ...new Set(errors.map((e) => `- ${e.status}: ${e.body?.error?.message ?? JSON.stringify(e.body).slice(0, 200)}`)), '')
@@ -182,7 +189,8 @@ export function render({ end, today, res, ledger }: { end: string; today: string
   out.push('## All search (web)',
     compareLine(`28 days ${w28.start} to ${w28.end} vs ${p28.start} to ${p28.end}`, tot('total.28'), tot('total.prev28')),
     compareLine(`7 days ${w7.start} to ${w7.end} vs ${p7.start} to ${p7.end}`, tot('total.7'), tot('total.prev7')))
-  if (firstDay && firstDay > p28.start) out.push(`- The first day with any data is ${firstDay}, so the earlier period is partly from before the site showed in Search.`)
+  if (firstDay && firstDay > p28.start) out.push(`- The earliest day Search Console reported in ${p28.start} to ${end} is ${firstDay}. That is not proof of when the site was first indexed, and days with no rows are not zeros.`)
+  out.push('- Compare only the same-length windows above. Totals from reports with other windows are not evidence of growth.')
   out.push('', 'Top queries, last 28 days:', table(rows('query.28'), rows('query.prev28')),
     '', 'Top pages, last 28 days:', table(rows('page.28'), rows('page.prev28')), '')
 
@@ -225,19 +233,19 @@ if (import.meta.filename === process.argv[1]) {
   const arg = (k: string) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : undefined }
   const machine = arg('machine'), sa = arg('sa'), state = arg('state')
   if (!machine || !sa || !state) { console.error('usage: search-weekly.ts --machine <host> --sa <service-account> --state <dir> [--today YYYY-MM-DD] [--mcp-check]'); process.exit(2) }
-  const today = arg('today') ?? iso(Date.now())
+  const today = arg('today') ?? pacificToday()
   const fresh = fetchAll(machine, sa, { freshness: body(span(today, 10), { dimensions: ['date'], dataState: 'all' }) })
   const probe = fresh['*'] ?? fresh.freshness
   if (probe?.status !== 200) {
     console.log(`Search Console report skipped: ${probe ? `${probe.status} ${probe.body?.error?.message ?? JSON.stringify(probe.body)}` : `no answer from ${machine}`}`)
     process.exit(1)
   }
-  const end = lastCompleteDay(probe.body, today)
+  const { day: end, confirmed } = lastCompleteDay(probe.body, today)
   const ledger = readLedger(join(state, 'experiments.jsonl'))
   const res = fetchAll(machine, sa, requests(end, ledger, { mcp: process.argv.includes('--mcp-check') }))
-  const md = render({ end, today, res, ledger })
+  const md = render({ end, today, res, ledger, confirmed })
   mkdirSync(join(state, 'weekly'), { recursive: true })
-  writeFileSync(join(state, 'weekly', `${end}.json`), JSON.stringify({ end, today, res }, null, 1))
+  writeFileSync(join(state, 'weekly', `${end}.json`), JSON.stringify({ end, confirmed, today, res }, null, 1))
   writeFileSync(join(state, 'weekly', `${end}.md`), md)
   console.log(md)
 }
