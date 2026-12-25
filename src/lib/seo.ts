@@ -2,7 +2,7 @@ import type { JSX } from 'react'
 import { data } from '../data/episodes'
 import { coverPhoto, streetBySlug, streetName, streetStories, type Street } from '../data/streets'
 import { tokoh, type Tokoh } from '../data/tokoh'
-import { siteOrigin, youtubeChannel } from './site'
+import { siteOrigin } from './site'
 
 export const SITE_NAME = 'streetgram × Jalan Malaysia'
 const DEFAULT_IMAGE = '/img/yap-jalan.jpg'
@@ -79,7 +79,6 @@ const org = {
   name: 'Jalan Malaysia',
   url: absolute('/'),
   logo: absolute('/img/mark.png'),
-  sameAs: [youtubeChannel],
   publishingPrinciples: absolute('/tentang'),
 }
 

@@ -58,7 +58,6 @@ describe('street head', () => {
     expect(article.datePublished).toBe('2026-12-16')
     expect(article.dateModified >= '2026-12-25').toBe(true)
     expect(article.citation.map((c: { url: string }) => c.url)).toEqual(data.episodes.find((e) => e.id === 'chan')!.sources.map((s) => s.href))
-    expect(article.publisher.sameAs).toEqual(['https://www.youtube.com/@liongkhaijiet5014'])
     expect(crumbs.itemListElement.map((i: { item: string }) => i.item)).toEqual([
       'https://streetgram.liongkj.com/',
       'https://streetgram.liongkj.com/jalan',

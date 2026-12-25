@@ -686,7 +686,7 @@ export const data: GameData = {
 			video: "",
 			poster: "/img/reel-saloma.jpg",
 			clues: [
-				{ ms: "Nama sebenarnya Salmah binti Ismail, dan dia lahir di Singapura.", en: "Her real name was Salmah binti Ismail, and she was born in Singapore." },
+				{ ms: "Nama sebenarnya ialah Salmah binti Ismail, dan dia lahir di Singapura.", en: "Her real name was Salmah binti Ismail, and she was born in Singapore." },
 				{ ms: "Suaranya mula-mula ke udara di Radio Malaya, menggantikan penyanyi yang tidak datang.", en: "Her voice first went on air at Radio Malaya, in place of a singer who did not come." },
 				{ ms: "Pintasan Saloma menghubungkan Kampung Baru dengan Jalan Saloma, dekat KLCC.", en: "The Saloma Link bridge connects Kampung Baru with Jalan Saloma, near KLCC." },
 			],

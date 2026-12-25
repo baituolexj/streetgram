@@ -82,7 +82,7 @@ function Profile() {
           <div className="grid">
             {statuses.map((st) => (
               <Link key={st.id} to="/p/$id" params={{ id: st.id }} className="stc">
-                {st.caption}
+                {st.publishAt !== undefined && 'AI · '}{st.caption}
               </Link>
             ))}
           </div>

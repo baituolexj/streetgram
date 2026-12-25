@@ -137,7 +137,7 @@ export function StatusCard({ s, now }: { s: FeedStatus; now: number }) {
           <Link to="/tokoh/$profile" params={{ profile: t.uuid }} style={{ color: 'inherit', fontSize: 14 }}>
             <b>{t.handle}</b>
           </Link>{' '}
-          <span className="fic">{ui.t.fictionBadge}</span>
+          <span className="fic">{s.publishAt === undefined ? ui.t.fictionBadge : ui.t.aiFiction}</span>
           {s.publishAt !== undefined && <span className="note"> · {ageLabel(now, s.publishAt)}</span>}
           <br />
           <Place p={s} />
@@ -230,7 +230,7 @@ export function StoryRow({ active, statuses, now }: { active: TokohId[]; statuse
           kind: 'status' as const,
           t: id,
           id: s.id,
-          label: `${s.mood} · fiksyen`,
+          label: `${s.mood} · ${s.publishAt === undefined ? '' : 'AI · '}fiksyen`,
           big: s.caption,
           fact: s.fact?.text,
           ago: s.publishAt === undefined ? undefined : ageLabel(now, s.publishAt),
