@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman' | 'ajibah'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -275,6 +275,25 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [23, '😴 Tidur', false],
     ],
   },
+  ajibah: {
+    id: 'ajibah',
+    uuid: '2b265ac2-6955-4569-935e-22c5a4f1ba1d' as TokohUuid,
+    handle: 'ajibahabol',
+    name: 'Ajibah Abol',
+    avatar: '/img/av-ajibah.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Cikgu tadika di bawah rumah',
+    street: 'jalan-datuk-ajibah-abol',
+    reel: { poster: '/img/reel-ajibah.jpg', youtube: 'https://www.youtube.com/shorts/3X8pjp73ALQ' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [7, '🧸 Di tadika', true],
+      [12, '☕ Rehat', true],
+      [14, '✏️ Kelas petang', true],
+      [17, '🚶 Jalan-jalan di bandar', true],
+      [21, '😴 Tidur', false],
+    ],
+  },
 }
 
 export const tokohList = Object.values(tokoh)
@@ -348,9 +367,26 @@ const munshi = ep('munshi')
 const adnan = ep('adnan')
 const wu = ep('wu')
 const sambanthan = ep('sambanthan')
+const ajibah = ep('ajibah')
 
 // Newest first.
 export const posts: Post[] = [
+  {
+    id: 'ajibah-tadika',
+    tokoh: 'ajibah',
+    kind: 'status',
+    mood: '🧸 Di tadika',
+    caption: 'Pagi ni seorang murid datang tanpa kasut, seorang lagi bawa dua pasang. Selesai masalah sebelum kelas mula.',
+    fact: { text: ajibah.clues[0].ms, source: 0 },
+  },
+  {
+    id: 'ajibah-kelas',
+    tokoh: 'ajibah',
+    kind: 'status',
+    mood: '✏️ Kelas petang',
+    caption: 'Mak cik di barisan depan dah boleh baca namanya sendiri. Lepas tu dia terus ajar jiran sebelah. Saya duduk dan dengar saja.',
+    fact: { text: ajibah.clues[1].ms, source: 0 },
+  },
   {
     id: 'loke-kedai',
     tokoh: 'loke',

@@ -127,4 +127,11 @@ export const faq: Record<TokohId, Question[]> = {
     clue(0, 'Sudirman menyanyi dalam bahasa apa?', 'Which languages did Sudirman sing in?'),
     year('1989', 'Apakah anugerah yang dimenangi Sudirman di London?', 'Which award did Sudirman win in London?'),
   ]),
+  ajibah: questions('ajibah', ({ clue, year }) => [
+    clue(2, 'Di mana Jalan Datuk Ajibah Abol?', 'Where is Jalan Datuk Ajibah Abol?'),
+    clue(0, 'Bila Ajibah Abol membuka tadika?', 'When did Ajibah Abol open her kindergarten?'),
+    clue(1, 'Untuk siapa kelas Ajibah Abol?', 'Who were Ajibah Abol’s classes for?'),
+    year('1947', 'Kenapa Ajibah Abol meletak jawatan sebagai guru?', 'Why did Ajibah Abol resign as a teacher?'),
+    year('1969', 'Siapa menteri wanita pertama Sarawak?', 'Who was Sarawak’s first woman minister?'),
+  ]),
 }

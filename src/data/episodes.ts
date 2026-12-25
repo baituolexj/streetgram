@@ -58,6 +58,7 @@ export const data: GameData = {
 		saloma: { name: "Jalan Saloma", plate: "SALOMA" },
 		sudirman: { name: "Jalan Sudirman", plate: "SUDIRMAN" },
 		loke: { name: "Jalan Chow Kit", plate: "CHOW KIT" },
+		ajibah: { name: "Jalan Datuk Ajibah Abol", plate: "DATUK AJIBAH ABOL" },
 		sambanthan: { name: "Jalan Tun Sambanthan", plate: "TUN SAMBANTHAN" },
 		hslee: { name: "Jalan Tun H. S. Lee", plate: "TUN H. S. LEE" },
 		tcl: { name: "Jalan Tun Tan Cheng Lock", plate: "TUN TAN CHENG LOCK" },
@@ -844,6 +845,59 @@ export const data: GameData = {
 					label: same("Majlis Perbandaran Temerloh · Terminal Utama Jalan Sudirman"),
 					site: "mpt.gov.my",
 					href: "https://www.mpt.gov.my/ms/perniagaan/tender-sebutharga/sebutharga/menaiktaraf-tandas-awam-terminal-utama-jalan-sudirman",
+				},
+			],
+		},
+		{
+			id: "ajibah",
+			published: "2026-12-25",
+			hash: "ajibah",
+			answer: "ajibah",
+			person: "Ajibah Abol",
+			video: "",
+			poster: "/img/reel-ajibah.jpg",
+			clues: [
+				{ ms: "Pada 1950-an, dia membuka tadika percuma di bawah rumahnya di Kampung Masjid, Kuching.", en: "In the 1950s she opened a free kindergarten under her house in Kampung Masjid, Kuching." },
+				{ ms: "Dia turut membuka kelas untuk orang dewasa yang belum boleh membaca.", en: "She also ran classes for adults who could not yet read." },
+				{ ms: "Dia guru dari Kuching, dan sebatang jalan di sana dinamakan sempena namanya.", en: "She was a teacher from Kuching, and a road there is named after her." },
+			],
+			contribution: {
+				title: { ms: "Tadika di bawah rumah, tanpa bayaran.", en: "A kindergarten under the house, free of charge." },
+				body: {
+					ms: "Penduduk kampung mengenali Ajibah sebagai Cikgu Patung. Tadikanya serba kekurangan, tetapi ramai ibu bapa menghantar anak mereka. Dia mahu kanak-kanak kampung lebih bersedia sebelum masuk sekolah rendah.",
+					en: "Villagers knew Ajibah as Cikgu Patung. Her kindergarten was short of everything, but many parents sent their children. She wanted village children to be better prepared before they started primary school.",
+				},
+				also: {
+					ms: "Tadika dibuka pada waktu pagi, dan kelas untuk penduduk kampung diadakan pada waktu petang. Selepas menjadi menteri pun, dia masih membuka tadika itu.",
+					en: "The kindergarten opened in the morning, and classes for the villagers were held in the afternoon. Even after she became a minister, she kept the kindergarten open.",
+				},
+			},
+			timeline: [
+				{ year: "1947", ms: "Dia meletak jawatan sebagai guru pada 1947 kerana membantah penyerahan Sarawak kepada Britain.", en: "She resigned as a teacher in 1947 in protest at the cession of Sarawak to Britain." },
+				{ year: "1969", ms: "Dia menang dalam pilihan raya negeri pada 1969, dan kemudian menjadi menteri wanita pertama Sarawak.", en: "She won a seat in the 1969 state election, and later became Sarawak’s first woman minister." },
+				{ year: "1974", ms: "Dia menang sekali lagi dalam pilihan raya negeri pada 1974.", en: "She won again in the 1974 state election." },
+				{ year: "1976", ms: "Dia meninggal dunia pada 15 Julai 1976.", en: "She died on 15 July 1976." },
+			],
+			sources: [
+				{
+					label: same("Jebat, Universiti Kebangsaan Malaysia · Jilid 51(4), ms. 410–411 (2024)"),
+					site: "ejournal.ukm.my",
+					href: "https://ejournal.ukm.my/jebat/article/download/82378/16888",
+				},
+				{
+					label: same("The Borneo Post · Beating social taboos to pursue change (2021)"),
+					site: "theborneopost.com",
+					href: "https://www.theborneopost.com/2021/10/24/beating-social-taboos-to-pursue-change/",
+				},
+				{
+					label: same("DayakDaily · Remembering two Sarawakian icons on Int’l Women’s Day (2023)"),
+					site: "dayakdaily.com",
+					href: "https://dayakdaily.com/remembering-two-sarawakian-icons-on-intl-womens-day-barbara-mendu-bay-and-ajibah-abol",
+				},
+				{
+					label: same("Utusan Sarawak · Wanita besi bakar semangat antipenyerahan di Sarawak (2025)"),
+					site: "utusansarawak.com.my",
+					href: "https://utusansarawak.com.my/wanita-besi-bakar-semangat-antipenyerahan-di-sarawak/",
 				},
 			],
 		},
