@@ -1,0 +1,72 @@
+import { describe, expect, it } from 'vitest'
+import { lastCompleteDay, noise, render, requests } from '../.agents/skills/streetgram-daily/scripts/search-weekly.ts'
+
+const ok = (rows?: Row[]) => ({ status: 200, body: rows ? { rows } : {} })
+type Row = { keys?: string[]; clicks: number; impressions: number; ctr: number; position?: number }
+const row = (key: string, impressions: number, clicks = 0, position = 10) => ({ keys: [key], impressions, clicks, ctr: impressions ? clicks / impressions : 0, position })
+
+describe('weekly Search Console report', () => {
+  it('ends on the last day Search Console calls complete, or three days back when it does not say', () => {
+    expect(lastCompleteDay({ metadata: { firstIncompleteDate: '2026-12-23' } }, '2026-12-28')).toBe('2026-12-22')
+    expect(lastCompleteDay({}, '2026-12-28')).toBe('2026-12-25')
+  })
+
+  it('compares back-to-back periods and asks the AI scope only for what it has', () => {
+    const r = requests('2026-12-27')
+    expect([r['total.28'].startDate, r['total.28'].endDate, r['total.prev28'].startDate, r['total.prev28'].endDate])
+      .toEqual(['2026-11-30', '2026-12-27', '2026-11-02', '2026-11-29'])
+    expect([r['total.7'].startDate, r['total.prev7'].endDate]).toEqual(['2026-12-21', '2026-12-20'])
+    const ai = Object.entries(r).filter(([k]) => k.startsWith('ai.'))
+    expect(ai).toHaveLength(6)
+    for (const [, b] of ai) {
+      expect(b.scope).toBe('generativeAi')
+      expect(b.dimensions).not.toContain('query')
+    }
+    for (const [k, b] of Object.entries(r)) if (!k.startsWith('ai.')) expect(b).not.toHaveProperty('scope')
+  })
+
+  it('asks for an experiment follow-up only once its 28 days are complete', () => {
+    const e = { id: 'e1', url: 'https://streetgram.liongkj.com/jalan/x', change: 'c', served: '2026-12-01' }
+    expect('exp.e1.follow' in requests('2026-12-28', [e])).toBe(false)
+    expect(requests('2026-12-29', [e])['exp.e1.follow']).toMatchObject({ startDate: '2026-12-02', endDate: '2026-12-29' })
+    expect(requests('2026-12-29', [e])['exp.e1.baseline']).toMatchObject({ startDate: '2026-11-03', endDate: '2026-11-30' })
+    expect('exp.e1.baseline' in requests('2026-12-29', [{ ...e, served: null }])).toBe(false)
+  })
+
+  it('calls a difference within two standard deviations noise', () => {
+    expect(noise(8, 4)).toBe(true)
+    expect(noise(60, 20)).toBe(false)
+  })
+
+  it('reports failures, keeps AI apart from all search, and never turns missing rows into zeros', () => {
+    const res = {
+      'total.28': ok([{ clicks: 0, impressions: 24, ctr: 0, position: 14 }]),
+      'total.prev28': ok(),
+      'page.28': ok([row('https://streetgram.liongkj.com/jalan/jalan-tun-razak', 8, 0, 13.2)]),
+      'query.28': ok([row('jalan tun razak kl', 2, 0, 8)]),
+      'ai.page.28': { status: 403, body: { error: { message: 'User does not have sufficient permission' } } },
+    }
+    const md = render({ end: '2026-12-23', today: '2026-12-28', res, ledger: [{ id: 'e1', url: 'u', change: 'c', served: null }] })
+    expect(md).toContain('403: User does not have sufficient permission')
+    expect(md).toContain('24 impressions')
+    expect(md).toMatch(/## Search generative AI features \(separate/)
+    expect(md).toContain('- 28 days, sum of page rows: request failed')
+    expect(md).toMatch(/24 impressions.*Earlier period: no rows returned, so no comparison/)
+    expect(md).toContain('jalan tun razak kl')
+    expect(md).toContain('https://streetgram.liongkj.com/jalan/jalan-tun-razak: 8 impr')
+    expect(md).toContain('Not served yet')
+    expect(md).toContain('not zeros')
+    expect(md).not.toContain('no row in the earlier period')
+  })
+
+  it('compares rows only when the earlier period returned some', () => {
+    const res = {
+      'page.28': ok([row('/a', 1, 0, 5), row('/b', 9, 0, 5)]),
+      'page.prev28': ok([row('/b', 3, 0, 6)]),
+    }
+    const md = render({ end: '2026-12-23', today: '2026-12-28', res, ledger: [] })
+    expect(md.indexOf('/b: 9 impr')).toBeLessThan(md.indexOf('/a: 1 impr'))
+    expect(md).toContain('/a: 1 impr (no row in the earlier period)')
+    expect(md).toContain('/b: 9 impr (+6, within noise)')
+  })
+})

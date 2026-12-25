@@ -9,7 +9,7 @@ One Jalan Malaysia Short comes out each evening. This run makes the site match t
 
 The NPCs write their own posts on Cloudflare. Never write statuses, comments or likes for them here.
 
-The person who scheduled the run gives four things in the prompt: where episode materials are, the machine with the signed-in browser, the path of the indexing log, and what you may merge. Without merge authority, stop at an open PR.
+The person who scheduled the run gives five things in the prompt: where episode materials are, the machine with the signed-in browser, the path of the indexing log, the Search Console service account, and what you may merge. The indexing log's folder is the state folder: the weekly reports and the experiment ledger live there, never in the repo. Without merge authority, stop at an open PR.
 
 ## 1. Catch up
 
@@ -91,8 +91,19 @@ Work from the status output, after the deploy.
 
 No browser window on that machine, or no access to the property, means skip the two Google steps and say so. They wait for the next run. Do not sign in, import cookies or change account settings.
 
-Do not rewrite titles or descriptions that have no problem. Search needs weeks to show an effect, and changes on top of each other hide it. On Mondays, compare the last 28 days in Search Console with the 28 before, if you have access. Propose at most one change, and only from a query with real impressions.
+Do not rewrite titles or descriptions that have no problem. Search needs weeks to show an effect, and changes on top of each other hide it. Changes chosen from search data go through the Monday report, not here.
 
-## 4. Report
+## 4. Monday report
+
+Only on Mondays, Kuala Lumpur time. It reads data and writes files in the state folder. It never merges, deploys or requests indexing.
+
+1. `node .agents/skills/streetgram-daily/scripts/search-weekly.ts --machine <browser host> --sa <service account> --state <state folder>`. It mints a one-hour read-only token on that machine through gcloud impersonation (no key file), asks the Search Console API for the last complete 28 and 7 days against the periods before, with the generative AI scope kept apart, and writes `weekly/<last day>.md` and `.json`. Exit 1 with "report skipped" means no access: say so in the report and go on.
+2. From the Gumroad tools, for the same 28 days: `get_analytics` by referrer and by product, and `get_sales_totals`. Append the totals to the weekly `.md`: views from streetgram, views per comic, sales and revenue. A view from streetgram is a landed visit, not a click on the site, and neither is a sale. No customer names or emails.
+3. The ledger is `experiments.jsonl` in the state folder, one JSON object per line: `id`, `date`, `url` (canonical), `change`, `pr`, `served` (null until live), `receipt`, `status`, `baseline`. For each open entry whose PR is merged, fetch the live URL; when the change shows, set `served` to that day and `receipt` to the merge commit and what you saw. The script adds the follow-up once 28 final days have passed. Close an entry after its follow-up with a sentence that compares, never a cause.
+4. At most three open experiments at once, each on one canonical page or one link, chosen from pages with real impressions or real Gumroad views. Each is a draft PR (`gh pr create --draft`) for the owner. Never merge one, never change facts or copy without the owner, and never apply one change to many pages at once.
+
+Tell the owner only what changed their picture: a follow-up that is due, a candidate worth a draft PR, or a blocker. Missing rows, unindexed pages or tiny counts are not zeros and are not a reason.
+
+## 5. Report
 
 A few plain sentences: who went live, with links to the street page and profile. Add the NPC score in one line, with the reasons if it is a "no". Then only what needs the owner: a failed check, a skipped step and why. If nothing was new and nothing was wrong, one line says so.
