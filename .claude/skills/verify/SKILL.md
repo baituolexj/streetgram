@@ -117,4 +117,5 @@ To delete old evidence, remove `~/.cache/streetgram-verify/evidence/<RUN_ID>` by
 - `journeys/tokoh-profiles.mjs` checks UUID links from the feed and street page, handle bookmarks, saved follows and the Following tab.
 - `journeys/tokoh-quiz.mjs` plays a profile quiz with a wrong pick, checks the collected plates after a reload, the daily quiz and the story row, at 390, 360 and 1280 px.
 - `journeys/tokoh-uuid-migration.sh`: the slug-to-UUID tokoh upgrade from old code to this checkout. Run it directly. It takes about three minutes, because it waits for a legacy agent's alarm.
+- `journeys/mamak-worlds.mjs` checks the row of scenes on `/mamak` at 1280, 390 and 360 px with a mocked clock (morning, midday, evening, late): who is in which scene, buttons on painted faces, tabs, keyboard, swipe, a walk to the mamak, held control, meetings and reduced motion.
 - `vite.verify.config.ts`: keep its plugin list in step with `/vite.config.ts`. If they drift, the verified app is not the real one.

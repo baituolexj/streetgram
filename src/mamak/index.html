@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fdf8e8">
   __HEAD__
   <link rel="icon" href="/img/mark.png">
-  <link rel="stylesheet" href="/mamak-v1/app.css?v=2">
+  <link rel="stylesheet" href="/mamak-v1/app.css?v=3">
 </head>
 <body>
 <a class="skip" href="/">Kembali ke Streetgram</a>
@@ -27,10 +27,51 @@
     </div>
     <div class="layout">
       <div class="venue">
-        <div class="scene-shell">
-          <canvas width="288" height="272" role="img" aria-label="Mamak Hujan. Pilih watak atau buka Cari tokoh."></canvas>
-          <div class="sign" aria-hidden="true">MAMAK HUJAN</div>
-          <div id="hits"></div>
+        <div id="places" role="group" aria-label="Pilih tempat">
+          <button data-scene="studio" aria-pressed="false"><b></b>Studio</button>
+          <button data-scene="kebun" aria-pressed="false"><b></b>Kebun</button>
+          <button data-scene="tapak" aria-pressed="false"><b></b>Tapak</button>
+          <button data-scene="mamak" aria-pressed="true"><b></b>Mamak</button>
+          <button data-scene="pustaka" aria-pressed="false"><b></b>Pejabat</button>
+          <button data-scene="pekan" aria-pressed="false"><b></b>Pekan</button>
+          <button data-scene="klinik" aria-pressed="false"><b></b>Klinik</button>
+        </div>
+        <div id="street" role="group" aria-label="Deretan tempat">
+          <div class="stage" data-scene="studio" role="group" aria-label="Studio">
+            <canvas width="160" height="272" aria-hidden="true"></canvas>
+            <div class="sign" aria-hidden="true">STUDIO</div>
+            <div class="hits"></div>
+          </div>
+          <div class="stage" data-scene="kebun" role="group" aria-label="Kebun &amp; Padang">
+            <canvas width="160" height="272" aria-hidden="true"></canvas>
+            <div class="sign" aria-hidden="true">KEBUN &amp; PADANG</div>
+            <div class="hits"></div>
+          </div>
+          <div class="stage" data-scene="tapak" role="group" aria-label="Tapak Kerja">
+            <canvas width="160" height="272" aria-hidden="true"></canvas>
+            <div class="sign" aria-hidden="true">TAPAK KERJA</div>
+            <div class="hits"></div>
+          </div>
+          <div class="stage" data-scene="mamak" role="group" aria-label="Mamak Hujan">
+            <canvas width="288" height="272" aria-hidden="true"></canvas>
+            <div class="sign" aria-hidden="true">MAMAK HUJAN</div>
+            <div class="hits"></div>
+          </div>
+          <div class="stage" data-scene="pustaka" role="group" aria-label="Pejabat &amp; Pustaka">
+            <canvas width="160" height="272" aria-hidden="true"></canvas>
+            <div class="sign" aria-hidden="true">PEJABAT &amp; PUSTAKA</div>
+            <div class="hits"></div>
+          </div>
+          <div class="stage" data-scene="pekan" role="group" aria-label="Pekan">
+            <canvas width="160" height="272" aria-hidden="true"></canvas>
+            <div class="sign" aria-hidden="true">PEKAN</div>
+            <div class="hits"></div>
+          </div>
+          <div class="stage" data-scene="klinik" role="group" aria-label="Klinik">
+            <canvas width="160" height="272" aria-hidden="true"></canvas>
+            <div class="sign" aria-hidden="true">KLINIK</div>
+            <div class="hits"></div>
+          </div>
         </div>
         <div class="time-switch" role="group" aria-label="Waktu kedai">
           <button data-mode="live" aria-pressed="true">Sekarang</button>
@@ -60,7 +101,7 @@
         </section>
         <details>
           <summary>Tentang simulasi fiksyen ini</summary>
-          <p>Watak mengikut rutin Streetgram. Kehadiran dan perbualan di kedai ialah rekaan. Buku pertemuan disimpan dalam pelayar sahaja.</p>
+          <p>Watak mengikut rutin Streetgram. Yang tak lepak di mamak ada di tempat masing-masing. Yang dah balik rumah tak nampak di sini. Semua tempat, kehadiran dan perbualan ialah rekaan. Buku pertemuan disimpan dalam pelayar sahaja.</p>
           <p>“Sekarang” ikut waktu Kuala Lumpur. Dalam pratonton pagi dan lepas kerja, masa bergerak lebih pantas.</p>
         </details>
       </div>
@@ -80,7 +121,8 @@
   </section>
 </dialog>
 <script type="application/json" id="mamak-roster">__MAMAK_ROSTER__</script>
-<script src="/mamak-v1/world.js"></script>
-<script src="/mamak-v1/app.js?v=2"></script>
+<script src="/mamak-v1/world.js?v=3"></script>
+<script src="/mamak-v1/scenes.js?v=3"></script>
+<script src="/mamak-v1/app.js?v=3"></script>
 </body>
 </html>
