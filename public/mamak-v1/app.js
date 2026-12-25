@@ -109,6 +109,7 @@ function updateLounge(){
  const group=$('#guests');
  if(mark!==guestMark){
   guestMark=mark;
+  const focused=group.contains(document.activeElement)?document.activeElement.dataset.id:null;
   group.replaceChildren();
   for(const id of ids){
    const b=el('button');
@@ -119,7 +120,9 @@ function updateLounge(){
    b.append(portrait(id));
    b.onclick=()=>pick(id);
    group.append(b);
+   if(id===focused)b.focus({preventScroll:true});
   }
+  if(focused&&!ids.includes(focused))$('#roster-open').focus({preventScroll:true});
  }
  for(const b of group.children)b.setAttribute('aria-pressed',String(picked===b.dataset.id));
  $('.side').dataset.open=picked?'person':chosen?'place':'';
@@ -144,7 +147,7 @@ function updateLounge(){
 $('#preview').onclick=()=>$('[data-mode=night]').click();
 const glide=()=>reduce.matches?'instant':'smooth';
 function choose(id){
- chosen=id===chosen?null:id||null;picked=null;refresh();
+ chosen=id===chosen?null:id||null;picked=held=null;reconcile();
  if(chosen)signs.get(chosen).scrollIntoView({block:'nearest',behavior:glide()});
 }
 $('#everyone').onclick=()=>{choose(null);$('#roster-open').focus({preventScroll:true})};
@@ -269,6 +272,7 @@ function updatePanel(){
  if(next===panelMark)return;panelMark=next;
  $('#person-name').textContent=actor.name;
  $('#where').textContent=taskLine(row);
+ if(!isOut(row)&&document.activeElement===$('#take'))$('#person-name').focus({preventScroll:true});
  $('#take').hidden=!isOut(row);$('#take').textContent=held===picked?'Lepas kawalan':'Kawal watak';
  $('#manual').hidden=held!==picked;
  $('#take').setAttribute('aria-pressed',String(held===picked));

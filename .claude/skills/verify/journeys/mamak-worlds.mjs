@@ -227,19 +227,44 @@ for (const [size, width, height] of [['short desktop', 1280, 700], ['phone', 390
   const page = await open(390, 844, '17:50')
   const leaver = await page.evaluate(() => {
     const m = Mamak, cast = JSON.parse(document.querySelector('#mamak-roster').textContent), now = m.minuteAt(Date.now())
-    for (let t = now + 1; ; t++) for (const row of m.plan(cast, t)) if (row.status === 'Di rumah' && m.plan(cast, now).find((r) => r.id === row.id).status !== 'Di rumah') return { name: cast.find((a) => a.id === row.id).name, wait: t - now }
+    for (let t = now + 1; ; t++) for (const row of m.plan(cast, t)) if (row.status === 'Di rumah' && m.plan(cast, now).find((r) => r.id === row.id).status !== 'Di rumah') {
+      const nameOf = (r) => cast.find((a) => a.id === r.id).name
+      return { name: nameOf(row), stays: nameOf(m.plan(cast, t).find((r) => r.status !== 'Di rumah')), wait: t - now }
+    }
   })
   const at = await sprite(page, leaver.name)
   await tap(page, at.x, at.y)
   await page.getByRole('button', { name: 'Kawal watak' }).click()
   await tap(page, 11 * 16, 16 * 16)
   await settle(page, leaver.name)
+  await page.locator('#take').focus()
   await page.clock.fastForward(leaver.wait * 60000)
   await page.waitForTimeout(600)
   check('control: when it is time to go home they are let go', await page.locator('#where').textContent() === 'Di rumah' && await page.locator('#take').isHidden(), leaver.name)
+  check('keyboard: focus moves to their name when the button goes', await page.evaluate(() => document.activeElement.id) === 'person-name')
   await page.waitForTimeout(9000)
   const drawn = await page.evaluate(() => window.frames_.painted.map((p) => p.id))
   check('home: they walk off the edge and are gone', !(await sprite(page, leaver.name)) && drawn.length === (await people(page)).filter((r) => r.status !== 'Di rumah').length, `${drawn.length} still painted`)
+  for (const [name, expected] of [[leaver.stays, leaver.stays], [leaver.name, 'roster-open']]) {
+    const list = await open(1280, 900, '17:50')
+    await list.locator(`.guest[title="${name}"]`).focus()
+    await list.clock.fastForward(leaver.wait * 60000)
+    await list.waitForTimeout(600)
+    const at = await list.evaluate(() => document.activeElement.title || document.activeElement.id)
+    check('keyboard: focus survives a change in the list of people', at === expected, `${name} > ${at || 'page'}`)
+  }
+}
+
+{
+  const page = await open(1280, 900, '10:20')
+  const all = await people(page), other = all.find((r) => r.scene === 'studio' || r.scene === 'tapak')
+  await sign(page, 'pustaka').click()
+  await page.locator('.guest').first().click()
+  await page.getByRole('button', { name: 'Kawal watak' }).click()
+  await page.getByRole('button', { name: 'Tunjuk semua tempat' }).click()
+  const at = await sprite(page, other.name)
+  await tap(page, at.x, at.y)
+  check('control: showing every place lets go, so a tap picks someone again', await page.locator('#person-panel').isVisible() && await card(page) === other.name, other.name)
 }
 
 {
