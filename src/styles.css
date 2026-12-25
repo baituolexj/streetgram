@@ -275,6 +275,7 @@ body:has(.reel-viewer[open]){overflow:hidden}
 /* Shop and Reels */
 .shopbtn,.shorts-link{text-decoration:none}
 .reels-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.follow-links{display:flex;flex-wrap:wrap;gap:0 16px}
 .shorts-link{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:650;min-height:44px}
 .shorts-link span{border-radius:5px;background:#c51911;color:white;padding:2px 7px;font-size:11px}
 .shorts-link:hover{text-decoration:underline}

@@ -2,7 +2,7 @@ import type { JSX } from 'react'
 import { data } from '../data/episodes'
 import { coverPhoto, streetBySlug, streetName, streetStories, type Street } from '../data/streets'
 import { tokoh, type Tokoh } from '../data/tokoh'
-import { siteOrigin } from './site'
+import { instagramProfile, siteOrigin, youtubeChannel } from './site'
 
 export const SITE_NAME = 'streetgram × Jalan Malaysia'
 const DEFAULT_IMAGE = '/img/yap-jalan.jpg'
@@ -80,6 +80,7 @@ const org = {
   url: absolute('/'),
   logo: absolute('/img/mark.png'),
   publishingPrinciples: absolute('/tentang'),
+  sameAs: [youtubeChannel, instagramProfile],
 }
 
 function breadcrumbs(trail: Array<[string, string]>): JsonLd {
