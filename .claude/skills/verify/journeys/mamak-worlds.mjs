@@ -100,7 +100,7 @@ for (const [size, width, height] of [['desktop', 1280, 900], ['phone', 390, 844]
   await page.waitForTimeout(500)
   check(`${size}: tapping someone at work opens their card`, await page.getByRole('heading', { name: worker.name }).isVisible())
   const where = await page.locator('#where').textContent()
-  check(`${size}: the card says what they are doing`, /^Sedang bekerja · \p{L}/u.test(where) || where.startsWith('Rehat di '), where)
+  check(`${size}: the card says what they are doing`, /^Sedang bekerja · \p{L}/u.test(where) || where.startsWith('Rehat sekejap di '), where)
   check(`${size}: the card links to the profile`, /^\/tokoh\/.+/.test(await page.getByRole('link', { name: 'Lihat profil' }).getAttribute('href')))
   check(`${size}: only someone at the mamak can be controlled`, await page.locator('#take').isHidden())
   await shot(page, `${size.replace(' ', '-')}-card`)
@@ -183,6 +183,11 @@ for (const [size, width, height] of [['desktop', 1280, 900], ['phone', 390, 844]
   await page.waitForTimeout(500)
   const to = await x()
   check('control: an arrow key walks a held person', to === from + 16, `${from} to ${to}`)
+  await tab(page, 'studio').click()
+  await page.waitForTimeout(650)
+  await page.keyboard.press('ArrowUp')
+  await page.waitForTimeout(650)
+  check('control: an arrow key brings a held person back into view', await centred(page, 'mamak') && await x() === from)
   await page.getByRole('button', { name: 'Lepas kawalan' }).click()
   await page.getByRole('button', { name: 'Tutup panel watak' }).click()
   await page.locator('#latest').click()
@@ -191,7 +196,11 @@ for (const [size, width, height] of [['desktop', 1280, 900], ['phone', 390, 844]
   check('meeting: it is labelled as scripted', await page.getByText('Tanya Tokoh · Demo berskrip').isVisible())
   await page.getByRole('button', { name: 'Tutup pertemuan' }).click()
   for (const [name, clock] of [['Pagi', '08:05'], ['Lepas kerja', '18:42']]) {
+    await tab(page, 'studio').click()
+    await page.waitForTimeout(650)
     await page.getByRole('button', { name, exact: true }).click()
+    await page.waitForTimeout(650)
+    check(`preview: ${name} shows the mamak`, await centred(page, 'mamak'))
     check(`preview: ${name} starts at ${clock}`, (await page.locator('#clock').textContent()).startsWith(clock))
   }
 }
@@ -205,6 +214,11 @@ for (const [size, width, height] of [['desktop', 1280, 900], ['phone', 390, 844]
   await tab(page, 'klinik').click()
   await page.waitForTimeout(60)
   check('reduced motion: tabs jump instead of gliding', await centred(page, 'klinik'))
+}
+
+{
+  const page = await open(390, 844, '23:30')
+  check('screen reader: the row of places has a name', await page.getByRole('group', { name: 'Deretan tempat' }).isVisible())
 }
 
 check('no console errors or warnings', problems.length === 0, problems.slice(0, 5).join(' | '))

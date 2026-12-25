@@ -25,7 +25,7 @@ let panelMark='',rosterMark='',guestMark='';
 function placeLine(row){
  if(row.status===Travel)return 'Dalam perjalanan ke mamak';
  if(!row.scene||row.status===In)return row.status;
- return (Break.test(row.routine)?'Rehat di ':row.status===OT?'Masih OT di ':'Di ')+stageOf.get(row.scene).name;
+ return (Break.test(row.routine)?'Rehat sekejap di ':row.status===OT?'Masih OT di ':'Di ')+stageOf.get(row.scene).name;
 }
 const taskLine=row=>row.scene&&row.status!==In&&row.status!==Travel&&placeOf(row.routine)?row.status+' · '+label(row.routine):placeLine(row);
 function mark() {
@@ -290,7 +290,7 @@ $('#ask').onclick=()=>{const {e,who}=detailFocus,t=topics[e.topic];$('#tanya').h
 $('#question').onclick=()=>{$('#answer').textContent=by.get(detailFocus.who).name+': '+topics[detailFocus.e.topic][4]};
 $('#roster-open').onclick=()=>{rosterMark='';roster.showModal();updateRoster()};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.close).close());
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>enter(b.dataset.mode));
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{enter(b.dataset.mode);goTo(mamak)});
 $('#hide-person').onclick=dismissPanel;
 $('#take').onclick=()=>{
  if(!picked||!agents.has(picked)||agents.get(picked).leaving)return;
@@ -308,6 +308,7 @@ const keys={ArrowUp:[0,-1],ArrowRight:[1,0],ArrowDown:[0,1],ArrowLeft:[-1,0]};
 window.addEventListener('keydown',e=>{
  if(!held||!keys[e.key]||roster.open||meeting.open)return;
  e.preventDefault();const a=agents.get(held);if(!a)return;
+ if(current!==mamak)goTo(mamak);
  const base=a.step?.to||a.at, p=base.map((v,i)=>v+keys[e.key][i]);if(walkable('mamak',...p))heldTarget=p;
 });
 for(const sheet of [roster,meeting]){
