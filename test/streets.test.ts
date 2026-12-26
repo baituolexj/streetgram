@@ -47,3 +47,15 @@ describe.each(streets.filter(s => !s.soon))('$slug', s => {
     expect(entry).toContain(old.licenceUrl.split('#')[0])
   })
 })
+
+it('a street page shows its real former name under "Nama dahulu"', () => {
+  const shown = Object.fromEntries(
+    streets.flatMap((s) => (s.oldName && s.tokoh ? [[s.slug, streetStories[s.tokoh].title]] : [])),
+  )
+  expect(shown).toEqual({
+    'jalan-p-ramlee': 'Jalan Parry',
+    'jalan-tun-razak': 'Jalan Pekeliling',
+    'jalan-tun-sambanthan': 'Jalan Brickfields',
+    'jalan-leftenan-adnan': 'Locke Road',
+  })
+})
