@@ -14,7 +14,7 @@ export function ReelPoster({ person, layout }: { person: Tokoh; layout: 'feed' |
   if (!person.reel.file) {
     const inner = (
       <>
-        <img src={person.reel.poster} alt="" />
+        <img src={person.reel.poster} alt="" loading={layout === 'grid' ? 'lazy' : undefined} />
         {layout === 'feed' && <span className="ai">{lang === 'ms' ? 'Dramatisasi' : 'Dramatization'} · AI</span>}
         <span className="reel-label">
           {layout === 'gallery' && <strong>{person.name}</strong>}
@@ -33,7 +33,7 @@ export function ReelPoster({ person, layout }: { person: Tokoh; layout: 'feed' |
   return (
     <>
       <button className={className} onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label={`${t.playReel} — ${person.name}`}>
-        <img src={person.reel.poster} alt="" />
+        <img src={person.reel.poster} alt="" loading={layout === 'grid' ? 'lazy' : undefined} />
         {layout === 'feed' && <span className="ai">{lang === 'ms' ? 'Dramatisasi' : 'Dramatization'} · AI</span>}
         <span className="play" aria-hidden="true"><span>▶</span></span>
         <span className="reel-label">

@@ -23,6 +23,8 @@ import { Route as ApiReelsRouteImport } from './routes/api/reels'
 import { Route as ApiTanyaRouteImport } from './routes/api/tanya'
 import { Route as ApiUploadsRouteImport } from './routes/api/uploads'
 import { Route as ApiVideoRouteImport } from './routes/api/video'
+import { Route as EnIndexRouteImport } from './routes/en.index'
+import { Route as EnTentangRouteImport } from './routes/en.tentang'
 import { Route as JalanIndexRouteImport } from './routes/jalan.index'
 import { Route as JalanSlugRouteImport } from './routes/jalan.$slug'
 import { Route as PIdRouteImport } from './routes/p.$id'
@@ -34,6 +36,8 @@ import { Route as ApiAdminNpcPauseRouteImport } from './routes/api/admin.npc-pau
 import { Route as ApiAdminNpcWakeRouteImport } from './routes/api/admin.npc-wake'
 import { Route as ApiAdminSyncReelsRouteImport } from './routes/api/admin.sync-reels'
 import { Route as ApiAdminUploadsRouteImport } from './routes/api/admin.uploads'
+import { Route as EnJalanIndexRouteImport } from './routes/en.jalan.index'
+import { Route as EnJalanSlugRouteImport } from './routes/en.jalan.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -105,6 +109,16 @@ const ApiVideoRoute = ApiVideoRouteImport.update({
   path: '/api/video',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnTentangRoute = EnTentangRouteImport.update({
+  id: '/en/tentang',
+  path: '/en/tentang',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JalanIndexRoute = JalanIndexRouteImport.update({
   id: '/jalan/',
   path: '/jalan/',
@@ -160,6 +174,16 @@ const ApiAdminUploadsRoute = ApiAdminUploadsRouteImport.update({
   path: '/api/admin/uploads',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnJalanIndexRoute = EnJalanIndexRouteImport.update({
+  id: '/en/jalan/',
+  path: '/en/jalan/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnJalanSlugRoute = EnJalanSlugRouteImport.update({
+  id: '/en/jalan/$slug',
+  path: '/en/jalan/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -176,9 +200,11 @@ export interface FileRoutesByFullPath {
   '/api/tanya': typeof ApiTanyaRoute
   '/api/uploads': typeof ApiUploadsRoute
   '/api/video': typeof ApiVideoRoute
+  '/en/tentang': typeof EnTentangRoute
   '/jalan/$slug': typeof JalanSlugRoute
   '/p/$id': typeof PIdRoute
   '/tokoh/$profile': typeof TokohProfileRoute
+  '/en/': typeof EnIndexRoute
   '/jalan/': typeof JalanIndexRoute
   '/api/admin/links': typeof ApiAdminLinksRoute
   '/api/admin/npc-deliver': typeof ApiAdminNpcDeliverRoute
@@ -187,6 +213,8 @@ export interface FileRoutesByFullPath {
   '/api/admin/npc-wake': typeof ApiAdminNpcWakeRoute
   '/api/admin/sync-reels': typeof ApiAdminSyncReelsRoute
   '/api/admin/uploads': typeof ApiAdminUploadsRoute
+  '/en/jalan/$slug': typeof EnJalanSlugRoute
+  '/en/jalan/': typeof EnJalanIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -203,9 +231,11 @@ export interface FileRoutesByTo {
   '/api/tanya': typeof ApiTanyaRoute
   '/api/uploads': typeof ApiUploadsRoute
   '/api/video': typeof ApiVideoRoute
+  '/en/tentang': typeof EnTentangRoute
   '/jalan/$slug': typeof JalanSlugRoute
   '/p/$id': typeof PIdRoute
   '/tokoh/$profile': typeof TokohProfileRoute
+  '/en': typeof EnIndexRoute
   '/jalan': typeof JalanIndexRoute
   '/api/admin/links': typeof ApiAdminLinksRoute
   '/api/admin/npc-deliver': typeof ApiAdminNpcDeliverRoute
@@ -214,6 +244,8 @@ export interface FileRoutesByTo {
   '/api/admin/npc-wake': typeof ApiAdminNpcWakeRoute
   '/api/admin/sync-reels': typeof ApiAdminSyncReelsRoute
   '/api/admin/uploads': typeof ApiAdminUploadsRoute
+  '/en/jalan/$slug': typeof EnJalanSlugRoute
+  '/en/jalan': typeof EnJalanIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -231,9 +263,11 @@ export interface FileRoutesById {
   '/api/tanya': typeof ApiTanyaRoute
   '/api/uploads': typeof ApiUploadsRoute
   '/api/video': typeof ApiVideoRoute
+  '/en/tentang': typeof EnTentangRoute
   '/jalan/$slug': typeof JalanSlugRoute
   '/p/$id': typeof PIdRoute
   '/tokoh/$profile': typeof TokohProfileRoute
+  '/en/': typeof EnIndexRoute
   '/jalan/': typeof JalanIndexRoute
   '/api/admin/links': typeof ApiAdminLinksRoute
   '/api/admin/npc-deliver': typeof ApiAdminNpcDeliverRoute
@@ -242,6 +276,8 @@ export interface FileRoutesById {
   '/api/admin/npc-wake': typeof ApiAdminNpcWakeRoute
   '/api/admin/sync-reels': typeof ApiAdminSyncReelsRoute
   '/api/admin/uploads': typeof ApiAdminUploadsRoute
+  '/en/jalan/$slug': typeof EnJalanSlugRoute
+  '/en/jalan/': typeof EnJalanIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -260,9 +296,11 @@ export interface FileRouteTypes {
     | '/api/tanya'
     | '/api/uploads'
     | '/api/video'
+    | '/en/tentang'
     | '/jalan/$slug'
     | '/p/$id'
     | '/tokoh/$profile'
+    | '/en/'
     | '/jalan/'
     | '/api/admin/links'
     | '/api/admin/npc-deliver'
@@ -271,6 +309,8 @@ export interface FileRouteTypes {
     | '/api/admin/npc-wake'
     | '/api/admin/sync-reels'
     | '/api/admin/uploads'
+    | '/en/jalan/$slug'
+    | '/en/jalan/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -287,9 +327,11 @@ export interface FileRouteTypes {
     | '/api/tanya'
     | '/api/uploads'
     | '/api/video'
+    | '/en/tentang'
     | '/jalan/$slug'
     | '/p/$id'
     | '/tokoh/$profile'
+    | '/en'
     | '/jalan'
     | '/api/admin/links'
     | '/api/admin/npc-deliver'
@@ -298,6 +340,8 @@ export interface FileRouteTypes {
     | '/api/admin/npc-wake'
     | '/api/admin/sync-reels'
     | '/api/admin/uploads'
+    | '/en/jalan/$slug'
+    | '/en/jalan'
   id:
     | '__root__'
     | '/'
@@ -314,9 +358,11 @@ export interface FileRouteTypes {
     | '/api/tanya'
     | '/api/uploads'
     | '/api/video'
+    | '/en/tentang'
     | '/jalan/$slug'
     | '/p/$id'
     | '/tokoh/$profile'
+    | '/en/'
     | '/jalan/'
     | '/api/admin/links'
     | '/api/admin/npc-deliver'
@@ -325,6 +371,8 @@ export interface FileRouteTypes {
     | '/api/admin/npc-wake'
     | '/api/admin/sync-reels'
     | '/api/admin/uploads'
+    | '/en/jalan/$slug'
+    | '/en/jalan/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -342,9 +390,11 @@ export interface RootRouteChildren {
   ApiTanyaRoute: typeof ApiTanyaRoute
   ApiUploadsRoute: typeof ApiUploadsRoute
   ApiVideoRoute: typeof ApiVideoRoute
+  EnTentangRoute: typeof EnTentangRoute
   JalanSlugRoute: typeof JalanSlugRoute
   PIdRoute: typeof PIdRoute
   TokohProfileRoute: typeof TokohProfileRoute
+  EnIndexRoute: typeof EnIndexRoute
   JalanIndexRoute: typeof JalanIndexRoute
   ApiAdminLinksRoute: typeof ApiAdminLinksRoute
   ApiAdminNpcDeliverRoute: typeof ApiAdminNpcDeliverRoute
@@ -353,6 +403,8 @@ export interface RootRouteChildren {
   ApiAdminNpcWakeRoute: typeof ApiAdminNpcWakeRoute
   ApiAdminSyncReelsRoute: typeof ApiAdminSyncReelsRoute
   ApiAdminUploadsRoute: typeof ApiAdminUploadsRoute
+  EnJalanSlugRoute: typeof EnJalanSlugRoute
+  EnJalanIndexRoute: typeof EnJalanIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -455,6 +507,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiVideoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/tentang': {
+      id: '/en/tentang'
+      path: '/en/tentang'
+      fullPath: '/en/tentang'
+      preLoaderRoute: typeof EnTentangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/jalan/': {
       id: '/jalan/'
       path: '/jalan'
@@ -532,6 +598,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminUploadsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/jalan/': {
+      id: '/en/jalan/'
+      path: '/en/jalan'
+      fullPath: '/en/jalan/'
+      preLoaderRoute: typeof EnJalanIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/jalan/$slug': {
+      id: '/en/jalan/$slug'
+      path: '/en/jalan/$slug'
+      fullPath: '/en/jalan/$slug'
+      preLoaderRoute: typeof EnJalanSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -550,9 +630,11 @@ const rootRouteChildren: RootRouteChildren = {
   ApiTanyaRoute: ApiTanyaRoute,
   ApiUploadsRoute: ApiUploadsRoute,
   ApiVideoRoute: ApiVideoRoute,
+  EnTentangRoute: EnTentangRoute,
   JalanSlugRoute: JalanSlugRoute,
   PIdRoute: PIdRoute,
   TokohProfileRoute: TokohProfileRoute,
+  EnIndexRoute: EnIndexRoute,
   JalanIndexRoute: JalanIndexRoute,
   ApiAdminLinksRoute: ApiAdminLinksRoute,
   ApiAdminNpcDeliverRoute: ApiAdminNpcDeliverRoute,
@@ -561,6 +643,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAdminNpcWakeRoute: ApiAdminNpcWakeRoute,
   ApiAdminSyncReelsRoute: ApiAdminSyncReelsRoute,
   ApiAdminUploadsRoute: ApiAdminUploadsRoute,
+  EnJalanSlugRoute: EnJalanSlugRoute,
+  EnJalanIndexRoute: EnJalanIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

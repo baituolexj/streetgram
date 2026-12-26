@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { data } from '../src/data/episodes'
 import { tokoh } from '../src/data/tokoh'
-import { streetBySlug } from '../src/data/streets'
-import { seo, streetPage, tokohPage } from '../src/lib/seo'
+import { streetBySlug, streets } from '../src/data/streets'
+import { pathIn } from '../src/lib/locale'
+import { aboutPage, seo, streetIndexPage, streetPage, tokohPage } from '../src/lib/seo'
 
 const canonical = (head: ReturnType<typeof seo>) => head.links.find((l) => l.rel === 'canonical')?.href
 const meta = (head: ReturnType<typeof seo>, key: string) =>
@@ -46,7 +47,7 @@ describe('street head', () => {
     expect(head.meta[0]).toEqual({ title: 'Jalan Chan Sow Lin: Siapa Chan Sow Lin? Sejarah Nama Jalan' })
     expect(canonical(head)).toBe('https://streetgram.liongkj.com/jalan/jalan-chan-sow-lin')
     expect(meta(head, 'og:image')).toEqual({ property: 'og:image', content: 'https://streetgram.liongkj.com/img/wide/street-chan.jpg' })
-    expect(meta(head, 'robots')).toBeUndefined()
+    expect(meta(head, 'robots')).toEqual({ name: 'robots', content: 'max-image-preview:large' })
     const [article, crumbs] = jsonLd(head) as Array<Record<string, any>>
     expect(article.about[0].geo).toEqual({ '@type': 'GeoCoordinates', latitude: 3.1283, longitude: 101.7153 })
     expect(article.about[1]).toEqual({
@@ -81,5 +82,44 @@ describe('street head', () => {
     expect(head.meta[0]).toEqual({ title: 'Jalan Raja Chulan: Kisah Nama Jalan, Akan Datang' })
     expect(meta(head, 'robots')).toEqual({ name: 'robots', content: 'noindex' })
     expect(jsonLd(head)).toEqual([])
+  })
+})
+
+describe('English pages', () => {
+  const open = streets.filter((s) => s.tokoh && !s.soon)
+  const alternate = (head: ReturnType<typeof seo>) => head.links.filter((l) => l.rel === 'alternate').map((l) => [l.hrefLang, l.href])
+
+  it('pairs each English street page with its Malay one', () => {
+    const [ms, en] = (['ms', 'en'] as const).map((lang) => seo(streetPage(streetBySlug('jalan-yap-ah-loy')!, lang)))
+    expect(en.meta[0]).toEqual({ title: 'Jalan Yap Ah Loy: Who Was Yap Ah Loy? KL Street Name History' })
+    expect(canonical(en)).toBe('https://streetgram.liongkj.com/en/jalan/jalan-yap-ah-loy')
+    expect(alternate(en)).toEqual([
+      ['ms', 'https://streetgram.liongkj.com/jalan/jalan-yap-ah-loy'],
+      ['en', 'https://streetgram.liongkj.com/en/jalan/jalan-yap-ah-loy'],
+      ['x-default', 'https://streetgram.liongkj.com/en/jalan/jalan-yap-ah-loy'],
+    ])
+    expect(alternate(ms)).toEqual(alternate(en))
+    expect(meta(en, 'og:locale')).toEqual({ property: 'og:locale', content: 'en_GB' })
+    expect((jsonLd(en)[0] as Record<string, unknown>).inLanguage).toBe('en')
+  })
+  it('gives every page its own title and description within the length search shows', () => {
+    const pages = (['ms', 'en'] as const).flatMap((lang) => [streetIndexPage(lang), aboutPage(lang), ...open.map((s) => streetPage(s, lang))])
+    for (const p of pages) {
+      expect(p.title.length, p.title).toBeLessThanOrEqual(60)
+      expect(p.description.length, p.description).toBeGreaterThanOrEqual(50)
+      expect(p.description.length, p.description).toBeLessThanOrEqual(160)
+    }
+    expect(new Set(pages.map((p) => p.title)).size).toBe(pages.length)
+    expect(new Set(pages.map((p) => p.description)).size).toBe(pages.length)
+  })
+  it('offers no English version of a page that has none', () => {
+    expect(alternate(seo(tokohPage(tokoh.yap)))).toEqual([])
+    expect(alternate(seo(streetPage(streetBySlug('jalan-raja-chulan')!, 'en')))).toEqual([])
+  })
+  it('switches between the two URLs and keeps the query', () => {
+    expect(pathIn('en', '/jalan?city=Ipoh')).toBe('/en/jalan?city=Ipoh')
+    expect(pathIn('ms', '/en/jalan/jalan-saloma#x')).toBe('/jalan/jalan-saloma#x')
+    expect(pathIn('en', '/en/tentang')).toBe('/en/tentang')
+    for (const p of ['/', '/kedai', '/tokoh/x', '/jalan/a/b', '/jalanan']) expect(pathIn('en', p)).toBeUndefined()
   })
 })

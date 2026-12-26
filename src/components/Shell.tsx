@@ -15,6 +15,8 @@ function MamakLink({ rail = false }: { rail?: boolean }) {
 
 export function Shell({ children }: { children: ReactNode }) {
   const ui = useUI()
+  const en = ui.lang === 'en'
+  const links = nav.map((n) => ({ ...n, href: en && n.to === '/jalan' ? '/en/jalan' as const : n.to }))
   return (
     <>
       <a className="skip" href="#view">
@@ -40,8 +42,8 @@ export function Shell({ children }: { children: ReactNode }) {
             <img src="/img/mark.png" alt="Jalan Malaysia" />
             <b>streetgram<i> × Jalan Malaysia</i></b>
           </Link>
-          {nav.map((n) => (
-            <Link key={n.to} className="nav" aria-label={ui.t[n.key]} to={n.to} activeOptions={{ exact: n.to === '/' }} activeProps={{ 'aria-current': 'page' }}>
+          {links.map((n) => (
+            <Link key={n.to} className="nav" aria-label={ui.t[n.key]} to={n.href} activeOptions={{ exact: n.to === '/' }} activeProps={{ 'aria-current': 'page' }}>
               <span className="ico"><n.Icon aria-hidden /></span>
               <span className="lbl">{ui.t[n.key]}</span>
             </Link>
@@ -63,13 +65,13 @@ export function Shell({ children }: { children: ReactNode }) {
           </main>
           <footer className="episode-footer">
             <EpisodeSignup />
-            <Link className="about-link" to="/tentang">{ui.t.navAbout}</Link>
+            <Link className="about-link" to={en ? '/en/tentang' : '/tentang'}>{ui.t.navAbout}</Link>
           </footer>
         </div>
       </div>
       <nav className="tabbar" aria-label="Utama">
-        {nav.map((n) => (
-          <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === '/' }} activeProps={{ 'aria-current': 'page' }}>
+        {links.map((n) => (
+          <Link key={n.to} to={n.href} activeOptions={{ exact: n.to === '/' }} activeProps={{ 'aria-current': 'page' }}>
             <span className="ico"><n.Icon aria-hidden /></span>
             {ui.t[n.key]}
           </Link>
