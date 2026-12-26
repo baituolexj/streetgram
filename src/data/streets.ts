@@ -384,8 +384,12 @@ export const streetStories: Record<TokohId, StreetStory> = {
   razak: {
     photo: '/img/street-razak.jpg',
     caption: { ms: 'Jalan Tun Razak · 2014', en: 'Jalan Tun Razak · 2014' },
-    title: 'Penyata Razak',
-    ...episodeNote('razak', 2, 'pustakailmu.arkib.gov.my'),
+    title: 'Jalan Pekeliling',
+    note: {
+      ms: 'Jalan Pekeliling di Kuala Lumpur dinamakan semula Jalan Tun Razak pada 1983.',
+      en: 'Jalan Pekeliling in Kuala Lumpur was renamed Jalan Tun Razak in 1983.',
+    },
+    source: { site: 'city.trx.my', href: 'https://city.trx.my/jalan-tun-razak-drive-along-kls-beltway-0' },
   },
   chan: {
     photo: '/img/street-chan.jpg',
