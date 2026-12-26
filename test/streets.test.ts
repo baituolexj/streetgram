@@ -57,5 +57,6 @@ it('a street page shows its real former name under "Nama dahulu"', () => {
     'jalan-tun-razak': 'Jalan Pekeliling',
     'jalan-tun-sambanthan': 'Jalan Brickfields',
     'jalan-leftenan-adnan': 'Locke Road',
+    'persiaran-mokhtar-dahari': 'Lebuhraya Shah Alam–Batu Arang',
   })
 })

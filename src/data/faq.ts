@@ -152,4 +152,12 @@ export const faq: Record<TokohId, Question[]> = {
     year('1947', 'Kenapa Ajibah Abol meletak jawatan sebagai guru?', 'Why did Ajibah Abol resign as a teacher?'),
     year('1969', 'Siapa menteri wanita pertama Sarawak?', 'Who was Sarawak’s first woman minister?'),
   ]),
+  mokhtar: questions('mokhtar', ({ clue, contribution, year }) => [
+    clue(2, 'Kenapa jalan ini dinamakan Persiaran Mokhtar Dahari?', 'Why is the road called Persiaran Mokhtar Dahari?'),
+    year('2014', 'Di mana Persiaran Mokhtar Dahari, dan apakah nama lamanya?', 'Where is Persiaran Mokhtar Dahari, and what was it called before?'),
+    clue(1, 'Berapa gol Mokhtar Dahari untuk Malaysia?', 'How many goals did Mokhtar Dahari score for Malaysia?'),
+    clue(0, 'Siapa menjaringkan gol Malaysia menentang Arsenal pada 1975?', 'Who scored for Malaysia against Arsenal in 1975?'),
+    year('1975', 'Siapa penjaga gol Malaysia menentang Arsenal pada 1975?', 'Who kept goal for Malaysia against Arsenal in 1975?'),
+    contribution('Mokhtar Dahari bermain untuk pasukan mana?', 'Which team did Mokhtar Dahari play for?'),
+  ]),
 }

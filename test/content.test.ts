@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { data } from '../src/data/episodes'
 import { faq } from '../src/data/faq'
 import { episodeText, posts, tokoh, upcoming, byHandle } from '../src/data/tokoh'
-import { streetBySlug, streets } from '../src/data/streets'
+import { streetBySlug, streetName, streets } from '../src/data/streets'
 import { checkUpload, validKey } from '../src/lib/upload'
 import { stripImageMetadata } from '../src/lib/exif'
 import { moodAt } from '../src/lib/time'
@@ -81,6 +81,14 @@ describe('content', () => {
     expect(person?.name).toBe('Ajibah Abol')
     expect(upcoming).not.toContain('Ajibah Abol')
     expect(streetBySlug(person!.street)).toMatchObject({ slug: 'jalan-datuk-ajibah-abol', city: 'Kuching', tokoh: person!.id })
+  })
+  it('releases Mokhtar Dahari on his road', () => {
+    const person = byHandle('mokhtardahari')
+    expect(person?.name).toBe('Mokhtar Dahari')
+    expect(upcoming).not.toContain('Mokhtar Dahari')
+    const road = streetBySlug(person!.street)!
+    expect(road).toMatchObject({ slug: 'persiaran-mokhtar-dahari', city: 'Shah Alam', tokoh: person!.id })
+    expect(streetName(road)).toBe('Persiaran Mokhtar Dahari')
   })
   it('every tokoh has questions, answered from their own episode with only the name put back', () => {
     for (const t of Object.values(tokoh)) {
@@ -247,6 +255,7 @@ describe('reel links', () => {
     expect(tokoh.loke.reel.youtube).toBe('https://www.youtube.com/shorts/O6Wn2QI3Dv4')
     expect(tokoh.sudirman.reel.youtube).toBe('https://www.youtube.com/shorts/lLfca0jgjjk')
     expect(tokoh.ajibah.reel.youtube).toBe('https://www.youtube.com/shorts/3X8pjp73ALQ')
+    expect(tokoh.mokhtar.reel.youtube).toBe('https://www.youtube.com/shorts/fb0fKiyHcpc')
   })
   it('reads the video id from Shorts and youtu.be links', () => {
     expect(ytId('https://www.youtube.com/shorts/nGfuc29DNhs')).toBe('nGfuc29DNhs')

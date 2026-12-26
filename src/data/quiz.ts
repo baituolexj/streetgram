@@ -96,6 +96,11 @@ export const quizzes: Record<TokohId, Quiz | null> = {
     ask(['Apakah gelaran Ajibah Abol di kampungnya?', 'What was Ajibah Abol known as in her village?'], 'Cikgu Patung', ['Cikgu Buku', 'Cikgu Loceng'], contribution.body),
     ask(['Di bandar mana jalan yang membawa nama Ajibah Abol?', 'Which city has a road named after Ajibah Abol?'], 'Kuching', ['Miri', 'Sibu'], clues[2]),
   ]),
+  mokhtar: quizOf('mokhtar', 'Gol! Petang esok datang padang, saya simpan satu tempat.', ({ clues, contribution }) => [
+    ask(['Di mana Mokhtar Dahari menjaringkan dua gol menentang Arsenal pada 1975?', 'Where did Mokhtar Dahari score twice against Arsenal in 1975?'], 'Stadium Merdeka', [['Stadium Wembley', 'Wembley Stadium'], ['Stadium Nasional, Tokyo', 'National Stadium, Tokyo']], clues[0]),
+    ask(['Berapa gol Mokhtar Dahari dalam 142 perlawanan antarabangsa untuk Malaysia?', 'How many goals did Mokhtar Dahari score in 142 internationals for Malaysia?'], '89', ['12', '40'], clues[1]),
+    ask(['Apakah kerja Mokhtar Dahari pada waktu siang?', 'What was Mokhtar Dahari’s day job?'], ['Kerani bank', 'Bank clerk'], [['Juruterbang', 'Pilot'], ['Tukang gunting', 'Barber']], contribution.body),
+  ]),
   // Pages only: her heirs object to more. See docs/npc-agents/research/saloma.md.
   saloma: null,
   // Pages only: his family objects to more. See docs/npc-agents/research/sudirman.md.
