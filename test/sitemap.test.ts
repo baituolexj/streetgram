@@ -12,6 +12,7 @@ describe('public sitemap', () => {
     expect(new Set(paths).size).toBe(paths.length)
     expect(paths).toEqual(expect.arrayContaining(['/', '/jalan', '/reels', '/kedai', '/mamak', '/tentang']))
     expect(paths.filter(p => p.startsWith('/jalan/')).length).toBe(streets.filter(s => s.tokoh && !s.soon).length)
+    expect(paths.filter(p => p.startsWith('/en/'))).toEqual(paths.filter(p => /^\/(jalan|tentang)/.test(p)).map(p => '/en' + p))
     expect(paths.filter(p => p.startsWith('/tokoh/')).length).toBe(activeTokoh.length)
     for (const path of paths) {
       expect(path).not.toMatch(/[?#]|^\/(admin|api|kopitiam|p)(\/|$)/)
@@ -27,9 +28,12 @@ describe('public sitemap', () => {
       }
     }
     const xml = sitemapXml()
-    expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+    expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">')
     expect([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])).toEqual(paths.map(p => siteOrigin + p))
     expect(xml).toMatch(/jalan-sudirman<\/loc><lastmod>2026-\d\d-\d\d<\/lastmod>/)
+    const links = ['ms" href="' + siteOrigin, 'en" href="' + siteOrigin + '/en', 'x-default" href="' + siteOrigin + '/en']
+      .map(l => '<xhtml:link rel="alternate" hreflang="' + l + '/jalan/jalan-sudirman"/>').join('')
+    expect(xml.split(links).length - 1).toBe(2)
     expect(xml).toContain('<loc>https://streetgram.liongkj.com/mamak</loc></url>')
   })
 

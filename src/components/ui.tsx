@@ -1,7 +1,8 @@
-import { Link, useNavigate } from '@tanstack/react-router'
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { Link, useLocation, useNavigate } from '@tanstack/react-router'
+import { createContext, useContext, useEffect, useState, type MouseEventHandler, type ReactNode } from 'react'
 import { isTokohId, tokoh } from '../data/tokoh'
 import { dict, type Lang } from '../lib/i18n'
+import { isEnglishPath, pathIn } from '../lib/locale'
 import { hourInKL } from '../lib/time'
 
 const ZOOM_MS = 420
@@ -33,8 +34,14 @@ export function zoomThrough(el: HTMLElement, go: () => Promise<void> | void) {
   }
 }
 
+/** A street page in the visitor's language. */
+export function StreetLink({ slug, ...props }: { slug: string; className?: string; children: ReactNode; onClick?: MouseEventHandler<HTMLAnchorElement> }) {
+  return <Link {...props} to={useUI().lang === 'en' ? '/en/jalan/$slug' : '/jalan/$slug'} params={{ slug }} />
+}
+
 export function Plate({ name, kind = 'Jalan', to }: { name: string; kind?: string; to?: string }) {
   const navigate = useNavigate()
+  const { lang } = useUI()
   const inner = (
     <>
       <i>{kind.toUpperCase()}</i>
@@ -42,18 +49,17 @@ export function Plate({ name, kind = 'Jalan', to }: { name: string; kind?: strin
     </>
   )
   return to ? (
-    <Link
-      to="/jalan/$slug"
-      params={{ slug: to }}
+    <StreetLink
+      slug={to}
       className="plate"
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
         e.preventDefault()
-        zoomThrough(e.currentTarget, () => navigate({ to: '/jalan/$slug', params: { slug: to } }))
+        zoomThrough(e.currentTarget, () => navigate({ to: lang === 'en' ? '/en/jalan/$slug' : '/jalan/$slug', params: { slug: to } }))
       }}
     >
       {inner}
-    </Link>
+    </StreetLink>
   ) : (
     <span className="plate">{inner}</span>
   )
@@ -83,7 +89,12 @@ export const useUI = () => useContext(Ctx)!
 
 export function UIProvider({ children }: { children: ReactNode }) {
   const [follow, setFollow] = useState<Set<string>>(new Set())
-  const [lang, setLang] = useState<Lang>('ms')
+  const navigate = useNavigate()
+  const path = useLocation({ select: (l) => l.href })
+  // An /en/ URL is always English. Elsewhere the visitor's choice applies, once the browser has read it.
+  const english = isEnglishPath(path)
+  const [choice, setLang] = useState<Lang>(english ? 'en' : 'ms')
+  const lang: Lang = english ? 'en' : choice
   const [msg, setMsg] = useState<string | null>(null)
   useEffect(() => {
     try {
@@ -93,21 +104,26 @@ export function UIProvider({ children }: { children: ReactNode }) {
         setFollow(new Set(keys))
       }
       const savedLang = localStorage.getItem('sg-lang')
-      if (savedLang === 'en' || savedLang === 'ms') setLang(savedLang)
+      if (!english && (savedLang === 'en' || savedLang === 'ms')) setLang(savedLang)
     } catch {
       /* storage blocked */
     }
   }, [])
-  const toggleLang = () =>
-    setLang((prev) => {
-      const next: Lang = prev === 'ms' ? 'en' : 'ms'
-      try {
-        localStorage.setItem('sg-lang', next)
-      } catch {
-        /* storage blocked */
-      }
-      return next
-    })
+  // Someone who reaches an English page and moves on to a page without one keeps reading English.
+  useEffect(() => {
+    if (english) setLang('en')
+  }, [english])
+  const toggleLang = () => {
+    const next: Lang = lang === 'ms' ? 'en' : 'ms'
+    setLang(next)
+    try {
+      localStorage.setItem('sg-lang', next)
+    } catch {
+      /* storage blocked */
+    }
+    const there = pathIn(next, path)
+    if (there && there !== path) void navigate({ href: there, resetScroll: false })
+  }
   const toggleFollow = (k: string) =>
     setFollow((prev) => {
       const n = new Set(prev)

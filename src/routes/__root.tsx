@@ -1,8 +1,9 @@
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Scripts, createRootRoute, useLocation } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { Shell } from '../components/Shell'
 import { UIProvider } from '../components/ui'
 import appCss from '../styles.css?url'
+import { isEnglishPath } from '../lib/locale'
 import { SITE_NAME, websiteJsonLd } from '../lib/seo'
 
 export const Route = createRootRoute({
@@ -34,8 +35,9 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: ReactNode }) {
+  const english = useLocation({ select: (l) => isEnglishPath(l.pathname) })
   return (
-    <html lang="ms">
+    <html lang={english ? 'en' : 'ms'}>
       <head>
         <HeadContent />
       </head>

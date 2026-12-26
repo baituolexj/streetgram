@@ -48,7 +48,7 @@ The research chooses among facts and never supplies one. A question our sources 
 **Profile and street page**
 - `src/data/episodes.ts`: street and episode, with three clues, a timeline and sources that are never a home page. Malay and English both. Set `published` to today, and `wikidata` to the person's id after opening the entry and checking the dates match. When you later change an episode's facts or questions, set `updated`. The street page, its structured data and the sitemap all show these dates.
 - `src/data/tokoh.ts`: id, new v4 UUID, handle, routine from hour 0, `reel.youtube`, and at least one static post whose `fact` is word for word from the episode.
-- `src/data/streets.ts`: the street and its `streetStories` entry. Turn an existing `soon` placeholder into the real street. Check the pin against a map.
+- `src/data/streets.ts`: the street and its `streetStories` entry. Turn an existing `soon` placeholder into the real street. Write `line` in Malay and English: the English page at `/en/jalan/<slug>` and its description use it. Check the pin against a map.
 - `src/data/faq.ts`: at least three of the questions from the research, answered only from the episode's text.
 - `src/data/quiz.ts`: three questions for an NPC, each with one right answer, two answers that are certainly wrong, and a fact from the episode. Nothing about how the person died. `null` for anyone who is not an NPC.
 - `public/img/`: photographs through the `streetgram-dulu` skill, public domain, CC BY or CC BY-SA only, each with a `CREDITS.txt` entry. No Google Maps or Street View imagery, saved or generated from. Look at every image before you use it.
@@ -98,7 +98,7 @@ Work from the status output, after the deploy.
 - **SEO problems.** Fix each in the code that builds the tag (`src/lib/seo.ts`, `src/lib/sitemap.ts` or the data), with a test, through a PR.
 - **Sitemap differs.** A page missing from the live sitemap after a finished deploy is a bug.
 - **Shorts without their street link.** For each: `uv run .agents/skills/streetgram-daily/scripts/google.py link --machine <host> <video-id> <street-url>`. It adds one line to the description and refuses to save if anything else changed. The feed can take a while to show the edit, and the script answers `already linked` on a repeat.
-- **Indexing not requested yet.** `uv run .agents/skills/streetgram-daily/scripts/google.py index --machine <host> --log <indexing-log> <url>...`. Google takes about ten a day, so send new street pages first, then profiles, then the rest. It stops at the limit and logs what went through. Each page takes up to two minutes, so run it in the background.
+- **Indexing not requested yet.** `uv run .agents/skills/streetgram-daily/scripts/google.py index --machine <host> --log <indexing-log> <url>...`. Google takes about ten a day, so send new street pages first (Malay, then the `/en/` one), then profiles, then the rest. It stops at the limit and logs what went through. Each page takes up to two minutes, so run it in the background.
 - **Bing and the engines that use its index.** After the deploy, run `node .agents/skills/streetgram-daily/scripts/indexnow.mjs <url>...` with the pages this run added or changed. It needs no login. 200 or 202 means they took it.
 
 No browser window on that machine, or no access to the property, means skip the two Google steps and say so. They wait for the next run. Do not sign in, import cookies or change account settings.

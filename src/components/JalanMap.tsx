@@ -1,8 +1,7 @@
-import { Link } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
 import { RiArrowRightSLine } from 'react-icons/ri'
 import { streets, streetStories, streetName, type Street } from '../data/streets'
-import { useUI } from './ui'
+import { StreetLink, useUI } from './ui'
 
 export const cityOf = (s: Street) => s.city ?? 'Kuala Lumpur'
 const pinImage = (s: Street) => streetStories[s.tokoh!].photo
@@ -79,11 +78,11 @@ export function JalanMap({ selected, choose }: { selected: Street; choose: (s: S
   return (
     <>
       <div className="sg-map" ref={box} role="region" aria-label={(ms ? 'Peta ' : 'Map of ') + city} />
-      <Link className="sg-preview" to="/jalan/$slug" params={{ slug: selected.slug }}>
+      <StreetLink className="sg-preview" slug={selected.slug}>
         <img src={pinImage(selected)} alt="" />
         <span aria-live="polite"><strong>{streetName(selected)}</strong><u>{ms ? 'Buka cerita' : 'Open story'}</u></span>
         <RiArrowRightSLine />
-      </Link>
+      </StreetLink>
     </>
   )
 }

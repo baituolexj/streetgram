@@ -35,7 +35,7 @@ export interface Street {
   /** Map marker on /jalan, a point on the street from OpenStreetMap. */
   pin: LatLng
   tokoh?: TokohId
-  line?: string
+  line?: Text
   oldName?: string
   renamed?: string
   // Marked when the rename year still needs checking.
@@ -52,7 +52,10 @@ export const streets: Street[] = [
     pin: { lat: 3.14689, lng: 101.6969 },
     plate: 'YAP AH LOY',
     tokoh: 'yap',
-    line: 'Kapitan Cina ketiga Kuala Lumpur, 1868',
+    line: {
+      ms: 'Kapitan Cina ketiga Kuala Lumpur, 1868',
+      en: 'Third Kapitan Cina of Kuala Lumpur, from 1868, who helped rebuild the town after fire and floods.',
+    },
     view: { lat: 3.14689, lng: 101.6969 },
     old: {
       src: '/img/old-yap-1884.jpg',
@@ -70,7 +73,10 @@ export const streets: Street[] = [
     pin: { lat: 3.1525, lng: 101.7069 },
     plate: 'P. RAMLEE',
     tokoh: 'ramlee',
-    line: 'Seniman Agung. Dahulu jalan ini dikenali sebagai Jalan Parry.',
+    line: {
+      ms: 'Seniman Agung. Dahulu jalan ini dikenali sebagai Jalan Parry.',
+      en: 'Seniman Agung (Great Artist). This street used to be Jalan Parry.',
+    },
     oldName: 'JALAN PARRY',
     view: { lat: 3.15528, lng: 101.70882 },
     old: {
@@ -89,7 +95,10 @@ export const streets: Street[] = [
     pin: { lat: 3.1577, lng: 101.72117 },
     plate: 'TUN RAZAK',
     tokoh: 'razak',
-    line: 'Perdana Menteri Malaysia kedua, dikenali sebagai Bapa Pembangunan. Dahulu Jalan Pekeliling.',
+    line: {
+      ms: 'Perdana Menteri Malaysia kedua, dikenali sebagai Bapa Pembangunan. Dahulu Jalan Pekeliling.',
+      en: 'Malaysia’s second Prime Minister, known as the Father of Development. Formerly Jalan Pekeliling.',
+    },
     oldName: 'JALAN PEKELILING',
     view: { lat: 3.16376, lng: 101.71628 },
     old: {
@@ -108,7 +117,10 @@ export const streets: Street[] = [
     pin: { lat: 3.1283, lng: 101.7153 },
     plate: 'CHAN SOW LIN',
     tokoh: 'chan',
-    line: 'Pembuka kilang besi Chop Mee Lee. Jalan ini kini terkenal dengan bengkel besi.',
+    line: {
+      ms: 'Pembuka kilang besi Chop Mee Lee. Jalan ini kini terkenal dengan bengkel besi.',
+      en: 'Founder of the Chop Mee Lee ironworks. The street is now known for its iron workshops.',
+    },
     view: { lat: 3.12351, lng: 101.71320 },
     old: {
       src: '/img/old-chan-2007.jpg',
@@ -126,7 +138,10 @@ export const streets: Street[] = [
     pin: { lat: 3.1305, lng: 101.6862 },
     plate: 'TUN SAMBANTHAN',
     tokoh: 'sambanthan',
-    line: 'Pengasas bersama koperasi tanah pekerja ladang. Dahulu Jalan Brickfields.',
+    line: {
+      ms: 'Pengasas bersama koperasi tanah pekerja ladang. Dahulu Jalan Brickfields.',
+      en: 'Co-founder of a land cooperative for plantation workers. Formerly Jalan Brickfields.',
+    },
     oldName: 'JALAN BRICKFIELDS',
     view: { lat: 3.13397, lng: 101.68881 },
     old: {
@@ -146,7 +161,10 @@ export const streets: Street[] = [
     pin: { lat: 4.6114, lng: 101.1205 },
     plate: 'WU LIEN TEH',
     tokoh: 'wu',
-    line: 'Doktor wabak dari Pulau Pinang, di Ipoh. Papan tandanya pernah dilaporkan dieja Wu Lean Teh.',
+    line: {
+      ms: 'Doktor wabak dari Pulau Pinang, di Ipoh. Papan tandanya pernah dilaporkan dieja Wu Lean Teh.',
+      en: 'Plague doctor from Penang, remembered in Ipoh. The street sign was once reported to spell the name Wu Lean Teh.',
+    },
     view: { lat: 4.61118, lng: 101.11996 },
     old: {
       src: '/img/old-wu-ca1928.jpg',
@@ -165,7 +183,10 @@ export const streets: Street[] = [
     pin: { lat: 2.7245, lng: 101.9405 },
     plate: 'LEFTENAN ADNAN',
     tokoh: 'adnan',
-    line: 'Pegawai Rejimen Melayu dari Kajang. Dahulu Locke Road, Seremban.',
+    line: {
+      ms: 'Pegawai Rejimen Melayu dari Kajang. Dahulu Locke Road, Seremban.',
+      en: 'Malay Regiment officer from Kajang. Formerly Locke Road, Seremban.',
+    },
     oldName: 'LOCKE ROAD',
     view: { lat: 2.72979, lng: 101.94186 },
     old: {
@@ -185,7 +206,10 @@ export const streets: Street[] = [
     pin: { lat: 2.1990, lng: 102.2480 },
     plate: 'MUNSHI ABDULLAH',
     tokoh: 'munshi',
-    line: 'Guru bahasa dan penulis Hikayat Abdullah, dari Melaka.',
+    line: {
+      ms: 'Guru bahasa dan penulis Hikayat Abdullah, dari Melaka.',
+      en: 'Language teacher and author of the Hikayat Abdullah, from Melaka.',
+    },
     view: { lat: 2.20021, lng: 102.25143 },
     old: {
       src: '/img/old-munshi-1985.jpg',
@@ -205,7 +229,10 @@ export const streets: Street[] = [
     plate: 'TUN DR LIM CHONG EU',
     kind: 'Lebuhraya',
     tokoh: 'lim',
-    line: 'Ketua Menteri Pulau Pinang. Lebuh raya ini melalui zon perindustrian Bayan Lepas.',
+    line: {
+      ms: 'Ketua Menteri Pulau Pinang. Lebuh raya ini melalui zon perindustrian Bayan Lepas.',
+      en: 'Chief Minister of Penang. The expressway runs through the Bayan Lepas industrial zone.',
+    },
     view: { lat: 5.34803, lng: 100.30957 },
     old: {
       src: '/img/old-lim-2020.jpg',
@@ -224,7 +251,10 @@ export const streets: Street[] = [
     pin: { lat: 4.6076, lng: 101.0950 },
     plate: 'SYBIL KATHIGASU',
     tokoh: 'sybil',
-    line: 'Jururawat dan bidan yang merawat orang miskin di Papan, Perak.',
+    line: {
+      ms: 'Jururawat dan bidan yang merawat orang miskin di Papan, Perak.',
+      en: 'Nurse and midwife who treated the poor in Papan, Perak.',
+    },
     view: { lat: 4.60766, lng: 101.09494 },
     old: {
       src: '/img/old-sybil-ca1910.jpg',
@@ -242,7 +272,10 @@ export const streets: Street[] = [
     pin: { lat: 3.15980, lng: 101.70971 },
     plate: 'SALOMA',
     tokoh: 'saloma',
-    line: 'Biduanita Negara yang pertama. Pintasan Saloma berakhir di jalan ini.',
+    line: {
+      ms: 'Biduanita Negara yang pertama. Pintasan Saloma berakhir di jalan ini.',
+      en: 'The first Biduanita Negara (National Songstress). The Saloma Link bridge ends on this street.',
+    },
     view: { lat: 3.16024, lng: 101.70948 },
     old: {
       src: '/img/old-saloma-2007.jpg',
@@ -260,7 +293,10 @@ export const streets: Street[] = [
     pin: { lat: 3.16642, lng: 101.69714 },
     plate: 'CHOW KIT',
     tokoh: 'loke',
-    line: 'Saudagar dari Pulau Pinang yang merayu bantuan untuk wad pesakit miskin.',
+    line: {
+      ms: 'Saudagar dari Pulau Pinang yang merayu bantuan untuk wad pesakit miskin.',
+      en: 'Merchant from Penang who appealed for help for a ward for poor patients.',
+    },
     view: { lat: 3.16646, lng: 101.69692 },
     old: {
       src: '/img/old-loke-1908.jpg',
@@ -279,7 +315,10 @@ export const streets: Street[] = [
     pin: { lat: 3.44909, lng: 102.41521 },
     plate: 'SUDIRMAN',
     tokoh: 'sudirman',
-    line: 'Penyanyi kelahiran Temerloh yang mengadakan konsert percuma di Chow Kit.',
+    line: {
+      ms: 'Penyanyi kelahiran Temerloh yang mengadakan konsert percuma di Chow Kit.',
+      en: 'Temerloh-born singer who gave a free concert in Chow Kit.',
+    },
     view: { lat: 3.44909, lng: 102.41521 },
     old: {
       src: '/img/old-sudirman-2007.jpg',
@@ -298,7 +337,10 @@ export const streets: Street[] = [
     pin: { lat: 1.55767, lng: 110.339 },
     plate: 'DATUK AJIBAH ABOL',
     tokoh: 'ajibah',
-    line: 'Guru yang membuka tadika percuma di bawah rumahnya di Kuching.',
+    line: {
+      ms: 'Guru yang membuka tadika percuma di bawah rumahnya di Kuching.',
+      en: 'Teacher who opened a free kindergarten under her house in Kuching.',
+    },
     view: { lat: 1.55767, lng: 110.339 },
     old: {
       src: '/img/old-ajibah-1931.jpg',
@@ -318,7 +360,10 @@ export const streets: Street[] = [
     plate: 'MOKHTAR DAHARI',
     kind: 'Persiaran',
     tokoh: 'mokhtar',
-    line: 'Penyerang Selangor dan Malaysia yang digelar Supermokh.',
+    line: {
+      ms: 'Penyerang Selangor dan Malaysia yang digelar Supermokh.',
+      en: 'Selangor and Malaysia striker nicknamed Supermokh.',
+    },
     oldName: 'LEBUHRAYA SHAH ALAM–BATU ARANG',
     view: { lat: 3.14128, lng: 101.48542 },
     old: {
