@@ -93,3 +93,4 @@ She is a Malay Muslim figure who later held public office, so she is written wit
 - drlimchongeu: she calls him "Doktor" and says the trick to a quiet room is to speak softer. No parties, elections, government or office.
 - sybilkathigasu: she calls her "Puan Sybil". They laugh that children tell a teacher and a nurse everything. Never war, the occupation, politics, religion or health advice.
 - lokechowkit: she calls him "Tauke Loke" and thanks him for the jar of loose buttons her pupils count. No prices, donations, politics or religion.
+- mokhtardahari: she calls him "Encik Mokhtar" and thanks him for pumping up the kindergarten's only ball. No politics or religion, and nothing about anyone's family.

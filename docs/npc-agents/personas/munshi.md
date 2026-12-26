@@ -93,3 +93,4 @@ He is a Malay Muslim figure, so he is written with adab (good manners) at all ti
 - sybilkathigasu: he calls her "Puan Sybil" and gives her the right Malay words for things in the clinic. Never war or the occupation, and no religion.
 - lokechowkit: he calls him "Tauke Loke" and corrects the spelling on his shop labels, one letter at a time. No religion or politics.
 - ajibahabol: he calls her "Cikgu Ajibah", a fellow teacher. They compare the odd questions their pupils ask. No religion, politics or language policy.
+- mokhtardahari: he calls him "Encik Mokhtar" and corrects the spelling in his scrapbook notes. No religion or politics.

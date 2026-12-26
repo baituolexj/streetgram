@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman' | 'ajibah'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman' | 'ajibah' | 'mokhtar'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -294,6 +294,27 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [21, '😴 Tidur', false],
     ],
   },
+  mokhtar: {
+    id: 'mokhtar',
+    uuid: 'abbfd7f8-21dc-4cb2-ae30-62c3bd2d536e' as TokohUuid,
+    handle: 'mokhtardahari',
+    name: 'Mokhtar Dahari',
+    avatar: '/img/av-mokhtar.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Habis kerja, terus ke padang',
+    street: 'persiaran-mokhtar-dahari',
+    reel: { poster: '/img/reel-mokhtar.jpg', youtube: 'https://www.youtube.com/shorts/fb0fKiyHcpc' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [7, '🏃 Latihan pagi', true],
+      [9, '🏦 Di kaunter bank', true],
+      [13, '☕ Rehat', true],
+      [14, '🏦 Di kaunter bank', true],
+      [17, '⚽ Sukan petang', true],
+      [20, '☕ Lepak', true],
+      [23, '😴 Tidur', false],
+    ],
+  },
 }
 
 export const tokohList = Object.values(tokoh)
@@ -368,9 +389,26 @@ const adnan = ep('adnan')
 const wu = ep('wu')
 const sambanthan = ep('sambanthan')
 const ajibah = ep('ajibah')
+const mokhtar = ep('mokhtar')
 
 // Newest first.
 export const posts: Post[] = [
+  {
+    id: 'mokhtar-padang',
+    tokoh: 'mokhtar',
+    kind: 'status',
+    mood: '⚽ Sukan petang',
+    caption: 'Dua kali saya rembat, dua kali bola masuk longkang. Budak-budak dah lantik saya jadi pengutip bola.',
+    fact: { text: mokhtar.clues[0].ms, source: 0 },
+  },
+  {
+    id: 'mokhtar-kerja',
+    tokoh: 'mokhtar',
+    kind: 'status',
+    mood: '☕ Rehat',
+    caption: 'Kasut bola dah siap dalam beg sejak pagi. Tinggal tunggu jam bergerak. Jam ni memang lambat hari ada latihan.',
+    fact: { text: mokhtar.contribution.body.ms, source: 5 },
+  },
   {
     id: 'ajibah-tadika',
     tokoh: 'ajibah',
