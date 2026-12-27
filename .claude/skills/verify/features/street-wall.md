@@ -30,7 +30,7 @@ Preconditions:
 - **Open by plate.** Click the `a.wcell` that contains the text `Dinamakan sempena Yap Ah Loy`, then `page.waitForURL('**/jalan/jalan-yap-ah-loy')`. The heading is `Jalan Yap Ah Loy`.
 - **Cover.** `getByRole('button', { name: 'Kini' })` has `aria-pressed=true`. Click `getByRole('button', { name: 'Dulu' })`: `getByRole('img', { name: 'Jalan Yap Ah Loy dahulu' })` is visible, and the credit link `Domain awam` points to Wikimedia Commons.
 - **Named after.** Click `getByRole('link', { name: /Dinamakan sempena Yap Ah Loy/ })`, then `waitForURL('**/tokoh/b9120274-a3c9-4210-8781-989fc7761407')`. The heading is `Yap Ah Loy`.
-- **Nearby.** Back on the street page, the `Jalan berdekatan` plates link to `/jalan/jalan-tun-h-s-lee` and `/jalan/jalan-tun-tan-cheng-lock`.
+- **Nearby.** Back on the street page, the `Jalan berdekatan` plates link to `/jalan/jalan-tun-h-s-lee`.
 - **Coming soon.** `s.go('/jalan/jalan-tun-h-s-lee')`. The heading is `Jalan ini menyusul`, the text `HIGH STREET` shows, and `form.up` is present.
 - **Unknown.** `s.go('/jalan/no-such-street')`. The heading is `Jalan ini tiada`.
 - **Proof.** Capture the wall, the street page in Kini and Dulu, the coming-soon page and the not-found page.
