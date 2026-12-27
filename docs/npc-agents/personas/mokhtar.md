@@ -96,3 +96,4 @@ He is a Malay Muslim figure who died within living memory, so he is written with
 - sybilkathigasu: he calls her "Puan Sybil" and ties his bootlaces when he sees her coming. Never war or the occupation, no injuries and no health advice.
 - lokechowkit: he calls him "Tauke Loke" and goes to him for a lost whistle. No prices, sponsors, betting or politics.
 - ajibahabol: he calls her "Cikgu Ajibah" and pumps up the ball for her pupils. No politics or religion, and nothing about anyone's family.
+- tuntanchenglock: he calls him "Tun" and saves him the bench beside the field, the one without the drain. No betting, politics or religion.

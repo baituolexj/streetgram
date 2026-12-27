@@ -66,7 +66,7 @@ export const streets: Street[] = [
       year: 'c. 1884',
       href: 'https://commons.wikimedia.org/wiki/File:Panorama_of_Kuala_Lumpur_ca._1884.jpg',
     },
-    near: ['jalan-tun-h-s-lee', 'jalan-tun-tan-cheng-lock'],
+    near: ['jalan-tun-h-s-lee'],
   },
   {
     slug: 'jalan-p-ramlee',
@@ -220,7 +220,7 @@ export const streets: Street[] = [
       licence: 'CC BY-SA 3.0',
       licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
     },
-    near: [],
+    near: ['jalan-tun-tan-cheng-lock'],
   },
   {
     slug: 'lebuhraya-tun-dr-lim-chong-eu',
@@ -377,8 +377,30 @@ export const streets: Street[] = [
     },
     near: [],
   },
+  {
+    slug: 'jalan-tun-tan-cheng-lock',
+    city: 'Melaka',
+    pin: { lat: 2.19537, lng: 102.24649 },
+    plate: 'TUN TAN CHENG LOCK',
+    tokoh: 'tcl',
+    line: {
+      ms: 'Presiden pertama MCA, yang pernah tinggal di jalan ini di Melaka.',
+      en: 'First president of the MCA, who once lived on this street in Melaka.',
+    },
+    oldName: 'HEEREN STREET',
+    view: { lat: 2.19537, lng: 102.24649 },
+    old: {
+      src: '/img/old-tcl-1905.jpg',
+      year: 'c. 1905',
+      caption: { ms: 'Jambatan pejalan kaki di bandar Melaka, dengan Gereja St Francis Xavier di belakang', en: 'A footbridge in Melaka town, with St Francis Xavier’s Church behind' },
+      credit: 'C. J. Kleingrothe · KITLV 101101',
+      href: 'https://commons.wikimedia.org/wiki/File:KITLV_-_101101_-_Kleingrothe,_C.J._-_Medan_-_Footbridge_at_Malaka_and_in_the_background_the_St._Francis_Xavier%27s_Church_-_circa_1905.tif',
+      licence: 'Public domain',
+      licenceUrl: 'https://commons.wikimedia.org/wiki/File:KITLV_-_101101_-_Kleingrothe,_C.J._-_Medan_-_Footbridge_at_Malaka_and_in_the_background_the_St._Francis_Xavier%27s_Church_-_circa_1905.tif#Licensing',
+    },
+    near: ['jalan-munshi-abdullah'],
+  },
   { slug: 'jalan-tun-h-s-lee', pin: { lat: 3.14475, lng: 101.69665 }, plate: 'TUN H. S. LEE', oldName: 'HIGH STREET', near: ['jalan-yap-ah-loy'], soon: true },
-  { slug: 'jalan-tun-tan-cheng-lock', pin: { lat: 3.14554, lng: 101.69925 }, plate: 'TUN TAN CHENG LOCK', oldName: 'FOCH AVENUE', near: ['jalan-yap-ah-loy'], soon: true },
   { slug: 'jalan-raja-chulan', pin: { lat: 3.1499, lng: 101.71355 }, plate: 'RAJA CHULAN', oldName: 'WELD ROAD', renamed: '1982', renamedUnverified: true, near: ['jalan-p-ramlee'], soon: true },
 ]
 
@@ -532,5 +554,11 @@ export const streetStories: Record<TokohId, StreetStory> = {
     caption: { ms: 'Persiaran Mokhtar Dahari, Seksyen U10 · 2023', en: 'Persiaran Mokhtar Dahari, Seksyen U10 · 2023' },
     title: 'Lebuhraya Shah Alam–Batu Arang',
     ...episodeNote('mokhtar', 2, 'mstar.com.my'),
+  },
+  tcl: {
+    photo: '/img/street-tcl.jpg',
+    caption: { ms: 'Jalan Tun Tan Cheng Lock, Melaka · 2021', en: 'Jalan Tun Tan Cheng Lock, Melaka · 2021' },
+    title: 'Heeren Street',
+    ...episodeNote('tcl', 2, 'iseas.edu.sg'),
   },
 }

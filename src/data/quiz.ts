@@ -101,6 +101,11 @@ export const quizzes: Record<TokohId, Quiz | null> = {
     ask(['Berapa gol Mokhtar Dahari dalam 142 perlawanan antarabangsa untuk Malaysia?', 'How many goals did Mokhtar Dahari score in 142 internationals for Malaysia?'], '89', ['12', '40'], clues[1]),
     ask(['Apakah kerja Mokhtar Dahari pada waktu siang?', 'What was Mokhtar Dahari’s day job?'], ['Kerani bank', 'Bank clerk'], [['Juruterbang', 'Pilot'], ['Tukang gunting', 'Barber']], contribution.body),
   ]),
+  tcl: quizOf('tcl', 'Bagus, saya suka murid yang mencuba. Esok kita buka buku lain.', ({ clues }) => [
+    ask(['Apakah nama lama Jalan Tun Tan Cheng Lock di Melaka?', 'What was Jalan Tun Tan Cheng Lock in Melaka called before?'], 'Heeren Street', ['Foch Avenue', 'Jonker Street'], clues[2]),
+    ask(['Di mana Tun Tan Cheng Lock mengajar pada 1902?', 'Where did Tun Tan Cheng Lock teach in 1902?'], 'Raffles Institution', ['Victoria Institution', 'Penang Free School'], clues[1]),
+    ask(['Ke bidang apakah Tun Tan Cheng Lock beralih pada 1908?', 'What did Tun Tan Cheng Lock move into in 1908?'], ['Getah', 'Rubber'], [['Percetakan', 'Printing'], ['Perikanan', 'Fishing']], clues[1]),
+  ]),
   // Pages only: her heirs object to more. See docs/npc-agents/research/saloma.md.
   saloma: null,
   // Pages only: his family objects to more. See docs/npc-agents/research/sudirman.md.

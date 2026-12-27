@@ -66,7 +66,7 @@ export const data: GameData = {
 		chulan: { name: "Jalan Raja Chulan", plate: "RAJA CHULAN" },
 		tar: { name: "Jalan Tuanku Abdul Rahman", plate: "TUANKU ABDUL RAHMAN" },
 	},
-	distractors: ["hslee", "tcl", "chulan", "tar"],
+	distractors: ["hslee", "chulan", "tar"],
 	episodes: [
 		{
 			id: "yap",
@@ -1008,6 +1008,79 @@ export const data: GameData = {
 					label: same("The Star · Google Doodle: Supermokh (2014)"),
 					site: "thestar.com.my",
 					href: "https://www.thestar.com.my/news/nation/2014/11/13/google-doodle-supermokh",
+				},
+			],
+		},
+		{
+			id: "tcl",
+			published: "2026-12-27",
+			wikidata: "Q713909",
+			hash: "tcl",
+			answer: "tcl",
+			person: "Tun Tan Cheng Lock",
+			video: "",
+			poster: "/img/reel-tcl.jpg",
+			clues: [
+				{ ms: "Dia ialah presiden MCA ketika parti itu memulakan loteri kebajikan pada Februari 1950. Kutipannya membantu keluarga Cina yang memerlukan, terutamanya mereka yang dipindahkan ke Kampung Baru.", en: "He was president of the MCA when it started a welfare lottery in February 1950. The money helped needy Chinese families, especially those moved to the New Villages." },
+				{ ms: "Dia bermula sebagai guru di Raffles Institution, Singapura, pada 1902. Pada 1908, dia beralih ke ladang getah.", en: "He began as a teacher at Raffles Institution, Singapore, in 1902. In 1908 he moved to the rubber estates." },
+				{ ms: "Jalan ini di Melaka dahulu dikenali sebagai Heeren Street. Dia pernah tinggal di nombor 111. Jalan yang sama namanya di Kuala Lumpur pula dahulu dikenali sebagai Foch Avenue.", en: "This street in Melaka used to be called Heeren Street. He once lived at number 111. The street of the same name in Kuala Lumpur used to be Foch Avenue." },
+			],
+			contribution: {
+				title: { ms: "Rumah, makanan dan ubat untuk penduduk Kampung Baru.", en: "Homes, food and medicine for the New Villages." },
+				body: {
+					ms: "Menurut sejarah rasmi MCA, parti yang dipimpin Tun Tan Cheng Lock itu membantu penduduk Kampung Baru membina rumah serta memberi makanan, ubat dan bantuan wang. Kemudian, parti itu turut membantu mendapatkan elektrik dan air paip.",
+					en: "According to the MCA’s own history, the party led by Tun Tan Cheng Lock helped people in the New Villages build homes and gave them food, medicine and money. Later it also helped them get electricity and piped water.",
+				},
+				also: {
+					ms: "Dia berketurunan Baba Nyonya Melaka dan tidak bertutur dalam mana-mana dialek Cina. Hobinya membaca dan sastera.",
+					en: "He came from Melaka’s Baba Nyonya community and did not speak any Chinese dialect. His hobbies were reading and literature.",
+				},
+			},
+			timeline: [
+				{ year: "1883", ms: "Dia lahir di Melaka pada 5 April 1883.", en: "He was born in Melaka on 5 April 1883." },
+				{ year: "1908", ms: "Dia menjadi penolong pengurus Bukit Kajang Rubber Estates. Pada 1909 dan 1910, dia membantu menubuhkan tiga syarikat getah.", en: "He became assistant manager of Bukit Kajang Rubber Estates. In 1909 and 1910 he helped start three rubber companies." },
+				{ year: "1912", ms: "Dia mula berkhidmat sebagai pesuruhjaya perbandaran Melaka.", en: "He began serving as a municipal commissioner of Melaka." },
+				{ year: "1923", ms: "Dia mula menganggotai Majlis Perundangan Negeri-Negeri Selat dan berkhidmat selama 12 tahun.", en: "He joined the Straits Settlements Legislative Council and served for 12 years." },
+				{ year: "1926", ms: "Dia sudah menyuarakan gagasan Malaya yang bersatu seawal 1926, menurut cucunya.", en: "He was already speaking of a united Malaya as early as 1926, according to his granddaughter." },
+				{ year: "1949", ms: "MCA ditubuhkan pada 27 Februari 1949 dengan Tun Tan Cheng Lock sebagai presiden pertamanya. Dia memegang jawatan itu hingga 1958.", en: "The MCA was formed on 27 February 1949 with Tun Tan Cheng Lock as its first president. He held the post until 1958." },
+				{ year: "1950", ms: "Bermula pada 1950, Rancangan Briggs memindahkan penduduk luar bandar, kebanyakannya orang Cina, ke penempatan berpagar. Penempatan itu kemudian dinamakan Kampung Baru.", en: "From 1950, the Briggs Plan moved rural people, most of them Chinese, into fenced settlements. These were later named New Villages." },
+				{ year: "1960", ms: "Dia meninggal dunia pada Disember 1960.", en: "He died in December 1960." },
+			],
+			sources: [
+				{
+					label: same("MCA · Sejarah parti, 1949–1959"),
+					site: "mca.org.my",
+					href: "https://www.mca.org.my/2/History/History/",
+				},
+				{
+					label: same("ISEAS Library · Tan Cheng Lock, a 1947 biographical sketch"),
+					site: "iseas.edu.sg",
+					href: "https://iseas.edu.sg/library/blog/highlights-happenings/tan-cheng-lock",
+				},
+				{
+					label: same("ICTM · Proceedings on the performing arts of Southeast Asia, p. 84"),
+					site: "ictmd.org",
+					href: "https://www.ictmd.org/sites/default/files/documents/study%20groups/publications/PASEA%20Proceedings01_upload.pdf#page=84",
+				},
+				{
+					label: same("Penang Travel Tips · Jalan Tun Tan Cheng Lock, Kuala Lumpur"),
+					site: "penang-traveltips.com",
+					href: "https://www.penang-traveltips.com/malaysia/kuala-lumpur/jalan-tun-tan-cheng-lock.htm",
+				},
+				{
+					label: same("The Star · Quest to know illustrious grandfather better (2026)"),
+					site: "thestar.com.my",
+					href: "https://www.thestar.com.my/news/nation/2026/08/28/quest-to-know-illustrious-grandfather-better",
+				},
+				{
+					label: same("The Star · Life, legacy of pioneer statesman (2026)"),
+					site: "thestar.com.my",
+					href: "https://www.thestar.com.my/metro/metro-news/2026/11/13/life-legacy-of-pioneer-statesman",
+				},
+				{
+					label: same("Esplanade · The Malayan Emergency (2024)"),
+					site: "esplanade.com",
+					href: "https://www.esplanade.com/offstage/articles/2024/the-malayan-emergency-and-anticolonial-insurgency",
 				},
 			],
 		},

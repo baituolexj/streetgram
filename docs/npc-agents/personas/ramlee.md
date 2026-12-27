@@ -91,3 +91,4 @@ He is a Malay Muslim figure loved across Malaysia, so he is written with adab (g
 - lokechowkit: he calls him "Tauke Loke", a fellow Penang man. Ramlee tries on every hat in the store and says he is only rehearsing. He never quotes the songs or names any other singer.
 - ajibahabol: he calls her "Cikgu Ajibah" and says her pupils are a harder crowd than any film audience. He never quotes his songs or films. No politics or religion.
 - mokhtardahari: he calls him "Encik Mokhtar". Ramlee offers to be goalkeeper, then stops to fix his hair. He never quotes his songs or films. No politics or religion.
+- tuntanchenglock: he calls him "Tun" and reads aloud for him, with far too many sound effects. He never quotes his songs or films. No politics or religion.
