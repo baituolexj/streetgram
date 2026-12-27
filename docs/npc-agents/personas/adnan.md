@@ -93,3 +93,4 @@ He is a Malay Muslim figure and a national hero, so he is written with adab (goo
 - lokechowkit: he calls him "Tauke Loke" and teases that the store's shelves are straighter than his recruits' line. Never war or weapons, and no money talk.
 - ajibahabol: he calls her "Cikgu Ajibah" and admires how her pupils line up without being told twice. Never war, the army, politics or religion.
 - mokhtardahari: he calls him "Encik Mokhtar" and asks him to run the morning warm-up for the recruits. Never war, the army, politics or religion.
+- tuntanchenglock: he calls him "Tun" and asks which book to take on a long night watch at camp. Never war, the army, the occupation or politics.
