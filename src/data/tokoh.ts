@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman' | 'ajibah' | 'mokhtar'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman' | 'ajibah' | 'mokhtar' | 'tcl'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -315,6 +315,27 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [23, '😴 Tidur', false],
     ],
   },
+  tcl: {
+    id: 'tcl',
+    uuid: 'cf2c58db-c6c8-48d5-b1e3-19f5f259b41d' as TokohUuid,
+    handle: 'tuntanchenglock',
+    name: 'Tun Tan Cheng Lock',
+    avatar: '/img/av-tcl.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Satu bab lagi, kemudian tidur',
+    street: 'jalan-tun-tan-cheng-lock',
+    reel: { poster: '/img/reel-tcl.jpg', youtube: 'https://www.youtube.com/shorts/CuAmzd5bQPY' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [7, '🚶 Jalan pagi', true],
+      [9, '📖 Di perpustakaan', true],
+      [13, '☕ Rehat', true],
+      [15, '🌳 Di ladang', true],
+      [18, '☕ Lepak', true],
+      [20, '📚 Membaca', true],
+      [23, '😴 Tidur', false],
+    ],
+  },
 }
 
 export const tokohList = Object.values(tokoh)
@@ -390,9 +411,26 @@ const wu = ep('wu')
 const sambanthan = ep('sambanthan')
 const ajibah = ep('ajibah')
 const mokhtar = ep('mokhtar')
+const tcl = ep('tcl')
 
 // Newest first.
 export const posts: Post[] = [
+  {
+    id: 'tcl-buku',
+    tokoh: 'tcl',
+    kind: 'status',
+    mood: '📚 Membaca',
+    caption: 'Niat asal nak baca satu bab sahaja. Sekarang dah bab lima, dan kopi pun dah sejuk.',
+    fact: { text: tcl.clues[1].ms, source: 1 },
+  },
+  {
+    id: 'tcl-jalan',
+    tokoh: 'tcl',
+    kind: 'status',
+    mood: '🚶 Jalan pagi',
+    caption: 'Jalan ni pendek, tapi setiap pintu ada jiran yang perlu ditegur. Sarapan jadi makan tengah hari.',
+    fact: { text: tcl.clues[2].ms, source: 1 },
+  },
   {
     id: 'mokhtar-padang',
     tokoh: 'mokhtar',
@@ -634,7 +672,7 @@ export const posts: Post[] = [
     image: '/img/yap-kopi.jpg',
     alt: 'Secawan kopi o dan buku nota di atas meja marmar kopitiam.',
     caption: 'Lepak jap. Bandar ni boleh tunggu lima minit.',
-    street: 'jalan-tun-tan-cheng-lock',
+    street: 'jalan-tun-h-s-lee',
     why: 'Berdekatan Jalan Yap Ah Loy',
     likedBy: ['ramlee'],
     fact: { text: 'Selepas Perang Saudara Selangor, Yap Ah Loy meminjam wang untuk membuka semula lombong.', source: 1 },

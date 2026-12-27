@@ -90,6 +90,14 @@ describe('content', () => {
     expect(road).toMatchObject({ slug: 'persiaran-mokhtar-dahari', city: 'Shah Alam', tokoh: person!.id })
     expect(streetName(road)).toBe('Persiaran Mokhtar Dahari')
   })
+  it('releases Tun Tan Cheng Lock on his street in Melaka', () => {
+    const person = byHandle('tuntanchenglock')
+    expect(person?.name).toBe('Tun Tan Cheng Lock')
+    expect(upcoming).not.toContain('Tun Tan Cheng Lock')
+    const road = streetBySlug(person!.street)!
+    expect(road).toMatchObject({ slug: 'jalan-tun-tan-cheng-lock', city: 'Melaka', tokoh: person!.id })
+    expect(road.soon).toBeUndefined()
+  })
   it('every tokoh has questions, answered from their own episode with only the name put back', () => {
     for (const t of Object.values(tokoh)) {
       expect(faq[t.id].length, t.id).toBeGreaterThanOrEqual(3)
@@ -256,6 +264,7 @@ describe('reel links', () => {
     expect(tokoh.sudirman.reel.youtube).toBe('https://www.youtube.com/shorts/lLfca0jgjjk')
     expect(tokoh.ajibah.reel.youtube).toBe('https://www.youtube.com/shorts/3X8pjp73ALQ')
     expect(tokoh.mokhtar.reel.youtube).toBe('https://www.youtube.com/shorts/fb0fKiyHcpc')
+    expect(tokoh.tcl.reel.youtube).toBe('https://www.youtube.com/shorts/CuAmzd5bQPY')
   })
   it('reads the video id from Shorts and youtu.be links', () => {
     expect(ytId('https://www.youtube.com/shorts/nGfuc29DNhs')).toBe('nGfuc29DNhs')

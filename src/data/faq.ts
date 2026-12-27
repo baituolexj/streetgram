@@ -160,4 +160,12 @@ export const faq: Record<TokohId, Question[]> = {
     year('1975', 'Siapa penjaga gol Malaysia menentang Arsenal pada 1975?', 'Who kept goal for Malaysia against Arsenal in 1975?'),
     contribution('Mokhtar Dahari bermain untuk pasukan mana?', 'Which team did Mokhtar Dahari play for?'),
   ]),
+  tcl: questions('tcl', ({ clue, contribution, year }) => [
+    year('1949', 'Siapa Tun Tan Cheng Lock?', 'Who was Tun Tan Cheng Lock?'),
+    clue(2, 'Di mana Jalan Tun Tan Cheng Lock, dan apakah nama lamanya?', 'Where is Jalan Tun Tan Cheng Lock, and what was it called before?'),
+    contribution('Apa sumbangan Tun Tan Cheng Lock dan MCA kepada Kampung Baru?', 'What did Tun Tan Cheng Lock and the MCA do for the New Villages?'),
+    year('1950', 'Apakah Kampung Baru pada zaman 1950-an?', 'What were the New Villages of the 1950s?'),
+    clue(1, 'Apa kerja Tun Tan Cheng Lock sebelum berpolitik?', 'What did Tun Tan Cheng Lock do before politics?'),
+    year('1883', 'Bila dan di mana Tun Tan Cheng Lock lahir?', 'When and where was Tun Tan Cheng Lock born?'),
+  ]),
 }

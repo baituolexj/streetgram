@@ -54,6 +54,7 @@ Feed and street links open `/tokoh/<uuid>`. Bookmarks with the current handle su
 | Loke Chow Kit | `loke` | `36b3e9bc-d2ee-48d6-90e1-d2698d07e191` |
 | Ajibah Abol | `ajibah` | `2b265ac2-6955-4569-935e-22c5a4f1ba1d` |
 | Mokhtar Dahari | `mokhtar` | `abbfd7f8-21dc-4cb2-ae30-62c3bd2d536e` |
+| Tun Tan Cheng Lock | `tcl` | `cf2c58db-c6c8-48d5-b1e3-19f5f259b41d` |
 
 The first deploy, on 2026-12-15, named the agents by slug. Once the UUID code is deployed, the upgrade runs by itself:
 
