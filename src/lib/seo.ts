@@ -1,5 +1,6 @@
 import type { JSX } from 'react'
 import { data } from '../data/episodes'
+import type { postAt } from '../data/feed'
 import { coverPhoto, streetBySlug, streetName, streetStories, type Street } from '../data/streets'
 import { tokoh, tokohList, type Tokoh } from '../data/tokoh'
 import type { Lang } from './i18n'
@@ -246,5 +247,18 @@ export function tokohPage(t: Tokoh): Page {
       },
       trail('ms', t.name, path),
     ],
+  }
+}
+
+/** Posts are fiction, many written by AI. Search should lead to the sourced street pages, so these stay out of the index. */
+export function postPage({ kind, post }: NonNullable<ReturnType<typeof postAt>>): Page {
+  const t = tokoh[post.tokoh]
+  return {
+    title: `${t.name} (@${t.handle}): “${post.caption}” · streetgram`,
+    description: post.caption,
+    path: `/p/${post.id}`,
+    image: kind === 'photo' && !post.video ? post.image : t.reel.poster,
+    type: 'article',
+    noindex: true,
   }
 }
