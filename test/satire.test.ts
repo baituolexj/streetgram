@@ -7,12 +7,12 @@ import { tokohList } from '../src/data/tokoh'
 import { reelKey } from '../src/lib/video'
 
 describe('Jalan Hari Ini', () => {
-  const file = 'gaji-masuk-gaji-keluar-0c5c96f7.mp4'
+  const file = 'gaji-masuk-gaji-keluar-6450fd76.mp4'
 
   it('allows the exact versioned filename alongside existing public videos', () => {
     expect(reelKey(file)).toBe('satire/' + file)
     for (const key of [null, 'satire/' + file, '../' + file, file.toUpperCase(),
-      file.replace('0c5c96f7', 'deadbeef'), file + '?draft', file + '/..']) {
+      file.replace('6450fd76', 'deadbeef'), file + '?draft', file + '/..']) {
       expect(reelKey(key)).toBeNull()
     }
     for (const { reel } of tokohList) {
@@ -21,6 +21,16 @@ describe('Jalan Hari Ini', () => {
     for (const reel of satireReels) {
       expect(reel.file).toBe(reel.id + '-' + reel.sha256.slice(0, 8) + '.mp4')
       expect(reelKey(reel.file)).toBe('satire/' + reel.file)
+    }
+  })
+
+  it('pins the approved pilot master and rejects superseded cuts', () => {
+    const pilot = satireReels.find(r => r.id === 'gaji-masuk-gaji-keluar')!
+    expect(pilot.file).toBe(file)
+    expect(pilot.sha256).toBe('6450fd767cc0ff2b294c90c20d922b203d1da9f9a5d71ffd4b192b0188d7f56b')
+    expect(pilot.duration).toBe(510 / 24)
+    for (const prefix of ['0c5c96f7', '32e2e9b4', 'e620fc62']) {
+      expect(reelKey(pilot.id + '-' + prefix + '.mp4')).toBeNull()
     }
   })
 

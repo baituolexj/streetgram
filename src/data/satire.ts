@@ -22,13 +22,13 @@ export const satireReels: readonly SatireReel[] = [
     },
     street: 'jalan-chan-sow-lin',
     setup: {
-      ms: 'Seharian dia potong besi di bengkel. Di warung, dia buka sampul gaji. Giliran gaji pula kena potong.',
-      en: 'All day he cuts steel at the workshop. Over tea, he opens his pay envelope. Now it’s his pay that’s been cut.',
+      ms: 'Seharian dia potong besi di bengkel. Belum sempat minum teh, sewa, ansuran kereta, bil elektrik dan barang dapur dah habiskan gaji.',
+      en: 'All day he cuts steel at the workshop. Before his first sip of tea, rent, car payments, electricity and groceries have eaten his pay.',
     },
     poster: '/img/reel-satire-gaji.jpg',
-    file: 'gaji-masuk-gaji-keluar-0c5c96f7.mp4',
-    sha256: '0c5c96f7062e573bb380fb3caba3f5e3444364b45301b1dae43ec3e5dcd43999',
-    duration: 16,
+    file: 'gaji-masuk-gaji-keluar-6450fd76.mp4',
+    sha256: '6450fd767cc0ff2b294c90c20d922b203d1da9f9a5d71ffd4b192b0188d7f56b',
+    duration: 21.25,
   },
 ]
 

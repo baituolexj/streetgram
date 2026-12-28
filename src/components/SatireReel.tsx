@@ -103,7 +103,7 @@ export function SatireGallery() {
   const { t } = useUI()
   return (
     <section className="satire-series">
-      <h2>Malaysia, Boleh… tahan?</h2>
+      <h2>Cerita Jalan Kita</h2>
       {!satireReels.length && <p>{t.episodeSoon}</p>}
       {satireReels.map(reel => <StreetStory key={reel.id} reel={reel} />)}
     </section>

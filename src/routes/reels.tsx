@@ -13,7 +13,7 @@ export const Route = createFileRoute('/reels')({
     s.series === 'hari-ini' ? { series: 'hari-ini' } : {},
   head: ({ match }) => match.search.series === 'hari-ini'
     ? seo({
-        title: 'Jalan Hari Ini · Malaysia, Boleh… tahan?',
+        title: 'Jalan Hari Ini · Cerita Jalan Kita',
         description: 'Satira AI tentang kehidupan di Malaysia. Suasana dan peristiwa rekaan.',
         path: '/reels?series=hari-ini',
         image: satireReels[0]?.poster,

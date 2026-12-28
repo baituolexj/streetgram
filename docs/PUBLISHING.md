@@ -39,7 +39,7 @@ A new tokoh needs content that has to be checked, so it goes through a PR:
 
 The daily job in [`streetgram-daily`](../.agents/skills/streetgram-daily/SKILL.md) does all of this for each released Short.
 
-## Jalan Hari Ini · Malaysia, Boleh… tahan?
+## Jalan Hari Ini · Cerita Jalan Kita
 
 Keep this fictional series in `src/data/satire.ts`, newest first. Only the first
 entry appears in For You. Set each story on a published street. Give it a fictional setup tied to a
@@ -51,7 +51,9 @@ a historical fact, a map pin, or a tokoh hashtag for a satire episode.
 
 ### Local pilot
 
-Keep the approved fast-start master outside the checkout. From the project root,
+The approved [Cerita Jalan Kita](CERITA-JALAN-KITA.md) pilot is V3, 21.25 seconds
+(510 frames at 24 fps, 720 × 1280, H.264 and stereo AAC). Keep the fast-start
+master outside the checkout. From the project root,
 run the following in a POSIX shell. This checks the complete file before seeding
 the local bucket. The browser entry point is `/reels?series=hari-ini`.
 
@@ -59,9 +61,9 @@ the local bucket. The browser entry point is `/reels?series=hari-ini`.
 npm ci --cache /tmp/streetgram-npm-cache --no-audit --no-fund --loglevel=error
 export XDG_CONFIG_HOME="$PWD/.wrangler/local-config"
 mkdir -p "$XDG_CONFIG_HOME"
-clip="../Streetgram - Gaji masuk gaji keluar.mp4"
-echo "0c5c96f7062e573bb380fb3caba3f5e3444364b45301b1dae43ec3e5dcd43999  $clip" | shasum -a 256 -c - &&
-  npx cf r2 objects put satire/gaji-masuk-gaji-keluar-0c5c96f7.mp4 --bucket-name streetgram-uploads --file "$clip" --content-type video/mp4 --local
+clip="../Cerita-Jalan-Kita-Human.mp4"
+echo "6450fd767cc0ff2b294c90c20d922b203d1da9f9a5d71ffd4b192b0188d7f56b  $clip" | shasum -a 256 -c - &&
+  npx cf r2 objects put satire/gaji-masuk-gaji-keluar-6450fd76.mp4 --bucket-name streetgram-uploads --file "$clip" --content-type video/mp4 --local
 npm run dev
 ```
 
@@ -69,7 +71,7 @@ npm run dev
 
 Review the bilingual copy, poster rights and master first. With production
 approval, the bucket owner should add the verified file at that exact new key
-and check its size (11,771,359 bytes) and metadata before merge. Never overwrite
+and check its size (8,655,090 bytes) and metadata before merge. Never overwrite
 a published key. A merge to main triggers deployment. Confirm a 206 byte range
 and native seeking on the live page afterwards. Social publication requires
 separate approval. To withdraw the episode, remove the entry and deploy after
