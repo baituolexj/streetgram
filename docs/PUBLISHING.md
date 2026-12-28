@@ -42,8 +42,11 @@ The daily job in [`streetgram-daily`](../.agents/skills/streetgram-daily/SKILL.m
 ## Jalan Hari Ini · Malaysia, Boleh… tahan?
 
 Keep this fictional series in `src/data/satire.ts`, newest first. Only the first
-entry appears in For You. Use an existing city as general context. A street slug
-is optional and must be an editorial inspiration in that city. Never add a tokoh,
+entry appears in For You. Set each story on a published street. Give it a fictional setup tied to a
+sourced detail about that road. Identify AI visuals as imagined, never as footage
+of the real street. The pilot imagines a metalworker on Jalan Chan Sow Lin,
+drawing on the workshop context in the street catalogue. The historic foundry
+was on Jalan Ampang. The worker, tea stall and pay packet are fictional. Never add a tokoh,
 a historical fact, a map pin, or a tokoh hashtag for a satire episode.
 
 ### Local pilot

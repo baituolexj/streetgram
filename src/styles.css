@@ -400,11 +400,11 @@ body:has(.reel-viewer[open]){overflow:hidden}
 .satire-series h2,.satire-series h3{font:700 italic 28px/1.08 Georgia,serif;margin:0 0 8px;text-wrap:balance}
 .satire-series h3{font-size:clamp(22px,6vw,32px);margin-top:12px}
 .satire-series article{display:grid;grid-template-columns:47% 1fr;align-items:center;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
-.satire-series article p{font-size:15px;margin:0 0 12px}
+.satire-story > div p{font-size:15px;margin:0 0 12px}
 .satire-chip{font-size:12px;font-weight:700;color:#a43116}
 .satire-disclosure{font-size:13px;color:#60594d;margin:6px 0 14px}
 .satire-series a,.satire-card a{font-weight:700;font-size:14px;color:var(--navy);text-underline-offset:3px}
-.satire-card .cap{padding-top:12px}
+.satire-card .media + .cap{padding-top:12px}
 .satire-poster.media img{aspect-ratio:2/3;height:auto;object-position:50% 45%}
 .satire-poster .reel-label{inset:auto 8px 8px auto;padding:3px 7px;background:#111c;border-radius:5px}
 .satire-poster.rc .play{align-items:center;padding:0}
@@ -412,5 +412,14 @@ body:has(.reel-viewer[open]){overflow:hidden}
 .satire-viewer :is(video,.reel-error){max-height:calc(100dvh - var(--chrome))}
 .satire-viewer-label{margin:0;text-align:center;font-size:13px;line-height:36px}
 .satire-card .ph img{object-fit:contain;border:none;border-radius:0}
-.satire-more{display:inline-flex;align-items:center;gap:4px;min-height:44px}
+.satire-story .satire-disclosure{grid-column:1/-1;margin:0}
+.satire-story .satire-disclosure:first-child{font-size:14px}
+.satire-story .satire-disclosure:first-child a{font-size:16px}
+.satire-disclosure svg{vertical-align:middle}
+.satire-card .ph .satire-disclosure{margin:4px 0 0;line-height:1.4}
+.satire-card .ph .who a{color:var(--navy);text-decoration:underline;font-size:inherit}
+.street-person#jalan-dulu{scroll-margin-top:80px}
+.street-today{margin:20px var(--inset) 0}
+.street-today .satire-story{grid-template-columns:min(42%,180px) 1fr;border-top:none;padding-top:8px}
+.street-today .satire-story h3{font-family:var(--serif)}
 .satire-series h3{font-style:normal}

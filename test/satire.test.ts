@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { data } from '../src/data/episodes'
 import { feedAt, postAt } from '../src/data/feed'
-import { satireBadge, satireDisclosure, satireReels } from '../src/data/satire'
+import { footageNotice, storiesOnStreet, satireBadge, satireDisclosure, satireReels } from '../src/data/satire'
 import { streetBySlug, streets } from '../src/data/streets'
 import { tokohList } from '../src/data/tokoh'
 import { reelKey } from '../src/lib/video'
@@ -24,24 +24,32 @@ describe('Jalan Hari Ini', () => {
     }
   })
 
-  it('discloses fiction in both languages and keeps the pilot city-only', () => {
+  it('labels the street as a fictional setting in both languages', () => {
     expect(satireBadge.ms).toBe('Satira AI · Suasana rekaan')
     expect(satireBadge.en).toBe('AI satire · Fictional setting')
-    expect(satireDisclosure.ms).toContain('Kisah rekaan')
-    expect(satireDisclosure.en).toContain('fictional')
-    const pilot = satireReels.find(r => r.file === file)!
-    expect(pilot.city).toBe('Kuala Lumpur')
-    expect(pilot.inspiredByStreet).toBeUndefined()
+    expect(satireDisclosure.ms).toContain('Cerita rekaan berlatar')
+    expect(satireDisclosure.en).toContain('Fictional story set on')
+    expect(footageNotice.ms).toContain('bukan rakaman lokasi sebenar')
+    expect(footageNotice.en).toContain('no on-location footage')
   })
 
-  it('links only to mapped cities and active inspirational streets in that city', () => {
+  it('shows the workshop story only on the published Jalan Chan Sow Lin page', () => {
+    const pilot = satireReels.find(r => r.file === file)!
+    expect(pilot.street).toBe('jalan-chan-sow-lin')
+    expect(pilot.setup.ms).toContain('potong besi')
+    expect(pilot.setup.en).toContain('workshop')
+    expect(streetBySlug(pilot.street)?.line?.ms).toContain('bengkel besi')
+    expect(streets.filter(s => storiesOnStreet(s.slug).includes(pilot)).map(s => s.slug)).toEqual([pilot.street])
+    expect(storiesOnStreet('unknown')).toEqual([])
+  })
+
+  it('requires a published street and bilingual setup for every reel', () => {
     for (const reel of satireReels) {
-      expect(streets.some(s => s.tokoh && (s.city ?? 'Kuala Lumpur') === reel.city)).toBe(true)
-      if (reel.inspiredByStreet !== undefined) {
-        const street = streetBySlug(reel.inspiredByStreet)
-        expect(street?.tokoh).toBeTruthy()
-        expect(street?.city ?? 'Kuala Lumpur').toBe(reel.city)
-      }
+      const street = streetBySlug(reel.street)
+      expect(street?.tokoh).toBeTruthy()
+      expect(street?.soon).toBeFalsy()
+      expect(reel.setup.ms.trim()).toBeTruthy()
+      expect(reel.setup.en.trim()).toBeTruthy()
     }
   })
 
