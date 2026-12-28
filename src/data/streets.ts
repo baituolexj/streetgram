@@ -406,7 +406,7 @@ export const streets: Street[] = [
     plate: 'RAJA CHULAN',
     tokoh: 'chulan',
     line: {
-      ms: 'Raja di Hilir Perak yang bersuara untuk orang Melayu dan orang miskin.',
+      ms: 'Raja di Hilir Perak yang membela orang Melayu dan orang miskin.',
       en: 'A Perak royal who spoke up for Malays and for the poor.',
     },
     oldName: 'WELD ROAD',

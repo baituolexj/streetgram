@@ -78,6 +78,15 @@ describe('street head', () => {
       'Profil rekaan oleh Jalan Malaysia untuk memperkenalkan kisah P. Ramlee. Seniman Agung. Akaun fiksyen, fakta bersumber.',
     )
   })
+  it('names the old Weld Road in the Raja Chulan descriptions', () => {
+    const road = streetBySlug('jalan-raja-chulan')!
+    expect(streetPage(road).description).toBe(
+      'Jalan Raja Chulan dinamakan sempena Raja Chulan. Raja di Hilir Perak yang membela orang Melayu dan orang miskin. Jalan ini dahulu bernama Weld Road.',
+    )
+    expect(streetPage(road, 'en').description).toBe(
+      'Jalan Raja Chulan is named after Raja Chulan. A Perak royal who spoke up for Malays and for the poor. This street used to be Weld Road, or Jalan Weld.',
+    )
+  })
   it('keeps an upcoming street out of the index', () => {
     const head = seo(streetPage(streetBySlug('jalan-tun-h-s-lee')!))
     expect(head.meta[0]).toEqual({ title: 'Jalan Tun H. S. Lee: Kisah Nama Jalan, Akan Datang' })

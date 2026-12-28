@@ -1095,8 +1095,8 @@ export const data: GameData = {
 			poster: "/img/reel-chulan.jpg",
 			clues: [
 				{ ms: "Beliau membantah duti import ke atas minyak tanah dan petrol, kerana beban itu akan jatuh kepada orang miskin.", en: "He opposed an import duty on kerosene and petrol, because the burden would fall on the poor." },
-				{ ms: "Sehari sebelum mesyuarat Majlis Persekutuan, beliau biasanya singgah di rumah seorang rakan pada waktu minum petang. Di situ beliau memberitahu apa yang akan diucapkannya esok.", en: "The day before a Federal Council meeting, he would usually turn up at a friend’s house around tea time. There he went over what he was going to say the next day." },
-				{ ms: "Jalan ini dahulu dikenali sebagai Weld Road atau Jalan Weld, sempena Sir Frederick Weld, Gabenor Negeri-Negeri Selat. Namanya ditukar pada 1982.", en: "This street used to be Weld Road, or Jalan Weld, after Sir Frederick Weld, Governor of the Straits Settlements. It was renamed in 1982." },
+				{ ms: "Sehari sebelum mesyuarat Majlis Persekutuan, beliau biasanya singgah di rumah seorang rakan pada waktu minum petang untuk memberitahu apa yang akan diucapkannya.", en: "The day before a Federal Council meeting, he would usually turn up at a friend’s house around tea time to go over what he was going to say." },
+				{ ms: "Jalan ini dahulu bernama Weld Road. Nama itu, juga ditulis Jalan Weld, diambil daripada Sir Frederick Weld, Gabenor Negeri-Negeri Selat, dan ditukar pada 1982.", en: "This street used to be Weld Road, or Jalan Weld. That name came from Sir Frederick Weld, Governor of the Straits Settlements, and was changed in 1982." },
 			],
 			contribution: {
 				title: { ms: "Lebih banyak kerja kerajaan untuk orang Melayu.", en: "More government jobs for Malays." },
