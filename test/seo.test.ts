@@ -79,8 +79,8 @@ describe('street head', () => {
     )
   })
   it('keeps an upcoming street out of the index', () => {
-    const head = seo(streetPage(streetBySlug('jalan-raja-chulan')!))
-    expect(head.meta[0]).toEqual({ title: 'Jalan Raja Chulan: Kisah Nama Jalan, Akan Datang' })
+    const head = seo(streetPage(streetBySlug('jalan-tun-h-s-lee')!))
+    expect(head.meta[0]).toEqual({ title: 'Jalan Tun H. S. Lee: Kisah Nama Jalan, Akan Datang' })
     expect(meta(head, 'robots')).toEqual({ name: 'robots', content: 'noindex' })
     expect(jsonLd(head)).toEqual([])
   })
@@ -115,7 +115,7 @@ describe('English pages', () => {
   })
   it('offers no English version of a page that has none', () => {
     expect(alternate(seo(tokohPage(tokoh.yap)))).toEqual([])
-    expect(alternate(seo(streetPage(streetBySlug('jalan-raja-chulan')!, 'en')))).toEqual([])
+    expect(alternate(seo(streetPage(streetBySlug('jalan-tun-h-s-lee')!, 'en')))).toEqual([])
   })
   it('switches between the two URLs and keeps the query', () => {
     expect(pathIn('en', '/jalan?city=Ipoh')).toBe('/en/jalan?city=Ipoh')

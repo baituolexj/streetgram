@@ -66,7 +66,7 @@ export const data: GameData = {
 		chulan: { name: "Jalan Raja Chulan", plate: "RAJA CHULAN" },
 		tar: { name: "Jalan Tuanku Abdul Rahman", plate: "TUANKU ABDUL RAHMAN" },
 	},
-	distractors: ["hslee", "chulan", "tar"],
+	distractors: ["hslee", "tar"],
 	episodes: [
 		{
 			id: "yap",
@@ -1081,6 +1081,75 @@ export const data: GameData = {
 					label: same("Esplanade · The Malayan Emergency (2024)"),
 					site: "esplanade.com",
 					href: "https://www.esplanade.com/offstage/articles/2024/the-malayan-emergency-and-anticolonial-insurgency",
+				},
+			],
+		},
+		{
+			id: "chulan",
+			published: "2026-12-28",
+			wikidata: "Q7285425",
+			hash: "chulan",
+			answer: "chulan",
+			person: "Raja Chulan",
+			video: "",
+			poster: "/img/reel-chulan.jpg",
+			clues: [
+				{ ms: "Beliau membantah duti import ke atas minyak tanah dan petrol, kerana beban itu akan jatuh kepada orang miskin.", en: "He opposed an import duty on kerosene and petrol, because the burden would fall on the poor." },
+				{ ms: "Sehari sebelum mesyuarat Majlis Persekutuan, beliau biasanya singgah di rumah seorang rakan pada waktu minum petang. Di situ beliau memberitahu apa yang akan diucapkannya esok.", en: "The day before a Federal Council meeting, he would usually turn up at a friend’s house around tea time. There he went over what he was going to say the next day." },
+				{ ms: "Jalan ini dahulu dikenali sebagai Weld Road atau Jalan Weld, sempena Sir Frederick Weld, Gabenor Negeri-Negeri Selat. Namanya ditukar pada 1982.", en: "This street used to be Weld Road, or Jalan Weld, after Sir Frederick Weld, Governor of the Straits Settlements. It was renamed in 1982." },
+			],
+			contribution: {
+				title: { ms: "Lebih banyak kerja kerajaan untuk orang Melayu.", en: "More government jobs for Malays." },
+				body: {
+					ms: "Dalam mesyuarat Majlis Persekutuan pada 1931, Raja Chulan meminta kerajaan British mengambil lebih ramai orang Melayu bekerja. Beliau juga mahu orang Melayu digalakkan belajar perubatan dan pergigian, dengan bantuan dana biasiswa.",
+					en: "At a Federal Council meeting in 1931, Raja Chulan asked the British government to hire more Malays. He also wanted Malays encouraged to study medicine and dentistry, with help from a scholarship fund.",
+				},
+				also: {
+					ms: "Raja Chulan yang mengarang Misa Melayu ialah orang lain. Pengarang itu penulis sejarah istana Perak pada abad ke-18.",
+					en: "The Raja Chulan who wrote the Misa Melayu was a different man, a historian at the Perak court in the 18th century.",
+				},
+			},
+			timeline: [
+				{ year: "1869", ms: "Raja Chulan lahir pada 1 Julai 1869. Beliau anak kedua Sultan Abdullah dari Perak.", en: "Raja Chulan was born on 1 July 1869, the second son of Sultan Abdullah of Perak." },
+				{ year: "1886", ms: "Beliau mula bekerja di Pejabat Setiausaha Kerajaan Perak.", en: "He started work at the Perak Secretariat." },
+				{ year: "1889", ms: "Beliau melawat bapanya, yang hidup dalam buangan di Seychelles.", en: "He visited his father, who was living in exile in the Seychelles." },
+				{ year: "1902", ms: "Beliau mengiringi Sultan Perak ke England untuk pertabalan Raja Edward VII. Selepas pulang, beliau menjadi Pegawai Daerah Hulu Perak.", en: "He went to England with the Sultan of Perak for the coronation of King Edward VII. On his return he became District Officer of Upper Perak." },
+				{ year: "1907", ms: "Beliau menjadi ahli Majlis Negeri Perak.", en: "He became a member of the Perak State Council." },
+				{ year: "1920", ms: "Raja Chulan diberi gelaran Raja di Hilir Perak pada 1 Disember 1920. Raja di Hilir ialah gelaran seorang waris takhta Perak.", en: "Raja Chulan was made Raja di Hilir of Perak on 1 December 1920. It is the title of one of the heirs to the Perak throne." },
+				{ year: "1924", ms: "Raja Chulan menjadi orang Melayu pertama yang dilantik sebagai ahli tidak rasmi Majlis Persekutuan, pada Januari 1924. Beliau berkhidmat di situ selama sembilan tahun.", en: "Raja Chulan became the first Malay unofficial member of the Federal Council in January 1924. He served there for nine years." },
+				{ year: "1930", ms: "Beliau menerima gelaran KBE daripada Raja George V, lalu dikenali sebagai Raja Sir Chulan.", en: "He was made a KBE by King George V, and became known as Raja Sir Chulan." },
+				{ year: "1933", ms: "Beliau meninggal dunia pada 10 April 1933.", en: "He died on 10 April 1933." },
+			],
+			sources: [
+				{
+					label: same("SembangKuala · Raja Sir Chulan ibni Sultan Abdullah, 1869–1933"),
+					site: "sembangkuala.wordpress.com",
+					href: "https://sembangkuala.wordpress.com/2009/07/18/raja-sir-chulan-ibni-al-marhum-sultan-abdullah-1869-1933/",
+				},
+				{
+					label: same("J. H. M. Robson · Records and Recollections, 1889–1934"),
+					site: "books.google.com",
+					href: "https://books.google.com/books?id=3Vp19D4F1qIC",
+				},
+				{
+					label: same("Penang Travel Tips · Jalan Raja Chulan, Kuala Lumpur"),
+					site: "penang-traveltips.com",
+					href: "https://www.penang-traveltips.com/malaysia/kuala-lumpur/jalan-raja-chulan.htm",
+				},
+				{
+					label: same("TRX City · KL Roads: What’s in a Name"),
+					site: "city.trx.my",
+					href: "https://city.trx.my/kl-roads-whats-name",
+				},
+				{
+					label: same("Malay Mail · Raja Muda, Raja di Hilir Perak take oath as heirs to throne (2014)"),
+					site: "malaymail.com",
+					href: "https://www.malaymail.com/news/malaysia/2014/07/01/raja-muda-raja-di-hilir-perak-take-oath-as-heirs-to-throne/698379",
+				},
+				{
+					label: same("Wikipedia · Misa Melayu"),
+					site: "en.wikipedia.org",
+					href: "https://en.wikipedia.org/wiki/Misa_Melayu",
 				},
 			],
 		},

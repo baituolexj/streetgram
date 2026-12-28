@@ -168,4 +168,12 @@ export const faq: Record<TokohId, Question[]> = {
     clue(1, 'Apa kerja Tun Tan Cheng Lock sebelum berpolitik?', 'What did Tun Tan Cheng Lock do before politics?'),
     year('1883', 'Bila dan di mana Tun Tan Cheng Lock lahir?', 'When and where was Tun Tan Cheng Lock born?'),
   ]),
+  chulan: questions('chulan', ({ clue, contribution, year }) => [
+    year('1924', 'Siapa Raja Chulan?', 'Who was Raja Chulan?'),
+    clue(2, 'Apakah nama lama Jalan Raja Chulan?', 'What was Jalan Raja Chulan called before?'),
+    clue(0, 'Kenapa Raja Chulan membantah duti minyak tanah dan petrol?', 'Why did Raja Chulan oppose the duty on kerosene and petrol?'),
+    year('1920', 'Apa itu Raja di Hilir Perak?', 'What is the Raja di Hilir of Perak?'),
+    contribution('Apa yang Raja Chulan minta untuk orang Melayu?', 'What did Raja Chulan ask for on behalf of Malays?'),
+    clue(1, 'Bagaimana Raja Chulan bersedia untuk mesyuarat Majlis Persekutuan?', 'How did Raja Chulan prepare for Federal Council meetings?'),
+  ]),
 }
