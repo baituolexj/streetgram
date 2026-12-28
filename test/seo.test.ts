@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { data } from '../src/data/episodes'
+import { postAt } from '../src/data/feed'
 import { tokoh } from '../src/data/tokoh'
 import { streetBySlug, streets } from '../src/data/streets'
 import { pathIn } from '../src/lib/locale'
-import { aboutPage, seo, streetIndexPage, streetPage, tokohPage } from '../src/lib/seo'
+import { aboutPage, postPage, seo, streetIndexPage, streetPage, tokohPage } from '../src/lib/seo'
 
 const canonical = (head: ReturnType<typeof seo>) => head.links.find((l) => l.rel === 'canonical')?.href
 const meta = (head: ReturnType<typeof seo>, key: string) =>
@@ -121,5 +122,14 @@ describe('English pages', () => {
     expect(pathIn('ms', '/en/jalan/jalan-saloma#x')).toBe('/jalan/jalan-saloma#x')
     expect(pathIn('en', '/en/tentang')).toBe('/en/tentang')
     for (const p of ['/', '/kedai', '/tokoh/x', '/jalan/a/b', '/jalanan']) expect(pathIn('en', p)).toBeUndefined()
+  })
+})
+
+describe('post head', () => {
+  it('keeps a fictional post out of the index', () => {
+    const head = seo(postPage(postAt(new Date(), [], 'ramlee-jalan')!))
+    expect(meta(head, 'robots')).toEqual({ name: 'robots', content: 'noindex' })
+    expect(canonical(head)).toBe('https://streetgram.liongkj.com/p/ramlee-jalan')
+    expect(meta(head, 'og:type')).toEqual({ property: 'og:type', content: 'article' })
   })
 })
