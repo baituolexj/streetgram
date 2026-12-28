@@ -1,8 +1,11 @@
 import { tokohList } from '../data/tokoh'
+import { satireReels } from '../data/satire'
 
 export function reelKey(file: string | null) {
   const person = file ? tokohList.find((t) => t.reel.file === file) : undefined
-  return person ? `reels/${person.reel.file}` : null
+  if (person) return `reels/${person.reel.file}`
+  const satire = file ? satireReels.find((reel) => reel.file === file) : undefined
+  return satire ? `satire/${satire.file}` : null
 }
 
 // A native video element requests one contiguous byte range at a time.

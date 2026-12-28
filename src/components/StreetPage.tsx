@@ -1,3 +1,5 @@
+import { StreetStory } from './SatireReel'
+import { storiesOnStreet } from '../data/satire'
 import { Link } from '@tanstack/react-router'
 import { Fragment, useRef, useState } from 'react'
 import { RiCompass3Line, RiArrowRightSLine, RiArrowRightUpLine, RiCameraLine, RiHistoryLine, RiImageLine, RiMapPinLine } from 'react-icons/ri'
@@ -132,11 +134,12 @@ export function StreetPage({ slug }: { slug: string }) {
   const t = tokoh[s.tokoh]
   const episode = data.episodes.find(e => e.id === t.id)!
   const { contribution, published, updated } = episode
+  const today = storiesOnStreet(s.slug)
   const here = photoPosts.filter((p) => p.street === s.slug)
   return (
     <article className="street-page" key={s.slug}>
       <Cover s={s} />
-      <Link className="street-person" to="/tokoh/$profile" params={{ profile: t.uuid }}>
+      <Link id="jalan-dulu" className="street-person" to="/tokoh/$profile" params={{ profile: t.uuid }}>
         <img src={t.avatar} alt="" />
         <div>
           <small>{ms ? 'Dinamakan sempena' : 'Named after'}</small>
@@ -145,6 +148,12 @@ export function StreetPage({ slug }: { slug: string }) {
         </div>
         <RiArrowRightSLine aria-hidden />
       </Link>
+      {today.length > 0 && (
+        <section className="satire-series street-today" aria-labelledby="kisah-hari-ini">
+          <h2 id="kisah-hari-ini">{ms ? 'Kisah Hari Ini' : 'Today’s story'}</h2>
+          {today.map(reel => <StreetStory key={reel.id} reel={reel} onStreet />)}
+        </section>
+      )}
       <section className="street-about">
         <h2>{ms ? `Siapa ${t.name}?` : `Who was ${t.name}?`}</h2>
         <p>{ms ? `${streetName(s)} dinamakan sempena ${t.name}. ${s.line!.ms}` : `${streetName(s)} is named after ${t.name}. ${s.line!.en}`}</p>
