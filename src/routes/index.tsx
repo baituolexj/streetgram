@@ -2,6 +2,8 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { useRouter } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { PostCard, ProductCard, ReelCard, StatusCard, StoryRow } from '../components/Feed'
+import { SatireReelCard } from '../components/SatireReel'
+import { satireReels } from '../data/satire'
 import { WorldNow } from '../components/WorldNow'
 import { useUI } from '../components/ui'
 import { tokoh } from '../data/tokoh'
@@ -70,6 +72,7 @@ function Home() {
           {list.slice(0, 1).map(card)}
           {tab === 'untuk' && <ReelCard />}
           {list.slice(1, 3).map(card)}
+          {tab === 'untuk' && satireReels[0] && <SatireReelCard reel={satireReels[0]} />}
           {tab === 'untuk' && <ProductCard />}
           {list.slice(3).map(card)}
         </>
