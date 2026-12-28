@@ -400,8 +400,30 @@ export const streets: Street[] = [
     },
     near: ['jalan-munshi-abdullah'],
   },
+  {
+    slug: 'jalan-raja-chulan',
+    pin: { lat: 3.1499, lng: 101.71355 },
+    plate: 'RAJA CHULAN',
+    tokoh: 'chulan',
+    line: {
+      ms: 'Raja di Hilir Perak yang bersuara untuk orang Melayu dan orang miskin.',
+      en: 'A Perak royal who spoke up for Malays and for the poor.',
+    },
+    oldName: 'WELD ROAD',
+    renamed: '1982',
+    view: { lat: 3.1499, lng: 101.71355 },
+    old: {
+      src: '/img/old-chulan-1906.jpg',
+      year: '1906',
+      caption: { ms: 'Raja Chulan (kiri) dan Sultan Idris di Parlimen, London. Gambar dari buku terbitan 1906', en: 'Raja Chulan (left) and Sultan Idris at Parliament, London. From a book published in 1906' },
+      credit: 'Sir Benjamin Stone',
+      href: 'https://commons.wikimedia.org/wiki/File:Sir_Benjamin_Stone%27s_pictures;_records_of_national_life_and_history_reproduced_from_the_collection_of_photographs_made_by_Sir_Benjamin_Stone,_M.P_(1906)_(14592056410).jpg',
+      licence: 'Public domain',
+      licenceUrl: 'https://commons.wikimedia.org/wiki/File:Sir_Benjamin_Stone%27s_pictures;_records_of_national_life_and_history_reproduced_from_the_collection_of_photographs_made_by_Sir_Benjamin_Stone,_M.P_(1906)_(14592056410).jpg#Licensing',
+    },
+    near: ['jalan-p-ramlee', 'jalan-saloma'],
+  },
   { slug: 'jalan-tun-h-s-lee', pin: { lat: 3.14475, lng: 101.69665 }, plate: 'TUN H. S. LEE', oldName: 'HIGH STREET', near: ['jalan-yap-ah-loy'], soon: true },
-  { slug: 'jalan-raja-chulan', pin: { lat: 3.1499, lng: 101.71355 }, plate: 'RAJA CHULAN', oldName: 'WELD ROAD', renamed: '1982', renamedUnverified: true, near: ['jalan-p-ramlee'], soon: true },
 ]
 
 export const streetBySlug = (s: string) => streets.find((x) => x.slug === s)
@@ -560,5 +582,11 @@ export const streetStories: Record<TokohId, StreetStory> = {
     caption: { ms: 'Jalan Tun Tan Cheng Lock, Melaka · 2021', en: 'Jalan Tun Tan Cheng Lock, Melaka · 2021' },
     title: 'Heeren Street',
     ...episodeNote('tcl', 2, 'iseas.edu.sg'),
+  },
+  chulan: {
+    photo: '/img/street-chulan.jpg',
+    caption: { ms: 'Jalan Raja Chulan · 2026', en: 'Jalan Raja Chulan · 2026' },
+    title: 'Weld Road',
+    ...episodeNote('chulan', 2, 'penang-traveltips.com'),
   },
 }

@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman' | 'ajibah' | 'mokhtar' | 'tcl'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman' | 'ajibah' | 'mokhtar' | 'tcl' | 'chulan'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -333,6 +333,27 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [15, '🌳 Di ladang', true],
       [18, '☕ Lepak', true],
       [20, '📚 Membaca', true],
+      [23, '😴 Tidur', false],
+    ],
+  },
+  chulan: {
+    id: 'chulan',
+    uuid: '7eda4b2b-5101-4c41-9e76-f5db79e08b61' as TokohUuid,
+    handle: 'rajachulan',
+    name: 'Raja Chulan',
+    avatar: '/img/av-chulan.jpg',
+    avatarCredit: 'Sir Benjamin Stone’s Pictures, 1906 · Wikimedia Commons',
+    bio: 'Ahli Majlis Persekutuan, 1924 hingga 1933',
+    street: 'jalan-raja-chulan',
+    reel: { poster: '/img/reel-chulan.jpg', youtube: 'https://www.youtube.com/shorts/zHiiFsQxgzc' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [7, '🚶 Jalan pagi', true],
+      [9, '📄 Di pejabat', false],
+      [13, '🍽️ Rehat', true],
+      [14, '🏛️ Mesyuarat', false],
+      [17, '☕ Minum petang', true],
+      [20, '📖 Membaca', true],
       [23, '😴 Tidur', false],
     ],
   },
