@@ -12,6 +12,7 @@ describe('tokoh quizzes', () => {
     expect(quizzes.saloma).toBeNull()
     expect(quizzes.sudirman).toBeNull()
     expect(quizzes.chulan).toBeNull()
+    expect(quizzes.karpal).toBeNull()
   })
   it('backs every answer with text from the same episode', () => {
     for (const id of quizIds)

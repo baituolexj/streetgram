@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman' | 'ajibah' | 'mokhtar' | 'tcl' | 'chulan'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman' | 'ajibah' | 'mokhtar' | 'tcl' | 'chulan' | 'karpal'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -353,6 +353,27 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [13, '🍽️ Rehat', true],
       [14, '🏛️ Mesyuarat', false],
       [17, '☕ Minum petang', true],
+      [20, '📖 Membaca', true],
+      [23, '😴 Tidur', false],
+    ],
+  },
+  karpal: {
+    id: 'karpal',
+    uuid: '2624775e-df78-48a5-90c2-ae6a546fc27b' as TokohUuid,
+    handle: 'karpalsingh',
+    name: 'Karpal Singh',
+    avatar: '/img/av-karpal.jpg',
+    avatarCredit: '__earth, 2011 · CC BY 3.0 · Wikimedia Commons',
+    bio: 'Peguam dan Ahli Parlimen Jelutong, 1978 hingga 1999',
+    street: 'persiaran-karpal-singh',
+    reel: { poster: '/img/reel-karpal.jpg', youtube: 'https://www.youtube.com/shorts/FVNBCtHczDU' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [7, '☕ Sarapan', true],
+      [9, '⚖️ Di mahkamah', false],
+      [13, '🍽️ Rehat', true],
+      [14, '📄 Di pejabat', false],
+      [18, '🌊 Tepi laut', true],
       [20, '📖 Membaca', true],
       [23, '😴 Tidur', false],
     ],

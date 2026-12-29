@@ -106,6 +106,14 @@ describe('content', () => {
     expect(road).toMatchObject({ slug: 'jalan-raja-chulan', oldName: 'WELD ROAD', tokoh: person!.id })
     expect(road.soon).toBeUndefined()
   })
+  it('releases Karpal Singh on his seafront road', () => {
+    const person = byHandle('karpalsingh')
+    expect(person?.name).toBe('Karpal Singh')
+    const road = streetBySlug(person!.street)!
+    expect(road).toMatchObject({ slug: 'persiaran-karpal-singh', city: 'Pulau Pinang', oldName: 'IJM PROMENADE', tokoh: person!.id })
+    expect(streetName(road)).toBe('Persiaran Karpal Singh')
+    expect(road.soon).toBeUndefined()
+  })
   it('every tokoh has questions, answered from their own episode with only the name put back', () => {
     for (const t of Object.values(tokoh)) {
       expect(faq[t.id].length, t.id).toBeGreaterThanOrEqual(3)
@@ -274,6 +282,7 @@ describe('reel links', () => {
     expect(tokoh.mokhtar.reel.youtube).toBe('https://www.youtube.com/shorts/fb0fKiyHcpc')
     expect(tokoh.tcl.reel.youtube).toBe('https://www.youtube.com/shorts/CuAmzd5bQPY')
     expect(tokoh.chulan.reel.youtube).toBe('https://www.youtube.com/shorts/zHiiFsQxgzc')
+    expect(tokoh.karpal.reel.youtube).toBe('https://www.youtube.com/shorts/FVNBCtHczDU')
   })
   it('reads the video id from Shorts and youtu.be links', () => {
     expect(ytId('https://www.youtube.com/shorts/nGfuc29DNhs')).toBe('nGfuc29DNhs')

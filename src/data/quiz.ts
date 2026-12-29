@@ -112,6 +112,8 @@ export const quizzes: Record<TokohId, Quiz | null> = {
   sudirman: null,
   // Pages only: he belonged to the Perak royal house. See docs/npc-agents/research/chulan.md.
   chulan: null,
+  // Pages only: he scores 5 on the NPC rule. See docs/npc-agents/research/karpal.md.
+  karpal: null,
 }
 
 export const quizIds = (Object.keys(tokoh) as TokohId[]).filter((id) => quizzes[id])
