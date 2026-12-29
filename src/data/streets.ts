@@ -243,7 +243,7 @@ export const streets: Street[] = [
       licence: 'CC BY-SA 2.0',
       licenceUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
     },
-    near: [],
+    near: ['persiaran-karpal-singh'],
   },
   {
     slug: 'jalan-sybil-kathigasu',
@@ -423,6 +423,31 @@ export const streets: Street[] = [
     },
     near: ['jalan-p-ramlee', 'jalan-saloma'],
   },
+  {
+    slug: 'persiaran-karpal-singh',
+    city: 'Pulau Pinang',
+    pin: { lat: 5.39934, lng: 100.32964 },
+    plate: 'KARPAL SINGH',
+    kind: 'Persiaran',
+    tokoh: 'karpal',
+    line: {
+      ms: 'Peguam dan ahli Parlimen yang digelar Harimau Jelutong. Juga dipanggil Karpal Singh Drive.',
+      en: 'Lawyer and MP known as the Tiger of Jelutong. This seafront road is also called Karpal Singh Drive.',
+    },
+    oldName: 'IJM PROMENADE',
+    renamed: '2014',
+    view: { lat: 5.3974, lng: 100.32936 },
+    old: {
+      src: '/img/old-karpal-2014.jpg',
+      year: '2014',
+      caption: { ms: 'Papan tanda Persiaran Karpal Singh 2 pada September 2014, dengan nama lama Lebuh Sungai Pinang 5', en: 'Persiaran Karpal Singh 2 sign in September 2014, with the old name Lebuh Sungai Pinang 5' },
+      credit: 'Visnu92',
+      href: 'https://commons.wikimedia.org/wiki/File:Persiarankarpal1.JPG',
+      licence: 'CC BY-SA 3.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
+    near: ['lebuhraya-tun-dr-lim-chong-eu'],
+  },
   { slug: 'jalan-tun-h-s-lee', pin: { lat: 3.14475, lng: 101.69665 }, plate: 'TUN H. S. LEE', oldName: 'HIGH STREET', near: ['jalan-yap-ah-loy'], soon: true },
 ]
 
@@ -588,5 +613,11 @@ export const streetStories: Record<TokohId, StreetStory> = {
     caption: { ms: 'Jalan Raja Chulan · 2026', en: 'Jalan Raja Chulan · 2026' },
     title: 'Weld Road',
     ...episodeNote('chulan', 2, 'penang-traveltips.com'),
+  },
+  karpal: {
+    photo: '/img/street-karpal.jpg',
+    caption: { ms: 'Persiaran Karpal Singh dari udara · 2023', en: 'Karpal Singh Drive from the air · 2023' },
+    title: 'IJM Promenade',
+    ...episodeNote('karpal', 2, 'thestar.com.my'),
   },
 }

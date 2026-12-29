@@ -87,6 +87,15 @@ describe('street head', () => {
       'Jalan Raja Chulan is named after Raja Chulan. A Perak royal who spoke up for Malays and for the poor. This street used to be Weld Road, or Jalan Weld.',
     )
   })
+  it('names Karpal Singh Drive in the Persiaran Karpal Singh descriptions', () => {
+    const road = streetBySlug('persiaran-karpal-singh')!
+    expect(streetPage(road).description).toBe(
+      'Persiaran Karpal Singh dinamakan sempena Karpal Singh. Peguam dan ahli Parlimen yang digelar Harimau Jelutong. Juga dipanggil Karpal Singh Drive.',
+    )
+    expect(streetPage(road, 'en').description).toBe(
+      'Persiaran Karpal Singh is named after Karpal Singh. Lawyer and MP known as the Tiger of Jelutong. This seafront road is also called Karpal Singh Drive.',
+    )
+  })
   it('keeps an upcoming street out of the index', () => {
     const head = seo(streetPage(streetBySlug('jalan-tun-h-s-lee')!))
     expect(head.meta[0]).toEqual({ title: 'Jalan Tun H. S. Lee: Kisah Nama Jalan, Akan Datang' })

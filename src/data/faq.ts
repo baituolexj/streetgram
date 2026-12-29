@@ -176,4 +176,12 @@ export const faq: Record<TokohId, Question[]> = {
     contribution('Apa yang Raja Chulan minta untuk orang Melayu?', 'What did Raja Chulan ask for on behalf of Malays?'),
     clue(1, 'Bagaimana Raja Chulan bersedia untuk mesyuarat Majlis Persekutuan?', 'How did Raja Chulan prepare for Federal Council meetings?'),
   ]),
+  karpal: questions('karpal', ({ clue, contribution, year }) => [
+    year('1978', 'Siapa Karpal Singh?', 'Who was Karpal Singh?'),
+    clue(2, 'Di mana Karpal Singh Drive, dan apakah nama lamanya?', 'Where is Karpal Singh Drive, and what was it called before?'),
+    clue(1, 'Kenapa Karpal Singh digelar Harimau Jelutong?', 'Why was Karpal Singh called the Tiger of Jelutong?'),
+    clue(0, 'Apakah peranan Karpal Singh dalam kes Lebuhraya Utara–Selatan?', 'What was Karpal Singh’s part in the North–South Expressway case?'),
+    year('2023', 'Adakah keputusan kes Lebuhraya Utara–Selatan masih terpakai?', 'Is the North–South Expressway ruling still the law?'),
+    contribution('Adakah Karpal Singh memberi khidmat guaman percuma?', 'Did Karpal Singh work for free?'),
+  ]),
 }
