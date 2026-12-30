@@ -448,6 +448,28 @@ export const streets: Street[] = [
     },
     near: ['lebuhraya-tun-dr-lim-chong-eu'],
   },
+  {
+    slug: 'jalan-tun-fuad-stephens',
+    city: 'Kota Kinabalu',
+    pin: { lat: 5.97728, lng: 116.0693 },
+    plate: 'TUN FUAD STEPHENS',
+    tokoh: 'fuad',
+    line: {
+      ms: 'Pengasas Sabah Times dan Ketua Menteri Sabah yang pertama, dahulu dikenali sebagai Donald Stephens.',
+      en: 'Founder of the Sabah Times and Sabah’s first Chief Minister, earlier known as Donald Stephens.',
+    },
+    view: { lat: 5.97728, lng: 116.0693 },
+    old: {
+      src: '/img/old-fuad-2009.jpg',
+      year: '2009',
+      caption: { ms: 'Jalan Tun Fuad Stephens di tepi laut', en: 'Jalan Tun Fuad Stephens beside the sea' },
+      credit: 'Stefan Fussan',
+      href: 'https://commons.wikimedia.org/wiki/File:Kota_Kinabalu_Jl_Tun_Fuad_Stephens_0001.jpg',
+      licence: 'CC BY-SA 3.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
+    near: [],
+  },
   { slug: 'jalan-tun-h-s-lee', pin: { lat: 3.14475, lng: 101.69665 }, plate: 'TUN H. S. LEE', oldName: 'HIGH STREET', near: ['jalan-yap-ah-loy'], soon: true },
 ]
 
@@ -619,5 +641,11 @@ export const streetStories: Record<TokohId, StreetStory> = {
     caption: { ms: 'Persiaran Karpal Singh dari udara · 2023', en: 'Karpal Singh Drive from the air · 2023' },
     title: 'IJM Promenade',
     ...episodeNote('karpal', 2, 'thestar.com.my'),
+  },
+  fuad: {
+    photo: '/img/street-fuad.jpg',
+    caption: { ms: 'Jalan Tun Fuad Stephens, Kota Kinabalu · 2024', en: 'Jalan Tun Fuad Stephens, Kota Kinabalu · 2024' },
+    title: 'Sabah Times',
+    ...episodeNote('fuad', 1, 'seadelt.net'),
   },
 }

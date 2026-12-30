@@ -96,6 +96,11 @@ describe('street head', () => {
       'Persiaran Karpal Singh is named after Karpal Singh. Lawyer and MP known as the Tiger of Jelutong. This seafront road is also called Karpal Singh Drive.',
     )
   })
+  it('gives the earlier name Donald Stephens in the Jalan Tun Fuad Stephens descriptions', () => {
+    const road = streetBySlug('jalan-tun-fuad-stephens')!
+    expect(streetPage(road).description).toContain('dahulu dikenali sebagai Donald Stephens.')
+    expect(streetPage(road, 'en').description).toContain('earlier known as Donald Stephens.')
+  })
   it('keeps an upcoming street out of the index', () => {
     const head = seo(streetPage(streetBySlug('jalan-tun-h-s-lee')!))
     expect(head.meta[0]).toEqual({ title: 'Jalan Tun H. S. Lee: Kisah Nama Jalan, Akan Datang' })

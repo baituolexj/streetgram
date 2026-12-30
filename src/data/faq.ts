@@ -184,4 +184,14 @@ export const faq: Record<TokohId, Question[]> = {
     year('2023', 'Adakah keputusan kes Lebuhraya Utara–Selatan masih terpakai?', 'Is the North–South Expressway ruling still the law?'),
     contribution('Adakah Karpal Singh memberi khidmat guaman percuma?', 'Did Karpal Singh work for free?'),
   ]),
+  fuad: questions('fuad', ({ clue, contribution, year }) => [
+    year('1963', 'Siapa Tun Fuad Stephens?', 'Who was Tun Fuad Stephens?'),
+    year('1973', 'Adakah Donald Stephens dan Tun Fuad Stephens orang yang sama?', 'Are Donald Stephens and Tun Fuad Stephens the same person?'),
+    clue(0, 'Bila Sabah Times diasaskan, dan oleh siapa?', 'Who founded the Sabah Times, and when?'),
+    clue(1, 'Apakah bahasa yang digunakan dalam Sabah Times?', 'What languages did the Sabah Times use?'),
+    contribution('Apakah sumbangan Tun Fuad Stephens dalam kewartawanan?', 'What did Tun Fuad Stephens do for journalism?'),
+    year('1961', 'Apakah peranan Donald Stephens dalam pembentukan Malaysia?', 'What part did Donald Stephens play in forming Malaysia?'),
+    year('1959', 'Siapa yang mencadangkan nama Sabah?', 'Who proposed the name Sabah?'),
+    clue(2, 'Di mana Jalan Tun Fuad Stephens?', 'Where is Jalan Tun Fuad Stephens?'),
+  ]),
 }

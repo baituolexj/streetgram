@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman' | 'ajibah' | 'mokhtar' | 'tcl' | 'chulan' | 'karpal'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman' | 'ajibah' | 'mokhtar' | 'tcl' | 'chulan' | 'karpal' | 'fuad'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -373,6 +373,27 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [9, '⚖️ Di mahkamah', false],
       [13, '🍽️ Rehat', true],
       [14, '📄 Di pejabat', false],
+      [18, '🌊 Tepi laut', true],
+      [20, '📖 Membaca', true],
+      [23, '😴 Tidur', false],
+    ],
+  },
+  fuad: {
+    id: 'fuad',
+    uuid: 'a63b5402-3281-4d1d-ac49-ab81b01af687' as TokohUuid,
+    handle: 'tunfuadstephens',
+    name: 'Tun Fuad Stephens',
+    avatar: '/img/av-fuad.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Pengasas Sabah Times dan Ketua Menteri Sabah yang pertama',
+    street: 'jalan-tun-fuad-stephens',
+    reel: { poster: '/img/reel-fuad.jpg', youtube: 'https://www.youtube.com/shorts/BsfF19b99_4' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [7, '☕ Sarapan', true],
+      [9, '📰 Di pejabat akhbar', false],
+      [13, '🍽️ Rehat', true],
+      [14, '✍️ Menyunting berita', false],
       [18, '🌊 Tepi laut', true],
       [20, '📖 Membaca', true],
       [23, '😴 Tidur', false],
