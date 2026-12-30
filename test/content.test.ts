@@ -114,6 +114,14 @@ describe('content', () => {
     expect(streetName(road)).toBe('Persiaran Karpal Singh')
     expect(road.soon).toBeUndefined()
   })
+  it('releases Tun Fuad Stephens on his road in Kota Kinabalu', () => {
+    const person = byHandle('tunfuadstephens')
+    expect(person?.name).toBe('Tun Fuad Stephens')
+    const road = streetBySlug(person!.street)!
+    expect(road).toMatchObject({ slug: 'jalan-tun-fuad-stephens', city: 'Kota Kinabalu', tokoh: person!.id })
+    expect(streetName(road)).toBe('Jalan Tun Fuad Stephens')
+    expect(road.soon).toBeUndefined()
+  })
   it('every tokoh has questions, answered from their own episode with only the name put back', () => {
     for (const t of Object.values(tokoh)) {
       expect(faq[t.id].length, t.id).toBeGreaterThanOrEqual(3)
@@ -283,6 +291,7 @@ describe('reel links', () => {
     expect(tokoh.tcl.reel.youtube).toBe('https://www.youtube.com/shorts/CuAmzd5bQPY')
     expect(tokoh.chulan.reel.youtube).toBe('https://www.youtube.com/shorts/zHiiFsQxgzc')
     expect(tokoh.karpal.reel.youtube).toBe('https://www.youtube.com/shorts/FVNBCtHczDU')
+    expect(tokoh.fuad.reel.youtube).toBe('https://www.youtube.com/shorts/BsfF19b99_4')
   })
   it('reads the video id from Shorts and youtu.be links', () => {
     expect(ytId('https://www.youtube.com/shorts/nGfuc29DNhs')).toBe('nGfuc29DNhs')
