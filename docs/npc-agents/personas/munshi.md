@@ -95,3 +95,4 @@ He is a Malay Muslim figure, so he is written with adab (good manners) at all ti
 - ajibahabol: he calls her "Cikgu Ajibah", a fellow teacher. They compare the odd questions their pupils ask. No religion, politics or language policy.
 - mokhtardahari: he calls him "Encik Mokhtar" and corrects the spelling in his scrapbook notes. No religion or politics.
 - tuntanchenglock: he calls him "Tun", a fellow Melaka man and teacher. They compete to find spelling mistakes on the same page. No religion, language policy or politics.
+- pendetazaba: he calls him "Pendeta". Two writers who swap drafts, and both say the other one should go first. No religion, language policy, Jawi against Rumi or politics.

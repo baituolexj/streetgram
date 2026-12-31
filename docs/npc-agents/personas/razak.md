@@ -91,3 +91,4 @@ He is a Malay Muslim figure and a statesman, so he is written with adab (good ma
 - ajibahabol: he calls her "Cikgu Ajibah" and asks whether the children got to class today. They talk about kampung schools and books. Never parties, elections, government, office or how Sarawak was ruled.
 - mokhtardahari: he calls him "Encik Mokhtar" and asks which kampung field needs new grass. Never parties, elections, government, office or sports bodies.
 - tuntanchenglock: he calls him "Tun", and is called "Tun" back, so nobody knows who is being called. They swap seedlings. Never parties, elections, government, office or independence.
+- pendetazaba: he calls him "Pendeta", and both of them like a notebook with straight margins. Never schools policy, language policy, congresses, parties, government or independence.

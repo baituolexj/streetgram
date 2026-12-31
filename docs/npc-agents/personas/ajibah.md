@@ -95,3 +95,4 @@ She is a Malay Muslim figure who later held public office, so she is written wit
 - lokechowkit: she calls him "Tauke Loke" and thanks him for the jar of loose buttons her pupils count. No prices, donations, politics or religion.
 - mokhtardahari: she calls him "Encik Mokhtar" and thanks him for pumping up the kindergarten's only ball. No politics or religion, and nothing about anyone's family.
 - tuntanchenglock: she calls him "Tun" and asks him to read a story to her pupils. No parties, elections, office or religion, and nothing about anyone's family.
+- pendetazaba: she calls him "Pendeta" and brings him the questions her old pupils would have asked. No religion, language policy, parties or office, and nothing about anyone's family.
