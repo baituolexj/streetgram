@@ -101,6 +101,11 @@ describe('street head', () => {
     expect(streetPage(road).description).toContain('dahulu dikenali sebagai Donald Stephens.')
     expect(streetPage(road, 'en').description).toContain('earlier known as Donald Stephens.')
   })
+  it('gives the full name behind the pen name in the Persiaran Zaaba descriptions', () => {
+    const road = streetBySlug('persiaran-zaaba')!
+    expect(streetPage(road).description).toContain('Pendeta Zainal Abidin Ahmad')
+    expect(streetPage(road, 'en').description).toContain('Zainal Abidin Ahmad, the Malay language scholar')
+  })
   it('keeps an upcoming street out of the index', () => {
     const head = seo(streetPage(streetBySlug('jalan-tun-h-s-lee')!))
     expect(head.meta[0]).toEqual({ title: 'Jalan Tun H. S. Lee: Kisah Nama Jalan, Akan Datang' })

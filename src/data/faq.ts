@@ -194,4 +194,14 @@ export const faq: Record<TokohId, Question[]> = {
     year('1959', 'Siapa yang mencadangkan nama Sabah?', 'Who proposed the name Sabah?'),
     clue(2, 'Di mana Jalan Tun Fuad Stephens?', 'Where is Jalan Tun Fuad Stephens?'),
   ]),
+  zaba: questions('zaba', ({ clue, contribution, year }) => [
+    year('1956', 'Siapa Pendeta Za’ba?', 'Who was Pendeta Za’ba?'),
+    clue(2, 'Persiaran Zaaba di TTDI dinamakan sempena siapa?', 'Who is Persiaran Zaaba in TTDI named after?'),
+    contribution('Apakah isi tiga jilid Pelita Bahasa Melayu?', 'What is in the three volumes of Pelita Bahasa Melayu?'),
+    clue(0, 'Bila Za’ba mula mahu menulis buku nahu Melayu?', 'When did Za’ba first want to write a Malay grammar?'),
+    year('1930', 'Apakah buku ejaan yang ditulis Za’ba?', 'What spelling books did Za’ba write?'),
+    clue(1, 'Apa kerja Za’ba di Tanjung Malim?', 'What did Za’ba do in Tanjung Malim?'),
+    year('1924', 'Di mana Rumah Za’ba?', 'Where is Za’ba’s house?'),
+    year('1895', 'Bila dan di mana Za’ba lahir?', 'When and where was Za’ba born?'),
+  ]),
 }
