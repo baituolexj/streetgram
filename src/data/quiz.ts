@@ -106,6 +106,11 @@ export const quizzes: Record<TokohId, Quiz | null> = {
     ask(['Di mana Tun Tan Cheng Lock mengajar pada 1902?', 'Where did Tun Tan Cheng Lock teach in 1902?'], 'Raffles Institution', ['Victoria Institution', 'Penang Free School'], clues[1]),
     ask(['Ke bidang apakah Tun Tan Cheng Lock beralih pada 1908?', 'What did Tun Tan Cheng Lock move into in 1908?'], ['Getah', 'Rubber'], [['Percetakan', 'Printing'], ['Perikanan', 'Fishing']], clues[1]),
   ]),
+  zaba: quizOf('zaba', 'Elok jawapannya. Sekarang tulis dalam satu ayat penuh, dengan noktah.', ({ clues, contribution }) => [
+    ask(['Apakah maksud nahu?', 'What does nahu mean?'], ['Tatabahasa', 'Grammar'], [['Peta', 'Map'], ['Lagu', 'Song']], clues[0]),
+    ask(['Apa yang diajar dalam jilid kedua dan ketiga Pelita Bahasa Melayu?', 'What do the second and third volumes of Pelita Bahasa Melayu teach?'], ['Mengarang', 'Writing compositions'], [['Memasak', 'Cooking'], ['Mengira', 'Arithmetic']], contribution.body),
+    ask(['Di pekan mana Pejabat Karang Mengarang tempat Za’ba bekerja?', 'In which town was the book office where Za’ba worked?'], 'Tanjung Malim', ['Kuantan', 'Kota Bharu'], clues[1]),
+  ]),
   // Pages only: her heirs object to more. See docs/npc-agents/research/saloma.md.
   saloma: null,
   // Pages only: his family objects to more. See docs/npc-agents/research/sudirman.md.

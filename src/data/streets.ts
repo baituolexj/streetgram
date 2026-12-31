@@ -470,6 +470,28 @@ export const streets: Street[] = [
     },
     near: [],
   },
+  {
+    slug: 'persiaran-zaaba',
+    pin: { lat: 3.14541, lng: 101.62584 },
+    plate: 'ZAABA',
+    kind: 'Persiaran',
+    tokoh: 'zaba',
+    line: {
+      ms: 'Pendeta Zainal Abidin Ahmad, ahli bahasa Melayu dengan nama pena Za’ba.',
+      en: 'Zainal Abidin Ahmad, the Malay language scholar with the pen name Za’ba.',
+    },
+    view: { lat: 3.14559, lng: 101.6256 },
+    old: {
+      src: '/img/old-zaba-2005.jpg',
+      year: '2005',
+      caption: { ms: 'Stesen lama Tanjung Malim, di pekan tempat Za’ba bekerja', en: 'The old station in Tanjung Malim, the town where Za’ba worked' },
+      credit: 'Slleong',
+      href: 'https://commons.wikimedia.org/wiki/File:Old_Tanjung_Malim_2.jpg',
+      licence: 'CC0 1.0',
+      licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    },
+    near: [],
+  },
   { slug: 'jalan-tun-h-s-lee', pin: { lat: 3.14475, lng: 101.69665 }, plate: 'TUN H. S. LEE', oldName: 'HIGH STREET', near: ['jalan-yap-ah-loy'], soon: true },
 ]
 
@@ -655,5 +677,11 @@ export const streetStories: Record<TokohId, StreetStory> = {
     caption: { ms: 'Jalan Tun Fuad Stephens, Kota Kinabalu · 2024', en: 'Jalan Tun Fuad Stephens, Kota Kinabalu · 2024' },
     title: 'Sabah Times',
     ...episodeNote('fuad', 1, 'seadelt.net'),
+  },
+  zaba: {
+    photo: '/img/street-zaba.jpg',
+    caption: { ms: 'Taman Tun Dr Ismail dari Bukit Kiara · 2021', en: 'Taman Tun Dr Ismail seen from Bukit Kiara · 2021' },
+    title: 'Zaaba, Za’ba',
+    ...episodeNote('zaba', 2, 'theedgemalaysia.com'),
   },
 }

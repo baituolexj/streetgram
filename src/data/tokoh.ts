@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman' | 'ajibah' | 'mokhtar' | 'tcl' | 'chulan' | 'karpal' | 'fuad'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman' | 'ajibah' | 'mokhtar' | 'tcl' | 'chulan' | 'karpal' | 'fuad' | 'zaba'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -399,6 +399,27 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [23, '😴 Tidur', false],
     ],
   },
+  zaba: {
+    id: 'zaba',
+    uuid: 'd6873413-75cf-4abd-bae7-08489f58854b' as TokohUuid,
+    handle: 'pendetazaba',
+    name: 'Za’ba',
+    avatar: '/img/av-zaba.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Satu ayat, tiga kali semak',
+    street: 'persiaran-zaaba',
+    reel: { poster: '/img/reel-zaba.jpg', youtube: 'https://www.youtube.com/shorts/HyG2HPQ9LWk' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [7, '🚶 Jalan pagi', true],
+      [9, '✍️ Menulis', true],
+      [12, '☕ Rehat', true],
+      [14, '🚶 Jalan-jalan di bandar', true],
+      [17, '📚 Membaca', true],
+      [20, '☕ Lepak', true],
+      [22, '😴 Tidur', false],
+    ],
+  },
 }
 
 export const tokohList = Object.values(tokoh)
@@ -475,9 +496,26 @@ const sambanthan = ep('sambanthan')
 const ajibah = ep('ajibah')
 const mokhtar = ep('mokhtar')
 const tcl = ep('tcl')
+const zaba = ep('zaba')
 
 // Newest first.
 export const posts: Post[] = [
+  {
+    id: 'zaba-nahu',
+    tokoh: 'zaba',
+    kind: 'status',
+    mood: '✍️ Menulis',
+    caption: 'Satu ayat dah siap pagi tadi. Petang ini saya buang separuh daripadanya, dan ayat itu lebih elok.',
+    fact: { text: zaba.clues[0].ms, source: 0 },
+  },
+  {
+    id: 'zaba-semak',
+    tokoh: 'zaba',
+    kind: 'status',
+    mood: '📝 Menyemak ejaan',
+    caption: 'Tulis nota “beli gula” pun saya semak tiga kali. Sampai kedai, notanya tertinggal di rumah.',
+    fact: { text: zaba.clues[1].ms, source: 2 },
+  },
   {
     id: 'tcl-buku',
     tokoh: 'tcl',
