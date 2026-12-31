@@ -72,3 +72,4 @@ body:has(.sg-atlas .sg-dialog[open]) { overflow: hidden }
 .peta-names ul { margin: 0; padding: 0; list-style: none }
 .peta-names li { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid #d3cdc1 }
 .peta-names a { color: inherit; font-size: 18px; font-weight: 650; text-underline-offset: 3px }
+.sg-atlas .collection-map-link { position: absolute; top: 65px; left: 14px; z-index: 900; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; background: var(--peta-paper); border: 1px solid #8f8677; border-radius: 10px; color: var(--peta-red); font-weight: 650; text-underline-offset: 3px }

@@ -40,6 +40,7 @@ export function StreetIndex({ base, search: { street, city }, catalog }: {
         </select>
         <button aria-label={label} onClick={() => list.current?.showModal()}><RiListUnordered /></button>
       </div>
+      <Link className="collection-map-link" to={ms ? '/dulu-kini' : '/en/dulu-kini'}>KL Dulu &amp; Kini</Link>
       <JalanMap selected={selected} choose={s => navigate({ to: base, replace: true, search: { street: s.slug } })} />
       <dialog className="sg-dialog" ref={list} aria-label={label}>
         <div className="sg-row"><b>{label}</b><button aria-label={ms ? 'Tutup' : 'Close'} onClick={() => list.current?.close()}><RiCloseLine /></button></div>

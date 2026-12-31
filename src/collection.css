@@ -1,0 +1,28 @@
+#view:has(.street-collection) { max-width: 800px }
+.street-collection { padding: 16px clamp(16px, 3vw, 36px); color: #251e18; font: 16px/1.55 'Peta Serif', Georgia, serif }
+.street-collection header { border-bottom: 2px solid currentColor; padding-bottom: 14px }
+.street-collection h1, .street-collection h2 { line-height: 1.08; letter-spacing: -.035em; margin: 10px 0 }
+.street-collection h1 { font-size: clamp(36px, 6vw, 62px) }
+.street-collection h2 { font-size: clamp(26px, 4vw, 36px) }
+.street-collection p { max-width: 62ch; margin: 10px 0 16px }
+.street-collection a { text-underline-offset: 3px }
+.street-collection h2 a { text-decoration-thickness: 1px }
+.street-collection header > a, .collection-links, .street-collection label, .street-collection small { font: 600 14px/1.5 system-ui, sans-serif }
+.street-collection svg { vertical-align: -.14em }
+.street-collection label, .street-collection small { display: block }
+.street-collection section { padding: 24px 0; border-bottom: 1px solid #c4b9a7 }
+.street-collection section > small, .collection-former { color: #793927 }
+.collection-search { display: flex; align-items: center; gap: 8px; border: 1px solid #887d6e; border-radius: 6px; background: var(--card); padding: 0 12px; margin: 6px 0 }
+.collection-search:focus-within { outline: 2px solid var(--navy) }
+.collection-search input { width: 100%; min-height: 44px; font: inherit; color: inherit; background: transparent; border: none; outline: none }
+.collection-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px }
+.collection-photos figure { margin: 0 }
+.collection-photos img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #292620; display: block }
+.collection-photos figcaption { margin-top: 5px; font-size: 15px }
+.collection-photos small { font-weight: 400; font-size: 13px }
+.collection-links { display: flex; flex-wrap: wrap; gap: 0 20px }
+.collection-links a, .street-collection > a { display: inline-flex; gap: 4px; align-items: center; min-height: 44px }
+@media (max-width: 480px) {
+  .collection-photos { gap: 8px }
+  .street-collection { padding-top: 12px }
+}

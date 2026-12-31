@@ -185,7 +185,7 @@ export const data: GameData = {
 		{
 			id: "ramlee",
 			published: "2026-12-15",
-			updated: "2026-12-25",
+			updated: "2026-12-31",
 			wikidata: "Q3058202",
 			hash: "ramlee",
 			answer: "ramlee",
@@ -257,6 +257,11 @@ export const data: GameData = {
 					ms: "Jalan Parry dinamakan semula Jalan P. Ramlee.",
 					en: "Jalan Parry is renamed Jalan P. Ramlee.",
 				},
+				{
+					year: "1983",
+					ms: "Utusan merekodkan pengumuman Datuk Bandar Kuala Lumpur tentang nama baharu jalan itu pada 8 Julai.",
+					en: "Utusan dates its report of the mayor’s announcement of the new street name to 8 July.",
+				},
 			],
 			sources: [
 				{
@@ -272,12 +277,17 @@ export const data: GameData = {
 					site: "arkib.gov.my",
 					href: "https://www.arkib.gov.my/images/pameran-maya/pramlee-dimana-kan-ku-cari-ganti.pdf#page=9",
 				},
+				{
+					label: same("Utusan Malaysia · Jalan Parry ditukar Jalan P. Ramlee"),
+					site: "utusan.com.my",
+					href: "https://www.utusan.com.my/lipatan-sejarah/2021/07/jalan-parry-ditukar-jalan-p-ramlee/",
+				},
 			],
 		},
 		{
 			id: "razak",
 			published: "2026-12-15",
-			updated: "2026-12-25",
+			updated: "2026-12-31",
 			wikidata: "Q264516",
 			hash: "razak",
 			answer: "razak",
@@ -656,7 +666,7 @@ export const data: GameData = {
 		{
 			id: "sybil",
 			published: "2026-12-22",
-			updated: "2026-12-25",
+			updated: "2026-12-31",
 			wikidata: "Q3536352",
 			hash: "sybil",
 			answer: "sybil",

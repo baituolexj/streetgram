@@ -1,3 +1,4 @@
+import { collection } from '../data/collection'
 import { StreetStory } from './SatireReel'
 import { storiesOnStreet } from '../data/satire'
 import { Link } from '@tanstack/react-router'
@@ -139,6 +140,7 @@ export function StreetPage({ slug }: { slug: string }) {
   return (
     <article className="street-page" key={s.slug}>
       <Cover s={s} />
+      {collection.some(entry => entry.slug === slug) && <Link className="collection-back" to={ms ? '/dulu-kini' : '/en/dulu-kini'}>← KL Dulu &amp; Kini</Link>}
       <Link id="jalan-dulu" className="street-person" to="/tokoh/$profile" params={{ profile: t.uuid }}>
         <img src={t.avatar} alt="" />
         <div>

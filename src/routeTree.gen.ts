@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as DuluKiniRouteImport } from './routes/dulu-kini'
 import { Route as KedaiRouteImport } from './routes/kedai'
 import { Route as KopitiamRouteImport } from './routes/kopitiam'
 import { Route as MamakRouteImport } from './routes/mamak'
@@ -24,6 +25,7 @@ import { Route as ApiTanyaRouteImport } from './routes/api/tanya'
 import { Route as ApiUploadsRouteImport } from './routes/api/uploads'
 import { Route as ApiVideoRouteImport } from './routes/api/video'
 import { Route as EnIndexRouteImport } from './routes/en.index'
+import { Route as EnDuluKiniRouteImport } from './routes/en.dulu-kini'
 import { Route as EnTentangRouteImport } from './routes/en.tentang'
 import { Route as JalanIndexRouteImport } from './routes/jalan.index'
 import { Route as JalanSlugRouteImport } from './routes/jalan.$slug'
@@ -47,6 +49,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DuluKiniRoute = DuluKiniRouteImport.update({
+  id: '/dulu-kini',
+  path: '/dulu-kini',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KedaiRoute = KedaiRouteImport.update({
@@ -112,6 +119,11 @@ const ApiVideoRoute = ApiVideoRouteImport.update({
 const EnIndexRoute = EnIndexRouteImport.update({
   id: '/en/',
   path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnDuluKiniRoute = EnDuluKiniRouteImport.update({
+  id: '/en/dulu-kini',
+  path: '/en/dulu-kini',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnTentangRoute = EnTentangRouteImport.update({
@@ -188,6 +200,7 @@ const EnJalanSlugRoute = EnJalanSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/dulu-kini': typeof DuluKiniRoute
   '/kedai': typeof KedaiRoute
   '/kopitiam': typeof KopitiamRoute
   '/mamak': typeof MamakRoute
@@ -200,6 +213,7 @@ export interface FileRoutesByFullPath {
   '/api/tanya': typeof ApiTanyaRoute
   '/api/uploads': typeof ApiUploadsRoute
   '/api/video': typeof ApiVideoRoute
+  '/en/dulu-kini': typeof EnDuluKiniRoute
   '/en/tentang': typeof EnTentangRoute
   '/jalan/$slug': typeof JalanSlugRoute
   '/p/$id': typeof PIdRoute
@@ -219,6 +233,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/dulu-kini': typeof DuluKiniRoute
   '/kedai': typeof KedaiRoute
   '/kopitiam': typeof KopitiamRoute
   '/mamak': typeof MamakRoute
@@ -231,6 +246,7 @@ export interface FileRoutesByTo {
   '/api/tanya': typeof ApiTanyaRoute
   '/api/uploads': typeof ApiUploadsRoute
   '/api/video': typeof ApiVideoRoute
+  '/en/dulu-kini': typeof EnDuluKiniRoute
   '/en/tentang': typeof EnTentangRoute
   '/jalan/$slug': typeof JalanSlugRoute
   '/p/$id': typeof PIdRoute
@@ -251,6 +267,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/dulu-kini': typeof DuluKiniRoute
   '/kedai': typeof KedaiRoute
   '/kopitiam': typeof KopitiamRoute
   '/mamak': typeof MamakRoute
@@ -263,6 +280,7 @@ export interface FileRoutesById {
   '/api/tanya': typeof ApiTanyaRoute
   '/api/uploads': typeof ApiUploadsRoute
   '/api/video': typeof ApiVideoRoute
+  '/en/dulu-kini': typeof EnDuluKiniRoute
   '/en/tentang': typeof EnTentangRoute
   '/jalan/$slug': typeof JalanSlugRoute
   '/p/$id': typeof PIdRoute
@@ -284,6 +302,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/dulu-kini'
     | '/kedai'
     | '/kopitiam'
     | '/mamak'
@@ -296,6 +315,7 @@ export interface FileRouteTypes {
     | '/api/tanya'
     | '/api/uploads'
     | '/api/video'
+    | '/en/dulu-kini'
     | '/en/tentang'
     | '/jalan/$slug'
     | '/p/$id'
@@ -315,6 +335,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/admin'
+    | '/dulu-kini'
     | '/kedai'
     | '/kopitiam'
     | '/mamak'
@@ -327,6 +348,7 @@ export interface FileRouteTypes {
     | '/api/tanya'
     | '/api/uploads'
     | '/api/video'
+    | '/en/dulu-kini'
     | '/en/tentang'
     | '/jalan/$slug'
     | '/p/$id'
@@ -346,6 +368,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/dulu-kini'
     | '/kedai'
     | '/kopitiam'
     | '/mamak'
@@ -358,6 +381,7 @@ export interface FileRouteTypes {
     | '/api/tanya'
     | '/api/uploads'
     | '/api/video'
+    | '/en/dulu-kini'
     | '/en/tentang'
     | '/jalan/$slug'
     | '/p/$id'
@@ -378,6 +402,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  DuluKiniRoute: typeof DuluKiniRoute
   KedaiRoute: typeof KedaiRoute
   KopitiamRoute: typeof KopitiamRoute
   MamakRoute: typeof MamakRoute
@@ -390,6 +415,7 @@ export interface RootRouteChildren {
   ApiTanyaRoute: typeof ApiTanyaRoute
   ApiUploadsRoute: typeof ApiUploadsRoute
   ApiVideoRoute: typeof ApiVideoRoute
+  EnDuluKiniRoute: typeof EnDuluKiniRoute
   EnTentangRoute: typeof EnTentangRoute
   JalanSlugRoute: typeof JalanSlugRoute
   PIdRoute: typeof PIdRoute
@@ -421,6 +447,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dulu-kini': {
+      id: '/dulu-kini'
+      path: '/dulu-kini'
+      fullPath: '/dulu-kini'
+      preLoaderRoute: typeof DuluKiniRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kedai': {
@@ -512,6 +545,13 @@ declare module '@tanstack/react-router' {
       path: '/en'
       fullPath: '/en/'
       preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/dulu-kini': {
+      id: '/en/dulu-kini'
+      path: '/en/dulu-kini'
+      fullPath: '/en/dulu-kini'
+      preLoaderRoute: typeof EnDuluKiniRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/en/tentang': {
@@ -618,6 +658,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  DuluKiniRoute: DuluKiniRoute,
   KedaiRoute: KedaiRoute,
   KopitiamRoute: KopitiamRoute,
   MamakRoute: MamakRoute,
@@ -630,6 +671,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiTanyaRoute: ApiTanyaRoute,
   ApiUploadsRoute: ApiUploadsRoute,
   ApiVideoRoute: ApiVideoRoute,
+  EnDuluKiniRoute: EnDuluKiniRoute,
   EnTentangRoute: EnTentangRoute,
   JalanSlugRoute: JalanSlugRoute,
   PIdRoute: PIdRoute,
