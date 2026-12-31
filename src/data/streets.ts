@@ -536,15 +536,19 @@ export const streetStories: Record<TokohId, StreetStory> = {
     photo: '/img/street-ramlee.jpg',
     caption: { ms: 'Papan tanda · 2025', en: 'Street sign · 2025' },
     title: 'Jalan Parry',
-    ...episodeNote('ramlee', 1, 'biblioasia.nlb.gov.sg'),
+    note: {
+      ms: 'Jalan Parry di Kuala Lumpur mengambil nama P. Ramlee sebagai penghormatan kepada seniman itu. Dua papan tanda yang dirakam pada 2008 dan 2025 menunjukkan nama beliau pada jalan yang sama.',
+      en: 'Kuala Lumpur’s Jalan Parry was renamed in honour of the performer P. Ramlee. Two photographs, taken in 2008 and 2025, record his name on signs along the street.',
+    },
+    source: { site: 'Utusan Malaysia', href: 'https://www.utusan.com.my/lipatan-sejarah/2021/07/jalan-parry-ditukar-jalan-p-ramlee/' },
   },
   razak: {
     photo: '/img/street-razak.jpg',
     caption: { ms: 'Jalan Tun Razak · 2014', en: 'Jalan Tun Razak · 2014' },
     title: 'Jalan Pekeliling',
     note: {
-      ms: 'Jalan Pekeliling di Kuala Lumpur dinamakan semula Jalan Tun Razak pada 1983.',
-      en: 'Jalan Pekeliling in Kuala Lumpur was renamed Jalan Tun Razak in 1983.',
+      ms: 'Nama Jalan Pekeliling merujuk kepada laluannya yang mengelilingi bandar. Pada 1983, jalan ini dinamakan sempena Tun Abdul Razak, perdana menteri kedua Malaysia. Foto 2004 menunjukkan persimpangannya dengan Jalan Ampang.',
+      en: 'Circular Road, or Jalan Pekeliling, took its name from its route around the city. In 1983 it was named for Tun Abdul Razak, Malaysia’s second prime minister. The 2004 photograph shows the junction with Jalan Ampang.',
     },
     source: { site: 'city.trx.my', href: 'https://city.trx.my/jalan-tun-razak-drive-along-kls-beltway-0' },
   },
@@ -591,8 +595,12 @@ export const streetStories: Record<TokohId, StreetStory> = {
   sybil: {
     photo: '/img/street-sybil.jpg',
     caption: { ms: 'Bekas kliniknya di Papan · 2018', en: 'Her former clinic in Papan · 2018' },
-    title: 'Klinik di Papan',
-    ...episodeNote('sybil', 1, 'db.ipohworld.org'),
+    title: 'Ipoh & Papan',
+    note: {
+      ms: 'Jalan Sybil Kathigasu terletak di Fair Park, Ipoh. Foto arkib menunjukkan Jalan Stesen di Ipoh sekitar 1910. Foto 2018 pula menunjukkan bekas klinik Sybil di Papan, tempat jururawat itu merawat pesakit.',
+      en: 'Jalan Sybil Kathigasu is in Fair Park, Ipoh. The archive photograph shows Station Road in Ipoh around 1910. The 2018 photograph shows the former clinic in Papan where Kathigasu worked as a nurse.',
+    },
+    source: { site: 'Ipoh Echo', href: 'https://ipohecho.com.my/pdf/IE173.pdf#page=3' },
   },
   saloma: {
     photo: '/img/street-saloma.jpg',

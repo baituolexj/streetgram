@@ -1,7 +1,7 @@
 import type { Lang } from './i18n'
 
 // Pages with an English URL of their own. Everything else has one URL and switches language in the browser.
-const translated = /^\/(jalan(\/[^/?#]+)?|tentang)\/?(?=[?#]|$)/
+const translated = /^\/(jalan(\/[^/?#]+)?|tentang|dulu-kini)\/?(?=[?#]|$)/
 
 export const isEnglishPath = (path: string) => /^\/en(?=[/?#]|$)/.test(path)
 

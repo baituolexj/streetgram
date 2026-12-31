@@ -91,10 +91,10 @@ export function UIProvider({ children }: { children: ReactNode }) {
   const [follow, setFollow] = useState<Set<string>>(new Set())
   const navigate = useNavigate()
   const path = useLocation({ select: (l) => l.href })
-  // An /en/ URL is always English. Elsewhere the visitor's choice applies, once the browser has read it.
+  // Translated pages use their URL's language. Single-URL pages use the saved preference.
   const english = isEnglishPath(path)
   const [choice, setLang] = useState<Lang>(english ? 'en' : 'ms')
-  const lang: Lang = english ? 'en' : choice
+  const lang: Lang = english ? 'en' : pathIn('ms', path) ? 'ms' : choice
   const [msg, setMsg] = useState<string | null>(null)
   useEffect(() => {
     try {

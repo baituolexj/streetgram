@@ -23,7 +23,7 @@ export function sitemapEntries(): Entry[] {
   // and every /p/ post: fictional captions are not what searchers look for.
   // Only street pages have a known date. Google ignores lastmod on a site that guesses it.
   const malay: Entry[] = [
-    ...['/', '/jalan', '/reels', '/kedai', '/mamak', '/tentang'].map(path => ({ path })),
+    ...['/', '/jalan', '/reels', '/kedai', '/mamak', '/tentang', '/dulu-kini'].map(path => ({ path })),
     ...streets.flatMap(s => (s.soon || !s.tokoh ? [] : [{ path: detail('jalan', s.slug), lastmod: changed(s.tokoh) }])),
     ...activeTokoh.map(id => ({ path: detail('tokoh', tokoh[id].uuid) })),
   ]

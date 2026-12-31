@@ -1,3 +1,4 @@
+import { searchCollection } from '../src/data/collection'
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { coverPhoto, locationLink, mapsLink, streets, streetViewEmbed, streetStories } from '../src/data/streets'
@@ -61,5 +62,31 @@ it('a street page shows its real former name under "Nama dahulu"', () => {
     'jalan-tun-tan-cheng-lock': 'Heeren Street',
     'jalan-raja-chulan': 'Weld Road',
     'persiaran-karpal-singh': 'IJM Promenade',
+  })
+})
+
+describe('Dulu & Kini collection', () => {
+  it('finds current and former names, place names and punctuation variants', () => {
+    for (const query of ['jalan tun razak kl', 'circular road', 'Pekeliling']) {
+      expect(searchCollection(query).map(entry => entry.slug)).toEqual(['jalan-tun-razak'])
+    }
+    expect(searchCollection('  p RAMLEE ')[0].slug).toBe('jalan-p-ramlee')
+    expect(searchCollection('Parry Road')[0].slug).toBe('jalan-p-ramlee')
+    expect(searchCollection('Fair Park')[0].slug).toBe('jalan-sybil-kathigasu')
+    expect(searchCollection('KL').map(entry => entry.slug)).toEqual(['jalan-tun-razak', 'jalan-p-ramlee'])
+    expect(searchCollection('unknown')).toHaveLength(0)
+  })
+
+  it('links each selected street to documented photographs and bilingual history', () => {
+    for (const entry of searchCollection('')) {
+      const street = streets.find(s => s.slug === entry.slug)!
+      expect(street.old).toBeDefined()
+      const story = streetStories[street.tokoh!]
+      expect(story.note.ms).not.toBe(story.note.en)
+      const block = credits.split(/\n\n/).find(record => record.includes(story.photo.slice(5)))
+      expect(block).toContain(entry.recentCredit.href)
+      expect(block).toContain(entry.recentCredit.name)
+      expect(block).toContain(entry.recentCredit.licenceUrl)
+    }
   })
 })

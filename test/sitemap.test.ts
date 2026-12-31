@@ -10,9 +10,9 @@ describe('public sitemap', () => {
   it('contains one absolute canonical URL per durable public page', () => {
     const paths = sitemapPaths()
     expect(new Set(paths).size).toBe(paths.length)
-    expect(paths).toEqual(expect.arrayContaining(['/', '/jalan', '/reels', '/kedai', '/mamak', '/tentang']))
+    expect(paths).toEqual(expect.arrayContaining(['/', '/jalan', '/reels', '/kedai', '/mamak', '/tentang', '/dulu-kini']))
     expect(paths.filter(p => p.startsWith('/jalan/')).length).toBe(streets.filter(s => s.tokoh && !s.soon).length)
-    expect(paths.filter(p => p.startsWith('/en/'))).toEqual(paths.filter(p => /^\/(jalan|tentang)/.test(p)).map(p => '/en' + p))
+    expect(paths.filter(p => p.startsWith('/en/'))).toEqual(paths.filter(p => /^\/(jalan|tentang|dulu-kini)/.test(p)).map(p => '/en' + p))
     expect(paths.filter(p => p.startsWith('/tokoh/')).length).toBe(activeTokoh.length)
     for (const path of paths) {
       expect(path).not.toMatch(/[?#]|^\/(admin|api|kopitiam|p)(\/|$)/)
