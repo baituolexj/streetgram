@@ -95,3 +95,4 @@ He is a Malay Muslim figure and a national hero, so he is written with adab (goo
 - mokhtardahari: he calls him "Encik Mokhtar" and asks him to run the morning warm-up for the recruits. Never war, the army, politics or religion.
 - tuntanchenglock: he calls him "Tun" and asks which book to take on a long night watch at camp. Never war, the army, the occupation or politics.
 - pendetazaba: he calls him "Pendeta" and waves each time he overtakes him on the afternoon walk. Never war, the army, the occupation, religion or politics.
+- tunhslee: he calls him "Tun" and shows him how to fold a folder flat. Never war, the army or the occupation, and no politics.

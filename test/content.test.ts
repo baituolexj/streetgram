@@ -131,6 +131,15 @@ describe('content', () => {
     expect(streetName(road)).toBe('Persiaran Zaaba')
     expect(road.soon).toBeUndefined()
   })
+  it('releases Tun H.S. Lee on Jalan Tun H. S. Lee in Kuala Lumpur', () => {
+    const person = byHandle('tunhslee')
+    expect(person?.name).toBe('Tun H.S. Lee')
+    const road = streetBySlug(person!.street)!
+    expect(road).toMatchObject({ slug: 'jalan-tun-h-s-lee', tokoh: person!.id, oldName: 'HIGH STREET' })
+    expect(road.city).toBeUndefined()
+    expect(streetName(road)).toBe('Jalan Tun H. S. Lee')
+    expect(road.soon).toBeUndefined()
+  })
   it('every tokoh has questions, answered from their own episode with only the name put back', () => {
     for (const t of Object.values(tokoh)) {
       expect(faq[t.id].length, t.id).toBeGreaterThanOrEqual(3)
@@ -302,6 +311,7 @@ describe('reel links', () => {
     expect(tokoh.karpal.reel.youtube).toBe('https://www.youtube.com/shorts/FVNBCtHczDU')
     expect(tokoh.fuad.reel.youtube).toBe('https://www.youtube.com/shorts/BsfF19b99_4')
     expect(tokoh.zaba.reel.youtube).toBe('https://www.youtube.com/shorts/HyG2HPQ9LWk')
+    expect(tokoh.hslee.reel.youtube).toBe('https://www.youtube.com/shorts/OuJH0Z9PYnI')
   })
   it('reads the video id from Shorts and youtu.be links', () => {
     expect(ytId('https://www.youtube.com/shorts/nGfuc29DNhs')).toBe('nGfuc29DNhs')

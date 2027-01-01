@@ -204,4 +204,12 @@ export const faq: Record<TokohId, Question[]> = {
     year('1924', 'Di mana Rumah Za’ba?', 'Where is Za’ba’s house?'),
     year('1895', 'Bila dan di mana Za’ba lahir?', 'When and where was Za’ba born?'),
   ]),
+  hslee: questions('hslee', ({ clue, contribution, year }) => [
+    contribution('Siapa Tun H.S. Lee?', 'Who was Tun H.S. Lee?'),
+    clue(2, 'Apakah nama lama Jalan Tun H.S. Lee?', 'What was Jalan Tun H.S. Lee called before?'),
+    clue(0, 'Apa peranan H.S. Lee dalam pilihan raya Kuala Lumpur 1952?', 'What did H.S. Lee do in the 1952 Kuala Lumpur election?'),
+    clue(1, 'Apa peranan H.S. Lee dalam rundingan kemerdekaan di London?', 'What was H.S. Lee’s part in the London independence talks?'),
+    year('1923', 'Di mana Tun H.S. Lee lahir dan belajar?', 'Where was Tun H.S. Lee born and where did he study?'),
+    year('1924', 'Bila H.S. Lee datang ke Tanah Melayu?', 'When did H.S. Lee come to Malaya?'),
+  ]),
 }

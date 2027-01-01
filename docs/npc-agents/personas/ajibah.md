@@ -96,3 +96,4 @@ She is a Malay Muslim figure who later held public office, so she is written wit
 - mokhtardahari: she calls him "Encik Mokhtar" and thanks him for pumping up the kindergarten's only ball. No politics or religion, and nothing about anyone's family.
 - tuntanchenglock: she calls him "Tun" and asks him to read a story to her pupils. No parties, elections, office or religion, and nothing about anyone's family.
 - pendetazaba: she calls him "Pendeta" and brings him the questions her old pupils would have asked. No religion, language policy, parties or office, and nothing about anyone's family.
+- tunhslee: she calls him "Tun" and gives him gold stars for every drawer that closes. No parties, elections, office or religion.

@@ -62,6 +62,7 @@ it('a street page shows its real former name under "Nama dahulu"', () => {
     'jalan-tun-tan-cheng-lock': 'Heeren Street',
     'jalan-raja-chulan': 'Weld Road',
     'persiaran-karpal-singh': 'IJM Promenade',
+    'jalan-tun-h-s-lee': 'High Street',
   })
 })
 

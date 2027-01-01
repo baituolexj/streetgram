@@ -111,6 +111,11 @@ export const quizzes: Record<TokohId, Quiz | null> = {
     ask(['Apa yang diajar dalam jilid kedua dan ketiga Pelita Bahasa Melayu?', 'What do the second and third volumes of Pelita Bahasa Melayu teach?'], ['Mengarang', 'Writing compositions'], [['Memasak', 'Cooking'], ['Mengira', 'Arithmetic']], contribution.body),
     ask(['Di pekan mana Pejabat Karang Mengarang tempat Za’ba bekerja?', 'In which town was the book office where Za’ba worked?'], 'Tanjung Malim', ['Kuantan', 'Kota Bharu'], clues[1]),
   ]),
+  hslee: quizOf('hslee', 'Bagus. Jawapan ini saya simpan, dalam fail yang betul.', ({ clues }, year) => [
+    ask(['Apakah nama Jalan Tun H.S. Lee dahulu?', 'What was Jalan Tun H.S. Lee called before?'], 'High Street', ['Jalan Parry', 'Jalan Pekeliling'], clues[2]),
+    ask(['Di mana Tun H.S. Lee dilahirkan?', 'Where was Tun H.S. Lee born?'], 'Hong Kong', ['London', 'Tokyo'], year('1923')),
+    ask(['Di universiti mana Tun H.S. Lee belajar?', 'At which university did Tun H.S. Lee study?'], 'Cambridge', ['Harvard', 'Sorbonne'], year('1923')),
+  ]),
   // Pages only: her heirs object to more. See docs/npc-agents/research/saloma.md.
   saloma: null,
   // Pages only: his family objects to more. See docs/npc-agents/research/sudirman.md.

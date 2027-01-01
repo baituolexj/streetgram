@@ -71,6 +71,13 @@ async function settle(page, name) {
   } while (now && (now.x !== was.x || now.y !== was.y))
   return now
 }
+// The middle of the lot's tile farthest from everyone, because a tap near someone picks them and the cast grows.
+async function emptyFloor(page, lot) {
+  const faces = await sprites(page)
+  const tiles = await page.evaluate((lot) => Array.from({ length: 34 * 51 }, (_, i) => [i % 34, Math.floor(i / 34)]).filter((t) => MamakArt.lotAt(...t) === lot), lot)
+  const room = ([x, y]) => Math.min(...faces.map((p) => Math.hypot(p.x - x, p.y - y)))
+  return tiles.map(([x, y]) => [x * 16 + 8, y * 16 + 8]).reduce((a, b) => (room(b) > room(a) ? b : a))
+}
 // Taps a point of the map with a real pointer, scrolling the page first if a bar or the card covers it.
 async function tap(page, x, y) {
   const at = await page.evaluate(([x, y]) => {
@@ -153,7 +160,7 @@ for (const [size, width, height] of [['short desktop', 1280, 700], ['phone', 390
   check('places: a sign lists who is there', inside.length > 0 && (await page.locator('.guest').evaluateAll((all) => all.map((n) => n.title))).join() === inside.join(), inside.join(', '))
   check('places: the sign has its full name and headcount', await sign(page, 'pustaka').getAttribute('aria-label') === `Pejabat & Pustaka, ${inside.length} orang`)
   await shot(page, 'place')
-  await tap(page, 5 * 16 + 8, 48 * 16 + 4)
+  await tap(page, ...await emptyFloor(page, 'pustaka'))
   const everyone = (await people(page)).length, listed = await page.locator('.guest').count(), pressed = await sign(page, 'pustaka').getAttribute('aria-pressed')
   check('places: tapping its empty floor lists everyone again', pressed === 'false' && everyone > inside.length && listed === everyone, `${listed} of ${everyone}, sign pressed ${pressed}`)
 }
