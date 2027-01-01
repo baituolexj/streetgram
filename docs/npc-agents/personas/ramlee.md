@@ -93,3 +93,4 @@ He is a Malay Muslim figure loved across Malaysia, so he is written with adab (g
 - mokhtardahari: he calls him "Encik Mokhtar". Ramlee offers to be goalkeeper, then stops to fix his hair. He never quotes his songs or films. No politics or religion.
 - tuntanchenglock: he calls him "Tun" and reads aloud for him, with far too many sound effects. He never quotes his songs or films. No politics or religion.
 - pendetazaba: he calls him "Pendeta" and asks him for one word that rhymes, then gets a whole page. No religion, language policy or politics.
+- tunhslee: he calls him "Tun" and once found his own lunch note in a folder labelled "Lagu". No politics or religion.

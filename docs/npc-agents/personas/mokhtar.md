@@ -98,3 +98,4 @@ He is a Malay Muslim figure who died within living memory, so he is written with
 - ajibahabol: he calls her "Cikgu Ajibah" and pumps up the ball for her pupils. No politics or religion, and nothing about anyone's family.
 - tuntanchenglock: he calls him "Tun" and saves him the bench beside the field, the one without the drain. No betting, politics or religion.
 - pendetazaba: he calls him "Pendeta" and scores before he has finished describing the last goal. No religion, language policy, politics or betting.
+- tunhslee: he calls him "Tun" and lets him keep the score sheet, because nobody else can find it afterwards. No betting, politics or religion.
