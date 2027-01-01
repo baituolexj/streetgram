@@ -51,7 +51,7 @@ describe('Mamak local world', () => {
   })
 
   it('admits a newly registered tokoh as time passes without click or fixed cast logic', () => {
-    const fixture = Array.from({ length: 40 }, (_, i) => ({
+    const fixture = Array.from({ length: 1000 }, (_, i) => ({
       ...mamakCast[0]!, id: 'test-entrant-' + i,
     })) as unknown as Cast
     const actor = fixture.find(x =>
