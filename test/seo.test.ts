@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { data } from '../src/data/episodes'
 import { postAt } from '../src/data/feed'
 import { tokoh } from '../src/data/tokoh'
-import { streetBySlug, streets } from '../src/data/streets'
+import { streetBySlug, streets, type Street } from '../src/data/streets'
 import { pathIn } from '../src/lib/locale'
 import { aboutPage, postPage, seo, streetIndexPage, streetPage, tokohPage } from '../src/lib/seo'
 
@@ -10,6 +10,8 @@ const canonical = (head: ReturnType<typeof seo>) => head.links.find((l) => l.rel
 const meta = (head: ReturnType<typeof seo>, key: string) =>
   head.meta.find((m) => ('name' in m && m.name === key) || ('property' in m && m.property === key))
 const jsonLd = (head: ReturnType<typeof seo>) => head.meta.flatMap((m) => ('script:ld+json' in m ? [m['script:ld+json']] : []))
+
+const upcoming: Street = { slug: 'jalan-contoh', pin: { lat: 3.14, lng: 101.69 }, plate: 'CONTOH', oldName: 'OLD ROAD', near: [], soon: true }
 
 describe('tokoh head', () => {
   it('points the handle profile URL at the UUID URL the sitemap lists', () => {
@@ -106,9 +108,14 @@ describe('street head', () => {
     expect(streetPage(road).description).toContain('Pendeta Zainal Abidin Ahmad')
     expect(streetPage(road, 'en').description).toContain('Zainal Abidin Ahmad, the Malay language scholar')
   })
+  it('says who Jalan Tun H. S. Lee is named after in both descriptions', () => {
+    const road = streetBySlug('jalan-tun-h-s-lee')!
+    expect(streetPage(road).description).toContain('Menteri Kewangan pertama Tanah Melayu.')
+    expect(streetPage(road, 'en').description).toContain('Malaya’s first Finance Minister.')
+  })
   it('keeps an upcoming street out of the index', () => {
-    const head = seo(streetPage(streetBySlug('jalan-tun-h-s-lee')!))
-    expect(head.meta[0]).toEqual({ title: 'Jalan Tun H. S. Lee: Kisah Nama Jalan, Akan Datang' })
+    const head = seo(streetPage(upcoming))
+    expect(head.meta[0]).toEqual({ title: 'Jalan Contoh: Kisah Nama Jalan, Akan Datang' })
     expect(meta(head, 'robots')).toEqual({ name: 'robots', content: 'noindex' })
     expect(jsonLd(head)).toEqual([])
   })
@@ -143,7 +150,7 @@ describe('English pages', () => {
   })
   it('offers no English version of a page that has none', () => {
     expect(alternate(seo(tokohPage(tokoh.yap)))).toEqual([])
-    expect(alternate(seo(streetPage(streetBySlug('jalan-tun-h-s-lee')!, 'en')))).toEqual([])
+    expect(alternate(seo(streetPage(upcoming, 'en')))).toEqual([])
   })
   it('switches between the two URLs and keeps the query', () => {
     expect(pathIn('en', '/jalan?city=Ipoh')).toBe('/en/jalan?city=Ipoh')

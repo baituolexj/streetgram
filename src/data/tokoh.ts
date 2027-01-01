@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman' | 'ajibah' | 'mokhtar' | 'tcl' | 'chulan' | 'karpal' | 'fuad' | 'zaba'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman' | 'ajibah' | 'mokhtar' | 'tcl' | 'chulan' | 'karpal' | 'fuad' | 'zaba' | 'hslee'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -420,6 +420,27 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [22, '😴 Tidur', false],
     ],
   },
+  hslee: {
+    id: 'hslee',
+    uuid: 'dcae111b-3623-4e35-8967-4cc749fd0883' as TokohUuid,
+    handle: 'tunhslee',
+    name: 'Tun H.S. Lee',
+    avatar: '/img/av-hslee.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Semua kertas ada failnya',
+    street: 'jalan-tun-h-s-lee',
+    reel: { poster: '/img/reel-hslee.jpg', youtube: 'https://www.youtube.com/shorts/OuJH0Z9PYnI' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [7, '🚶 Jalan pagi', true],
+      [9, '🗂️ Menyusun fail', true],
+      [12, '☕ Rehat', true],
+      [14, '🚶 Jalan-jalan di bandar', true],
+      [17, '📚 Membaca', true],
+      [20, '☕ Lepak', true],
+      [23, '😴 Tidur', false],
+    ],
+  },
 }
 
 export const tokohList = Object.values(tokoh)
@@ -497,9 +518,26 @@ const ajibah = ep('ajibah')
 const mokhtar = ep('mokhtar')
 const tcl = ep('tcl')
 const zaba = ep('zaba')
+const hslee = ep('hslee')
 
 // Newest first.
 export const posts: Post[] = [
+  {
+    id: 'hslee-kaki-lima',
+    tokoh: 'hslee',
+    kind: 'status',
+    mood: '🚶 Jalan-jalan di bandar',
+    caption: 'Hujan petang ini. Saya ikut kaki lima sampai ke hujung, dan payung masih kering dalam beg.',
+    fact: { text: hslee.clues[2].ms, source: 3 },
+  },
+  {
+    id: 'hslee-fail',
+    tokoh: 'hslee',
+    kind: 'status',
+    mood: '🗂️ Menyusun fail',
+    caption: 'Fail “Lain-lain” dah jadi fail paling tebal di rumah ini. Esok saya susun. Semalam pun saya cakap begitu.',
+    fact: { text: hslee.timeline[0].ms, source: 5 },
+  },
   {
     id: 'zaba-nahu',
     tokoh: 'zaba',

@@ -69,7 +69,7 @@ export const data: GameData = {
 		zaba: { name: "Persiaran Zaaba", plate: "ZAABA" },
 		tar: { name: "Jalan Tuanku Abdul Rahman", plate: "TUANKU ABDUL RAHMAN" },
 	},
-	distractors: ["hslee", "tar"],
+	distractors: ["tar"],
 	episodes: [
 		{
 			id: "yap",
@@ -1387,6 +1387,85 @@ export const data: GameData = {
 					label: same("Universiti Malaya Library · Special collections"),
 					site: "umlib.um.edu.my",
 					href: "https://umlib.um.edu.my/special-collection",
+				},
+			],
+		},
+		{
+			id: "hslee",
+			published: "2027-01-01",
+			wikidata: "Q5724797",
+			hash: "hslee",
+			answer: "hslee",
+			person: "Tun H.S. Lee",
+			video: "",
+			poster: "/img/reel-hslee.jpg",
+			clues: [
+				{ ms: "Pada Januari 1952, beliau selaku pengerusi MCA Selangor mengumumkan kerjasama dengan Dato’ Yahaya daripada UMNO Kuala Lumpur untuk pilihan raya perbandaran. Calon bersama mereka memenangi 9 daripada 12 kerusi.", en: "In January 1952, as chairman of MCA Selangor, he announced with Dato’ Yahaya of UMNO Kuala Lumpur that they would work together in the municipal election. Their joint candidates won 9 of the 12 seats." },
+				{ ms: "Pada 1956 beliau ke London sebagai seorang daripada empat wakil Perikatan, yang diketuai Tunku Abdul Rahman. Beliau antara yang menandatangani laporan persidangan pada 8 Februari, yang menyasarkan kemerdekaan menjelang Ogos 1957 jika boleh.", en: "In 1956 he went to London as one of the four Alliance representatives, led by Tunku Abdul Rahman. He was among those who signed the conference report on 8 February, which aimed for independence by August 1957 if possible." },
+				{ ms: "Jalan Tun H.S. Lee dahulu bernama High Street, kemudian Jalan Bandar. Ia menghubungkan Jalan Syed Putra dengan Jalan Gereja di Kuala Lumpur, dan ada rumah kedainya yang berasal dari 1880-an.", en: "Jalan Tun H.S. Lee was once High Street, then Jalan Bandar. It links Jalan Syed Putra with Jalan Gereja in Kuala Lumpur, and some of its shophouses date from the 1880s." },
+			],
+			contribution: {
+				title: { ms: "Menteri Kewangan pertama Persekutuan Tanah Melayu.", en: "First Finance Minister of the Federation of Malaya." },
+				body: {
+					ms: "Tun H.S. Lee ialah Menteri Kewangan pertama Persekutuan Tanah Melayu, dari 1957 hingga 1959. Sebelum itu beliau membantu menubuhkan MCA, memainkan peranan penting dalam kerjasama pilihan raya dengan UMNO di Kuala Lumpur dan menyertai rundingan kemerdekaan di London.",
+					en: "Tun H.S. Lee was the first Finance Minister of the Federation of Malaya, from 1957 to 1959. Before that he helped to found the MCA, played a key part in its election pact with UMNO in Kuala Lumpur and joined the independence talks in London.",
+				},
+				also: {
+					ms: "Rundingan di London bukan kerja seorang. Tunku Abdul Rahman, Dato’ Abdul Razak, Dr Ismail dan empat wakil Raja-Raja Melayu turut berunding.",
+					en: "The London talks were not one man’s work. Tunku Abdul Rahman, Dato’ Abdul Razak, Dr Ismail and four representatives of the Malay Rulers also took part.",
+				},
+			},
+			timeline: [
+				{ year: "1923", ms: "Beliau, yang lahir di Hong Kong, menerima ijazah daripada Universiti Cambridge pada 1923.", en: "He was born in Hong Kong and took his degree at the University of Cambridge in 1923." },
+				{ year: "1924", ms: "Beliau datang ke Tanah Melayu pada 1924 dan kemudian melombong bijih timah di Kepong.", en: "He came to Malaya in 1924 and went into tin mining in Kepong." },
+				{ year: "1949", ms: "Beliau membantu menubuhkan Persatuan Cina Tanah Melayu, atau MCA, pada 1949.", en: "He helped to found the Malayan Chinese Association, or MCA, in 1949." },
+				{ year: "1952", ms: "Kuala Lumpur mengadakan pilihan raya perbandaran pada 16 Februari 1952. Calon UMNO dan MCA menang 9 kerusi, Parti Kemerdekaan Malaya 2 dan calon bebas 1.", en: "Kuala Lumpur held its municipal election on 16 February 1952. UMNO and MCA candidates won 9 seats, the Independence of Malaya Party 2 and an independent 1." },
+				{ year: "1956", ms: "Persidangan kemerdekaan dibuka di Lancaster House, London, pada 18 Januari 1956 dan berlangsung selama tiga minggu.", en: "The independence conference opened at Lancaster House, London, on 18 January 1956 and lasted three weeks." },
+				{ year: "1957", ms: "Persekutuan Tanah Melayu merdeka pada 31 Ogos 1957. Beliau menjadi Menteri Kewangannya yang pertama.", en: "The Federation of Malaya became independent on 31 August 1957. He became its first Finance Minister." },
+				{ year: "1959", ms: "Beliau bersara daripada politik pada 1959.", en: "He retired from politics in 1959." },
+				{ year: "1988", ms: "Beliau meninggal dunia pada 1988.", en: "He died in 1988." },
+				{ year: "2010", ms: "Keluarganya menyerahkan kertas peribadinya kepada perpustakaan ISEAS di Singapura pada 2010. Koleksi itu mengandungi kira-kira 180,000 dokumen.", en: "His family gave his private papers to the ISEAS library in Singapore in 2010. The collection holds about 180,000 documents." },
+			],
+			sources: [
+				{
+					label: same("Arkib Negara Malaysia · Parti Perikatan: Simbol pakatan antara kaum"),
+					site: "pustakailmu.arkib.gov.my",
+					href: "https://pustakailmu.arkib.gov.my/index.php/ms/pustaka-ilmu/imbasan-fakta/parti-perikatan-simbol-pakatan-antara-kaum",
+				},
+				{
+					label: same("Arkib Negara Malaysia · Persidangan Malaya Merdeka di London"),
+					site: "pustakailmu.arkib.gov.my",
+					href: "https://pustakailmu.arkib.gov.my/index.php/ms/pustaka-ilmu/jendela-sejarah/persidangan-malaya-merdeka-di-london",
+				},
+				{
+					label: same("Report of the Federation of Malaya Constitutional Conference, London, 1956 (paragraph 75 and signatures)"),
+					site: "en.wikisource.org",
+					href: "https://en.wikisource.org/wiki/Federation_of_Malaya_Agreement",
+				},
+				{
+					label: same("The Edge Malaysia · Jalan Tun H.S. Lee, once High Street (2023)"),
+					site: "theedgemalaysia.com",
+					href: "https://theedgemalaysia.com/node/667781",
+				},
+				{
+					label: same("ISEAS Library · H.S. Lee private papers"),
+					site: "iseas.edu.sg",
+					href: "https://iseas.edu.sg/library/blog/highlights-happenings/hslee",
+				},
+				{
+					label: same("ISEAS SEALionPLUS · H.S. Lee, biography"),
+					site: "sealionplus.iseas.edu.sg",
+					href: "https://sealionplus.iseas.edu.sg/nodes/view/5142",
+				},
+				{
+					label: same("Sunway University · Malaya before Merdeka, mirrored in the life of H.S. Lee"),
+					site: "sunwayuniversity.edu.my",
+					href: "https://sunwayuniversity.edu.my/explore/thinkpieces/malaya-before-merdeka-mirrored-in-the-life-of-hs-lee",
+				},
+				{
+					label: same("Kementerian Kewangan Malaysia · Mantan Menteri Kewangan"),
+					site: "mof.gov.my",
+					href: "https://www.mof.gov.my/portal/ms/profil/sejarah/mantan-menteri-kewangan",
 				},
 			],
 		},

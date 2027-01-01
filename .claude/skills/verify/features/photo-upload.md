@@ -8,7 +8,7 @@ A visitor sends a photo of a street from that street's page. It waits in a priva
 - `upload-send` sends the photo (POST `/api/uploads` → 202), shows the thank-you status and stores it under `pending/<street>/` in R2 with form metadata.
 - `upload-strip` removes EXIF/GPS/XMP from the stored bytes.
 - `upload-private` keeps a pending photo hidden: an anonymous key fetch returns 404 and the street page is unchanged.
-- `upload-soon-street` shows the same form on a coming-soon street page (`/jalan/jalan-tun-h-s-lee`).
+- `upload-soon-street` shows the same form on a coming-soon street page, when `src/data/streets.ts` has a street with `soon: true`.
 - `admin-auth` rejects a wrong token with an `unauthorised` error and lists the queue with previews for the right one.
 - `admin-approve` (`Lulus`) moves the photo to `approved/` with an `approved` timestamp and removes the card.
 - `admin-reject` (`Tolak`) deletes the photo, which never appears anywhere.
@@ -17,7 +17,7 @@ A visitor sends a photo of a street from that street's page. It waits in a priva
 ## How to get to it (user POV)
 
 - Open a released street (`/jalan/jalan-yap-ah-loy`), scroll to **Ada gambar jalan ini?** and choose **📷 Pilih gambar**.
-- Open a coming-soon street (`/jalan/jalan-tun-h-s-lee`, **Jalan ini menyusul**). The same form is there.
+- Open a coming-soon street (**Jalan ini menyusul**), if there is one. The same form is there.
 - The admin opens `/admin`, enters **Token admin** and presses **Muat**, then uses **Semakan gambar**.
 
 ## Driving it with Playwright (sgv drive)

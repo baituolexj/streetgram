@@ -492,7 +492,28 @@ export const streets: Street[] = [
     },
     near: [],
   },
-  { slug: 'jalan-tun-h-s-lee', pin: { lat: 3.14475, lng: 101.69665 }, plate: 'TUN H. S. LEE', oldName: 'HIGH STREET', near: ['jalan-yap-ah-loy'], soon: true },
+  {
+    slug: 'jalan-tun-h-s-lee',
+    pin: { lat: 3.14475, lng: 101.69665 },
+    plate: 'TUN H. S. LEE',
+    oldName: 'HIGH STREET',
+    tokoh: 'hslee',
+    line: {
+      ms: 'Menteri Kewangan pertama Tanah Melayu.',
+      en: 'Malaya’s first Finance Minister.',
+    },
+    view: { lat: 3.14475, lng: 101.69665 },
+    old: {
+      src: '/img/old-hslee-2007.jpg',
+      year: '2007',
+      caption: { ms: 'Jalan Tun H. S. Lee berhampiran Jalan Sultan, memandang ke utara', en: 'Jalan Tun H. S. Lee near Jalan Sultan, looking north' },
+      credit: 'Two hundred percent',
+      href: 'https://commons.wikimedia.org/wiki/File:Jalan_Tun_H_S_Lee_(High_Street)_(between_Jalan_Sultan_and_Lorong_Bandar_20,_21),_central_Kuala_Lumpur.jpg',
+      licence: 'CC BY-SA 3.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
+    near: ['jalan-yap-ah-loy'],
+  },
 ]
 
 export const streetBySlug = (s: string) => streets.find((x) => x.slug === s)
@@ -683,5 +704,11 @@ export const streetStories: Record<TokohId, StreetStory> = {
     caption: { ms: 'Taman Tun Dr Ismail dari Bukit Kiara · 2021', en: 'Taman Tun Dr Ismail seen from Bukit Kiara · 2021' },
     title: 'Zaaba, Za’ba',
     ...episodeNote('zaba', 2, 'theedgemalaysia.com'),
+  },
+  hslee: {
+    photo: '/img/street-hslee.jpg',
+    caption: { ms: 'Rumah kedai lama di Jalan Tun H. S. Lee · 2022', en: 'Old shophouses on Jalan Tun H. S. Lee · 2022' },
+    title: 'High Street',
+    ...episodeNote('hslee', 2, 'theedgemalaysia.com'),
   },
 }
