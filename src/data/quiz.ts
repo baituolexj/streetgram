@@ -116,6 +116,11 @@ export const quizzes: Record<TokohId, Quiz | null> = {
     ask(['Di mana Tun H.S. Lee dilahirkan?', 'Where was Tun H.S. Lee born?'], 'Hong Kong', ['London', 'Tokyo'], year('1923')),
     ask(['Di universiti mana Tun H.S. Lee belajar?', 'At which university did Tun H.S. Lee study?'], 'Cambridge', ['Harvard', 'Sorbonne'], year('1923')),
   ]),
+  foss: quizOf('foss', 'Bagus. Sekarang ambil raket, kita ke gelanggang.', ({ clues, contribution }, year) => [
+    ask(['Di bandar mana Josephine Foss mengajar sebelum ke Tanah Melayu?', 'In which city did Josephine Foss teach before she came to Malaya?'], 'Peking', ['Cairo', 'Paris'], year('1914')),
+    ask(['Berapa bilik darjah ada dalam bangunan 1928?', 'How many classrooms did the 1928 building have?'], ['Empat', 'Four'], [['Empat belas', 'Fourteen'], ['Empat puluh', 'Forty']], clues[1]),
+    ask(['Sukan mana yang dimainkan di Pudu English School?', 'Which sport was played at Pudu English School?'], ['Bola jaring', 'Netball'], [['Ski', 'Skiing'], ['Hoki ais', 'Ice hockey']], contribution.body),
+  ]),
   // Pages only: her heirs object to more. See docs/npc-agents/research/saloma.md.
   saloma: null,
   // Pages only: his family objects to more. See docs/npc-agents/research/sudirman.md.

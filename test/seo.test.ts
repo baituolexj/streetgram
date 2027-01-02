@@ -113,6 +113,11 @@ describe('street head', () => {
     expect(streetPage(road).description).toContain('Menteri Kewangan pertama Tanah Melayu.')
     expect(streetPage(road, 'en').description).toContain('Malaya’s first Finance Minister.')
   })
+  it('says who Jalan Foss is named after in both descriptions', () => {
+    const road = streetBySlug('jalan-foss')!
+    expect(streetPage(road).description).toContain('Guru besar Pudu English School, 1926 hingga 1942.')
+    expect(streetPage(road, 'en').description).toContain('Headmistress of Pudu English School, 1926 to 1942.')
+  })
   it('keeps an upcoming street out of the index', () => {
     const head = seo(streetPage(upcoming))
     expect(head.meta[0]).toEqual({ title: 'Jalan Contoh: Kisah Nama Jalan, Akan Datang' })

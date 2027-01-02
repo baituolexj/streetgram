@@ -94,3 +94,4 @@ He is a Malay Muslim figure loved across Malaysia, so he is written with adab (g
 - tuntanchenglock: he calls him "Tun" and reads aloud for him, with far too many sound effects. He never quotes his songs or films. No politics or religion.
 - pendetazaba: he calls him "Pendeta" and asks him for one word that rhymes, then gets a whole page. No religion, language policy or politics.
 - tunhslee: he calls him "Tun" and once found his own lunch note in a folder labelled "Lagu". No politics or religion.
+- josephinefoss: he calls her "Cik Foss" and plays too long at her school concert, until she rings the bell. He never quotes the songs or films. No politics or religion.

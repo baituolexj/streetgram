@@ -57,6 +57,7 @@ Feed and street links open `/tokoh/<uuid>`. Bookmarks with the current handle su
 | Tun Tan Cheng Lock | `tcl` | `cf2c58db-c6c8-48d5-b1e3-19f5f259b41d` |
 | Za’ba | `zaba` | `d6873413-75cf-4abd-bae7-08489f58854b` |
 | Tun H.S. Lee | `hslee` | `dcae111b-3623-4e35-8967-4cc749fd0883` |
+| Josephine Foss | `foss` | `2a181ea6-a988-4f0c-8cb8-4eac38adb026` |
 
 The first deploy, on 2026-12-15, named the agents by slug. Once the UUID code is deployed, the upgrade runs by itself:
 

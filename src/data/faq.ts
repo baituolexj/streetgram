@@ -212,4 +212,12 @@ export const faq: Record<TokohId, Question[]> = {
     year('1923', 'Di mana Tun H.S. Lee lahir dan belajar?', 'Where was Tun H.S. Lee born and where did he study?'),
     year('1924', 'Bila H.S. Lee datang ke Tanah Melayu?', 'When did H.S. Lee come to Malaya?'),
   ]),
+  foss: questions('foss', ({ clue, contribution, year }) => [
+    contribution('Siapa Josephine Foss?', 'Who was Josephine Foss?'),
+    clue(2, 'Kenapa Jalan Foss di Pudu dinamakan begitu?', 'Why is Jalan Foss in Pudu called that?'),
+    year('1914', 'Siapa mengasaskan Pudu English School?', 'Who founded Pudu English School?'),
+    year('1981', 'Apakah nama lama SMK (P) Pudu?', 'What was SMK (P) Pudu called before?'),
+    clue(0, 'Siapa membayar yuran sekolah Constance Choong?', 'Who paid Constance Choong’s school fees?'),
+    clue(1, 'Bagaimana sekolah di Jalan Foss dibina?', 'How was the school on Jalan Foss built?'),
+  ]),
 }
