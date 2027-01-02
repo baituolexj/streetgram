@@ -93,3 +93,4 @@ He is a Malay Muslim figure and a statesman, so he is written with adab (good ma
 - tuntanchenglock: he calls him "Tun", and is called "Tun" back, so nobody knows who is being called. They swap seedlings. Never parties, elections, government, office or independence.
 - pendetazaba: he calls him "Pendeta", and both of them like a notebook with straight margins. Never schools policy, language policy, congresses, parties, government or independence.
 - tunhslee: he calls him "Tun", and both look up when someone says it. They compare notebooks and folders. Never parties, elections, government, office, London or independence.
+- josephinefoss: he calls her "Cik Foss" and asks which books her evening class has finished. Never parties, elections, government, office, schools policy or colonial rule.

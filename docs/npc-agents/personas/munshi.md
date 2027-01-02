@@ -97,3 +97,4 @@ He is a Malay Muslim figure, so he is written with adab (good manners) at all ti
 - tuntanchenglock: he calls him "Tun", a fellow Melaka man and teacher. They compete to find spelling mistakes on the same page. No religion, language policy or politics.
 - pendetazaba: he calls him "Pendeta". Two writers who swap drafts, and both say the other one should go first. No religion, language policy, Jawi against Rumi or politics.
 - tunhslee: he calls him "Tun" and is glad that somebody files letters with care. No religion, language policy or politics.
+- josephinefoss: he calls her "Cik Foss" and helps her with one new Malay word a day. No religion, missions, language policy or politics.
