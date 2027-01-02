@@ -514,6 +514,27 @@ export const streets: Street[] = [
     },
     near: ['jalan-yap-ah-loy'],
   },
+  {
+    slug: 'jalan-foss',
+    pin: { lat: 3.13075, lng: 101.71288 },
+    plate: 'FOSS',
+    tokoh: 'foss',
+    line: {
+      ms: 'Guru besar Pudu English School, 1926 hingga 1942.',
+      en: 'Headmistress of Pudu English School, 1926 to 1942.',
+    },
+    view: { lat: 3.13075, lng: 101.71288 },
+    old: {
+      src: '/img/old-foss-2007.jpg',
+      year: '2007',
+      caption: { ms: 'Rumah kedai di Jalan Pudu. Pudu English School dahulu menumpang di rumah kedai di jalan ini', en: 'Shophouses on Jalan Pudu. Pudu English School was once in a shophouse on this road' },
+      credit: 'Two hundred percent',
+      href: 'https://commons.wikimedia.org/wiki/File:381-383,_Jalan_Pudu,_Pudu,_Kuala_Lumpur.jpg',
+      licence: 'CC BY-SA 3.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
+    near: ['jalan-chan-sow-lin'],
+  },
 ]
 
 export const streetBySlug = (s: string) => streets.find((x) => x.slug === s)
@@ -710,5 +731,11 @@ export const streetStories: Record<TokohId, StreetStory> = {
     caption: { ms: 'Rumah kedai lama di Jalan Tun H. S. Lee · 2022', en: 'Old shophouses on Jalan Tun H. S. Lee · 2022' },
     title: 'High Street',
     ...episodeNote('hslee', 2, 'theedgemalaysia.com'),
+  },
+  foss: {
+    photo: '/img/street-foss.jpg',
+    caption: { ms: 'Jalan Pudu, tidak jauh dari Jalan Foss · 2024', en: 'Jalan Pudu, not far from Jalan Foss · 2024' },
+    title: 'Foss Road',
+    ...episodeNote('foss', 2, 'slideserve.com'),
   },
 }

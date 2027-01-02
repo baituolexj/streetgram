@@ -2,7 +2,7 @@
 // Any "Sebenarnya" fact must come word for word from episodes.ts. Tests check this.
 import { data, type Episode } from './episodes'
 
-export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman' | 'ajibah' | 'mokhtar' | 'tcl' | 'chulan' | 'karpal' | 'fuad' | 'zaba' | 'hslee'
+export type TokohId = 'yap' | 'ramlee' | 'razak' | 'chan' | 'sambanthan' | 'wu' | 'adnan' | 'munshi' | 'lim' | 'sybil' | 'saloma' | 'loke' | 'sudirman' | 'ajibah' | 'mokhtar' | 'tcl' | 'chulan' | 'karpal' | 'fuad' | 'zaba' | 'hslee' | 'foss'
 
 declare const uuidBrand: unique symbol
 export type TokohUuid = string & { readonly [uuidBrand]: true }
@@ -441,6 +441,27 @@ export const tokoh: Record<TokohId, Tokoh> = {
       [23, '😴 Tidur', false],
     ],
   },
+  foss: {
+    id: 'foss',
+    uuid: '2a181ea6-a988-4f0c-8cb8-4eac38adb026' as TokohUuid,
+    handle: 'josephinefoss',
+    name: 'Josephine Foss',
+    avatar: '/img/av-foss.jpg',
+    avatarCredit: 'Papan tanda · Jalan Malaysia',
+    bio: 'Buku dulu, badminton kemudian',
+    street: 'jalan-foss',
+    reel: { poster: '/img/reel-foss.jpg', youtube: 'https://www.youtube.com/shorts/LGL-QLQ4dtc' },
+    routine: [
+      [0, '😴 Tidur', false],
+      [6, '🚶 Jalan pagi', true],
+      [8, '🏫 Mengajar bahasa', true],
+      [12, '☕ Rehat', true],
+      [14, '✏️ Kelas petang', true],
+      [17, '🏸 Sukan petang', true],
+      [19, '📖 Membaca', true],
+      [22, '😴 Tidur', false],
+    ],
+  },
 }
 
 export const tokohList = Object.values(tokoh)
@@ -519,9 +540,26 @@ const mokhtar = ep('mokhtar')
 const tcl = ep('tcl')
 const zaba = ep('zaba')
 const hslee = ep('hslee')
+const foss = ep('foss')
 
 // Newest first.
 export const posts: Post[] = [
+  {
+    id: 'foss-raket',
+    tokoh: 'foss',
+    kind: 'status',
+    mood: '🏸 Sukan petang',
+    caption: 'Lima raket, sembilan pemain, satu bulu tangkis di atas bumbung. Petang yang baik.',
+    fact: { text: foss.contribution.body.ms, source: 1 },
+  },
+  {
+    id: 'foss-kerusi',
+    tokoh: 'foss',
+    kind: 'status',
+    mood: '✏️ Kelas petang',
+    caption: 'Kerusi kelas petang tak cukup lagi. Saya berdiri saja. Guru memang jarang sempat duduk.',
+    fact: { text: foss.clues[1].ms, source: 2 },
+  },
   {
     id: 'hslee-kaki-lima',
     tokoh: 'hslee',
